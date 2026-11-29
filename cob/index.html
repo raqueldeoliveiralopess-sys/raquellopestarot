@@ -781,6 +781,7 @@ async function contaAcao(a,v){
     catch(e){G.ocupado=false;aviso2(erroConta(e),true);}
     return;
   }
+  if(a==='conferir'){location.reload();return;}
   if(a==='sair'){try{const sb=await carregarSupabase();await sb.auth.signOut();}catch(e){}G.sessao=null;G.perfil=null;G.admin=E.admin=false;E.sessao=null;G.aba='entrar';G.etapa='form';G.msg='';G.membros=null;G.leituras=null;ir('hoje');render();return;}
   if(a==='csv')return baixarCsv();
   if(a==='csvl')return baixarCsvLeituras();
@@ -866,15 +867,23 @@ function telaEntrar(){
     <button class="link c" data-go="termos">Preceitos, regras e privacidade</button>
   </div>`;
 }
-// cadastro com o acesso pausado pela admin (mensalidade do Coven): não abre nada; os dados continuam guardados
+// cadastro sem acesso: ou a assinatura do Coven ainda não foi confirmada neste e-mail (nunca entrou), ou o acesso foi pausado
+// (assinatura encerrada na Kiwify, ou pausa feita pela admin). Não abre nada; os dados continuam guardados.
+const CHECKOUT_COVEN=(window.COB_CONFIG||{}).checkoutCoven||'https://pay.kiwify.com.br/gBIjxOd';
 function telaPausado(){
-  const em=((window.COB_TERMOS||{}).DADOS||{}).email||'';
+  const em=((window.COB_TERMOS||{}).DADOS||{}).email||'', p=G.perfil||{}, nunca=!p.assinante_desde;
+  const meu=p.email||(G.sessao&&G.sessao.user&&G.sessao.user.email)||'';
   return `<div class="auth">${marcaConta}
     <div class="card" style="gap:12px;text-align:center">
-      <div class="eyebrow" style="color:#9B3B3B">Acesso pausado</div>
-      <h1 class="serif" style="font-size:28px">Olá, ${esc((G.perfil.nome||'').split(' ')[0])}.</h1>
-      <p style="color:var(--ink2);font-size:15px">O seu acesso ao COB e ao Grimório Arcano está pausado no momento.</p>
-      <p style="color:var(--ink2);font-size:15px">Quer voltar? Fale com a Raquel${em?` pelo e-mail <a href="mailto:${esc(em)}">${esc(em)}</a>`:''}. Assim que a mensalidade for confirmada, o acesso é liberado nesta mesma conta, com tudo o que você já tinha.</p>
+      <div class="eyebrow" style="color:#9B3B3B">${nunca?'Falta a assinatura':'Acesso pausado'}</div>
+      <h1 class="serif" style="font-size:28px">Olá, ${esc((p.nome||'').split(' ')[0])}.</h1>
+      ${nunca?`<p style="color:var(--ink2);font-size:15px">O seu cadastro está pronto. O acesso ao COB e ao Grimório Arcano abre assim que a assinatura do Coven for confirmada neste e-mail:</p>
+      <p style="font-size:15px;font-weight:600;overflow-wrap:anywhere">${esc(meu)}</p>`
+      :`<p style="color:var(--ink2);font-size:15px">O seu acesso ao COB e ao Grimório Arcano está pausado no momento. Tudo o que você já tinha continua guardado nesta conta.</p>`}
+      <a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${esc(CHECKOUT_COVEN)}" target="_blank" rel="noopener">${nunca?'Assinar o Coven':'Renovar a assinatura'}</a>
+      <p style="color:var(--muted);font-size:13.5px">Na compra, use o mesmo e-mail deste cadastro. Com o pagamento confirmado, o acesso abre sozinho nesta conta.</p>
+      <button class="btn ghost" data-act="conta-conferir">Já assinei, conferir de novo</button>
+      <p style="color:var(--ink2);font-size:14px">Precisa de ajuda? Escreva para a administração${em?` pelo e-mail <a href="mailto:${esc(em)}">${esc(em)}</a>`:''}.</p>
     </div>
     <button class="link" style="align-self:center" data-act="conta-sair">Sair desta conta</button>
   </div>`;
@@ -960,7 +969,8 @@ function baixarCsvLeituras(){
 // ---------- Membros (só admin) ----------
 async function carregarMembros(){
   try{const sb=await carregarSupabase();const {data,error}=await sb.from('cob_membros').select('*').order('criado_em',{ascending:false});if(error)throw error;G.membros=data;
-    const ind=await sb.from('cob_indicacoes').select('*').order('criado_em',{ascending:false});G.indicacoes=ind.error?[]:ind.data;}
+    const ind=await sb.from('cob_indicacoes').select('*').order('criado_em',{ascending:false});G.indicacoes=ind.error?[]:ind.data;
+    const ka=await sb.from('coven_assinantes').select('email,status,atualizado_em');G.kiwify=ka.error?null:Object.fromEntries((ka.data||[]).map(x=>[x.email,x]));}
   catch(e){G.membros={erro:erroConta(e)};}
   if(rota()[0]==='membros')render(true);
 }
@@ -976,10 +986,12 @@ function indicacoesDe(uid){
   const nome=id=>((G.membros||[]).find(m=>m.user_id===id)||{}).nome||'—';
   return `<div class="ac-linha" style="flex-direction:column;align-items:stretch;gap:6px"><b>Indicou ${l.length} pessoa${l.length>1?'s':''}</b>${l.map(x=>`<span style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">${esc(nome(x.indicado))} · ${dataHora(x.criado_em)}<button class="link" data-act="conta-presente" data-v="${x.id}">${x.presente_entregue?'✓ Mês grátis entregue':'Marcar mês grátis entregue'}</button></span>`).join('')}</div>`;
 }
+const kiwifyDe=m=>G.kiwify&&G.kiwify[String(m.email||'').toLowerCase()]||null;
 function listaMembros(){
   const l=membrosFiltrados();
-  return `<p class="econta">${l.length} de ${(G.membros||[]).length} membro(s)</p>`+l.map(m=>{const i=idadeDe(m.nascimento);return `<details class="mb"><summary><span><b>${esc(m.nome)}</b><small>${esc(m.email)} · cadastro ${dataHora(m.criado_em)}</small></span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${m.acesso===false?'<span class="tag ac-off">Pausado</span>':'<span class="tag ac-on">Liberado</span>'}${i<18?'<span class="tag">16–17</span>':''}</span></summary>
+  return `<p class="econta">${l.length} de ${(G.membros||[]).length} membro(s)</p>`+l.map(m=>{const i=idadeDe(m.nascimento);return `<details class="mb"><summary><span><b>${esc(m.nome)}</b><small>${esc(m.email)} · cadastro ${dataHora(m.criado_em)}</small></span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${m.acesso===false?'<span class="tag ac-off">Pausado</span>':'<span class="tag ac-on">Liberado</span>'}${kiwifyDe(m)?'<span class="tag">Kiwify</span>':''}${i<18?'<span class="tag">16–17</span>':''}</span></summary>
     <div class="ac-linha"><span>${m.acesso===false?'Acesso pausado':'Acesso liberado'}${m.acesso_em?` desde ${dataHora(m.acesso_em)}`:''}</span><button class="btn ${m.acesso===false?'':'ghost'}" data-act="conta-acesso" data-v="${esc(m.user_id)}" ${G.mudandoAcesso===m.user_id?'disabled':''}>${G.mudandoAcesso===m.user_id?'Salvando…':m.acesso===false?'Liberar acesso':'Pausar acesso'}</button></div>
+    ${kiwifyDe(m)?`<div class="ac-linha"><span>Assinatura na Kiwify: <b>${esc(kiwifyDe(m).status)}</b> · atualizada em ${dataHora(kiwifyDe(m).atualizado_em)}</span></div>`:G.kiwify?`<div class="ac-linha"><span>Sem assinatura na Kiwify neste e-mail.</span></div>`:''}
     ${'assinante_desde' in m?`<div class="ac-linha"><label style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">No Coven desde <input type="date" data-desde="${esc(m.user_id)}" value="${esc(m.assinante_desde||'')}" style="min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:4px 8px;font:inherit"></label><button class="link" data-act="conta-desde" data-v="${esc(m.user_id)}">Salvar data</button></div>`:''}
     ${m.codigo_indicacao?`<div class="ac-linha"><span>Código de indicação: <b>${esc(m.codigo_indicacao)}</b>${m.indicado_por_codigo?` · entrou com o código ${esc(m.indicado_por_codigo)}`:''}</span></div>`:''}
     ${indicacoesDe(m.user_id)}
@@ -997,6 +1009,7 @@ function telaMembros(){
   return `<button class="back" data-act="voltar" data-v="hoje">${I.back} Voltar</button>
   <div><div class="eyebrow">Só para a admin</div><h1 class="h1" style="margin-top:6px">Membros</h1></div>
   <div class="stats"><div><b>${lib}</b><span>liberados</span></div><div><b>${pau}</b><span>pausados</span></div><div><b>${ativos}</b><span>entraram em 7 dias</span></div></div>
+  ${G.kiwify?`<p class="econta">Quem assina o Coven pela Kiwify é liberado e pausado sozinho, pelo e-mail da compra. Você continua podendo liberar e pausar à mão.</p>`:''}
   <div class="pills" role="tablist" aria-label="Situação">${[['todos','Todos'],['liberados','Liberados'],['pausados','Pausados']].map(([v,n])=>`<button class="pill ${(G.mfiltro||'todos')===v?'on':''}" data-act="conta-mfiltro" data-v="${v}">${n}</button>`).join('')}</div>
   <div class="adm-tabs" role="tablist"><button class="pill ${G.maba!=='livros'?'on':''}" data-act="conta-maba" data-v="membros">Membros</button><button class="pill ${G.maba==='livros'?'on':''}" data-act="conta-maba" data-v="livros">Leituras e downloads</button></div>
   ${G.maba==='livros'?`${painelLivros()}${Array.isArray(G.leituras)&&G.leituras.length?`<button class="btn ghost" data-act="conta-csvl">Baixar planilha de leituras (CSV)</button>`:''}`

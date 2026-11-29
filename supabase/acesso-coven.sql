@@ -18,6 +18,8 @@ grant execute on function public.e_membro() to authenticated;
 --     A admin libera e pausa no app (Membros). Pausado não abre o COB nem o Grimório (a função e_membro só conta quem está liberado).
 --     Na primeira vez que esta seção roda, todos os cadastros que já existiam ficam PAUSADOS (menos as admins).
 --     Cadastros feitos depois entram liberados (o link do app é entregue a quem pagou a mensalidade).
+--     (A seção 14, coven-kiwify.sql, muda isso: cadastro novo só entra liberado com assinatura ativa na Kiwify. Depois dela,
+--      não rode este trecho sozinho de novo: ele devolveria o gatilho antigo, que libera todo cadastro novo.)
 alter table public.cob_membros add column if not exists acesso boolean;
 alter table public.cob_membros add column if not exists acesso_em timestamptz;
 do $$
