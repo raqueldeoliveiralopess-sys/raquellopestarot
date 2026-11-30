@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grimório Lenormand</title>
+<meta name="description" content="Estudo do baralho Lenormand: as 36 cartas, combinações, flashcards, quiz e tiragens.">
+<meta name="theme-color" content="#2A1619">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{--paper:#F4ECE1;--card:#FFFDF9;--line:#E2D3C2;--ink:#402327;--ink2:#5E4038;--muted:#7A5A4E;--plum:#431E3D;--plum2:#5A2A52;--wood:#593122;--caramel:#AD7E62;--pink:#F4B1C8;--butter:#ECDF90;--sand:#EDE1D2;--night:#2A1619;--green:#3F6E4A;--green-bg:#E6F0E6;--red:#8A2F2F;--red-bg:#FBEDED;--amber-bg:#F6EDD2}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button{font-family:inherit;cursor:pointer;color:inherit}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;line-height:1.1}
+p{margin:0}
+a{color:inherit}
+#app{flex:1;display:flex;flex-direction:column;max-width:560px;width:100%;margin:0 auto;min-height:0}
+main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 28px;display:flex;flex-direction:column;gap:16px}
+main>*{flex-shrink:0}
+nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--card);padding:6px 8px calc(10px + env(safe-area-inset-bottom,0px));flex-shrink:0}
+nav[hidden]{display:none}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:48px;padding:6px 0;border:none;background:transparent;color:#A0857A;font-size:10.5px;font-weight:500}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--plum);font-weight:600}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px;border-radius:6px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.h1{font-size:34px}.h2{font-size:25px}
+.muted{color:var(--muted)}.ink2{color:var(--ink2)}
+.stack{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.dark{background:linear-gradient(150deg,var(--plum2),var(--plum) 55%,var(--night));color:#F4ECE1;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.dark .eyebrow{color:var(--pink)}
+.btn{min-height:50px;border:none;border-radius:14px;background:var(--plum);color:#FFFDF9;font-size:15.5px;font-weight:600;width:100%;padding:0 18px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.ghost{background:var(--card);color:var(--plum);border:1px solid var(--line)}
+.btn.claro{background:var(--butter);color:var(--night)}
+.btn[disabled]{opacity:.55}
+.btn svg{width:18px;height:18px}
+.link{border:none;background:none;padding:6px 0;color:var(--muted);font-size:13.5px;text-decoration:underline;min-height:40px}
+.back{display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:4px 0;color:var(--muted);font-size:14px;min-height:40px;align-self:flex-start}
+.back svg{width:18px;height:18px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:64px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left;width:100%;text-decoration:none;color:inherit}
+.row .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.row .n{font-size:16px;font-weight:600;line-height:1.25}
+.row .s{font-size:13px;color:var(--muted);line-height:1.35}
+.row .ic{width:42px;height:42px;border-radius:12px;background:var(--sand);display:flex;align-items:center;justify-content:center;color:var(--plum);flex-shrink:0;font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600}
+.row .ic svg{width:22px;height:22px}
+.row .chev{color:var(--caramel);flex-shrink:0}.row .chev svg{width:18px;height:18px}
+.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.pills::-webkit-scrollbar{display:none}
+.pill{min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:13px;font-weight:500;white-space:nowrap}
+.pill.on{border-color:var(--plum);background:var(--plum);color:#FFFDF9;font-weight:600}
+.tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;background:var(--sand);color:var(--ink2);font-size:12px;font-weight:500;white-space:nowrap}
+.tag.fav{background:var(--green-bg);color:var(--green)}.tag.des{background:var(--red-bg);color:var(--red)}.tag.neu{background:var(--amber-bg);color:#7A5A16}
+.bar{height:6px;border-radius:99px;background:var(--sand);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--plum);border-radius:99px}
+.search{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px;font:inherit;font-size:16px;color:var(--ink)}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);resize:vertical}
+input[type=text],input[type=email]{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px;font:inherit;font-size:16px;color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--ink2)}
+.err{background:var(--red-bg);color:var(--red);border-radius:12px;padding:10px 12px;font-size:14px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* a carta: imagem quando houver; sem imagem, face tipográfica com número, nome e a carta de baralho */
+.lc{position:relative;aspect-ratio:5/8;border-radius:10px;background:var(--card);border:1px solid var(--caramel);box-shadow:0 4px 14px rgba(64,35,39,.14);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8% 6%;color:var(--ink);container-type:inline-size;width:100%}
+.lc::after{content:"";position:absolute;inset:5%;border:1px solid var(--line);border-radius:6px;pointer-events:none}
+.lc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lc.com-img::after{display:none}
+.lc .num{position:absolute;top:7%;left:9%;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:15cqw;line-height:1;color:var(--plum)}
+.lc .npe{position:absolute;top:7%;right:9%;font-size:10cqw;line-height:1.05;font-weight:600;display:flex;flex-direction:column;align-items:center}
+.lc .npe.v{color:#A8323B}.lc .npe.p{color:var(--ink)}
+.lc .nome{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15.5cqw;line-height:1.05;padding:0 2%}
+.lc .orn{width:26%;height:1px;background:var(--caramel);margin:7% 0}
+.lc .cur{font-size:7.6cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lc.verso{background:linear-gradient(150deg,var(--plum2),var(--plum) 60%,var(--night));border-color:var(--plum)}
+.lc.verso::after{border-color:rgba(244,177,200,.45)}
+.lc.verso .lua{width:34%;aspect-ratio:1;border-radius:50%;box-shadow:inset -9cqw 0 0 0 var(--butter);transform:rotate(-20deg)}
+button.lc{cursor:pointer;font:inherit}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gc{display:flex;flex-direction:column;gap:6px;border:none;background:none;padding:0;text-align:left;min-width:0}
+.gc small{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.gc small i{width:7px;height:7px;border-radius:50%;background:var(--line);flex:none}
+.gc small i.ok{background:var(--plum)}
+
+/* hoje */
+.hoje-carta{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center}
+.hoje-carta .lc{box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.metas{display:flex;flex-direction:column}
+.meta{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);border:none;border-top:1px solid var(--line);background:none;text-align:left;width:100%;min-height:52px}
+.meta:first-child{border-top:none}
+.meta .chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--caramel);flex:none;display:flex;align-items:center;justify-content:center;color:#FFFDF9}
+.meta.ok .chk{background:var(--plum);border-color:var(--plum)}
+.meta .chk svg{width:14px;height:14px}
+.meta b{font-weight:500;font-size:15.5px}.meta.ok b{color:var(--muted)}
+.meta small{display:block;font-size:12.5px;color:var(--muted)}
+.dias{display:flex;gap:6px}
+.dias span{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.dias i{width:100%;aspect-ratio:1;max-width:34px;border-radius:50%;background:var(--sand);display:block}
+.dias i.ok{background:var(--plum)}.dias i.hoje{outline:2px solid var(--caramel);outline-offset:2px}
+
+/* ficha */
+.ficha-topo{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center}
+.palavras{display:flex;flex-wrap:wrap;gap:6px}
+.sec{display:flex;flex-direction:column;gap:6px;padding-top:14px;border-top:1px solid var(--line)}
+.sec h3{font-size:22px}
+.sec p{font-size:15.5px;line-height:1.55;color:var(--ink2)}
+.areas{display:grid;gap:10px}
+.area{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.area b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--caramel);font-weight:600}
+.area p{font-size:15px;line-height:1.5;color:var(--ink2)}
+.par{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);border:none;border-top:1px solid var(--line);background:none;text-align:left;width:100%}
+.par:first-of-type{border-top:none}
+.par .duo{display:flex;gap:4px;width:86px}
+.par b{font-size:14.5px;font-weight:600}.par span{display:block;font-size:14.5px;color:var(--ink2);line-height:1.45}
+.nav2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* estudar */
+.flash{display:flex;flex-direction:column;align-items:center;gap:14px}
+.flash .lc{width:min(58%,230px)}
+.flash .resp{width:100%}
+.notas4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.notas4 button{min-height:54px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.notas4 button small{font-size:11px;font-weight:400;color:var(--muted)}
+.notas4 .e{border-color:#E3B9B9;color:var(--red)}.notas4 .f{border-color:#B9D3BC;color:var(--green)}
+.opcoes{display:grid;gap:8px}
+.op{min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:10px 14px;text-align:left;font-size:15.5px;line-height:1.35}
+.op.certa{background:var(--green-bg);border-color:#9DBFA2;color:#234A2D}
+.op.errada{background:var(--red-bg);border-color:#DDA5A5;color:var(--red)}
+.op[disabled]{cursor:default}
+.duo-g{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;width:min(100%,330px);margin:0 auto}
+.pp{display:grid;gap:4px}.pp p{font-size:15.5px;line-height:1.5;color:var(--ink2)}
+.duo-g .mais{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--caramel)}
+
+/* tiragens */
+.mesa{display:grid;gap:8px;margin:0 auto;width:100%}
+.mesa .vaga{display:flex;flex-direction:column;gap:4px;min-width:0}
+.mesa .vaga small{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mesa.m36{gap:3px}.mesa.m36 .lc{border-radius:4px;box-shadow:none}.mesa.m36 .lc::after{display:none}
+/* na mesa grande a carta fica pequena demais para o nome: vale o número (ou a imagem); o toque mostra o resto */
+.mesa.m36 .lc .nome,.mesa.m36 .lc .cur,.mesa.m36 .lc .orn,.mesa.m36 .lc .npe{display:none}.mesa.m36 .lc .num{position:static;font-size:46cqw}
+.mesa .lc.sel{outline:3px solid var(--plum);outline-offset:1px}
+.esq{display:grid;gap:5px;margin:4px auto;width:min(100%,300px)}
+.esq i{aspect-ratio:5/8;border-radius:5px;background:var(--sand);border:1px solid var(--caramel);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;color:var(--plum)}
+.esq.m36{gap:2px}.esq.m36 i{font-size:8.5px;border-radius:2px}
+.pos{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.pos:first-child{border-top:none}
+.pos .n{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--caramel);line-height:1}
+.pos b{font-size:15.5px;font-weight:600}.pos p{font-size:14.5px;color:var(--ink2);line-height:1.5}
+ol.passos{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px;line-height:1.5;color:var(--ink2)}
+.espia{background:var(--sand);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
+.espia b{font-size:15.5px}.espia p{font-size:14.5px;color:var(--ink2);line-height:1.5}
+
+/* jornada */
+.cap{display:flex;flex-direction:column;gap:10px}
+.cap .cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cap .mini{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.cap .mini button{border:none;background:none;padding:0}
+.cap .mini .lc{border-radius:4px;box-shadow:none}.cap .mini .lc::after,.cap .mini .lc .cur,.cap .mini .lc .orn,.cap .mini .lc .npe,.cap .mini .lc .nome{display:none}
+.cap .mini .lc .num{position:static;font-size:42cqw}
+.cap .mini .lc.vista{background:var(--plum);border-color:var(--plum)}.cap .mini .lc.vista .num{color:var(--butter)}
+
+.gate{max-width:440px;width:100%;margin:auto;display:flex;flex-direction:column;gap:16px}
+.gate .marca{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.gate .marca img{width:76px;height:76px;border-radius:18px}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--night);color:#F4ECE1;padding:10px 16px;border-radius:99px;font-size:14px;z-index:20;box-shadow:0 8px 20px rgba(0,0,0,.3);max-width:86vw;text-align:center}
+@media (min-width:600px){.grade{grid-template-columns:repeat(4,minmax(0,1fr))}.h1{font-size:40px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><main id="main"></main><nav id="nav" hidden></nav></div>
+<script src="cartas.js?v=1"></script>
+<script src="tiragens.js?v=1"></script>
+<script src="config.js"></script>
+<script src="auth.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+const C=window.LENORMAND_CARTAS||[], TIR=window.LENORMAND_TIRAGENS||[], A=window.GL_AUTH, CFG=window.GL_CONFIG||{};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const semAc=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const carta=n=>C.find(c=>c.n===+n);
+const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={
+  hoje:ic('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>'),
+  cartas:ic('<rect x="5" y="3" width="11" height="17" rx="2"/><path d="M9 7h3M19 7v12a2 2 0 01-2 2H9"/>'),
+  estudar:ic('<path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.500z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/>'),
+  tiragens:ic('<rect x="3" y="7" width="5" height="10" rx="1"/><rect x="9.500" y="7" width="5" height="10" rx="1"/><rect x="16" y="7" width="5" height="10" rx="1"/>'),
+  jornada:ic('<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>'),
+  chev:ic('<path d="M9 6l6 6-6 6"/>'), back:ic('<path d="M15 6l-6 6 6 6"/>'), check:ic('<path d="M5 12.5l4.5 4.5L19 7"/>'),
+  livro:ic('<path d="M4 5a2 2 0 012-2h3a3 3 0 013 3 3 3 0 013-3h3a2 2 0 012 2v13a2 2 0 01-2 2h-4a2 2 0 00-2 2 2 2 0 00-2-2H6a2 2 0 01-2-2z"/><path d="M12 6v14"/>'),
+  conta:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-6 8-6s8 2 8 6"/>')
+};
+for(const k in I)I[k]=I[k].replace(/(\d)\.(\d)00\b/g,'$1.$2');
+const TABS=[['hoje','Hoje',I.hoje],['cartas','Cartas',I.cartas],['estudar','Estudar',I.estudar],['tiragens','Tiragens',I.tiragens],['jornada','Jornada',I.jornada]];
+const TIPO={'favorável':['fav','Favorável'],'neutra':['neu','Neutra'],'desafiadora':['des','Desafiadora']};
+// capítulos da jornada: as 36 cartas agrupadas por assunto
+const CAPS=[
+  {id:'movimento',nome:'Chegadas e movimento',texto:'As cartas que trazem notícia, mudança e caminho. São elas que fazem a leitura andar.',cartas:[1,3,17,22,12,27]},
+  {id:'raizes',nome:'Casa e raízes',texto:'O que é firme, o que dura e os lugares a que pertencemos.',cartas:[4,5,35,19,20,30]},
+  {id:'afetos',nome:'Afetos e vínculos',texto:'O coração, os laços, as amizades e o que alegra.',cartas:[24,25,18,9,13,32]},
+  {id:'recursos',nome:'Trabalho e recursos',texto:'O que se ganha, o que se sabe e como se resolve a vida prática.',cartas:[34,15,14,26,33,2]},
+  {id:'provas',nome:'Provas e cortes',texto:'As cartas difíceis. Elas mostram o obstáculo, a perda e a demora, e por isso ensinam a ler com honestidade.',cartas:[6,7,8,10,11,21,23,36]},
+  {id:'ceu',nome:'O céu e as pessoas',texto:'As grandes luzes do baralho e as duas cartas que representam quem consulta e quem importa na pergunta.',cartas:[16,31,28,29]}
+];
+
+// ---------- estado (guardado no aparelho e, quando há tabela no banco, sincronizado) ----------
+const CHAVE='gl';
+const VAZIO=()=>({v:1,at:0,srs:{},vistas:{},notas:{},dias:{},quiz:[],praticas:[]});
+let S=VAZIO();
+try{Object.assign(S,JSON.parse(localStorage.getItem(CHAVE)||'{}'));}catch(e){}
+function salvar(){S.at=Date.now();try{localStorage.setItem(CHAVE,JSON.stringify(S));}catch(e){}if(A&&A.agendarEnvio)A.agendarEnvio();}
+const dia=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const nDia=(d=new Date())=>Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(2026,0,1))/864e5);
+const hojeReg=()=>S.dias[dia()]||(S.dias[dia()]={});
+function sequencia(){let n=0;const d=new Date();if(!S.dias[dia(d)])d.setDate(d.getDate()-1);while(S.dias[dia(d)]){n++;d.setDate(d.getDate()-1);}return n;}
+// a carta do dia é a mesma para todo mundo em cada data
+function cartaDoDia(d=new Date()){const s=dia(d);let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return C[h%C.length];}
+
+// ---------- a carta ----------
+const NAIPE={Copas:['♥','v'],Ouros:['♦','v'],Espadas:['♠','p'],Paus:['♣','p']};
+function naipeCurto(c){const m=String(c.naipe||'').match(/^(\S+) de (\S+)$/);if(!m)return ['','',''];const v={'Ás':'A','Rei':'R','Dama':'D','Valete':'V'}[m[1]]||m[1];const n=NAIPE[m[2]]||['',''];return [v,n[0],n[1]];}
+function face(c,extra){
+  if(!c)return '';
+  const [v,s,cor]=naipeCurto(c);
+  return c.img?`<div class="lc com-img ${extra||''}"><img src="${esc(c.img)}" alt="${esc(c.nome)}" loading="lazy"></div>`
+    :`<div class="lc ${extra||''}"><span class="num">${c.n}</span><span class="npe ${cor}"><span>${esc(v)}</span><span>${s}</span></span><span class="nome">${esc(c.nome)}</span><span class="orn"></span><span class="cur">${esc(c.naipe)}</span></div>`;
+}
+const verso=()=>`<div class="lc verso" aria-label="Carta virada"><span class="lua"></span></div>`;
+const tag=c=>{const t=TIPO[c.tipo]||['neu',c.tipo];return `<span class="tag ${t[0]}">${t[1]}</span>`;};
+
+// ---------- repetição espaçada ----------
+const NOVAS_POR_DIA=6;
+function filaFlash(lista){
+  const hoje=nDia(), base=lista||C.map(c=>c.n);
+  const devidas=base.filter(n=>S.srs[n]&&S.srs[n].d<=hoje).sort((a,b)=>S.srs[a].d-S.srs[b].d);
+  if(lista)return devidas.concat(base.filter(n=>!S.srs[n]));
+  const feitasHoje=Object.values(S.srs).filter(x=>x.n0===hoje).length;
+  const novas=base.filter(n=>!S.srs[n]).slice(0,Math.max(0,NOVAS_POR_DIA-feitasHoje));
+  return devidas.concat(novas);
+}
+function intervalo(x,nota){const i=x?x.i:0;return nota===0?0:nota===1?Math.max(1,Math.round(i*1.2)):nota===2?(i?Math.round(i*2.5):1):(i?Math.round(i*3.6):4);}
+const fmtDias=n=>n===0?'hoje':n===1?'1 dia':n<30?n+' dias':Math.round(n/30)+(Math.round(n/30)===1?' mês':' meses');
+function avaliar(n,nota){
+  const hoje=nDia(), x=S.srs[n], i=intervalo(x,nota);
+  S.srs[n]={d:hoje+i,i,r:(x?x.r:0)+1,n0:x?x.n0:hoje};
+  S.vistas[n]=1;const h=hojeReg();h.flash=(h.flash||0)+1;salvar();
+}
+
+// ---------- rotas ----------
+const rota=()=>(location.hash.replace(/^#\/?/,'')||'hoje').split('/');
+const ir=(h,troca)=>{if(troca)location.replace('#/'+h);else location.hash='#/'+h;};
+window.addEventListener('hashchange',()=>render());
+let V={};        // estado passageiro da tela (sessão de flashcards, quiz, prática)
+let toastT=null;
+function toast(t){let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),2600);}
+
+function render(manter){
+  const r=rota(), main=$('#main'), nav=$('#nav');
+  const gated=A&&A.enabled&&A.estado!=='ok';
+  nav.hidden=gated;
+  if(gated){main.innerHTML=telaPortao();return;}
+  const tab={carta:'cartas',flash:'estudar',quiz:'estudar',combinar:'estudar',tiragem:'tiragens',praticar:'tiragens',pratica:'tiragens',conta:'hoje'}[r[0]]||r[0];
+  nav.innerHTML=TABS.map(([id,nome,svg])=>`<button data-go="${id}" class="${tab===id?'on':''}" ${tab===id?'aria-current="page"':''}>${svg}<span>${nome}</span></button>`).join('');
+  const telas={hoje:telaHoje,cartas:telaCartas,carta:telaCarta,estudar:telaEstudar,flash:telaFlash,quiz:telaQuiz,combinar:telaCombinar,tiragens:telaTiragens,tiragem:telaTiragem,praticar:telaPraticar,pratica:telaPratica,jornada:telaJornada,conta:telaConta};
+  if(!C.length){main.innerHTML=`<div class="card"><p>As cartas ainda não carregaram. Confira a conexão e abra o app de novo.</p></div>`;return;}
+  main.innerHTML=(telas[r[0]]||telaHoje)(r);
+  if(!manter)main.scrollTo(0,0);
+}
+
+// ---------- entrada ----------
+function telaPortao(){
+  const err=A.erro?`<div class="err">${esc(A.erro)}</div>`:'';
+  const marca=`<div class="marca"><img src="icon-192.png" alt=""><div class="eyebrow">Grimório Lenormand</div></div>`;
+  let corpo='';
+  if(A.estado==='carregando')corpo=`<p style="text-align:center" class="ink2">Abrindo o seu grimório…</p>`;
+  else if(A.estado==='email')corpo=`<div class="stack" style="gap:6px;text-align:center"><h1 class="h1">Entre no seu grimório</h1><p class="ink2">Use o e-mail do seu cadastro no COB. Você recebe um código para digitar aqui, sem senha.</p></div>
+    <form class="stack" data-form="email"><label class="field">E-mail<input id="gl-email" type="email" inputmode="email" autocomplete="email" required value="${esc(A.email)}" placeholder="voce@email.com"></label>${err}<button class="btn" ${A.ocupado?'disabled':''}>${A.ocupado?'Enviando…':'Receber código'}</button></form>`;
+  else if(A.estado==='codigo')corpo=`<div class="stack" style="gap:6px;text-align:center"><h1 class="h1">Confira o seu e-mail</h1><p class="ink2">Enviamos um código para <b>${esc(A.email)}</b>. Pode levar um minuto. Vale olhar também o spam.</p></div>
+    <form class="stack" data-form="codigo"><label class="field">Código<input id="gl-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required placeholder="••••••" style="text-align:center;letter-spacing:.3em;font-size:22px"></label>${err}<button class="btn" ${A.ocupado?'disabled':''}>${A.ocupado?'Conferindo…':'Entrar'}</button></form>
+    <div style="display:flex;justify-content:space-between"><button class="link" data-act="reenviar">Mandar outro código</button><button class="link" data-act="trocar">Trocar e-mail</button></div>`;
+  else if(A.estado==='sem-acesso')corpo=`<div class="dark" style="text-align:center"><div class="eyebrow">Falta a assinatura</div><p>O e-mail <b>${esc(A.email)}</b> ainda não tem o acesso do Coven liberado.</p><p style="font-size:14px;opacity:.85">O Grimório Lenormand faz parte do COB. Com a assinatura confirmada neste e-mail e o cadastro feito no COB, ele abre sozinho.</p></div>
+    ${CFG.checkoutCoven?`<a class="btn" href="${esc(CFG.checkoutCoven)}" target="_blank" rel="noopener">Assinar o Coven</a>`:''}
+    <a class="btn ghost" href="../cob/">Ir para o COB</a>
+    <button class="btn ghost" data-act="denovo">Já assinei, conferir de novo</button><button class="link" data-act="sair" style="align-self:center">Entrar com outro e-mail</button>`;
+  else corpo=`${err}<button class="btn" data-act="denovo">Tentar de novo</button>`;
+  return `<div class="gate">${marca}${corpo}</div>`;
+}
+
+// ---------- hoje ----------
+function metas(){
+  const h=S.dias[dia()]||{}, fila=filaFlash().length;
+  return [
+    {id:'carta',feito:!!h.carta,nome:'Ler a carta do dia',sub:'Abra a ficha e escolha uma palavra para levar com você',go:'carta/'+cartaDoDia().n},
+    {id:'flash',feito:(h.flash||0)>0&&fila===0,nome:'Revisar os flashcards',sub:fila?`${fila} ${fila===1?'carta espera':'cartas esperam'} por você hoje`:'Tudo em dia por hoje',go:'flash'},
+    {id:'quiz',feito:!!h.quiz,nome:'Fazer um quiz',sub:'Dez perguntas rápidas',go:'quiz'}
+  ];
+}
+function telaHoje(){
+  const c=cartaDoDia(), agora=new Date(), hh=agora.getHours(), saud=hh<5?'Boa noite':hh<12?'Bom dia':hh<18?'Boa tarde':'Boa noite';
+  const nome=A&&A.nome?', '+esc(A.nome):'', seq=sequencia(), ms=metas();
+  const dias=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);dias.push(`<span><i class="${S.dias[dia(d)]?'ok':''} ${i===0?'hoje':''}"></i>${'DSTQQSS'[d.getDay()]}</span>`);}
+  const vistas=C.filter(x=>S.vistas[x.n]).length;
+  return `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+    <div><div class="eyebrow">Grimório Lenormand</div><h1 class="h1" style="margin-top:6px">${saud}${nome}.</h1></div>
+    <button class="back" data-go="conta" aria-label="Sua conta" style="align-self:center;color:var(--plum)">${I.conta}</button></div>
+  <div class="dark">
+    <div class="eyebrow">A carta do dia</div>
+    <div class="hoje-carta">${face(c)}
+      <div class="stack" style="gap:8px"><h2 class="h2" style="color:#FFFDF9">${c.n} · ${esc(c.nome)}</h2><p style="font-size:14.5px;line-height:1.5;opacity:.92">${esc(c.palavras.slice(0,3).join(' · '))}</p><p style="font-size:14px;line-height:1.5;opacity:.85">${esc(c.conselho)}</p></div>
+    </div>
+    <button class="btn claro" data-go="carta/${c.n}">Abrir a ficha</button>
+  </div>
+  <div class="card"><div class="eyebrow">Para hoje</div>
+    <div class="metas">${ms.map(m=>`<button class="meta ${m.feito?'ok':''}" data-go="${m.go}"><span class="chk">${m.feito?I.check:''}</span><span><b>${m.nome}</b><small>${m.sub}</small></span></button>`).join('')}</div>
+  </div>
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="eyebrow">Seus dias de estudo</div><span class="tag">${seq} ${seq===1?'dia seguido':'dias seguidos'}</span></div><div class="dias">${dias.join('')}</div></div>
+  <button class="row" data-go="jornada"><span class="ic">${I.jornada}</span><span class="t"><span class="n">Sua jornada</span><span class="s">${vistas} de ${C.length} cartas conhecidas</span></span><span class="chev">${I.chev}</span></button>
+  <button class="row" data-go="combinar"><span class="ic">+</span><span class="t"><span class="n">Treinar combinações</span><span class="s">Duas cartas, uma frase. É assim que o Lenormand fala.</span></span><span class="chev">${I.chev}</span></button>
+  <button class="row" data-go="praticar/tres"><span class="ic">3</span><span class="t"><span class="n">Tirar três cartas</span><span class="s">Uma pergunta objetiva e uma linha de três</span></span><span class="chev">${I.chev}</span></button>
+  ${leituraIndicada()}`;
+}
+const leituraIndicada=()=>`<a class="row" href="../cob/#/estante"><span class="ic">${I.livro}</span><span class="t"><span class="n">Leitura indicada</span><span class="s">A Bíblia do Lenormand, de Odete Lopes Mazza, está na Estante do COB.</span></span><span class="chev">${I.chev}</span></a>`;
+
+// ---------- cartas ----------
+function listaCartas(){
+  const q=semAc(V.busca||'').trim(), f=V.filtro||'todas';
+  return C.filter(c=>(f==='todas'||c.tipo===f)&&(!q||semAc(c.nome+' '+c.palavras.join(' ')+' '+c.naipe+' '+c.n).includes(q)));
+}
+const gradeCartas=()=>{const l=listaCartas();return l.length?`<div class="grade">${l.map(c=>`<button class="gc" data-go="carta/${c.n}">${face(c)}<small><i class="${S.vistas[c.n]?'ok':''}"></i>${c.n} · ${esc(c.nome.replace(/^(O|A|Os|As) /,''))}</small></button>`).join('')}</div>`:`<div class="card"><p>Nenhuma carta encontrada.</p></div>`;};
+function telaCartas(){
+  const f=V.filtro||'todas';
+  return `<div><div class="eyebrow">As 36 cartas</div><h1 class="h1" style="margin-top:6px">Cartas</h1></div>
+  <input class="search" id="busca" type="search" placeholder="Buscar por nome, número ou palavra" autocomplete="off" value="${esc(V.busca||'')}" aria-label="Buscar cartas">
+  <div class="pills">${[['todas','Todas'],['favorável','Favoráveis'],['neutra','Neutras'],['desafiadora','Desafiadoras']].map(([v,n])=>`<button class="pill ${f===v?'on':''}" data-act="filtro" data-v="${v}">${n}</button>`).join('')}</div>
+  <div id="grade">${gradeCartas()}</div>`;
+}
+function telaCarta(r){
+  const c=carta(r[1]);if(!c)return telaCartas();
+  if(!S.vistas[c.n]||(c.n===cartaDoDia().n&&!hojeReg().carta)){S.vistas[c.n]=1;if(c.n===cartaDoDia().n)hojeReg().carta=1;else hojeReg().v=1;salvar();}
+  const ant=carta(c.n===1?36:c.n-1), prox=carta(c.n===36?1:c.n+1);
+  const outras=C.filter(x=>(x.combos||[]).some(k=>k.com===c.n)).slice(0,3);
+  return `<button class="back" data-go="cartas">${I.back} Cartas</button>
+  <div class="ficha-topo">${face(c)}
+    <div class="stack" style="gap:8px"><div class="eyebrow">Carta ${c.n} · ${esc(c.naipe)}</div><h1 class="h1" style="font-size:32px">${esc(c.nome)}</h1><div>${tag(c)}</div></div>
+  </div>
+  <div class="palavras">${c.palavras.map(p=>`<span class="tag">${esc(p)}</span>`).join('')}</div>
+  <p style="font-size:16.5px;line-height:1.6">${esc(c.essencia)}</p>
+  <div class="sec"><h3>Nas áreas da vida</h3><div class="areas">
+    <div class="area"><b>Amor</b><p>${esc(c.amor)}</p></div>
+    <div class="area"><b>Trabalho</b><p>${esc(c.trabalho)}</p></div>
+    <div class="area"><b>Dinheiro</b><p>${esc(c.dinheiro)}</p></div>
+  </div></div>
+  <div class="sec"><h3>Como ela fala na leitura</h3>
+    <p><b>Quando vem primeiro</b>, ela dá o assunto: ${esc(c.nucleo)}.</p>
+    <p><b>Quando vem depois</b>, ela qualifica a carta ao lado: ${esc(c.qualifica)}.</p>
+    <p><b>Como pessoa:</b> ${esc(c.pessoa)}</p>
+    <p><b>Tempo:</b> ${esc(c.tempo)}</p>
+  </div>
+  <div class="sec"><h3>Combinações para treinar</h3>
+    ${(c.combos||[]).map(k=>{const o=carta(k.com);return o?`<button class="par" data-go="carta/${o.n}"><span class="duo">${face(c)}${face(o)}</span><span><b>${esc(c.nome)} + ${esc(o.nome)}</b><span>${esc(k.texto)}</span></span></button>`:'';}).join('')}
+    ${outras.length?`<p class="note" style="margin-top:4px">Ela também aparece nas fichas de ${outras.map(o=>esc(o.nome)).join(', ')}.</p>`:''}
+  </div>
+  <div class="sec"><h3>Conselho e atenção</h3><p><b>Conselho:</b> ${esc(c.conselho)}</p><p><b>Atenção:</b> ${esc(c.atencao)}</p></div>
+  <div class="sec"><h3>Na mesa grande</h3><p><b>A casa ${c.n}:</b> ${esc(c.casa)}</p></div>
+  <div class="sec"><h3>A imagem</h3><p>${esc(c.simbolo)}</p></div>
+  <div class="sec"><h3>Minhas anotações</h3><textarea id="nota" data-n="${c.n}" placeholder="Onde esta carta apareceu na sua vida? Que palavra sua você daria a ela?">${esc(S.notas[c.n]||'')}</textarea></div>
+  <div class="nav2"><button class="btn ghost" data-go="carta/${ant.n}">${I.back}${ant.n} · ${esc(ant.nome.replace(/^(O|A|Os|As) /,''))}</button><button class="btn ghost" data-go="carta/${prox.n}">${prox.n} · ${esc(prox.nome.replace(/^(O|A|Os|As) /,''))}${I.chev}</button></div>`;
+}
+
+// ---------- estudar ----------
+function telaEstudar(){
+  const fila=filaFlash().length, aprendidas=Object.keys(S.srs).length, ult=S.quiz[0];
+  return `<div><div class="eyebrow">Memória e leitura</div><h1 class="h1" style="margin-top:6px">Estudar</h1></div>
+  <button class="row" data-go="flash"><span class="ic">${I.cartas}</span><span class="t"><span class="n">Flashcards</span><span class="s">${fila?`${fila} para hoje`:'Nada para revisar agora'} · ${aprendidas} de ${C.length} em estudo</span></span><span class="chev">${I.chev}</span></button>
+  <button class="row" data-go="quiz"><span class="ic">?</span><span class="t"><span class="n">Quiz</span><span class="s">${ult?`Último: ${ult.a} de ${ult.t}`:'Dez perguntas sobre as cartas'}</span></span><span class="chev">${I.chev}</span></button>
+  <button class="row" data-go="combinar"><span class="ic">+</span><span class="t"><span class="n">Combinações</span><span class="s">Aprenda a juntar duas cartas em uma frase</span></span><span class="chev">${I.chev}</span></button>
+  <div class="card"><div class="eyebrow">Como funciona a revisão</div><p class="ink2" style="font-size:15px;line-height:1.55">Cada carta volta no tempo certo. Se você lembrou com facilidade, ela demora mais para reaparecer. Se errou, volta ainda hoje. São até ${NOVAS_POR_DIA} cartas novas por dia.</p></div>
+  ${S.quiz.length?`<div class="card"><div class="eyebrow">Seus últimos quizzes</div>${S.quiz.slice(0,5).map(q=>`<div style="display:flex;justify-content:space-between;font-size:14.5px"><span class="ink2">${esc(q.d.split('-').reverse().join('/'))}</span><b>${q.a} de ${q.t}</b></div>`).join('')}</div>`:''}`;
+}
+function telaFlash(r){
+  if(!V.flash||V.flash.cap!==(r[1]||'')){const cap=CAPS.find(x=>x.id===r[1]);V.flash={cap:r[1]||'',fila:filaFlash(cap?cap.cartas:null),virada:false,feitas:0};}
+  const F=V.flash, volta=F.cap?'jornada':'estudar';
+  if(!F.fila.length)return `<button class="back" data-go="${volta}">${I.back} Voltar</button>
+    <div class="card" style="text-align:center;align-items:center;gap:12px"><h1 class="h2">${F.feitas?'Sessão concluída':'Nada para revisar agora'}</h1><p class="ink2">${F.feitas?`Você passou por ${F.feitas} ${F.feitas===1?'carta':'cartas'}. As próximas voltam no tempo delas.`:'As cartas voltam quando chegar a hora de cada uma. Amanhã tem mais.'}</p><button class="btn" data-go="${volta}">Voltar</button></div>`;
+  const c=carta(F.fila[0]), x=S.srs[c.n];
+  return `<button class="back" data-go="${volta}">${I.back} Encerrar</button>
+  <div class="bar" aria-hidden="true"><i style="width:${Math.round(F.feitas/(F.feitas+F.fila.length)*100)}%"></i></div>
+  <div class="flash">
+    <p class="muted" style="font-size:13.5px">${F.fila.length} ${F.fila.length===1?'carta':'cartas'} nesta sessão${x?'':' · carta nova'}</p>
+    ${face(c)}
+    ${F.virada?`<div class="card resp"><div class="palavras">${c.palavras.map(p=>`<span class="tag">${esc(p)}</span>`).join('')}</div><p style="font-size:15.5px;line-height:1.55">${esc(c.essencia)}</p><p class="ink2" style="font-size:14.5px"><b>Conselho:</b> ${esc(c.conselho)}</p><button class="link" data-go="carta/${c.n}" style="align-self:flex-start">Ver a ficha completa</button></div>
+      <div class="notas4">${[['e','Errei',0],['','Difícil',1],['','Bom',2],['f','Fácil',3]].map(([k,n,v])=>`<button class="${k}" data-act="nota" data-v="${v}">${n}<small>${fmtDias(intervalo(x,v))}</small></button>`).join('')}</div>`
+    :`<p style="text-align:center;font-size:16px" class="ink2">O que esta carta traz? Diga as palavras dela em voz alta antes de virar.</p><button class="btn" data-act="virar">Mostrar a resposta</button>`}
+  </div>`;
+}
+// quiz: dez perguntas de quatro tipos
+const emb=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function montarQuiz(){
+  const cartas=emb(C).slice(0,10);
+  return cartas.map((c,i)=>{
+    // as duas cartas de pessoa têm quase as mesmas palavras: para elas, a pergunta é sobre a carta de baralho
+    const tipo=(c.n===28||c.n===29)&&i%4===0?'naipe':['palavras','naipe','tipo','par'][i%4];
+    const outras=n=>emb(C.filter(x=>x.n!==c.n)).slice(0,n);
+    if(tipo==='palavras')return {c:c.n,p:'Qual carta reúne estas palavras?',sub:c.palavras.slice(0,3).join(' · '),ops:emb([c].concat(outras(3))).map(x=>({t:x.n+' · '+x.nome,ok:x.n===c.n}))};
+    if(tipo==='naipe'){const ns=emb([c.naipe].concat(emb([...new Set(C.map(x=>x.naipe))].filter(x=>x!==c.naipe)).slice(0,3)));return {c:c.n,mostra:c.n,p:`Qual é a carta de baralho de ${c.nome}?`,ops:ns.map(n=>({t:n,ok:n===c.naipe}))};}
+    if(tipo==='tipo')return {c:c.n,mostra:c.n,p:`Na leitura, ${c.nome} costuma ser uma carta…`,ops:Object.keys(TIPO).map(k=>({t:TIPO[k][1],ok:k===c.tipo}))};
+    const k=(c.combos||[])[0], o=k&&carta(k.com);
+    if(!k||!o)return {c:c.n,p:'Qual carta reúne estas palavras?',sub:c.palavras.slice(0,3).join(' · '),ops:emb([c].concat(outras(3))).map(x=>({t:x.n+' · '+x.nome,ok:x.n===c.n}))};
+    const erradas=emb(C.filter(x=>x.n!==c.n&&x.n!==o.n).map(x=>(x.combos||[])[0]).filter(Boolean)).slice(0,3).map(x=>x.texto);
+    return {c:c.n,par:[c.n,o.n],p:`Como se lê ${c.nome} + ${o.nome}?`,ops:emb([{t:k.texto,ok:true}].concat(erradas.map(t=>({t,ok:false}))))};
+  });
+}
+function telaQuiz(){
+  if(!V.quiz)V.quiz={q:montarQuiz(),i:0,acertos:0,resp:null,erradas:[]};
+  const Q=V.quiz;
+  if(Q.i>=Q.q.length){
+    return `<button class="back" data-go="estudar">${I.back} Estudar</button>
+    <div class="dark" style="text-align:center;align-items:center"><div class="eyebrow">Resultado</div><h1 class="h1" style="color:#FFFDF9;font-size:46px">${Q.acertos} de ${Q.q.length}</h1><p style="opacity:.9">${Q.acertos===Q.q.length?'Leitura afiada. Todas certas.':Q.acertos>=7?'Bom caminho. As que escaparam voltam nos flashcards.':'Tudo bem errar aqui. As cartas que escaparam voltam nos flashcards de hoje.'}</p></div>
+    ${Q.erradas.length?`<div class="card"><div class="eyebrow">Para rever</div>${[...new Set(Q.erradas)].map(n=>{const c=carta(n);return `<button class="row" data-go="carta/${n}" style="min-height:52px"><span class="ic">${n}</span><span class="t"><span class="n">${esc(c.nome)}</span><span class="s">${esc(c.palavras.slice(0,3).join(' · '))}</span></span><span class="chev">${I.chev}</span></button>`;}).join('')}</div>`:''}
+    <button class="btn" data-act="quiz-novo">Fazer outro quiz</button>`;
+  }
+  const q=Q.q[Q.i];
+  return `<button class="back" data-go="estudar">${I.back} Encerrar</button>
+  <div class="bar" aria-hidden="true"><i style="width:${Math.round(Q.i/Q.q.length*100)}%"></i></div>
+  <p class="muted" style="font-size:13.5px">Pergunta ${Q.i+1} de ${Q.q.length}</p>
+  ${q.par?`<div class="duo-g">${face(carta(q.par[0]))}<span class="mais">+</span>${face(carta(q.par[1]))}</div>`:q.mostra?`<div style="width:min(44%,170px);margin:0 auto">${face(carta(q.mostra))}</div>`:''}
+  <h2 class="h2">${esc(q.p)}</h2>
+  ${q.sub?`<p style="font-size:17px" class="ink2">${esc(q.sub)}</p>`:''}
+  <div class="opcoes">${q.ops.map((o,i)=>`<button class="op ${Q.resp!==null?(o.ok?'certa':Q.resp===i?'errada':''):''}" data-act="resp" data-v="${i}" ${Q.resp!==null?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>
+  ${Q.resp!==null?`<button class="btn" data-act="quiz-prox">${Q.i+1<Q.q.length?'Próxima pergunta':'Ver o resultado'}</button>`:''}`;
+}
+// combinações: a aula e o treino de pares
+function parNovo(){const a=emb(C).slice(0,2);return {a:a[0].n,b:a[1].n,aberto:false};}
+const pontoDePartida=(x,y)=>`<div class="pp"><p><b>O assunto</b> (${esc(x.nome)}): ${esc(x.nucleo)}.</p><p><b>Como ele vem</b> (${esc(y.nome)}): ${esc(y.qualifica)}.</p></div>`;
+function telaCombinar(){
+  if(!V.par)V.par=parNovo();
+  const a=carta(V.par.a), b=carta(V.par.b), classica=(a.combos||[]).find(k=>k.com===b.n), inversa=(b.combos||[]).find(k=>k.com===a.n);
+  return `<button class="back" data-go="estudar">${I.back} Estudar</button>
+  <div><div class="eyebrow">Duas cartas, uma frase</div><h1 class="h1" style="margin-top:6px">Combinações</h1></div>
+  <div class="card"><p class="ink2" style="font-size:15.5px;line-height:1.55">No Lenormand, uma carta sozinha diz pouco. A leitura nasce do par. <b>A primeira carta dá o assunto. A segunda diz como ele vem.</b> Trocar a ordem muda a frase.</p></div>
+  <div class="duo-g"><button class="gc" data-go="carta/${a.n}">${face(a)}</button><span class="mais">+</span><button class="gc" data-go="carta/${b.n}">${face(b)}</button></div>
+  <h2 class="h2" style="text-align:center">${esc(a.nome)} + ${esc(b.nome)}</h2>
+  ${V.par.aberto?`<div class="card">
+      <div class="eyebrow">Ponto de partida</div>
+      ${pontoDePartida(a,b)}
+      ${classica?`<p class="ink2" style="font-size:15px"><b>Um jeito de ler:</b> ${esc(classica.texto)}.</p>`:''}
+      <div class="eyebrow" style="margin-top:6px">Na ordem inversa</div>
+      ${pontoDePartida(b,a)}
+      ${inversa?`<p class="ink2" style="font-size:15px"><b>Um jeito de ler:</b> ${esc(inversa.texto)}.</p>`:''}
+      <p class="note">O ponto de partida põe lado a lado o assunto de uma carta e a qualidade da outra. É um apoio para o treino: a frase final é sua, e muda com a pergunta.</p>
+    </div><button class="btn" data-act="par-novo">Sortear outro par</button>`
+  :`<p style="text-align:center" class="ink2">Monte a sua frase antes de olhar. Depois compare.</p><button class="btn" data-act="par-abrir">Mostrar um ponto de partida</button><button class="btn ghost" data-act="par-novo">Sortear outro par</button>`}`;
+}
+
+// ---------- tiragens ----------
+const esquema=t=>`<div class="esq ${t.cartas===36?'m36':''}" style="grid-template-columns:repeat(${t.desenho.cols},1fr);${t.cartas<=5?`width:min(100%,${t.cartas*58}px)`:t.cartas===9?'width:min(70%,190px)':'width:100%'}" aria-hidden="true">${t.desenho.pos.map((p,i)=>`<i style="grid-column:${p[0]};grid-row:${p[1]}">${i+1}</i>`).join('')}</div>`;
+function telaTiragens(){
+  return `<div><div class="eyebrow">Ler em conjunto</div><h1 class="h1" style="margin-top:6px">Tiragens</h1></div>
+  ${TIR.map(t=>`<button class="row" data-go="tiragem/${t.id}"><span class="ic">${t.cartas}</span><span class="t"><span class="n">${esc(t.nome)}</span><span class="s">${esc(t.resumo)}</span></span><span class="chev">${I.chev}</span></button>`).join('')}
+  ${S.praticas.length?`<div class="card"><div class="eyebrow">Suas práticas guardadas</div>${S.praticas.slice(0,8).map(p=>{const t=TIR.find(x=>x.id===p.t);return `<button class="row" data-go="pratica/${p.id}" style="min-height:56px"><span class="t"><span class="n" style="font-size:15px">${esc(p.q||(t?t.nome:'Prática'))}</span><span class="s">${esc(p.d.split('-').reverse().join('/'))} · ${t?esc(t.nome):''}</span></span><span class="chev">${I.chev}</span></button>`;}).join('')}</div>`:''}`;
+}
+function telaTiragem(r){
+  const t=TIR.find(x=>x.id===r[1]);if(!t)return telaTiragens();
+  return `<button class="back" data-go="tiragens">${I.back} Tiragens</button>
+  <div><div class="eyebrow">${esc(t.curto)}</div><h1 class="h1" style="margin-top:6px">${esc(t.nome)}</h1></div>
+  <p style="font-size:16px;line-height:1.55">${esc(t.resumo)}</p>
+  <div class="card"><div class="eyebrow">O desenho</div>${esquema(t)}</div>
+  <div class="sec"><h3>Quando usar</h3><p>${esc(t.quando)}</p></div>
+  <div class="sec"><h3>As posições</h3><div>${t.posicoes.map((p,i)=>`<div class="pos"><span class="n">${t.cartas===36?'·':i+1}</span><div><b>${esc(p.nome)}</b><p>${esc(p.texto)}</p></div></div>`).join('')}</div></div>
+  <div class="sec"><h3>Como ler</h3><ol class="passos">${t.comoLer.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+  <button class="btn" data-go="praticar/${t.id}">Praticar esta tiragem</button>`;
+}
+function mesa(t,cartas,sel,clicavel){
+  return `<div class="mesa ${t.cartas===36?'m36':''}" style="grid-template-columns:repeat(${t.desenho.cols},minmax(0,1fr));${t.cartas===1?'width:min(52%,200px)':t.cartas===3?'width:min(100%,360px)':t.cartas===9?'width:min(86%,330px)':''}">${t.desenho.pos.map((p,i)=>{const c=carta(cartas[i]);return `<div class="vaga" style="grid-column:${p[0]};grid-row:${p[1]}">${clicavel?`<button class="gc" data-act="espiar" data-v="${i}" aria-label="${esc(c.nome)}">${face(c,sel===i?'sel':'')}</button>`:face(c)}${t.cartas<=9&&t.posicoes[i]?`<small>${esc(t.posicoes[i].nome)}</small>`:''}</div>`;}).join('')}</div>`;
+}
+function espia(t,cartas,i){
+  if(i==null)return `<p class="note" style="text-align:center">Toque em uma carta para lembrar o que ela traz.</p>`;
+  const c=carta(cartas[i]), casa=t.cartas===36?carta(i+1):null, pos=t.cartas<=9?t.posicoes[i]:null;
+  return `<div class="espia"><b>${c.n} · ${esc(c.nome)}${pos?` · ${esc(pos.nome)}`:casa?` · na casa ${casa.n}, ${esc(casa.nome)}`:''}</b>
+    <p>${esc(c.palavras.join(' · '))}</p><p>${esc(c.essencia)}</p>${casa?`<p><b>A casa:</b> ${esc(casa.casa)}</p>`:pos?`<p><b>A posição:</b> ${esc(pos.texto)}</p>`:''}
+    <button class="link" data-go="carta/${c.n}" style="justify-self:start">Ver a ficha completa</button></div>`;
+}
+function telaPraticar(r){
+  const t=TIR.find(x=>x.id===r[1]);if(!t)return telaTiragens();
+  if(!V.pr||V.pr.t!==t.id)V.pr={t:t.id,q:'',cartas:null,sel:null,leitura:''};
+  const P=V.pr;
+  if(!P.cartas)return `<button class="back" data-go="tiragem/${t.id}">${I.back} ${esc(t.nome)}</button>
+    <div><div class="eyebrow">Praticar · ${esc(t.curto)}</div><h1 class="h1" style="margin-top:6px">${esc(t.nome)}</h1></div>
+    <label class="field">Sua pergunta (opcional)<input type="text" id="pr-q" maxlength="140" autocomplete="off" placeholder="Ex.: Como fica o meu trabalho nas próximas semanas?" value="${esc(P.q)}"></label>
+    <p class="note">Uma boa pergunta é objetiva e fala de você. As cartas mostram tendências do momento. Elas orientam, e a decisão continua sendo sua.</p>
+    <div style="width:min(40%,150px);margin:6px auto">${verso()}</div>
+    <button class="btn" data-act="pr-sortear">Embaralhar e abrir as cartas</button>`;
+  return `<button class="back" data-go="tiragens">${I.back} Tiragens</button>
+  <div><div class="eyebrow">${esc(t.nome)}</div><h1 class="h2" style="margin-top:6px">${esc(P.q||'Leitura de estudo')}</h1></div>
+  ${mesa(t,P.cartas,P.sel,true)}
+  <div id="espia">${espia(t,P.cartas,P.sel)}</div>
+  <details class="card"><summary style="cursor:pointer;font-weight:600">Como ler esta tiragem</summary><ol class="passos" style="margin-top:10px">${t.comoLer.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>
+  <label class="field">Minha leitura<textarea id="pr-l" placeholder="Escreva a frase que as cartas formam e o que você entendeu.">${esc(P.leitura)}</textarea></label>
+  <button class="btn" data-act="pr-salvar">Guardar no meu grimório</button>
+  <button class="btn ghost" data-act="pr-nova">Embaralhar de novo</button>`;
+}
+function telaPratica(r){
+  const p=S.praticas.find(x=>String(x.id)===String(r[1]));if(!p)return telaTiragens();
+  const t=TIR.find(x=>x.id===p.t);
+  if(!V.ver||V.ver.id!==p.id)V.ver={id:p.id,sel:null};
+  return `<button class="back" data-go="tiragens">${I.back} Tiragens</button>
+  <div><div class="eyebrow">${esc(p.d.split('-').reverse().join('/'))} · ${esc(t?t.nome:'')}</div><h1 class="h2" style="margin-top:6px">${esc(p.q||'Leitura de estudo')}</h1></div>
+  ${t?mesa(t,p.c,V.ver.sel,true):''}
+  <div id="espia">${t?espia(t,p.c,V.ver.sel):''}</div>
+  <div class="card"><div class="eyebrow">Minha leitura</div><p style="font-size:15.5px;line-height:1.55;white-space:pre-wrap">${esc(p.l||'Sem anotação.')}</p></div>
+  <button class="link" data-act="pr-apagar" data-v="${p.id}" style="align-self:center">Apagar esta prática</button>`;
+}
+
+// ---------- jornada ----------
+function telaJornada(){
+  const vistas=C.filter(c=>S.vistas[c.n]).length, firmes=C.filter(c=>S.srs[c.n]&&S.srs[c.n].i>=7).length;
+  return `<div><div class="eyebrow">Sua trilha de estudo</div><h1 class="h1" style="margin-top:6px">Jornada</h1></div>
+  <div class="dark"><div class="eyebrow">Onde você está</div>
+    <p style="font-size:16px"><b>${vistas} de ${C.length}</b> cartas conhecidas · <b>${firmes}</b> firmes na memória</p>
+    <div class="bar" style="background:rgba(255,255,255,.18)"><i style="width:${Math.round(vistas/C.length*100)}%;background:var(--butter)"></i></div>
+    <p style="font-size:14px;opacity:.85">Uma carta fica conhecida quando você abre a ficha ou passa por ela nos flashcards. Fica firme quando a revisão já espaça mais de uma semana.</p></div>
+  ${CAPS.map((cap,i)=>{const n=cap.cartas.filter(x=>S.vistas[x]).length;return `<div class="card cap">
+    <div class="cab"><div><div class="eyebrow">Capítulo ${i+1}${n===cap.cartas.length?' · concluído':''}</div><h2 class="h2" style="margin-top:4px">${esc(cap.nome)}</h2></div><span class="tag">${n} de ${cap.cartas.length}</span></div>
+    <p class="ink2" style="font-size:15px;line-height:1.5">${esc(cap.texto)}</p>
+    <div class="mini">${cap.cartas.map(x=>`<button data-go="carta/${x}" aria-label="${esc(carta(x).nome)}">${face(carta(x),S.vistas[x]?'vista':'')}</button>`).join('')}</div>
+    <button class="btn ghost" data-go="flash/${cap.id}">Estudar este capítulo</button>
+  </div>`;}).join('')}
+  ${leituraIndicada()}`;
+}
+
+// ---------- conta ----------
+function telaConta(){
+  const sync=!A||!A.enabled?'O progresso fica guardado neste aparelho.':A.sync==='ok'?'Progresso guardado na sua conta.':A.sync==='enviando'?'Guardando o progresso…':A.sync==='local'?'Por enquanto o progresso fica só neste aparelho.':'Sem conexão: o progresso sobe quando a internet voltar.';
+  return `<button class="back" data-go="hoje">${I.back} Hoje</button>
+  <div><div class="eyebrow">Sua conta</div><h1 class="h1" style="margin-top:6px">${esc(A&&A.nome||'Grimório Lenormand')}</h1></div>
+  <div class="card"><p class="ink2">${A&&A.email?`Você entrou com <b>${esc(A.email)}</b>.`:''}</p><p class="ink2">${sync}</p></div>
+  <a class="row" href="../cob/"><span class="ic">☾</span><span class="t"><span class="n">COB</span><span class="s">Aulas, Estante, Biblioteca e a Lua</span></span><span class="chev">${I.chev}</span></a>
+  <a class="row" href="../"><span class="ic">✦</span><span class="t"><span class="n">Grimório Arcano</span><span class="s">O estudo das 78 cartas do tarot</span></span><span class="chev">${I.chev}</span></a>
+  ${leituraIndicada()}
+  <p class="note">Leituras são práticas de orientação. Não prometem resultado e não substituem acompanhamento médico, psicológico, jurídico ou financeiro.</p>
+  ${A&&A.enabled?`<button class="link" data-act="sair" style="align-self:center">Sair desta conta</button>`:''}`;
+}
+
+// ---------- ações ----------
+document.addEventListener('click',e=>{
+  const go=e.target.closest('[data-go]');
+  if(go){const d=go.dataset.go;if(d==='flash'||/^flash\//.test(d))V.flash=null;if(d==='quiz')V.quiz=V.quiz&&V.quiz.i<V.quiz.q.length?V.quiz:null;if(/^praticar\//.test(d))V.pr=null;ir(d);return;}
+  const act=e.target.closest('[data-act]');if(!act)return;
+  const a=act.dataset.act, v=act.dataset.v;
+  if(a==='filtro'){V.filtro=v;render(true);return;}
+  if(a==='virar'){V.flash.virada=true;render(true);return;}
+  if(a==='nota'){const F=V.flash,n=F.fila.shift();avaliar(n,+v);if(+v===0)F.fila.push(n);else F.feitas++;F.virada=false;render();return;}
+  if(a==='resp'){const Q=V.quiz,q=Q.q[Q.i];if(Q.resp!==null)return;Q.resp=+v;if(q.ops[+v].ok)Q.acertos++;else{Q.erradas.push(q.c);const x=S.srs[q.c];S.srs[q.c]={d:nDia(),i:0,r:x?x.r:0,n0:x?x.n0:nDia()};}S.vistas[q.c]=1;render(true);return;}
+  if(a==='quiz-prox'){const Q=V.quiz;Q.i++;Q.resp=null;if(Q.i>=Q.q.length){S.quiz.unshift({d:dia(),a:Q.acertos,t:Q.q.length});S.quiz=S.quiz.slice(0,30);hojeReg().quiz=1;}salvar();render();return;}
+  if(a==='quiz-novo'){V.quiz=null;render();return;}
+  if(a==='par-novo'){V.par=parNovo();render(true);return;}
+  if(a==='par-abrir'){V.par.aberto=true;hojeReg().par=1;salvar();render(true);return;}
+  if(a==='pr-sortear'||a==='pr-nova'){const t=TIR.find(x=>x.id===V.pr.t);const q=$('#pr-q');if(q)V.pr.q=q.value.trim();V.pr.cartas=emb(C).slice(0,t.cartas).map(c=>c.n);V.pr.sel=null;if(a==='pr-nova')V.pr.leitura='';render();return;}
+  if(a==='espiar'){const alvo=rota()[0]==='pratica'?V.ver:V.pr;alvo.sel=alvo.sel===+v?null:+v;const l=$('#pr-l');if(l&&V.pr)V.pr.leitura=l.value;render(true);return;}
+  if(a==='pr-salvar'){const P=V.pr,l=$('#pr-l');P.leitura=l?l.value.trim():'';const id=Date.now();S.praticas.unshift({id,d:dia(),t:P.t,q:P.q,c:P.cartas,l:P.leitura});S.praticas=S.praticas.slice(0,60);P.cartas.forEach(n=>S.vistas[n]=1);hojeReg().pr=1;salvar();V.pr=null;toast('Guardado no seu grimório');ir('pratica/'+id,true);return;}
+  if(a==='pr-apagar'){if(!confirm('Apagar esta prática?'))return;S.praticas=S.praticas.filter(x=>String(x.id)!==String(v));salvar();ir('tiragens',true);return;}
+  if(a==='reenviar'){A.enviarCodigo(A.email);return;}
+  if(a==='trocar'){A.trocarEmail();return;}
+  if(a==='denovo'){A.tentarDeNovo();return;}
+  if(a==='sair'){A.sair();return;}
+});
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();
+  if(f.dataset.form==='email')A.enviarCodigo($('#gl-email').value);
+  if(f.dataset.form==='codigo')A.validarCodigo($('#gl-code').value);
+});
+let notaT=null;
+document.addEventListener('input',e=>{
+  if(e.target.id==='busca'){V.busca=e.target.value;const g=$('#grade');if(g)g.innerHTML=gradeCartas();return;}
+  if(e.target.id==='nota'){const n=e.target.dataset.n,t=e.target.value;if(t.trim())S.notas[n]=t;else delete S.notas[n];clearTimeout(notaT);notaT=setTimeout(salvar,700);return;}
+  if(e.target.id==='pr-l'&&V.pr){V.pr.leitura=e.target.value;return;}
+  if(e.target.id==='pr-q'&&V.pr){V.pr.q=e.target.value;}
+});
+window.addEventListener('pagehide',()=>{if(notaT){clearTimeout(notaT);salvar();}});
+
+// ---------- início ----------
+if(A&&A.enabled){
+  A.iniciar({
+    onChange:()=>render(true),
+    getData:()=>S,
+    // fica valendo o registro mais recente; as práticas dos dois lados são juntadas
+    applyData:(remoto,uid)=>{
+      // o que está no aparelho é de outra conta (a sessão anterior expirou sem sair): começa limpo
+      if(uid&&S.uid&&S.uid!==uid)S=VAZIO();
+      if(uid&&S.uid!==uid){S.uid=uid;try{localStorage.setItem(CHAVE,JSON.stringify(S));}catch(e){}}
+      if(!remoto||typeof remoto!=='object')return;
+      const pr=new Map();(remoto.praticas||[]).concat(S.praticas||[]).forEach(p=>{if(p&&!pr.has(p.id))pr.set(p.id,p);});
+      if((remoto.at||0)>(S.at||0))S=Object.assign(VAZIO(),remoto);
+      S.praticas=[...pr.values()].sort((a,b)=>b.id-a.id).slice(0,60);
+      try{localStorage.setItem(CHAVE,JSON.stringify(S));}catch(e){}
+      render(true);
+    },
+    limparLocal:()=>{S=VAZIO();try{localStorage.removeItem(CHAVE);}catch(e){}}
+  });
+}
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
+})();
+</script>
+</body>
+</html>

@@ -33,3 +33,23 @@
   Cache-Control: public, max-age=31536000, immutable
 /cob/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Grimório Lenormand: mesma regra do Grimório Arcano (casca sem cache; scripts com ?v= e imagens em cache longo)
+/lenormand/
+  Cache-Control: no-cache
+/lenormand/index.html
+  Cache-Control: no-cache
+/lenormand/sw.js
+  Cache-Control: no-cache
+/lenormand/config.js
+  Cache-Control: no-cache
+/lenormand/manifest.webmanifest
+  Cache-Control: no-cache
+/lenormand/cartas.js
+  Cache-Control: public, max-age=31536000, immutable
+/lenormand/tiragens.js
+  Cache-Control: public, max-age=31536000, immutable
+/lenormand/auth.js
+  Cache-Control: public, max-age=31536000, immutable
+/lenormand/img/*
+  Cache-Control: public, max-age=31536000, immutable

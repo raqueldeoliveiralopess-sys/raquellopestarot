@@ -1096,6 +1096,7 @@ function telaHoje(){
   ${cartaoBeneficios()}
   ${cartaoPlanner()}
   ${cartaoGrimorio()}
+  ${cartaoLenormand()}
   <div class="card">
     <div class="eyebrow">Hoje é dia de ${esc(dia.planeta)}</div>
     <p style="font-size:15px">Bom para <b>${esc(dia.temas.join(', '))}</b>. Cores do dia: ${esc(dia.cores.join(' e '))}.</p>
@@ -1115,6 +1116,14 @@ function cartaoGrimorio(){
   return `<a class="cl-gri" href="${LINK_GRIMORIO}">
     <img src="../icon-192.png" alt="" width="56" height="56">
     <span class="t"><span class="gt">Grimório Arcano</span><span class="s">Seu app de estudo de tarô: as 78 cartas, tiragens, diário, quiz e a comunidade. Você entra com o mesmo login.</span></span>
+    <span class="chev">${I.chev}</span>
+  </a>`;
+}
+// Grimório Lenormand: o estudo das 36 cartas do baralho Lenormand (pasta /lenormand/, mesmo login)
+function cartaoLenormand(){
+  return `<a class="cl-gri" href="../lenormand/">
+    <img src="../lenormand/icon-192.png" alt="" width="56" height="56">
+    <span class="t"><span class="gt">Grimório Lenormand</span><span class="s">O estudo das 36 cartas do baralho Lenormand: fichas, combinações, flashcards, quiz e tiragens. Você entra com o mesmo login.</span></span>
     <span class="chev">${I.chev}</span>
   </a>`;
 }
@@ -2096,7 +2105,7 @@ function telaBiblioteca(r){
   <div><div class="eyebrow">Consulta rápida</div><h1 class="h1" style="margin-top:6px">Biblioteca</h1></div>
   <div class="pills">${SECOES.map(([id,nome])=>`<button class="pill ${id===sec?'on':''}" data-go="biblioteca/${id}" data-troca>${nome}</button>`).join('')}</div>
   <input id="busca" class="search" type="search" placeholder="Buscar em toda a biblioteca (ex.: proteção)" autocomplete="off" aria-label="Buscar na biblioteca">
-  ${sec==='ervas'?cartaoGrimorio():''}
+  ${sec==='ervas'?cartaoGrimorio()+cartaoLenormand():''}
   ${sec==='elementos'?`<p class="warn">${esc(B.notaElementos)}</p>`:''}
   <div id="itens">${sec==='glossario'?`<div class="gl">${B.glossario.map(v=>`<details><summary>${esc(v.termo)}${I.chev}</summary><p>${esc(v.def)}</p></details>`).join('')}</div>`:`<div class="list">${itensDe(sec).map(it=>linhaItem(sec,it,icone)).join('')}</div>`}</div>
   <div id="achados" style="display:none"></div>
