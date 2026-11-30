@@ -73,7 +73,7 @@ input[type=text],input[type=email]{width:100%;min-height:50px;border:1px solid v
 .lc::after{content:"";position:absolute;inset:5%;border:1px solid var(--line);border-radius:6px;pointer-events:none}
 .lc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lc.com-img::after{display:none}
-.lc.com-img{aspect-ratio:640/1032;padding:0;background:#EBC3A8;border-color:#B98A72}
+.lc.com-img{aspect-ratio:520/697;padding:0;background:#E9E2CF;border-color:#B9A583}
 .lc.com-img .num{display:none}
 .zoomb{border:none;background:none;padding:0;display:block;width:100%;cursor:zoom-in}
 .zoom{position:fixed;inset:0;z-index:30;background:rgba(42,22,25,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));border:none;width:100%;cursor:zoom-out;color:#F4ECE1}
@@ -151,7 +151,7 @@ button.lc{cursor:pointer;font:inherit}
 .mesa.m36{gap:3px}.mesa.m36 .lc{border-radius:4px;box-shadow:none}.mesa.m36 .lc::after{display:none}
 /* na Mesa Real a carta fica pequena demais para o nome: vale o número (ou a imagem); o toque mostra o resto */
 .mesa.m36 .lc .nome,.mesa.m36 .lc .cur,.mesa.m36 .lc .orn,.mesa.m36 .lc .npe{display:none}.mesa.m36 .lc:not(.com-img) .num{position:static;font-size:46cqw}
-.mesa.m36 .lc.com-img .num{display:block;position:absolute;inset:auto 0 0 0;background:rgba(42,22,25,.82);color:#F4ECE1;font-family:'Jost',sans-serif;font-weight:600;font-size:27cqw;line-height:1.5;text-align:center}
+.mesa.m36 .lc.com-img .num{display:block;position:absolute;inset:0 0 auto 0;background:rgba(42,22,25,.82);color:#F4ECE1;font-family:'Jost',sans-serif;font-weight:600;font-size:27cqw;line-height:1.5;text-align:center}
 .mesa .lc.sel{outline:3px solid var(--plum);outline-offset:1px}
 .esq{display:grid;gap:5px;margin:4px auto;width:min(100%,300px)}
 .esq i{aspect-ratio:5/8;border-radius:5px;background:var(--sand);border:1px solid var(--caramel);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;color:var(--plum)}
@@ -183,7 +183,7 @@ ol.passos{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px;line-he
 </head>
 <body>
 <div id="app"><main id="main"></main><nav id="nav" hidden></nav></div>
-<script src="cartas.js?v=3"></script>
+<script src="cartas.js?v=4"></script>
 <script src="tiragens.js?v=2"></script>
 <script src="config.js"></script>
 <script src="auth.js?v=1"></script>
@@ -239,7 +239,7 @@ function naipeCurto(c){const m=String(c.naipe||'').match(/^(\S+) de (\S+)$/);if(
 function face(c,extra,modo){
   if(!c)return '';
   const [v,s,cor]=naipeCurto(c);
-  return c.img&&modo!=='n'?`<div class="lc com-img ${extra||''}"><img src="${esc(modo==='g'?c.img:c.img.replace('img/','img/p/'))}" alt="${c.n}, ${esc(c.nome)}" loading="lazy" decoding="async"><span class="num" aria-hidden="true">${c.n}</span></div>`
+  return c.img&&modo!=='n'?`<div class="lc com-img ${extra||''}"><img src="${esc(modo==='g'?c.img:c.img.replace(/([^\/]+)$/,'p/$1'))}" alt="${c.n}, ${esc(c.nome)}" loading="lazy" decoding="async"><span class="num" aria-hidden="true">${c.n}</span></div>`
     :`<div class="lc ${extra||''}"><span class="num">${c.n}</span><span class="npe ${cor}"><span>${esc(v)}</span><span>${s}</span></span><span class="nome">${esc(c.nome)}</span><span class="orn"></span><span class="cur">${esc(c.naipe)}</span></div>`;
 }
 const verso=()=>`<div class="lc verso" aria-label="Carta virada"><span class="lua"></span></div>`;
@@ -351,7 +351,7 @@ function telaCartas(){
   <input class="search" id="busca" type="search" placeholder="Buscar por nome, número ou palavra" autocomplete="off" value="${esc(V.busca||'')}" aria-label="Buscar cartas">
   <div class="pills">${[['todas','Todas'],['favorável','Favoráveis'],['neutra','Neutras'],['desafiadora','Desafiadoras']].map(([v,n])=>`<button class="pill ${f===v?'on':''}" data-act="filtro" data-v="${v}">${n}</button>`).join('')}</div>
   <div id="grade">${gradeCartas()}</div>
-  ${C[0].img?`<p class="note">O baralho é de 1890. As legendas e os versos em alemão fazem parte da gravura original; o que vale para o estudo é a ficha de cada carta.</p>`:''}`;
+  ${C[0].img?`<p class="note">Estas são as cartas do Jogo da Esperança, de 1799, o baralho que deu origem ao Lenormand. No alto de cada uma há duas cartas de baralho: à esquerda a do baralho alemão, à direita a do baralho francês, que é a usada nas fichas.</p>`:''}`;
 }
 function telaCarta(r){
   const c=carta(r[1]);if(!c)return telaCartas();
@@ -556,7 +556,7 @@ function telaConta(){
   <a class="row" href="../cob/"><span class="ic">☾</span><span class="t"><span class="n">COB</span><span class="s">Aulas, Estante, Biblioteca e a Lua</span></span><span class="chev">${I.chev}</span></a>
   <a class="row" href="../"><span class="ic">✦</span><span class="t"><span class="n">Grimório Arcano</span><span class="s">O estudo das 78 cartas do tarot</span></span><span class="chev">${I.chev}</span></a>
   ${leituraIndicada()}
-  ${C[0].img?`<p class="note">As imagens são de um baralho Lenormand impresso por Ch. Didot, em Paris, por volta de 1890, hoje em domínio público. O original está na Coleção Cary de Cartas de Jogar, Beinecke Rare Book and Manuscript Library, Yale University.</p>`:''}
+  ${C[0].img?`<p class="note">As imagens são do Jogo da Esperança (Das Spiel der Hoffnung), criado por Johann Kaspar Hechtel e publicado em Nuremberg por volta de 1799. É o baralho que deu origem ao Lenormand e está em domínio público. O exemplar fotografado pertence ao Museu Britânico; imagem via Wikimedia Commons.</p>`:''}
   <p class="note">Leituras são práticas de orientação. Não prometem resultado e não substituem acompanhamento médico, psicológico, jurídico ou financeiro.</p>
   ${A&&A.enabled?`<button class="link" data-act="sair" style="align-self:center">Sair desta conta</button>`:''}`;
 }
