@@ -3,6 +3,7 @@
 // Cada livro da trilha é ligado ao livro da Estante pelo TÍTULO, sem depender do número dele no banco:
 //   achar: alternativas; cada alternativa é uma lista de trechos que precisam aparecer todos no título (sem acento, minúsculas)
 //   fora:  trechos que NÃO podem aparecer (para não pegar outro livro de nome parecido)
+//   prefere: se houver mais de um título que serve, ganha o que tiver um destes trechos (em geral o sobrenome de quem escreveu)
 // Se a admin trocar o arquivo de um livro na Estante, a trilha continua achando pelo título.
 // Ao mudar este arquivo, suba o ?v= no index.html e o CACHE no sw.js.
 window.TRILHAS=[
@@ -19,10 +20,10 @@ window.TRILHAS=[
         livros:[
           {id:'bruxa-natural', titulo:'Bruxa Natural', autor:'Arin Murphy-Hiscock',
             nota:'A porta de entrada. A autora mostra a bruxaria verde a partir da casa, do quintal e da rua, sem exigir religião nem ferramentas caras. Leia sem pressa: é a base de tudo o que vem depois.',
-            achar:[['bruxa natural']], fora:['casa da bruxa']},
+            achar:[['bruxa natural']], fora:['casa da bruxa','bem-estar','bem estar'], prefere:['guia completo','hiscock']},
           {id:'elementos-magia-natural', titulo:'Elementos da Magia Natural', autor:'Marian Green',
             nota:'Terra, água, fogo e ar como alicerce da prática. Enquanto lê, repare onde cada elemento já aparece no seu dia: o banho, o fogão, a janela aberta, os vasos.',
-            achar:[['elementos','magia natural']]}
+            achar:[['elementos','magia natural']], prefere:['marian','green']}
         ],
         pratica:{id:'p1',
           texto:'Durante sete dias, anote no grimório a fase da Lua, o tempo lá fora e uma planta que cruzou o seu caminho: na rua, no quintal ou na cozinha. Ainda não é hora de interpretar. É hora de olhar.',
@@ -34,10 +35,10 @@ window.TRILHAS=[
         livros:[
           {id:'enciclopedia-ervas', titulo:'Enciclopédia de Ervas Mágicas', autor:'Scott Cunningham',
             nota:'Livro de consulta, para ter sempre à mão. Reúne o uso mágico tradicional de centenas de plantas. É uso ritual, e não indicação de saúde: várias ervas citadas são tóxicas e não devem ser ingeridas.',
-            achar:[['enciclopedia','ervas']]},
+            achar:[['enciclopedia','ervas']], prefere:['cunningham']},
           {id:'livro-magico-lua', titulo:'Livro Mágico da Lua', autor:'D. J. Conway',
             nota:'Mitos, tradições e rituais ligados à Lua ao longo do ano. Ajuda a entender o que cada fase pede e o que ela favorece.',
-            achar:[['magico da lua'],['magia da lua']]},
+            achar:[['magico da lua'],['magia da lua']], prefere:['conway']},
           {id:'roda-do-ano', titulo:'Guia Prático para Celebrar a Roda do Ano', autor:'',
             nota:'Os oito sabás celebrados com gestos simples. Atenção ao calendário: muitos livros seguem o hemisfério norte. No Brasil a Roda gira ao contrário, e a aba Lua já mostra as datas daqui.',
             achar:[['celebrar','roda do ano'],['roda do ano']]}
@@ -52,13 +53,13 @@ window.TRILHAS=[
         livros:[
           {id:'manual-magia-ervas', titulo:'Manual de Magia com as Ervas', autor:'Bruno Gimenes e Patrícia Cândido',
             nota:'Banhos, defumações e sachês com plantas fáceis de encontrar no Brasil. Compare as receitas com as fichas que você fez na etapa anterior.',
-            achar:[['manual','magia','ervas']]},
+            achar:[['manual','magia','ervas']], prefere:['gimenes','candido']},
           {id:'cozinha-bruxa-moderna', titulo:'A Cozinha da Bruxa Moderna', autor:'Eddie Van Feu',
             nota:'A autora brasileira leva a prática para o fogão: temperos, receitas e intenção no preparo. Um jeito discreto de praticar todos os dias.',
-            achar:[['cozinha','bruxa']]},
+            achar:[['cozinha','bruxa']], prefere:['van feu','eddie']},
           {id:'magia-das-velas', titulo:'A Magia das Velas', autor:'Gerina Dunwich',
             nota:'Velas, cores e óleos. É aqui que as fichas de ervas e o calendário da Lua se encontram em um rito curto.',
-            achar:[['magia das velas']]}
+            achar:[['magia das velas']], prefere:['dunwich']}
         ],
         pratica:{id:'p3',
           texto:'Na Lua cheia, prepare um banho com uma erva das suas fichas, do pescoço para baixo, depois de testar em um pedacinho da pele. Se quiser, acenda uma vela em um pires firme e fique por perto até ela apagar. Depois anote o que fez e como se sentiu.',

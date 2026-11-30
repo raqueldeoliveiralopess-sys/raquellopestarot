@@ -507,7 +507,7 @@ main.cheia{padding:0;gap:0}
 <script src="lua.js?v=1"></script>
 <script src="biblioteca.js?v=3"></script>
 <script src="aulas.js?v=2"></script>
-<script src="trilhas.js?v=1"></script>
+<script src="trilhas.js?v=2"></script>
 <script src="termos.js?v=3"></script>
 <script src="config.js"></script>
 <script>
@@ -2280,8 +2280,9 @@ function livroDaEstante(lv){
   const lista=E.livros||[];if(!lista.length)return null;
   const ok=lista.filter(l=>{const t=semAc(l.titulo);return (lv.achar||[]).some(alt=>alt.every(p=>t.includes(p)))&&!(lv.fora||[]).some(p=>t.includes(p));});
   if(!ok.length)return null;
-  const alvo=semAc(lv.titulo).length;   // entre títulos parecidos, fica o mais próximo do título esperado
-  return ok.sort((a,b)=>Math.abs(semAc(a.titulo).length-alvo)-Math.abs(semAc(b.titulo).length-alvo))[0];
+  // entre títulos que servem: primeiro o que traz um trecho preferido (o sobrenome de quem escreveu), depois o mais próximo do título esperado
+  const alvo=semAc(lv.titulo).length, pref=l=>{const t=semAc(l.titulo)+' '+semAc(l.autor);return (lv.prefere||[]).some(p=>t.includes(p))?0:1;};
+  return ok.sort((a,b)=>pref(a)-pref(b)||Math.abs(semAc(a.titulo).length-alvo)-Math.abs(semAc(b.titulo).length-alvo))[0];
 }
 const trFeitos=t=>(S.trilhas&&S.trilhas[t.id])||{};
 const trLivros=t=>t.etapas.flatMap(e=>e.livros);
