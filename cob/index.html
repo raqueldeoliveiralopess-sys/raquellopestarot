@@ -464,6 +464,42 @@ main.cheia{padding:0;gap:0}
 .pp-grade .c .e.fer{color:#B23A62}
 .pp-grade .c .txt{font-size:6.8pt;line-height:1.25;font-family:'Jost',sans-serif;font-weight:400}
 .pp-fases{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4mm}
+
+/* trilhas de leitura */
+.tr-sec{display:flex;flex-direction:column;gap:8px}
+.tr-atalho .tr-selo{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase}
+.tr-atalho .ic svg{width:22px;height:22px}
+.tr-leque{display:flex;justify-content:center;align-items:flex-end;height:158px;margin:2px 0 -2px}
+.tr-leque img{width:98px;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--line);box-shadow:0 12px 24px rgba(42,22,25,.3)}
+.tr-leque img:nth-child(1){transform:rotate(-8deg) translate(20px,6px)}
+.tr-leque img:nth-child(2){position:relative;z-index:1;width:108px}
+.tr-leque img:nth-child(3){transform:rotate(8deg) translate(-20px,6px)}
+.tr-prog{display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--muted)}
+.tr-etapas{display:flex;flex-direction:column}
+.tr-etapa{position:relative;display:flex;flex-direction:column;gap:14px;padding:0 0 26px 22px;border-left:1px solid var(--line);margin-left:6px}
+.tr-etapa:last-child{padding-bottom:4px}
+.tr-etapa::before{content:"";position:absolute;left:-7px;top:3px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:2px solid var(--caramel)}
+.tr-etapa.ok::before{background:var(--plum);border-color:var(--plum)}
+.tr-cab{display:flex;flex-direction:column;gap:4px}
+.tr-cab p{font-size:14.5px;color:var(--ink2)}
+.tr-livro{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding-top:14px;border-top:1px solid var(--line)}
+.tr-capa{aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#431E3D;color:#F4ECE1;display:flex;align-items:flex-end;padding:8px;font-size:11px;line-height:1.25;align-self:start;box-shadow:0 4px 12px rgba(42,22,25,.18)}
+.tr-capa img{width:calc(100% + 16px);height:calc(100% + 16px);margin:-8px;max-width:none;object-fit:cover}
+.tr-info{display:flex;flex-direction:column;gap:5px;min-width:0}
+.tr-t{font-size:16.5px;font-weight:600;line-height:1.25}
+.tr-a{font-size:13px;color:var(--muted)}
+.tr-n{font-size:14.5px;color:var(--ink2);line-height:1.5}
+.tr-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tr-acoes .btn{width:auto;min-height:44px;padding:0 16px;font-size:14px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.tr-acoes .btn svg{width:16px;height:16px}
+.tr-livro .tr-acoes .btn{padding:0 13px;font-size:13.5px}
+.tr-acoes .btn.ghost.on{background:var(--sand);border-color:var(--caramel)}
+.tr-falta{font-size:13px;color:var(--muted)}
+.tr-pratica{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:var(--sand);border-left:3px solid var(--caramel)}
+.tr-pratica.feita{border-left-color:var(--plum)}
+.tr-pratica p{font-size:14.5px;line-height:1.55}
+.tr-pratica .tr-dica{font-size:13.5px;color:var(--ink2)}
+.tr-fim p{font-size:15px}
 </style>
 </head>
 <body>
@@ -471,6 +507,7 @@ main.cheia{padding:0;gap:0}
 <script src="lua.js?v=1"></script>
 <script src="biblioteca.js?v=3"></script>
 <script src="aulas.js?v=2"></script>
+<script src="trilhas.js?v=1"></script>
 <script src="termos.js?v=3"></script>
 <script src="config.js"></script>
 <script>
@@ -553,10 +590,10 @@ function ir(h,trocar){if(trocar)location.replace('#/'+h);else location.hash='#/'
 window.addEventListener('hashchange',render);
 
 function render(manter){
-  const r=rota(), tab=r[0]==='beneficios'||r[0]==='planner'?'hoje':r[0]==='aula'||r[0]==='clube'?'aulas':r[0]==='item'?'biblioteca':r[0]==='ler'?(/^(clube|aula)/.test(leitor.volta||'')?'aulas':'estante'):r[0];
+  const r=rota(), tab=r[0]==='beneficios'||r[0]==='planner'?'hoje':r[0]==='aula'||r[0]==='clube'?'aulas':r[0]==='item'?'biblioteca':r[0]==='trilha'?'estante':r[0]==='ler'?(/^(clube|aula)/.test(leitor.volta||'')?'aulas':'estante'):r[0];
   if(leitor.ativo&&r[0]!=='ler')fecharLeitor();
   $('#nav').innerHTML=TABS.map(([id,nome,svg])=>`<button data-go="${id}" class="${tab===id?'on':''}" aria-label="${nome}" ${tab===id?'aria-current="page"':''}>${svg}<span>${nome}</span></button>`).join('');
-  const telas={beneficios:telaBeneficios,planner:telaPlanner,hoje:telaHoje,aulas:telaAulas,aula:telaAula,clube:telaClube,estante:telaEstante,ler:telaLer,biblioteca:telaBiblioteca,item:telaItem,lua:telaLua,termos:telaTermos,membros:telaMembros};
+  const telas={beneficios:telaBeneficios,planner:telaPlanner,hoje:telaHoje,aulas:telaAulas,aula:telaAula,clube:telaClube,estante:telaEstante,trilha:telaTrilha,ler:telaLer,biblioteca:telaBiblioteca,item:telaItem,lua:telaLua,termos:telaTermos,membros:telaMembros};
   // portão: sem sessão, só a tela de entrada e os termos; com sessão sem cadastro, só completar o perfil
   const portao=G.off?'':!G.pronto?'carregando':!G.sessao?(r[0]==='termos'?'':'entrar'):(!G.perfil&&!G.admin&&r[0]!=='termos')?'completar':(G.perfil&&G.perfil.acesso===false&&!G.admin&&r[0]!=='termos')?'pausado':'';
   $('#nav').hidden=!!portao||(!G.sessao&&r[0]==='termos');
@@ -582,6 +619,7 @@ document.addEventListener('click',e=>{
   if(a.startsWith('cm-'))return comentarioAcao(a.slice(3),v,act);
   if(a.startsWith('bn-'))return beneficioAcao(a.slice(3),v,act);
   if(a.startsWith('pl-'))return plannerAcao(a.slice(3),v,act);
+  if(a.startsWith('tr-'))return trilhaAcao(a.slice(3),v);
   if(a==='voltar')ir(v||'hoje');
   if(a==='pod-pula'||a==='pod-vel'){const el=$('#pod-audio');if(!el)return;
     if(a==='pod-pula'){try{el.currentTime=Math.max(0,el.currentTime+(+v));}catch(e){}}
@@ -1054,6 +1092,7 @@ function telaHoje(){
     <p style="font-size:14.5px;color:var(--ink2)">${esc(sb.subtitulo)}. ${esc(sb.texto)}</p>
   </div>
   ${cartaoContinuar()}
+  ${TRL[0]?cartaoTrilha(TRL[0]):''}
   ${cartaoBeneficios()}
   ${cartaoPlanner()}
   ${cartaoGrimorio()}
@@ -2190,7 +2229,7 @@ async function carregarLivros(){
     if(ses&&ses.session){E.sessao=ses.session;const r=await sb.rpc('e_admin');E.admin=!!r.data;}
   }catch(e){E.erro=navigator.onLine?'Não consegui carregar a estante agora. Tente de novo em instantes.':'Você está sem internet. A estante volta assim que a conexão chegar.';}
   // o leitor aberto direto pelo endereço (ou por uma aula) também espera a lista; o Clube usa capas e PDFs da Estante
-  const rt=rota()[0];if(rt==='estante'||rt==='ler'||rt==='aulas'||(rt==='clube'&&!/^editar/.test(rota()[1]||'')))renderSuave();
+  const rt=rota()[0];if(rt==='estante'||rt==='trilha'||rt==='ler'||rt==='aulas'||(rt==='clube'&&!/^editar/.test(rota()[1]||'')))renderSuave();
   else if(rt==='clube')atualizarOpcoesPdf();  // formulário aberto: só a lista de PDFs muda, sem apagar o que está sendo digitado
 }
 // os arquivos da Estante são privados (só membros): capas e downloads usam links assinados de 6 h,
@@ -2234,6 +2273,78 @@ function gradeEstante(){
     :`<div class="card"><p>Nenhum livro encontrado${E.busca.trim()?` para "${esc(E.busca.trim())}"`:''}${E.cat!=='todas'?` em ${esc(CAT_LONGO[E.cat])}`:''}.</p>${E.busca.trim()||E.cat!=='todas'?`<button class="link" style="align-self:flex-start" data-act="est-limparfiltro">Ver todos os livros</button>`:''}</div>`);
 }
 function atualizarGrade(){const g=$('#estante-grade');if(g)g.innerHTML=gradeEstante();}
+// ---------- Trilhas de leitura (cob/trilhas.js): caminhos pelos livros da Estante; o progresso fica guardado no aparelho ----------
+const TRL=window.TRILHAS||[];
+// o livro da trilha é ligado ao da Estante pelo título (sem acento): trechos que precisam aparecer, trechos que não podem
+function livroDaEstante(lv){
+  const lista=E.livros||[];if(!lista.length)return null;
+  const ok=lista.filter(l=>{const t=semAc(l.titulo);return (lv.achar||[]).some(alt=>alt.every(p=>t.includes(p)))&&!(lv.fora||[]).some(p=>t.includes(p));});
+  if(!ok.length)return null;
+  const alvo=semAc(lv.titulo).length;   // entre títulos parecidos, fica o mais próximo do título esperado
+  return ok.sort((a,b)=>Math.abs(semAc(a.titulo).length-alvo)-Math.abs(semAc(b.titulo).length-alvo))[0];
+}
+const trFeitos=t=>(S.trilhas&&S.trilhas[t.id])||{};
+const trLivros=t=>t.etapas.flatMap(e=>e.livros);
+const trPraticas=t=>t.etapas.map(e=>e.pratica).filter(Boolean);
+function trConta(t){const f=trFeitos(t),lv=trLivros(t),pr=trPraticas(t);
+  return {livros:lv.filter(l=>f[l.id]).length,totalLivros:lv.length,praticas:pr.filter(p=>f[p.id]).length,totalPraticas:pr.length};}
+function trEtapa(t,e){const f=trFeitos(t),ids=e.livros.map(l=>l.id).concat(e.pratica?[e.pratica.id]:[]),n=ids.filter(id=>f[id]).length;return n===ids.length?'concluída':n?'em andamento':'';}
+function trResumo(t){const c=trConta(t),tudo=c.livros===c.totalLivros&&c.praticas===c.totalPraticas;
+  return tudo?'Trilha concluída':!c.livros&&!c.praticas?'Comece por aqui':`${c.livros} de ${c.totalLivros} livros lidos`;}
+function cartaoTrilha(t){
+  return `<button class="row tr-atalho" data-go="trilha/${esc(t.id)}"><span class="ic">${I.livro}</span><span class="t"><span class="s tr-selo">${esc(t.selo||'Trilha de leitura')}</span><span class="n">${esc(t.titulo)}</span><span class="s">${esc(trResumo(t))}</span></span><span class="chev">${I.chev}</span></button>`;
+}
+function trLivro(t,lv){
+  const l=livroDaEstante(lv), lido=!!trFeitos(t)[lv.id], capa=l&&l.capa?urlCapa(l.capa):'', autor=lv.autor||(l&&l.autor)||'';
+  return `<div class="tr-livro">
+    <div class="tr-capa">${capa?`<img src="${esc(capa)}" alt="" loading="lazy">`:`<span>${esc(lv.titulo)}</span>`}</div>
+    <div class="tr-info">
+      <div class="tr-t">${esc(lv.titulo)}</div>
+      ${autor?`<div class="tr-a">${esc(autor)}</div>`:''}
+      <p class="tr-n">${esc(lv.nota)}</p>
+      <div class="tr-acoes">
+        ${l?`<button class="btn" data-go="ler/${l.id}">${I.ler}Ler</button>`:''}
+        <button class="btn ghost${lido?' on':''}" data-act="tr-lido" data-v="${esc(t.id)}|${esc(lv.id)}" aria-pressed="${lido}">${lido?I.check+'Lido':'Marcar como lido'}</button>
+      </div>
+      ${!l&&E.livros?`<p class="tr-falta">${E.admin||G.admin?'Só você vê: não encontrei na Estante um livro com este título. Confira como o nome está escrito lá.':'Este livro chega em breve à Estante.'}</p>`:''}
+    </div>
+  </div>`;
+}
+function telaTrilha(r){
+  const t=TRL.find(x=>x.id===r[1])||TRL[0];
+  if(!t)return telaEstante();
+  if(E.livros===null&&!E.erro)carregarLivros();
+  const f=trFeitos(t), c=trConta(t), feitos=c.livros+c.praticas, total=c.totalLivros+c.totalPraticas, tudo=feitos===total;
+  const todos=trLivros(t), capas=[0,6,5,1,2,3,4,7].map(i=>todos[i]).filter(Boolean).map(livroDaEstante).filter(l=>l&&l.capa&&urlCapa(l.capa)).slice(0,3);
+  return `<button class="back" data-act="voltar" data-v="estante">${I.back} Estante</button>
+  ${capas.length===3?`<div class="tr-leque" aria-hidden="true">${capas.map(l=>`<img src="${esc(urlCapa(l.capa))}" alt="">`).join('')}</div>`:''}
+  <div><div class="eyebrow">${esc(t.selo||'Trilha de leitura')}</div><h1 class="h1" style="margin-top:6px">${esc(t.titulo)}</h1></div>
+  <p style="font-size:15.5px;color:var(--ink2)">${esc(t.resumo)}</p>
+  ${t.porque?`<p style="font-size:14px;color:var(--muted)">${esc(t.porque)}</p>`:''}
+  <div class="tr-prog" role="status"><span>${tudo?'Trilha concluída':`${c.livros} de ${c.totalLivros} livros lidos · ${c.praticas} de ${c.totalPraticas} práticas feitas`}</span><div class="bar"><i style="width:${Math.round(feitos/total*100)}%"></i></div></div>
+  ${E.erro?`<p class="msg erro">${esc(E.erro)} <button class="link" data-act="est-recarregar">Tentar de novo</button></p>`:''}
+  <div class="tr-etapas">${t.etapas.map((e,i)=>{const st=trEtapa(t,e), feita=e.pratica&&!!f[e.pratica.id];
+    return `<section class="tr-etapa${st==='concluída'?' ok':''}">
+      <div class="tr-cab"><div class="eyebrow">Etapa ${i+1}${st?' · '+st:''}</div><h2 class="h2">${esc(e.nome)}</h2><p>${esc(e.objetivo)}</p></div>
+      ${e.livros.map(lv=>trLivro(t,lv)).join('')}
+      ${e.pratica?`<div class="tr-pratica${feita?' feita':''}">
+        <div class="eyebrow">Prática antes de seguir</div>
+        <p>${esc(e.pratica.texto)}</p>
+        ${e.pratica.dica?`<p class="tr-dica">${esc(e.pratica.dica)}</p>`:''}
+        <div class="tr-acoes"><button class="btn ghost${feita?' on':''}" data-act="tr-lido" data-v="${esc(t.id)}|${esc(e.pratica.id)}" aria-pressed="${feita}">${feita?I.check+'Prática feita':'Marcar a prática como feita'}</button></div>
+      </div>`:''}
+    </section>`;}).join('')}</div>
+  ${tudo&&t.fim?`<div class="card tr-fim"><div class="eyebrow">Trilha concluída</div><p>${esc(t.fim)}</p></div>`:''}
+  <footer class="note">O que você marca aqui fica guardado neste aparelho. "Ler" abre o livro dentro do app, na página em que você parou.</footer>`;
+}
+function trilhaAcao(a,v){
+  if(a!=='lido')return;
+  const [tid,pid]=String(v||'').split('|');if(!tid||!pid)return;
+  S.trilhas=S.trilhas||{};const f=S.trilhas[tid]=S.trilhas[tid]||{};
+  if(f[pid])delete f[pid];else f[pid]=new Date().toISOString().slice(0,10);
+  salvar();render(true);
+}
+
 function telaEstante(){
   if(E.livros===null&&!E.erro)carregarLivros();
   else if(E.livros&&Date.now()-assinEm>5*3600e3&&!assinando)assinar().then(()=>{if(rota()[0]==='estante')render(true);}).catch(()=>{});
@@ -2286,6 +2397,7 @@ function telaEstante(){
   }
   return `
   <div><div class="eyebrow">Para baixar e ler no celular</div><h1 class="h1" style="margin-top:6px">Estante</h1></div>
+  ${TRL.length?`<div class="tr-sec"><div class="eyebrow">Trilhas de leitura</div>${TRL.map(cartaoTrilha).join('')}</div>`:''}
   ${adm}
   ${grade}
   <footer class="note">"Ler" abre o livro aqui no app e guarda a página em que você parou. A seta baixa o PDF: no iPhone ele abre na tela e você salva pelo botão de compartilhar; no Android, vai para a pasta Downloads.</footer>`;
@@ -2535,7 +2647,7 @@ function telaLer(r){
   if(!l){if(E.livros===null&&!E.erro)carregarLivros();return `<div class="leitor"><div class="lbar"><button data-act="voltar" data-v="estante" aria-label="Voltar">${I.back}</button><span class="lt">Estante</span></div><p class="lmsg">${E.erro?esc(E.erro):'Abrindo a estante…'}</p></div>`;}
   return `<div class="leitor">
     <div class="lbar">
-      <button data-act="voltar" data-v="${esc(leitor.volta||'estante')}" aria-label="${/^clube/.test(leitor.volta||'')?'Voltar para a aula':'Voltar para a estante'}">${I.back}</button>
+      <button data-act="voltar" data-v="${esc(leitor.volta||'estante')}" aria-label="${/^clube/.test(leitor.volta||'')?'Voltar para a aula':/^trilha/.test(leitor.volta||'')?'Voltar para a trilha':'Voltar para a estante'}">${I.back}</button>
       <span class="lt" title="${esc(l.titulo)}">${esc(l.titulo)}</span>
       <span class="lpag" id="lpag">…</span>
       <button data-act="zoom" data-v="-" aria-label="Diminuir">${I.menos}</button>
