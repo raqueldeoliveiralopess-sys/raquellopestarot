@@ -15,3 +15,17 @@
 # A Ofélia (chat de dúvidas) monta o contexto com as fichas das cartas e das tiragens do próprio app
 [functions."ofelia"]
   included_files = ["cards.js", "tiragens.js"]
+
+# O Grimório não é mais vendido sozinho (só dentro do Coven, desde 30/11/2026): a página antiga de vendas leva à do Coven Strix.
+# A página continua guardada em vendas/, caso volte a ser usada; para reativar, apague estes dois blocos.
+[[redirects]]
+  from = "/vendas"
+  to = "https://covenstrix.netlify.app/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/vendas/*"
+  to = "https://covenstrix.netlify.app/"
+  status = 302
+  force = true
