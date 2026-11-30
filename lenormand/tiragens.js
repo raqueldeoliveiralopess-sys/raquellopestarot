@@ -53,7 +53,7 @@ window.LENORMAND_TIRAGENS=[
 {
   id:'nove', nome:'Quadrado de nove', curto:'9 cartas', cartas:9,
   resumo:'Três linhas de três, com uma carta no meio. Um retrato completo de uma situação.',
-  quando:'Para olhar um assunto por inteiro: o que se pensa, o que acontece e o que sustenta tudo por baixo. É o melhor treino antes da mesa grande.',
+  quando:'Para olhar um assunto por inteiro: o que se pensa, o que acontece e o que sustenta tudo por baixo. É o melhor treino antes da Mesa Real.',
   desenho:{cols:3,lin:3,pos:[[1,1],[2,1],[3,1],[1,2],[2,2],[3,2],[1,3],[2,3],[3,3]]},
   posicoes:[
     {nome:'Acima, à esquerda',texto:'O que se pensava sobre o assunto.'},
@@ -75,8 +75,8 @@ window.LENORMAND_TIRAGENS=[
   ]
 },
 {
-  id:'mesa', nome:'A mesa grande', curto:'36 cartas', cartas:36,
-  resumo:'O Grand Tableau: o baralho inteiro na mesa, em quatro linhas de nove. A leitura mais completa do Lenormand.',
+  id:'mesa', nome:'A Mesa Real', curto:'36 cartas', cartas:36,
+  resumo:'A Mesa Real, também chamada de Grand Tableau: o baralho inteiro na mesa, em quatro linhas de nove. A leitura mais completa do Lenormand.',
   quando:'Para um panorama da vida inteira em um período. Pede tempo e calma. Vale chegar aqui depois de estar à vontade com o quadrado de nove.',
   desenho:{cols:9,lin:4,pos:Array.from({length:36},(_,i)=>[i%9+1,Math.floor(i/9)+1])},
   posicoes:[
@@ -90,7 +90,7 @@ window.LENORMAND_TIRAGENS=[
     'Leia a coluna dela: acima, o que ocupa os pensamentos; abaixo, o que ela tem sob controle ou carrega.',
     'Leia as cartas que encostam nela, inclusive pelas diagonais.',
     'Escolha um assunto por vez. Para o amor, procure o Coração; para o trabalho, a Âncora; para o dinheiro, os Peixes; para a casa, a Casa. Leia as cartas ao redor e a casa em que cada uma caiu.',
-    'Anote em poucas linhas. A mesa grande diz muita coisa, e o registro é o que permite conferir depois.'
+    'Anote em poucas linhas. A Mesa Real diz muita coisa, e o registro é o que permite conferir depois.'
   ]
 }
 ];

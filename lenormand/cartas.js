@@ -1,6 +1,6 @@
 // Grimório Lenormand — as 36 cartas. Texto próprio, escrito a partir da tradição comum do baralho Lenormand.
 // nucleo: o assunto que a carta dá quando vem primeiro em um par. qualifica: como ela colore a carta que vem antes.
-// combos: três pares para treinar, lidos com esta carta em primeiro lugar. casa: o assunto da posição dela na mesa grande.
+// combos: três pares para treinar, lidos com esta carta em primeiro lugar. casa: o assunto da posição dela na Mesa Real.
 // img: a carta em lenormand/img/ (640 px de largura); a miniatura de mesmo nome fica em lenormand/img/p/ (280 px).
 // Imagens: baralho Lenormand de Ch. Didot (Paris, c. 1890), em domínio público. Original na Coleção Cary de Cartas de Jogar,
 // Beinecke Rare Book and Manuscript Library, Yale University.

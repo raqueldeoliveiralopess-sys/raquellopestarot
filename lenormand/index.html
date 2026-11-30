@@ -149,7 +149,7 @@ button.lc{cursor:pointer;font:inherit}
 .mesa .vaga{display:flex;flex-direction:column;gap:4px;min-width:0}
 .mesa .vaga small{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mesa.m36{gap:3px}.mesa.m36 .lc{border-radius:4px;box-shadow:none}.mesa.m36 .lc::after{display:none}
-/* na mesa grande a carta fica pequena demais para o nome: vale o número (ou a imagem); o toque mostra o resto */
+/* na Mesa Real a carta fica pequena demais para o nome: vale o número (ou a imagem); o toque mostra o resto */
 .mesa.m36 .lc .nome,.mesa.m36 .lc .cur,.mesa.m36 .lc .orn,.mesa.m36 .lc .npe{display:none}.mesa.m36 .lc:not(.com-img) .num{position:static;font-size:46cqw}
 .mesa.m36 .lc.com-img .num{display:block;position:absolute;inset:auto 0 0 0;background:rgba(42,22,25,.82);color:#F4ECE1;font-family:'Jost',sans-serif;font-weight:600;font-size:27cqw;line-height:1.5;text-align:center}
 .mesa .lc.sel{outline:3px solid var(--plum);outline-offset:1px}
@@ -183,8 +183,8 @@ ol.passos{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px;line-he
 </head>
 <body>
 <div id="app"><main id="main"></main><nav id="nav" hidden></nav></div>
-<script src="cartas.js?v=2"></script>
-<script src="tiragens.js?v=1"></script>
+<script src="cartas.js?v=3"></script>
+<script src="tiragens.js?v=2"></script>
 <script src="config.js"></script>
 <script src="auth.js?v=1"></script>
 <script>
@@ -337,7 +337,7 @@ function telaHoje(){
   <button class="row" data-go="praticar/tres"><span class="ic">3</span><span class="t"><span class="n">Tirar três cartas</span><span class="s">Uma pergunta objetiva e uma linha de três</span></span><span class="chev">${I.chev}</span></button>
   ${leituraIndicada()}`;
 }
-const leituraIndicada=()=>`<a class="row" href="../cob/#/estante"><span class="ic">${I.livro}</span><span class="t"><span class="n">Leitura indicada</span><span class="s">A Bíblia do Lenormand, de Odete Lopes Mazza, está na Estante do COB.</span></span><span class="chev">${I.chev}</span></a>`;
+const leituraIndicada=()=>`<a class="row" href="../cob/#/livro/biblia+lenormand/lenormand"><span class="ic">${I.livro}</span><span class="t"><span class="n">Leitura indicada</span><span class="s">A Bíblia do Lenormand, de Odete Lopes Mazza. Toque para abrir o livro.</span></span><span class="chev">${I.chev}</span></a>`;
 
 // ---------- cartas ----------
 function listaCartas(){
@@ -380,7 +380,7 @@ function telaCarta(r){
     ${outras.length?`<p class="note" style="margin-top:4px">Ela também aparece nas fichas de ${outras.map(o=>esc(o.nome)).join(', ')}.</p>`:''}
   </div>
   <div class="sec"><h3>Conselho e atenção</h3><p><b>Conselho:</b> ${esc(c.conselho)}</p><p><b>Atenção:</b> ${esc(c.atencao)}</p></div>
-  <div class="sec"><h3>Na mesa grande</h3><p><b>A casa ${c.n}:</b> ${esc(c.casa)}</p></div>
+  <div class="sec"><h3>Na Mesa Real</h3><p><b>A casa ${c.n}:</b> ${esc(c.casa)}</p></div>
   <div class="sec"><h3>A imagem</h3><p>${esc(c.simbolo)}</p></div>
   <div class="sec"><h3>Minhas anotações</h3><textarea id="nota" data-n="${c.n}" placeholder="Onde esta carta apareceu na sua vida? Que palavra sua você daria a ela?">${esc(S.notas[c.n]||'')}</textarea></div>
   <div class="nav2"><button class="btn ghost" data-go="carta/${ant.n}">${I.back}${ant.n} · ${esc(ant.nome.replace(/^(O|A|Os|As) /,''))}</button><button class="btn ghost" data-go="carta/${prox.n}">${prox.n} · ${esc(prox.nome.replace(/^(O|A|Os|As) /,''))}${I.chev}</button></div>`;

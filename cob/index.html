@@ -590,10 +590,10 @@ function ir(h,trocar){if(trocar)location.replace('#/'+h);else location.hash='#/'
 window.addEventListener('hashchange',render);
 
 function render(manter){
-  const r=rota(), tab=r[0]==='beneficios'||r[0]==='planner'?'hoje':r[0]==='aula'||r[0]==='clube'?'aulas':r[0]==='item'?'biblioteca':r[0]==='trilha'?'estante':r[0]==='ler'?(/^(clube|aula)/.test(leitor.volta||'')?'aulas':'estante'):r[0];
+  const r=rota(), tab=r[0]==='beneficios'||r[0]==='planner'?'hoje':r[0]==='aula'||r[0]==='clube'?'aulas':r[0]==='item'?'biblioteca':r[0]==='trilha'||r[0]==='livro'?'estante':r[0]==='ler'?(/^(clube|aula)/.test(leitor.volta||'')?'aulas':'estante'):r[0];
   if(leitor.ativo&&r[0]!=='ler')fecharLeitor();
   $('#nav').innerHTML=TABS.map(([id,nome,svg])=>`<button data-go="${id}" class="${tab===id?'on':''}" aria-label="${nome}" ${tab===id?'aria-current="page"':''}>${svg}<span>${nome}</span></button>`).join('');
-  const telas={beneficios:telaBeneficios,planner:telaPlanner,hoje:telaHoje,aulas:telaAulas,aula:telaAula,clube:telaClube,estante:telaEstante,trilha:telaTrilha,ler:telaLer,biblioteca:telaBiblioteca,item:telaItem,lua:telaLua,termos:telaTermos,membros:telaMembros};
+  const telas={beneficios:telaBeneficios,planner:telaPlanner,hoje:telaHoje,aulas:telaAulas,aula:telaAula,clube:telaClube,estante:telaEstante,trilha:telaTrilha,ler:telaLer,livro:telaLivro,biblioteca:telaBiblioteca,item:telaItem,lua:telaLua,termos:telaTermos,membros:telaMembros};
   // portão: sem sessão, só a tela de entrada e os termos; com sessão sem cadastro, só completar o perfil
   const portao=G.off?'':!G.pronto?'carregando':!G.sessao?(r[0]==='termos'?'':'entrar'):(!G.perfil&&!G.admin&&r[0]!=='termos')?'completar':(G.perfil&&G.perfil.acesso===false&&!G.admin&&r[0]!=='termos')?'pausado':'';
   $('#nav').hidden=!!portao||(!G.sessao&&r[0]==='termos');
@@ -620,7 +620,7 @@ document.addEventListener('click',e=>{
   if(a.startsWith('bn-'))return beneficioAcao(a.slice(3),v,act);
   if(a.startsWith('pl-'))return plannerAcao(a.slice(3),v,act);
   if(a.startsWith('tr-'))return trilhaAcao(a.slice(3),v);
-  if(a==='voltar')ir(v||'hoje');
+  if(a==='voltar'){if(v==='ext:lenormand'){location.href='../lenormand/';return;}ir(v||'hoje');}
   if(a==='pod-pula'||a==='pod-vel'){const el=$('#pod-audio');if(!el)return;
     if(a==='pod-pula'){try{el.currentTime=Math.max(0,el.currentTime+(+v));}catch(e){}}
     else{const i=VELS.indexOf(S.podVel||1);S.podVel=VELS[(i+1)%VELS.length];el.playbackRate=S.podVel;salvar();const b=$('#pod-vel');if(b)b.textContent=String(S.podVel).replace('.',',')+'×';}
@@ -2238,7 +2238,7 @@ async function carregarLivros(){
     if(ses&&ses.session){E.sessao=ses.session;const r=await sb.rpc('e_admin');E.admin=!!r.data;}
   }catch(e){E.erro=navigator.onLine?'Não consegui carregar a estante agora. Tente de novo em instantes.':'Você está sem internet. A estante volta assim que a conexão chegar.';}
   // o leitor aberto direto pelo endereço (ou por uma aula) também espera a lista; o Clube usa capas e PDFs da Estante
-  const rt=rota()[0];if(rt==='estante'||rt==='trilha'||rt==='ler'||rt==='aulas'||(rt==='clube'&&!/^editar/.test(rota()[1]||'')))renderSuave();
+  const rt=rota()[0];if(rt==='estante'||rt==='trilha'||rt==='ler'||rt==='livro'||rt==='aulas'||(rt==='clube'&&!/^editar/.test(rota()[1]||'')))renderSuave();
   else if(rt==='clube')atualizarOpcoesPdf();  // formulário aberto: só a lista de PDFs muda, sem apagar o que está sendo digitado
 }
 // os arquivos da Estante são privados (só membros): capas e downloads usam links assinados de 6 h,
@@ -2652,12 +2652,23 @@ function carregarPdfjs(){
   return pdfjsP;
 }
 if(!S.leitura)S.leitura={};
+// #/livro/<trechos do título, separados por +>/<origem>: abre direto no leitor o livro da Estante que tem todos os trechos no título.
+// É o endereço usado por quem chega de fora (ex.: a leitura indicada do Grimório Lenormand), sem depender do número do livro.
+function telaLivro(r){
+  const espera=t=>`<div class="leitor"><div class="lbar"><button data-act="voltar" data-v="estante" aria-label="Voltar">${I.back}</button><span class="lt">Estante</span></div><p class="lmsg">${t}</p></div>`;
+  if(E.livros===null){if(!E.erro)carregarLivros();return espera(E.erro?esc(E.erro):'Abrindo o livro…');}
+  let termos=[];try{termos=decodeURIComponent(r[1]||'').split('+').map(semAc).filter(Boolean);}catch(e){}
+  const serve=termos.length?E.livros.filter(l=>{const t=semAc(l.titulo);return termos.every(p=>t.includes(p));}).sort((a,b)=>a.titulo.length-b.titulo.length):[];
+  if(serve[0])leitor.volta=r[2]==='lenormand'?'ext:lenormand':'estante';
+  setTimeout(()=>ir(serve[0]?'ler/'+serve[0].id:'estante',true),0);
+  return espera(serve[0]?'Abrindo o livro…':'Não encontrei esse livro. Abrindo a Estante…');
+}
 function telaLer(r){
   const l=(E.livros||[]).find(x=>String(x.id)===String(r[1]));
   if(!l){if(E.livros===null&&!E.erro)carregarLivros();return `<div class="leitor"><div class="lbar"><button data-act="voltar" data-v="estante" aria-label="Voltar">${I.back}</button><span class="lt">Estante</span></div><p class="lmsg">${E.erro?esc(E.erro):'Abrindo a estante…'}</p></div>`;}
   return `<div class="leitor">
     <div class="lbar">
-      <button data-act="voltar" data-v="${esc(leitor.volta||'estante')}" aria-label="${/^clube/.test(leitor.volta||'')?'Voltar para a aula':/^trilha/.test(leitor.volta||'')?'Voltar para a trilha':'Voltar para a estante'}">${I.back}</button>
+      <button data-act="voltar" data-v="${esc(leitor.volta||'estante')}" aria-label="${leitor.volta==='ext:lenormand'?'Voltar para o Grimório Lenormand':/^clube/.test(leitor.volta||'')?'Voltar para a aula':/^trilha/.test(leitor.volta||'')?'Voltar para a trilha':'Voltar para a estante'}">${I.back}</button>
       <span class="lt" title="${esc(l.titulo)}">${esc(l.titulo)}</span>
       <span class="lpag" id="lpag">…</span>
       <button data-act="zoom" data-v="-" aria-label="Diminuir">${I.menos}</button>
