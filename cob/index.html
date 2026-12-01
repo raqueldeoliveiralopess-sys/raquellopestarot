@@ -55,6 +55,8 @@ nav button.on{color:var(--plum);font-weight:600}
 .list{display:flex;flex-direction:column;gap:10px}
 .kv{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px}
 .kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:500}
+.warn.perigo{border-left-color:#8A2F2F;background:#FBEDED;color:#5E1F1F}
+.pills.sub .pill{min-height:36px;padding:6px 12px;font-size:12.5px}.pills.sub .pn{opacity:.6;font-weight:400;margin-left:2px}
 .warn{border-left:3px solid var(--caramel);background:var(--sand);padding:10px 12px;border-radius:0 12px 12px 0;font-size:14px;color:var(--ink2)}
 .back{display:inline-flex;align-items:center;gap:6px;border:none;background:none;padding:4px 0;color:var(--muted);font-size:14px;min-height:40px}
 .back svg{width:18px;height:18px}
@@ -505,7 +507,7 @@ main.cheia{padding:0;gap:0}
 <body>
 <div id="app"><main id="main"></main><nav id="nav"></nav></div>
 <script src="lua.js?v=1"></script>
-<script src="biblioteca.js?v=3"></script>
+<script src="biblioteca.js?v=4"></script>
 <script src="aulas.js?v=2"></script>
 <script src="trilhas.js?v=2"></script>
 <script src="termos.js?v=3"></script>
@@ -603,6 +605,8 @@ function render(manter){
   $('#main').innerHTML=(telas[r[0]]||telaHoje)(r);
   if(r[0]==='ler')iniciarLeitor(r[1],+r[2]||0);
   ligarPlayers();ligarAudio();
+  // o grupo de plantas escolhido fica à vista na fileira que rola para o lado
+  {const ps=$('.pills.sub'),on=ps&&ps.querySelector('.pill.on');if(on)ps.scrollLeft=on.offsetLeft-ps.offsetLeft-(ps.clientWidth-on.offsetWidth)/2;}
   if(!manter)window.scrollTo(0,0);
 }
 
@@ -2089,7 +2093,12 @@ async function clubeAcao(a,v,el){
 // ---------- Biblioteca ----------
 const SECOES=[['ervas','Ervas',I.erva],['cristais','Cristais',I.cristal],['lua','Fases da Lua',I.lua],['sabas','Roda do Ano',I.roda],['ferramentas','Altar',I.altar],['glossario','Glossário',I.gloss],['dias','Dias da semana',I.sol],['elementos','Elementos',I.elem],['cores','Cores',I.cor]];
 const NOME_SECAO=Object.fromEntries(SECOES.map(s=>[s[0],s[1]]));
-function itensDe(sec){
+// as plantas da Biblioteca em grupos (campo grupo de cada ficha) e as 39 do Jardim de Hekate (campo hekate)
+const GRUPOS_ERVA=[['','Todas'],['ervas','Ervas e temperos','Erva'],['flores','Flores','Flor'],['arvores','Árvores','Árvore'],['resinas','Resinas e incensos','Resina'],['frutos','Frutos e grãos','Fruto ou grão'],['hekate','Jardim de Hekate'],['venenosas','Venenosas','Planta venenosa']];
+const ervasDo=g=>!g?B.ervas:g==='hekate'?B.ervas.filter(v=>v.hekate):B.ervas.filter(v=>(v.grupo||'ervas')===g);
+const itemErva=v=>({id:v.id,nome:v.nome,sub:(v.venenosa?'Venenosa · só para estudo':(v.temas||[]).join(' · ')),busca:[v.nome,v.cientifico,v.elemento,v.planeta,(v.temas||[]).join(' '),v.venenosa?'venenosa veneno':'',v.hekate?'hekate '+v.hekate.replace('|',' '):''].join(' ')});
+function itensDe(sec,grupo){
+  if(sec==='ervas')return ervasDo(grupo).map(itemErva);
   if(sec==='lua')return Object.entries(B.lua).map(([id,v])=>({id,nome:v.nome,sub:v.temas.join(' · '),busca:v.nome+' '+v.temas.join(' ')}));
   if(sec==='sabas')return Object.entries(B.sabas).map(([id,v])=>({id,nome:v.nome,sub:v.subtitulo,busca:v.nome+' '+v.subtitulo+' '+v.temas.join(' ')}));
   if(sec==='dias')return B.dias.map(v=>({id:String(v.dia),nome:v.nome,sub:v.planeta+' · '+v.temas.join(', '),busca:v.nome+' '+v.planeta+' '+v.temas.join(' ')}));
@@ -2101,15 +2110,17 @@ function itensDe(sec){
 function telaBiblioteca(r){
   const sec=r[1]&&SECOES.some(s=>s[0]===r[1])?r[1]:'ervas';
   const icone=SECOES.find(s=>s[0]===sec)[2];
+  const grupo=sec==='ervas'&&GRUPOS_ERVA.some(g=>g[0]===r[2])?r[2]:'';
   return `
   <div><div class="eyebrow">Consulta rápida</div><h1 class="h1" style="margin-top:6px">Biblioteca</h1></div>
   <div class="pills">${SECOES.map(([id,nome])=>`<button class="pill ${id===sec?'on':''}" data-go="biblioteca/${id}" data-troca>${nome}</button>`).join('')}</div>
   <input id="busca" class="search" type="search" placeholder="Buscar em toda a biblioteca (ex.: proteção)" autocomplete="off" aria-label="Buscar na biblioteca">
-  ${sec==='ervas'?cartaoGrimorio()+cartaoLenormand():''}
+  ${sec==='ervas'?`<div class="pills sub" aria-label="Grupos de plantas">${GRUPOS_ERVA.map(([id,nome])=>`<button class="pill ${id===grupo?'on':''}" data-go="biblioteca/ervas${id?'/'+id:''}" data-troca>${nome} <span class="pn">${ervasDo(id).length}</span></button>`).join('')}</div>${grupo==='hekate'?`<p class="warn">As 39 plantas que Cyndi Brannen reúne em <i>Entering Hekate's Garden</i>, cada uma ligada a um epíteto da Deusa. O epíteto aparece na ficha de cada planta.</p>`:grupo==='venenosas'?`<p class="warn"><b>Só para estudo.</b> Estas plantas fazem parte da história da bruxaria, mas são venenosas e algumas matam. Não entram em banho, chá, defumação nem unguento.</p>`:''}`+(grupo?'':cartaoGrimorio()+cartaoLenormand()):''}
   ${sec==='elementos'?`<p class="warn">${esc(B.notaElementos)}</p>`:''}
-  <div id="itens">${sec==='glossario'?`<div class="gl">${B.glossario.map(v=>`<details><summary>${esc(v.termo)}${I.chev}</summary><p>${esc(v.def)}</p></details>`).join('')}</div>`:`<div class="list">${itensDe(sec).map(it=>linhaItem(sec,it,icone)).join('')}</div>`}</div>
+  <div id="itens">${sec==='glossario'?`<div class="gl">${B.glossario.map(v=>`<details><summary>${esc(v.termo)}${I.chev}</summary><p>${esc(v.def)}</p></details>`).join('')}</div>`:`<div class="list">${itensDe(sec,grupo).map(it=>linhaItem(sec,it,icone)).join('')}</div>`}</div>
   <div id="achados" style="display:none"></div>
-  <footer class="note">${sec==='ervas'?'As correspondências são tradicionais e variam entre tradições e autoras(es). Antes de usar uma erva em banho, chá ou defumação, leia com carinho o cuidado indicado na ficha dela. Se você está grávida, amamentando, toma remédio de uso contínuo ou tem alguma alergia, converse antes com um profissional de saúde. E não use em crianças nem em animais.':sec==='cristais'?'Os cristais são um apoio simbólico: caminham junto com o cuidado de saúde, nunca no lugar dele. Prefira comprar de quem informa a origem da pedra.':'As correspondências são tradicionais e variam entre tradições e autoras(es). Use o que fizer sentido na sua prática.'}</footer>`;
+  ${sec==='ervas'?`<div class="card"><div class="eyebrow">Para ir mais fundo</div><p style="font-size:14.5px;color:var(--ink2)">Os livros que serviram de consulta estão na Estante.</p><button class="row" data-go="livro/enciclopedia+ervas/ervas"><span class="ic">${I.erva}</span><span class="t"><span class="n">Enciclopédia de Ervas Mágicas</span><span class="s">Scott Cunningham</span></span><span class="chev">${I.chev}</span></button><button class="row" data-go="livro/hekates+garden/ervas"><span class="ic">${I.erva}</span><span class="t"><span class="n">Entering Hekate's Garden</span><span class="s">Cyndi Brannen, em inglês</span></span><span class="chev">${I.chev}</span></button></div>`:''}
+  <footer class="note">${sec==='ervas'?'As correspondências são tradicionais e variam entre tradições e autoras(es). Antes de usar uma erva em banho, chá ou defumação, leia com carinho o cuidado indicado na ficha dela. Se você está grávida, amamentando, toma remédio de uso contínuo ou tem alguma alergia, converse antes com um profissional de saúde. E não use em crianças nem em animais. As correspondências foram conferidas na Enciclopédia de Ervas Mágicas, de Scott Cunningham, e em Entering Hekate\'s Garden, de Cyndi Brannen; o texto das fichas e os cuidados são do COB.':sec==='cristais'?'Os cristais são um apoio simbólico: caminham junto com o cuidado de saúde, nunca no lugar dele. Prefira comprar de quem informa a origem da pedra.':'As correspondências são tradicionais e variam entre tradições e autoras(es). Use o que fizer sentido na sua prática.'}</footer>`;
 }
 function linhaItem(sec,it,icone){
   return `<button class="row" data-go="item/${sec}/${it.id}">
@@ -2139,13 +2150,16 @@ function telaItem(r){
   const tags=t=>`<div class="tags">${t.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`;
   if(sec==='ervas'||sec==='cristais'){
     const v=B[sec].find(x=>x.id===id);if(!v)return telaBiblioteca(['biblioteca',sec]);
+    const rot=sec==='ervas'?((GRUPOS_ERVA.find(g=>g[0]===(v.grupo||'ervas'))||[])[2]||'Erva'):'Cristal', hk=v.hekate?v.hekate.split('|'):null;
     return `${voltar}
-    <div><div class="eyebrow">${sec==='ervas'?'Erva':'Cristal'}</div><h1 class="h1" style="margin-top:6px">${esc(v.nome)}</h1>${v.cientifico?`<p style="font-style:italic;color:var(--muted);margin-top:4px">${esc(v.cientifico)}</p>`:''}</div>
+    <div><div class="eyebrow">${rot}</div><h1 class="h1" style="margin-top:6px">${esc(v.nome)}</h1>${v.cientifico?`<p style="font-style:italic;color:var(--muted);margin-top:4px">${esc(v.cientifico)}</p>`:''}</div>
     ${tags(v.temas)}
     <div class="card"><dl class="kv">${v.elemento?`<dt>Elemento</dt><dd>${esc(v.elemento)}</dd>`:''}${v.planeta?`<dt>Planeta</dt><dd>${esc(v.planeta)}</dd>`:''}${v.cor?`<dt>Cor</dt><dd>${esc(v.cor)}</dd>`:''}</dl></div>
-    ${v.usos?`<div class="card"><div class="eyebrow">Como usar</div><p>${esc(v.usos)}</p></div>`:''}
+    ${v.venenosa?`<p class="warn perigo"><b>Planta venenosa.</b> ${esc(v.cuidado)}</p>`:''}
+    ${v.usos?`<div class="card"><div class="eyebrow">${v.venenosa?'Para estudo':'Como usar'}</div><p>${esc(v.usos)}</p></div>`:''}
+    ${hk?`<div class="card"><div class="eyebrow">No Jardim de Hekate</div><p>Epíteto: <b>${esc(hk[0])}</b>${hk[1]&&hk[1]!==hk[0]?`, a ${esc(hk[1])}`:''}.</p><p style="font-size:13.5px;color:var(--muted)">A ligação entre a planta e o epíteto é de Cyndi Brannen, em <i>Entering Hekate's Garden</i>.</p></div>`:''}
     ${v.curiosidade?`<div class="card"><div class="eyebrow">Curiosidade</div><p>${esc(v.curiosidade)}</p></div>`:''}
-    <p class="warn"><b>Cuidado:</b> ${esc(v.cuidado)}</p>`;
+    ${v.venenosa?'':`<p class="warn"><b>Cuidado:</b> ${esc(v.cuidado)}</p>`}`;
   }
   if(sec==='lua'){
     const v=B.lua[id];if(!v)return telaBiblioteca(['biblioteca',sec]);
@@ -2659,7 +2673,7 @@ function telaLivro(r){
   if(E.livros===null){if(!E.erro)carregarLivros();return espera(E.erro?esc(E.erro):'Abrindo o livro…');}
   let termos=[];try{termos=decodeURIComponent(r[1]||'').split('+').map(semAc).filter(Boolean);}catch(e){}
   const serve=termos.length?E.livros.filter(l=>{const t=semAc(l.titulo);return termos.every(p=>t.includes(p));}).sort((a,b)=>a.titulo.length-b.titulo.length):[];
-  if(serve[0])leitor.volta=r[2]==='lenormand'?'ext:lenormand':'estante';
+  if(serve[0])leitor.volta=r[2]==='lenormand'?'ext:lenormand':r[2]==='ervas'?'biblioteca/ervas':'estante';
   setTimeout(()=>ir(serve[0]?'ler/'+serve[0].id:'estante',true),0);
   return espera(serve[0]?'Abrindo o livro…':'Não encontrei esse livro. Abrindo a Estante…');
 }
@@ -2668,7 +2682,7 @@ function telaLer(r){
   if(!l){if(E.livros===null&&!E.erro)carregarLivros();return `<div class="leitor"><div class="lbar"><button data-act="voltar" data-v="estante" aria-label="Voltar">${I.back}</button><span class="lt">Estante</span></div><p class="lmsg">${E.erro?esc(E.erro):'Abrindo a estante…'}</p></div>`;}
   return `<div class="leitor">
     <div class="lbar">
-      <button data-act="voltar" data-v="${esc(leitor.volta||'estante')}" aria-label="${leitor.volta==='ext:lenormand'?'Voltar para o Grimório Lenormand':/^clube/.test(leitor.volta||'')?'Voltar para a aula':/^trilha/.test(leitor.volta||'')?'Voltar para a trilha':'Voltar para a estante'}">${I.back}</button>
+      <button data-act="voltar" data-v="${esc(leitor.volta||'estante')}" aria-label="${leitor.volta==='ext:lenormand'?'Voltar para o Grimório Lenormand':/^biblioteca/.test(leitor.volta||'')?'Voltar para a Biblioteca':/^clube/.test(leitor.volta||'')?'Voltar para a aula':/^trilha/.test(leitor.volta||'')?'Voltar para a trilha':'Voltar para a estante'}">${I.back}</button>
       <span class="lt" title="${esc(l.titulo)}">${esc(l.titulo)}</span>
       <span class="lpag" id="lpag">…</span>
       <button data-act="zoom" data-v="-" aria-label="Diminuir">${I.menos}</button>
