@@ -507,7 +507,7 @@ main.cheia{padding:0;gap:0}
 <body>
 <div id="app"><main id="main"></main><nav id="nav"></nav></div>
 <script src="lua.js?v=1"></script>
-<script src="biblioteca.js?v=4"></script>
+<script src="biblioteca.js?v=5"></script>
 <script src="aulas.js?v=2"></script>
 <script src="trilhas.js?v=2"></script>
 <script src="termos.js?v=3"></script>
@@ -2119,8 +2119,8 @@ function telaBiblioteca(r){
   ${sec==='elementos'?`<p class="warn">${esc(B.notaElementos)}</p>`:''}
   <div id="itens">${sec==='glossario'?`<div class="gl">${B.glossario.map(v=>`<details><summary>${esc(v.termo)}${I.chev}</summary><p>${esc(v.def)}</p></details>`).join('')}</div>`:`<div class="list">${itensDe(sec,grupo).map(it=>linhaItem(sec,it,icone)).join('')}</div>`}</div>
   <div id="achados" style="display:none"></div>
-  ${sec==='ervas'?`<div class="card"><div class="eyebrow">Para ir mais fundo</div><p style="font-size:14.5px;color:var(--ink2)">Os livros que serviram de consulta estão na Estante.</p><button class="row" data-go="livro/enciclopedia+ervas/ervas"><span class="ic">${I.erva}</span><span class="t"><span class="n">Enciclopédia de Ervas Mágicas</span><span class="s">Scott Cunningham</span></span><span class="chev">${I.chev}</span></button><button class="row" data-go="livro/hekates+garden/ervas"><span class="ic">${I.erva}</span><span class="t"><span class="n">Entering Hekate's Garden</span><span class="s">Cyndi Brannen, em inglês</span></span><span class="chev">${I.chev}</span></button></div>`:''}
-  <footer class="note">${sec==='ervas'?'As correspondências são tradicionais e variam entre tradições e autoras(es). Antes de usar uma erva em banho, chá ou defumação, leia com carinho o cuidado indicado na ficha dela. Se você está grávida, amamentando, toma remédio de uso contínuo ou tem alguma alergia, converse antes com um profissional de saúde. E não use em crianças nem em animais. As correspondências foram conferidas na Enciclopédia de Ervas Mágicas, de Scott Cunningham, e em Entering Hekate\'s Garden, de Cyndi Brannen; o texto das fichas e os cuidados são do COB.':sec==='cristais'?'Os cristais são um apoio simbólico: caminham junto com o cuidado de saúde, nunca no lugar dele. Prefira comprar de quem informa a origem da pedra.':'As correspondências são tradicionais e variam entre tradições e autoras(es). Use o que fizer sentido na sua prática.'}</footer>`;
+  ${sec==='ervas'?`<div class="card"><div class="eyebrow">Antes de colher</div><ul class="ul"><li>Só use a planta que você reconhece com certeza. Na dúvida, não colha.</li><li>Nunca leve tudo: um quarto do que há ali é o limite, e só se a planta estiver crescendo com fartura.</li><li>Colha longe de ruas, de esgoto e de áreas com veneno, e nunca em terreno alheio ou em área protegida.</li></ul></div><div class="card"><div class="eyebrow">Para ir mais fundo</div><p style="font-size:14.5px;color:var(--ink2)">Os livros que serviram de consulta estão na Estante.</p><button class="row" data-go="livro/enciclopedia+ervas/ervas"><span class="ic">${I.erva}</span><span class="t"><span class="n">Enciclopédia de Ervas Mágicas</span><span class="s">Scott Cunningham</span></span><span class="chev">${I.chev}</span></button><button class="row" data-go="livro/bruxa+natural+hiscock/ervas"><span class="ic">${I.erva}</span><span class="t"><span class="n">Bruxa Natural</span><span class="s">Arin Murphy-Hiscock</span></span><span class="chev">${I.chev}</span></button><button class="row" data-go="livro/hekates+garden/ervas"><span class="ic">${I.erva}</span><span class="t"><span class="n">Entering Hekate's Garden</span><span class="s">Cyndi Brannen, em inglês</span></span><span class="chev">${I.chev}</span></button></div>`:''}
+  <footer class="note">${sec==='ervas'?'As correspondências são tradicionais e variam entre tradições e autoras(es). Antes de usar uma erva em banho, chá ou defumação, leia com carinho o cuidado indicado na ficha dela. Se você está grávida, amamentando, toma remédio de uso contínuo ou tem alguma alergia, converse antes com um profissional de saúde. E não use em crianças nem em animais. As correspondências foram conferidas na Enciclopédia de Ervas Mágicas, de Scott Cunningham, em Bruxa Natural, de Arin Murphy-Hiscock, e em Entering Hekate\'s Garden, de Cyndi Brannen; o texto das fichas e os cuidados são do COB.':sec==='cristais'?'Os cristais são um apoio simbólico: caminham junto com o cuidado de saúde, nunca no lugar dele. Prefira comprar de quem informa a origem da pedra.':'As correspondências são tradicionais e variam entre tradições e autoras(es). Use o que fizer sentido na sua prática.'}</footer>`;
 }
 function linhaItem(sec,it,icone){
   return `<button class="row" data-go="item/${sec}/${it.id}">
@@ -2666,13 +2666,13 @@ function carregarPdfjs(){
   return pdfjsP;
 }
 if(!S.leitura)S.leitura={};
-// #/livro/<trechos do título, separados por +>/<origem>: abre direto no leitor o livro da Estante que tem todos os trechos no título.
+// #/livro/<trechos do título ou da autoria, separados por +>/<origem>: abre direto no leitor o livro da Estante que tem todos os trechos.
 // É o endereço usado por quem chega de fora (ex.: a leitura indicada do Grimório Lenormand), sem depender do número do livro.
 function telaLivro(r){
   const espera=t=>`<div class="leitor"><div class="lbar"><button data-act="voltar" data-v="estante" aria-label="Voltar">${I.back}</button><span class="lt">Estante</span></div><p class="lmsg">${t}</p></div>`;
   if(E.livros===null){if(!E.erro)carregarLivros();return espera(E.erro?esc(E.erro):'Abrindo o livro…');}
   let termos=[];try{termos=decodeURIComponent(r[1]||'').split('+').map(semAc).filter(Boolean);}catch(e){}
-  const serve=termos.length?E.livros.filter(l=>{const t=semAc(l.titulo);return termos.every(p=>t.includes(p));}).sort((a,b)=>a.titulo.length-b.titulo.length):[];
+  const serve=termos.length?E.livros.filter(l=>{const t=semAc(l.titulo+' '+(l.autor||''));return termos.every(p=>t.includes(p));}).sort((a,b)=>a.titulo.length-b.titulo.length):[];
   if(serve[0])leitor.volta=r[2]==='lenormand'?'ext:lenormand':r[2]==='ervas'?'biblioteca/ervas':'estante';
   setTimeout(()=>ir(serve[0]?'ler/'+serve[0].id:'estante',true),0);
   return espera(serve[0]?'Abrindo o livro…':'Não encontrei esse livro. Abrindo a Estante…');

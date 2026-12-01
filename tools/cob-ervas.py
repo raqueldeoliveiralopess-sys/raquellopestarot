@@ -1,6 +1,6 @@
 # Amplia a seção de ervas da Biblioteca do COB (cob/biblioteca.js): acrescenta fichas, o grupo de cada planta e o epíteto do Jardim de Hekate.
-# Fontes de consulta das correspondências: Enciclopédia de Ervas Mágicas (Scott Cunningham) e Entering Hekate's Garden (Cyndi Brannen),
-# ambos na Estante. Onde a fonte não dá planeta nem elemento, a ficha fica sem eles. A redação das fichas e os cuidados são do COB. Pode rodar mais de uma vez: regrava só o trecho "ervas:[ … ]".
+# Fontes de consulta das correspondências: Enciclopédia de Ervas Mágicas (Scott Cunningham), Entering Hekate's Garden (Cyndi Brannen)
+# e Bruxa Natural (Arin Murphy-Hiscock), todos na Estante. Onde a fonte não dá planeta nem elemento, a ficha fica sem eles. A redação das fichas e os cuidados são do COB. Pode rodar mais de uma vez: regrava só o trecho "ervas:[ … ]".
 import json, os, re, subprocess
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ARQ = os.path.join(RAIZ, 'cob', 'biblioteca.js')
@@ -118,6 +118,28 @@ NOVAS = [
  f('teixo', 'Teixo', 'Taxus baccata', 'Água', 'Saturno', ['morte e renascimento', 'ancestrais', 'eternidade'], ESTUDO + ' É a árvore dos cemitérios antigos da Europa.', 'Mortal: folhas, casca e sementes são venenosas.', V),
  f('mamona', 'Mamona', 'Ricinus communis', '', '', ['proteção', 'afastar', 'limite'], ESTUDO + ' Na tradição, as sementes afastam o mau-olhado; é comum em terrenos e quintais do Brasil.', 'Mortal: poucas sementes mastigadas matam. Não use as sementes em colares nem em amuletos.', V),
  f('espirradeira', 'Espirradeira', 'Nerium oleander', 'Terra', 'Saturno', ['amor', 'perigo', 'limite'], ESTUDO + ' É muito plantada em jardins e calçadas.', 'Mortal em todas as partes, e a fumaça da queima também envenena. Não use em banho, chá nem defumação.', V),
+ # ---------- plantas de Bruxa Natural (Arin Murphy-Hiscock) que ainda não estavam na Biblioteca ----------
+ f('pimenta-da-jamaica', 'Pimenta-da-jamaica', 'Pimenta dioica', 'Fogo', 'Marte', ['prosperidade', 'sorte', 'energia'], 'Bagas no sachê de dinheiro e de sorte, pitada moída na vela de um trabalho que precisa de impulso.', 'Segura como tempero. O óleo essencial irrita a pele.', E),
+ f('angelica', 'Angélica', 'Angelica archangelica', 'Fogo', 'Sol', ['proteção', 'purificação', 'visão'], 'Raiz seca no sachê de proteção, punhado no banho de limpeza, folhas espalhadas nos cantos da casa.', 'Deixa a pele sensível ao sol. Evite na gravidez. Na natureza, parece com plantas venenosas: use só a de cultivo.', E),
+ f('alcaravia', 'Alcaravia', 'Carum carvi', 'Ar', 'Mercúrio', ['proteção', 'fidelidade', 'guardar o que é seu'], 'Sementes no sachê que protege a casa e os objetos de valor, no saquinho do jardim e no pão feito com intenção.', 'Segura como tempero.', E),
+ f('narciso', 'Narciso', 'Narcissus spp.', 'Água', 'Vênus', ['sorte', 'fertilidade', 'amor'], 'Flor no altar da primavera e no quarto, para chamar sorte e amor.', 'O bulbo é tóxico e a seiva irrita a pele. Não ingerir. Longe de crianças e de animais.', F),
+ f('margarida', 'Margarida', 'Leucanthemum vulgare, Bellis perennis', '', '', ['amor', 'esperança', 'inocência'], 'Flores no altar e nos trabalhos ligados às crianças, coroa de margaridas nas festas da primavera.', 'Pode dar alergia a quem tem alergia a plantas da família das margaridas.', F),
+ f('geranio', 'Gerânio', 'Pelargonium spp.', 'Água', 'Vênus', ['proteção', 'amor', 'coragem'], 'Vaso de gerânio vermelho na janela para guardar a casa, flores cor-de-rosa nos trabalhos de amor.', 'A seiva pode irritar a pele. Tóxico para cães e gatos.', F),
+ f('jacinto', 'Jacinto', 'Hyacinthus orientalis', 'Água', 'Vênus', ['alegria', 'amor', 'proteção'], 'Flor no quarto para afastar a tristeza, vaso no altar da primavera.', 'O bulbo é tóxico e irrita a pele: use luvas para plantar. Não ingerir.', F),
+ f('iris', 'Íris', 'Iris germanica var. florentina', 'Água', 'Vênus', ['purificação', 'sabedoria', 'bênção'], 'Flor no altar para abençoar um espaço, raiz em pó no sachê de paz, de harmonia e de amor.', 'A planta fresca é tóxica e irrita a pele. Não ingerir.', F),
+ f('lilas', 'Lilás', 'Syringa vulgaris', 'Água', 'Vênus', ['proteção', 'afastar', 'limpeza'], 'Flores em um vaso para limpar a energia da casa, arbusto plantado perto da porta.', 'Sem cuidados especiais. Não ingerir.', F),
+ f('amor-perfeito', 'Amor-perfeito', 'Viola tricolor', 'Água', 'Saturno', ['amor', 'conversa', 'adivinhação'], 'Flor seca no sachê de amor e nos trabalhos para destravar uma conversa, vaso no canteiro da casa.', 'Use flores sem agrotóxico.', F),
+ f('boca-de-leao', 'Boca-de-leão', 'Antirrhinum majus', '', '', ['proteção', 'contra o engano', 'devolver'], 'Plantada em volta do jardim para guardá-lo, flor no altar quando se quer ver além da ilusão.', 'Sem cuidados especiais. Não ingerir.', F),
+ f('tulipa', 'Tulipa', 'Tulipa spp.', 'Terra', 'Vênus', ['prosperidade', 'amor', 'alegria'], 'Flor em forma de taça no altar da fartura, vaso na mesa de casa.', 'O bulbo é tóxico e a seiva irrita a pele. Tóxica para cães e gatos.', F),
+ f('madressilva', 'Madressilva', 'Lonicera spp.', 'Terra', 'Júpiter', ['intuição', 'prosperidade', 'passagens'], 'Flores no altar nos momentos de mudança, trepadeira junto da porta para chamar dinheiro e harmonia.', 'As bagas são tóxicas. Não ingerir.', F),
+ f('bordo', 'Bordo', 'Acer spp.', 'Ar', 'Júpiter', ['amor', 'dinheiro', 'vida longa'], 'Folha seca na carteira ou no sachê de amor, madeira na varinha.', 'Sem cuidados especiais.', A),
+ f('alamo', 'Álamo', 'Populus spp.', 'Ar', 'Mercúrio', ['palavra', 'coragem', 'proteção'], 'Folha no bolso antes de falar em público, brotos no incenso de prosperidade.', 'Sem cuidados especiais. O pólen pode dar alergia.', A),
+ f('sorveira', 'Sorveira', 'Sorbus aucuparia', 'Fogo', 'Sol', ['proteção', 'intuição', 'mudança'], 'Dois gravetos em cruz, amarrados com fio vermelho, como amuleto de proteção; madeira na varinha de adivinhação.', 'As bagas cruas fazem mal: não ingira.', A),
+ f('freixo', 'Freixo', 'Fraxinus excelsior', 'Fogo', 'Sol', ['força', 'equilíbrio', 'proteção em viagem'], 'Folha no bolso em viagens, madeira no bastão e na varinha; em várias tradições europeias é a Árvore do Mundo.', 'O pólen dá alergia em muita gente.', A),
+ f('hamamelis', 'Hamamélis', 'Hamamelis virginiana', 'Fogo', 'Sol', ['proteção', 'paz', 'reparo'], 'Raminho no amuleto de proteção, água de hamamélis para limpar objetos do altar.', 'A água de hamamélis é para uso externo. Não ingerir.', A),
+ f('espinheiro-alvar', 'Espinheiro-alvar', 'Crataegus monogyna', 'Fogo', 'Marte', ['proteção', 'fertilidade', 'outro mundo'], 'Raminho florido no altar de Beltane, espinho no amuleto de proteção; é a árvore das fadas, que não se corta sem pedir licença.', 'As preparações para o coração mexem com remédios: não use por conta própria. Os espinhos ferem.', A),
+ f('aveleira', 'Aveleira', 'Corylus avellana', 'Ar', 'Sol', ['sabedoria', 'sorte', 'desejos'], 'Avelãs em um fio como amuleto de sorte, galho bifurcado para a varinha, noz comida antes de estudar.', 'Quem tem alergia a nozes deve evitar.', A),
+ f('lirio-do-vale', 'Lírio-do-vale', 'Convallaria majalis', 'Ar', 'Mercúrio', ['alegria', 'mente clara', 'delicadeza'], ESTUDO + ' Na tradição, o perfume anima e clareia a mente.', 'Venenoso em todas as partes, inclusive a água do vaso: age no coração. Longe de crianças e de animais.', V),
 ]
 ids = [e['id'] for e in atuais if e['id'] not in {n['id'] for n in NOVAS}]
 base = []
