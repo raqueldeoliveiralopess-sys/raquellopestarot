@@ -16,10 +16,11 @@ HEKATE = {
  'rosa': 'Anima Mundi|Alma do Mundo', 'alecrim': 'Ergatis|Energizadora', 'salvia': 'Lampadios|Guardiã',
 }
 E = 'ervas'; F = 'flores'; A = 'arvores'; R = 'resinas'; G = 'frutos'; V = 'venenosas'
-def f(id, nome, cientifico, elemento, planeta, temas, usos, cuidado, grupo, hekate=None):
+def f(id, nome, cientifico, elemento, planeta, temas, usos, cuidado, grupo, hekate=None, toxica=False):
     d = {'id': id, 'nome': nome, 'cientifico': cientifico, 'elemento': elemento, 'planeta': planeta, 'temas': temas, 'usos': usos, 'cuidado': cuidado, 'grupo': grupo}
     if hekate: d['hekate'] = hekate
-    if grupo == V: d['venenosa'] = True
+    if grupo == V: d['venenosa'] = True      # ficha de estudo: sem instrução de uso
+    if toxica: d['toxica'] = True            # tem uso tradicional (em vaso, por exemplo), mas o aviso vem em vermelho no alto
     return d
 ESTUDO = 'Planta de estudo, sem uso em banho, chá, defumação ou unguento. No altar, use uma imagem, um desenho ou o nome escrito.'
 NOVAS = [
@@ -140,6 +141,10 @@ NOVAS = [
  f('espinheiro-alvar', 'Espinheiro-alvar', 'Crataegus monogyna', 'Fogo', 'Marte', ['proteção', 'fertilidade', 'outro mundo'], 'Raminho florido no altar de Beltane, espinho no amuleto de proteção; é a árvore das fadas, que não se corta sem pedir licença.', 'As preparações para o coração mexem com remédios: não use por conta própria. Os espinhos ferem.', A),
  f('aveleira', 'Aveleira', 'Corylus avellana', 'Ar', 'Sol', ['sabedoria', 'sorte', 'desejos'], 'Avelãs em um fio como amuleto de sorte, galho bifurcado para a varinha, noz comida antes de estudar.', 'Quem tem alergia a nozes deve evitar.', A),
  f('lirio-do-vale', 'Lírio-do-vale', 'Convallaria majalis', 'Ar', 'Mercúrio', ['alegria', 'mente clara', 'delicadeza'], ESTUDO + ' Na tradição, o perfume anima e clareia a mente.', 'Venenoso em todas as partes, inclusive a água do vaso: age no coração. Longe de crianças e de animais.', V),
+ # ---------- plantas do quintal brasileiro pedidas pela Raquel (não estão nos três livros; correspondências da tradição popular) ----------
+ f('boldo', 'Boldo', 'Plectranthus barbatus', '', '', ['limpeza', 'descarrego', 'alívio'], 'Banho de limpeza do pescoço para baixo depois de um dia pesado, folhas maceradas na água para lavar a soleira da porta, vaso no quintal.', 'O chá é só para uso ocasional. Não use na gravidez nem na amamentação, e evite se você tem problema de fígado, de vesícula ou toma remédio para pressão.', E),
+ f('alfavaca', 'Alfavaca', 'Ocimum gratissimum', 'Fogo', 'Marte', ['proteção', 'limpeza', 'abrir caminhos'], 'Banho de limpeza e de abertura de caminhos, ramo para benzer a casa e as pessoas, vaso na entrada. É parente do manjericão e, na tradição popular, trabalha como ele.', 'Segura como tempero. Evite o chá forte e o óleo essencial na gravidez.', E),
+ f('comigo-ninguem-pode', 'Comigo-ninguém-pode', 'Dieffenbachia seguine', '', '', ['proteção', 'contra o mau-olhado', 'guardar a casa'], 'Só em vaso, na entrada da casa ou do comércio, para barrar a inveja e o mau-olhado. É uma das plantas de proteção mais queridas do Brasil. Não entra em banho, chá nem defumação.', 'Toda a planta é tóxica. A seiva queima a boca e a garganta e pode fechar a respiração; nos olhos, causa lesão. Mantenha fora do alcance de crianças e de animais e use luvas para podar.', E, toxica=True),
 ]
 ids = [e['id'] for e in atuais if e['id'] not in {n['id'] for n in NOVAS}]
 base = []

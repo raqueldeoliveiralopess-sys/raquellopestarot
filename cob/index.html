@@ -507,7 +507,7 @@ main.cheia{padding:0;gap:0}
 <body>
 <div id="app"><main id="main"></main><nav id="nav"></nav></div>
 <script src="lua.js?v=1"></script>
-<script src="biblioteca.js?v=5"></script>
+<script src="biblioteca.js?v=6"></script>
 <script src="aulas.js?v=2"></script>
 <script src="trilhas.js?v=2"></script>
 <script src="termos.js?v=3"></script>
@@ -2096,7 +2096,7 @@ const NOME_SECAO=Object.fromEntries(SECOES.map(s=>[s[0],s[1]]));
 // as plantas da Biblioteca em grupos (campo grupo de cada ficha) e as 39 do Jardim de Hekate (campo hekate)
 const GRUPOS_ERVA=[['','Todas'],['ervas','Ervas e temperos','Erva'],['flores','Flores','Flor'],['arvores','Árvores','Árvore'],['resinas','Resinas e incensos','Resina'],['frutos','Frutos e grãos','Fruto ou grão'],['hekate','Jardim de Hekate'],['venenosas','Venenosas','Planta venenosa']];
 const ervasDo=g=>!g?B.ervas:g==='hekate'?B.ervas.filter(v=>v.hekate):B.ervas.filter(v=>(v.grupo||'ervas')===g);
-const itemErva=v=>({id:v.id,nome:v.nome,sub:(v.venenosa?'Venenosa · só para estudo':(v.temas||[]).join(' · ')),busca:[v.nome,v.cientifico,v.elemento,v.planeta,(v.temas||[]).join(' '),v.venenosa?'venenosa veneno':'',v.hekate?'hekate '+v.hekate.replace('|',' '):''].join(' ')});
+const itemErva=v=>({id:v.id,nome:v.nome,sub:(v.venenosa?'Venenosa · só para estudo':(v.temas||[]).join(' · ')),busca:[v.nome,v.cientifico,v.elemento,v.planeta,(v.temas||[]).join(' '),v.venenosa?'venenosa veneno':v.toxica?'toxica veneno':'',v.hekate?'hekate '+v.hekate.replace('|',' '):''].join(' ')});
 function itensDe(sec,grupo){
   if(sec==='ervas')return ervasDo(grupo).map(itemErva);
   if(sec==='lua')return Object.entries(B.lua).map(([id,v])=>({id,nome:v.nome,sub:v.temas.join(' · '),busca:v.nome+' '+v.temas.join(' ')}));
@@ -2155,11 +2155,11 @@ function telaItem(r){
     <div><div class="eyebrow">${rot}</div><h1 class="h1" style="margin-top:6px">${esc(v.nome)}</h1>${v.cientifico?`<p style="font-style:italic;color:var(--muted);margin-top:4px">${esc(v.cientifico)}</p>`:''}</div>
     ${tags(v.temas)}
     <div class="card"><dl class="kv">${v.elemento?`<dt>Elemento</dt><dd>${esc(v.elemento)}</dd>`:''}${v.planeta?`<dt>Planeta</dt><dd>${esc(v.planeta)}</dd>`:''}${v.cor?`<dt>Cor</dt><dd>${esc(v.cor)}</dd>`:''}</dl></div>
-    ${v.venenosa?`<p class="warn perigo"><b>Planta venenosa.</b> ${esc(v.cuidado)}</p>`:''}
+    ${v.venenosa||v.toxica?`<p class="warn perigo"><b>${v.venenosa?'Planta venenosa.':'Planta tóxica.'}</b> ${esc(v.cuidado)}</p>`:''}
     ${v.usos?`<div class="card"><div class="eyebrow">${v.venenosa?'Para estudo':'Como usar'}</div><p>${esc(v.usos)}</p></div>`:''}
     ${hk?`<div class="card"><div class="eyebrow">No Jardim de Hekate</div><p>Epíteto: <b>${esc(hk[0])}</b>${hk[1]&&hk[1]!==hk[0]?`, a ${esc(hk[1])}`:''}.</p><p style="font-size:13.5px;color:var(--muted)">A ligação entre a planta e o epíteto é de Cyndi Brannen, em <i>Entering Hekate's Garden</i>.</p></div>`:''}
     ${v.curiosidade?`<div class="card"><div class="eyebrow">Curiosidade</div><p>${esc(v.curiosidade)}</p></div>`:''}
-    ${v.venenosa?'':`<p class="warn"><b>Cuidado:</b> ${esc(v.cuidado)}</p>`}`;
+    ${v.venenosa||v.toxica?'':`<p class="warn"><b>Cuidado:</b> ${esc(v.cuidado)}</p>`}`;
   }
   if(sec==='lua'){
     const v=B.lua[id];if(!v)return telaBiblioteca(['biblioteca',sec]);
