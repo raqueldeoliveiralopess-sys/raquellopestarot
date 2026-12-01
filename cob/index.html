@@ -469,6 +469,9 @@ main.cheia{padding:0;gap:0}
 
 /* trilhas de leitura */
 .tr-sec{display:flex;flex-direction:column;gap:8px}
+.tr-atalho.fechada{opacity:.82}.tr-atalho.fechada .ic{background:var(--line)}
+.tr-trava{gap:10px}.tr-trava .eyebrow{display:flex;align-items:center;gap:6px}.tr-trava .eyebrow svg{width:15px;height:15px}
+.tr-etapas.previa .tr-etapa{opacity:.9}.tr-etapas.previa .ul{margin-top:8px}.tr-etapas.previa .muted{color:var(--muted)}
 .tr-atalho .tr-selo{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase}
 .tr-atalho .ic svg{width:22px;height:22px}
 .tr-leque{display:flex;justify-content:center;align-items:flex-end;height:158px;margin:2px 0 -2px}
@@ -509,7 +512,7 @@ main.cheia{padding:0;gap:0}
 <script src="lua.js?v=1"></script>
 <script src="biblioteca.js?v=6"></script>
 <script src="aulas.js?v=2"></script>
-<script src="trilhas.js?v=2"></script>
+<script src="trilhas.js?v=3"></script>
 <script src="termos.js?v=3"></script>
 <script src="config.js"></script>
 <script>
@@ -546,6 +549,7 @@ const I={
   altar:ic('<path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/>'),
   gloss:ic('<path d="M4 6h16M4 12h10M4 18h7"/>'),
   ler:ic('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  cadeado:ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>'),
   menos:ic('<path d="M5 12h14"/>'),
   sacola:ic('<path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 016 0"/>'),
   mais:ic('<path d="M12 5v14M5 12h14"/>')
@@ -1096,7 +1100,7 @@ function telaHoje(){
     <p style="font-size:14.5px;color:var(--ink2)">${esc(sb.subtitulo)}. ${esc(sb.texto)}</p>
   </div>
   ${cartaoContinuar()}
-  ${TRL[0]?cartaoTrilha(TRL[0]):''}
+  ${TRL.length?cartaoTrilha(trAtual()):''}
   ${cartaoBeneficios()}
   ${cartaoPlanner()}
   ${cartaoGrimorio()}
@@ -2313,10 +2317,20 @@ const trPraticas=t=>t.etapas.map(e=>e.pratica).filter(Boolean);
 function trConta(t){const f=trFeitos(t),lv=trLivros(t),pr=trPraticas(t);
   return {livros:lv.filter(l=>f[l.id]).length,totalLivros:lv.length,praticas:pr.filter(p=>f[p.id]).length,totalPraticas:pr.length};}
 function trEtapa(t,e){const f=trFeitos(t),ids=e.livros.map(l=>l.id).concat(e.pratica?[e.pratica.id]:[]),n=ids.filter(id=>f[id]).length;return n===ids.length?'concluída':n?'em andamento':'';}
+const trCompleta=t=>{const c=trConta(t);return c.livros===c.totalLivros&&c.praticas===c.totalPraticas;};
+// uma trilha com "requer" só abre para quem concluiu a anterior; a admin vê sempre, para conferir
+const trAnterior=t=>t.requer?TRL.find(x=>x.id===t.requer):null;
+const trFechada=t=>{const a=trAnterior(t);return !!a&&!trCompleta(a)&&!(E.admin||G.admin);};
+function trFalta(a){const c=trConta(a),l=c.totalLivros-c.livros,p=c.totalPraticas-c.praticas;
+  return [l?`${l} ${l===1?'livro':'livros'}`:'',p?`${p} ${p===1?'prática':'práticas'}`:''].filter(Boolean).join(' e ');}
+// a trilha do momento: a primeira aberta que ainda não foi concluída
+const trAtual=()=>TRL.find(t=>!trFechada(t)&&!trCompleta(t))||TRL.filter(t=>!trFechada(t)).pop()||TRL[0];
 function trResumo(t){const c=trConta(t),tudo=c.livros===c.totalLivros&&c.praticas===c.totalPraticas;
+  if(trFechada(t))return `Abre quando você concluir "${trAnterior(t).titulo}"`;
   return tudo?'Trilha concluída':!c.livros&&!c.praticas?'Comece por aqui':`${c.livros} de ${c.totalLivros} livros lidos`;}
 function cartaoTrilha(t){
-  return `<button class="row tr-atalho" data-go="trilha/${esc(t.id)}"><span class="ic">${I.livro}</span><span class="t"><span class="s tr-selo">${esc(t.selo||'Trilha de leitura')}</span><span class="n">${esc(t.titulo)}</span><span class="s">${esc(trResumo(t))}</span></span><span class="chev">${I.chev}</span></button>`;
+  const fechada=trFechada(t);
+  return `<button class="row tr-atalho${fechada?' fechada':''}" data-go="trilha/${esc(t.id)}"><span class="ic">${fechada?I.cadeado:I.livro}</span><span class="t"><span class="s tr-selo">${esc(t.selo||'Trilha de leitura')}</span><span class="n">${esc(t.titulo)}</span><span class="s">${esc(trResumo(t))}</span></span><span class="chev">${I.chev}</span></button>`;
 }
 function trLivro(t,lv){
   const l=livroDaEstante(lv), lido=!!trFeitos(t)[lv.id], capa=l&&l.capa?urlCapa(l.capa):'', autor=lv.autor||(l&&l.autor)||'';
@@ -2337,14 +2351,24 @@ function trLivro(t,lv){
 function telaTrilha(r){
   const t=TRL.find(x=>x.id===r[1])||TRL[0];
   if(!t)return telaEstante();
+  if(trFechada(t)){const a=trAnterior(t);
+    return `<button class="back" data-act="voltar" data-v="estante">${I.back} Estante</button>
+    <div><div class="eyebrow">${esc(t.selo||'Trilha de leitura')}</div><h1 class="h1" style="margin-top:6px">${esc(t.titulo)}</h1></div>
+    <p style="font-size:15.5px;color:var(--ink2)">${esc(t.resumo)}</p>
+    <div class="card tr-trava"><div class="eyebrow">${I.cadeado} Ainda fechada</div>
+      <p>Esta trilha abre quando você concluir <b>${esc(a.titulo)}</b>. ${(c=>c.totalLivros-c.livros+c.totalPraticas-c.praticas===1?'Falta':'Faltam')(trConta(a))} ${trFalta(a)}.</p>
+      <button class="btn" data-go="trilha/${esc(a.id)}">Ir para a trilha inicial</button></div>
+    <div class="tr-etapas previa">${t.etapas.map((e,i)=>`<section class="tr-etapa"><div class="tr-cab"><div class="eyebrow">Etapa ${i+1}</div><h2 class="h2">${esc(e.nome)}</h2><p>${esc(e.objetivo)}</p></div>
+      <ul class="ul">${e.livros.map(lv=>`<li>${esc(lv.titulo)}${lv.autor?`<span class="muted"> · ${esc(lv.autor)}</span>`:''}</li>`).join('')}</ul></section>`).join('')}</div>`;}
   if(E.livros===null&&!E.erro)carregarLivros();
   const f=trFeitos(t), c=trConta(t), feitos=c.livros+c.praticas, total=c.totalLivros+c.totalPraticas, tudo=feitos===total;
-  const todos=trLivros(t), capas=[0,6,5,1,2,3,4,7].map(i=>todos[i]).filter(Boolean).map(livroDaEstante).filter(l=>l&&l.capa&&urlCapa(l.capa)).slice(0,3);
+  const todos=trLivros(t), capas=(t.leque?t.leque.map(id=>todos.find(l=>l.id===id)):[0,6,5,1,2,3,4,7].map(i=>todos[i])).filter(Boolean).map(livroDaEstante).filter(l=>l&&l.capa&&urlCapa(l.capa)).slice(0,3);
   return `<button class="back" data-act="voltar" data-v="estante">${I.back} Estante</button>
   ${capas.length===3?`<div class="tr-leque" aria-hidden="true">${capas.map(l=>`<img src="${esc(urlCapa(l.capa))}" alt="">`).join('')}</div>`:''}
   <div><div class="eyebrow">${esc(t.selo||'Trilha de leitura')}</div><h1 class="h1" style="margin-top:6px">${esc(t.titulo)}</h1></div>
   <p style="font-size:15.5px;color:var(--ink2)">${esc(t.resumo)}</p>
   ${t.porque?`<p style="font-size:14px;color:var(--muted)">${esc(t.porque)}</p>`:''}
+  ${trAnterior(t)&&(E.admin||G.admin)&&!trCompleta(trAnterior(t))?`<p class="tr-falta">Só você vê: para os membros, esta trilha fica fechada até concluírem "${esc(trAnterior(t).titulo)}".</p>`:''}
   <div class="tr-prog" role="status"><span>${tudo?'Trilha concluída':`${c.livros} de ${c.totalLivros} livros lidos · ${c.praticas} de ${c.totalPraticas} práticas feitas`}</span><div class="bar"><i style="width:${Math.round(feitos/total*100)}%"></i></div></div>
   ${E.erro?`<p class="msg erro">${esc(E.erro)} <button class="link" data-act="est-recarregar">Tentar de novo</button></p>`:''}
   <div class="tr-etapas">${t.etapas.map((e,i)=>{const st=trEtapa(t,e), feita=e.pratica&&!!f[e.pratica.id];
@@ -2364,6 +2388,7 @@ function telaTrilha(r){
 function trilhaAcao(a,v){
   if(a!=='lido')return;
   const [tid,pid]=String(v||'').split('|');if(!tid||!pid)return;
+  const tr=TRL.find(x=>x.id===tid);if(!tr||trFechada(tr))return;
   S.trilhas=S.trilhas||{};const f=S.trilhas[tid]=S.trilhas[tid]||{};
   if(f[pid])delete f[pid];else f[pid]=new Date().toISOString().slice(0,10);
   salvar();render(true);
