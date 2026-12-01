@@ -1,0 +1,132 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Freezer da Familia//PT
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Freezer da Família
+BEGIN:VEVENT
+UID:freezer-seg@freezer-da-familia
+DTSTAMP:20261201T000000Z
+DTSTART:20261129T203000
+DTEND:20261129T204500
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Freezer → geladeira para segunda
+DESCRIPTION:Passar do freezer para a geladeira:\n• Pote “Frango pomod
+ oro”\n• Pote “Iscas orientais”\n• 2 sacos “Arroz integral”
+ \n• Pote “Feijão”\n• Saco “Legumes”\n\nAmanhã (Segunda): a
+ lmoço Frango ao pomodoro\; jantar Iscas de carne à moda oriental.
+URL:https://freezer-da-familia.netlify.app/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tirar do freezer para segunda
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:freezer-ter@freezer-da-familia
+DTSTAMP:20261201T000000Z
+DTSTART:20261130T203000
+DTEND:20261130T204500
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Freezer → geladeira para terça
+DESCRIPTION:Passar do freezer para a geladeira:\n• Pote “Carne moída
+ ”\n• Saco “Arroz integral”\n• Pote “Feijão”\n• Pote “
+ Frango desfiado (crepioca)”\n\nAmanhã (Terça): almoço Carne moída 
+ com tomate e vagem\; jantar Crepioca recheada de frango.
+URL:https://freezer-da-familia.netlify.app/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tirar do freezer para terça
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:freezer-qua@freezer-da-familia
+DTSTAMP:20261201T000000Z
+DTSTART:20261201T203000
+DTEND:20261201T204500
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Freezer → geladeira para quarta
+DESCRIPTION:Passar do freezer para a geladeira:\n• Pote “Molho pomodo
+ ro”\n• Pote “Purê”\n• Saco “Legumes”\n• Pote “Carne m
+ oída (wrap)”\n\nAmanhã (Quarta): almoço Escondidinho de frango\; ja
+ ntar Almôndegas ao pomodoro.
+URL:https://freezer-da-familia.netlify.app/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tirar do freezer para quarta
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:freezer-qui@freezer-da-familia
+DTSTAMP:20261201T000000Z
+DTSTART:20261202T203000
+DTEND:20261202T204500
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Freezer → geladeira para quinta
+DESCRIPTION:Passar do freezer para a geladeira:\n• Pote “Frango pomod
+ oro”\n• Saco “Arroz integral”\n• Pote “Feijão”\n• Saco 
+ “Legumes”\n• Pote “Carne moída”\n• Pote “Purê”\n\nAman
+ hã (Quinta): almoço Strogonoff saudável de frango\; jantar Carne moí
+ da com tomate e vagem.
+URL:https://freezer-da-familia.netlify.app/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tirar do freezer para quinta
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:freezer-sex@freezer-da-familia
+DTSTAMP:20261201T000000Z
+DTSTART:20261203T203000
+DTEND:20261203T204500
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Freezer → geladeira para sexta
+DESCRIPTION:Passar do freezer para a geladeira:\n• Pote “Iscas orient
+ ais”\n• 2 sacos “Arroz integral”\n• Pote “Feijão”\n\nAman
+ hã (Sexta): almoço Iscas de carne à moda oriental\; jantar Almôndega
+ s na air fryer.
+URL:https://freezer-da-familia.netlify.app/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tirar do freezer para sexta
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:freezer-sab@freezer-da-familia
+DTSTAMP:20261201T000000Z
+DTSTART:20261204T203000
+DTEND:20261204T204500
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Freezer → geladeira para sábado
+DESCRIPTION:Passar do freezer para a geladeira:\n• Pote “Carne moída
+ ”\n• Pote “Frango pomodoro”\n\nAmanhã (Sábado): almoço Macarr
+ ão integral à bolonhesa\; jantar Frango ao pomodoro com batata-doce.
+URL:https://freezer-da-familia.netlify.app/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tirar do freezer para sábado
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:freezer-dom@freezer-da-familia
+DTSTAMP:20261201T000000Z
+DTSTART:20261205T203000
+DTEND:20261205T204500
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Freezer → geladeira para domingo
+DESCRIPTION:Passar do freezer para a geladeira:\n• Filé de tilápia (s
+ e estiver congelado)\n• Feijão de molho\, tempero verde e o resto da 
+ véspera: aba Preparo\n\nAmanhã (Domingo): almoço Tilápia grelhada\; 
+ jantar Crepioca recheada de carne moída.
+URL:https://freezer-da-familia.netlify.app/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tirar do freezer para domingo
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

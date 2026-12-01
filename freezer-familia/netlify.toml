@@ -4,3 +4,7 @@
   for = "/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+[[headers]]
+  for = "/alertas.ics"
+  [headers.values]
+    Content-Type = "text/calendar; charset=utf-8"
