@@ -11,9 +11,9 @@ DTEND:20261129T204500
 RRULE:FREQ=WEEKLY;BYDAY=SU
 SUMMARY:Freezer → geladeira para segunda
 DESCRIPTION:Passar do freezer para a geladeira:\n• Pote “Frango pomod
- oro”\n• Pote “Iscas orientais”\n• 2 sacos “Arroz integral”
- \n• Pote “Feijão”\n• Saco “Legumes”\n\nAmanhã (Segunda): a
- lmoço Frango ao pomodoro\; jantar Iscas de carne à moda oriental.
+ oro”\n• Pote “Iscas orientais”\n• 2 saquinhos “Arroz”\n•
+  Saco “Legumes”\n\nAmanhã (Segunda): almoço Frango ao pomodoro\; j
+ antar Iscas de carne à moda oriental.
 URL:https://freezer-da-familia.netlify.app/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -29,9 +29,9 @@ DTEND:20261130T204500
 RRULE:FREQ=WEEKLY;BYDAY=MO
 SUMMARY:Freezer → geladeira para terça
 DESCRIPTION:Passar do freezer para a geladeira:\n• Pote “Carne moída
- ”\n• Saco “Arroz integral”\n• Pote “Feijão”\n• Pote “
- Frango desfiado (crepioca)”\n\nAmanhã (Terça): almoço Carne moída 
- com tomate e vagem\; jantar Crepioca recheada de frango.
+ ”\n• Saquinho “Arroz”\n• Pote “Frango desfiado (crepioca)”
+ \n\nAmanhã (Terça): almoço Carne moída com tomate e vagem\; jantar C
+ repioca recheada de frango.
 URL:https://freezer-da-familia.netlify.app/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -65,10 +65,9 @@ DTEND:20261202T204500
 RRULE:FREQ=WEEKLY;BYDAY=WE
 SUMMARY:Freezer → geladeira para quinta
 DESCRIPTION:Passar do freezer para a geladeira:\n• Pote “Frango pomod
- oro”\n• Saco “Arroz integral”\n• Pote “Feijão”\n• Saco 
- “Legumes”\n• Pote “Carne moída”\n• Pote “Purê”\n\nAman
- hã (Quinta): almoço Strogonoff saudável de frango\; jantar Carne moí
- da com tomate e vagem.
+ oro”\n• Saquinho “Arroz”\n• Saco “Legumes”\n• Pote “Ca
+ rne moída”\n• Pote “Purê”\n\nAmanhã (Quinta): almoço Strogon
+ off saudável de frango\; jantar Carne moída com tomate e vagem.
 URL:https://freezer-da-familia.netlify.app/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -84,9 +83,8 @@ DTEND:20261203T204500
 RRULE:FREQ=WEEKLY;BYDAY=TH
 SUMMARY:Freezer → geladeira para sexta
 DESCRIPTION:Passar do freezer para a geladeira:\n• Pote “Iscas orient
- ais”\n• 2 sacos “Arroz integral”\n• Pote “Feijão”\n\nAman
- hã (Sexta): almoço Iscas de carne à moda oriental\; jantar Almôndega
- s na air fryer.
+ ais”\n• 2 saquinhos “Arroz”\n\nAmanhã (Sexta): almoço Iscas de
+  carne à moda oriental\; jantar Almôndegas na air fryer.
 URL:https://freezer-da-familia.netlify.app/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -119,9 +117,9 @@ DTEND:20261205T204500
 RRULE:FREQ=WEEKLY;BYDAY=SA
 SUMMARY:Freezer → geladeira para domingo
 DESCRIPTION:Passar do freezer para a geladeira:\n• Filé de tilápia (s
- e estiver congelado)\n• Feijão de molho\, tempero verde e o resto da 
- véspera: aba Preparo\n\nAmanhã (Domingo): almoço Tilápia grelhada\; 
- jantar Crepioca recheada de carne moída.
+ e estiver congelado)\n• Tempero verde e o resto da véspera: aba Prepa
+ ro\n\nAmanhã (Domingo): almoço Tilápia grelhada\; jantar Crepioca rec
+ heada de carne moída.
 URL:https://freezer-da-familia.netlify.app/
 BEGIN:VALARM
 ACTION:DISPLAY

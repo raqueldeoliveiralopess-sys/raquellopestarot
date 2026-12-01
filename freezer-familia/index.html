@@ -169,7 +169,7 @@ function bloco(hora,rot,o,cls){
    ${o.fz?`<div class="small fz">Do freezer: ${esc(o.fz)}</div>`:''}
    <details><summary>${o.p||o.fin?'Quanto para cada um e como fazer':'Quanto para cada um'}</summary>${quem(o.q)}${o.p?`<p>${esc(o.p)}</p>`:''}${o.fin?`<p>${esc(o.fin)}</p>`:''}</details></div>`}
 function prato(m,temFeijao,carb){
-  const q=PESSOAS.map(p=>[p.n,`${p.prot} g de proteína`+(carb?` · ${p.carb} g de ${carb}`:'')+(temFeijao?` · ${p.fei} g de feijão`:'')+' · vegetais à vontade']);
+  const q=PESSOAS.map(p=>[p.n,`${p.prot} g de proteína`+(carb&&!(p.ad&&carb==='arroz')?` · ${p.carb} g de ${carb}`:'')+(temFeijao&&!p.ad?` · ${p.fei} g de feijão`:'')+' · vegetais à vontade']);
   return Object.assign({},m,{q})}
 function carbDe(m){const s=(m.t+' '+m.ac).toLowerCase();
   if(/crepioca/.test(s))return '';if(/escondidinho|purê/.test(s))return 'purê';if(/macarrão/.test(s))return 'macarrão';if(/batata-doce/.test(s))return 'batata-doce';return 'arroz'}
@@ -188,7 +188,7 @@ function vHoje(){
   ${noite?vesp:''}
   ${bloco('ao acordar','Café da manhã',cafe)}
   ${bloco('meio da manhã','Lanche da manhã',LANCHE_MANHA)}
-  ${bloco('meio-dia','Almoço',prato(d.a,/feijão/.test(d.a.ac),carbDe(d.a)),'warm')}
+  ${bloco('meio-dia','Almoço',prato(d.a,/feijão/i.test(d.a.ac),carbDe(d.a)),'warm')}
   ${bloco('13:30','Pós-almoço',POS_ALMOCO)}
   ${bloco('meio da tarde','Lanche da tarde',tarde)}
   ${bloco('noite','Jantar',prato(d.j,false,carbDe(d.j)),'warm')}
@@ -215,8 +215,8 @@ function vPreparo(){
   <div class="pane on" id="p-passo">
     <div class="card"><div class="row spread"><h2>Sábado: véspera</h2><span class="chip">≈40 min</span></div>${prog('v-')}
       ${VESPERA.map((x,i)=>chk('v-'+i,x[0],x[1])).join('')}</div>
-    <div class="card"><div class="row spread"><h2>Domingo: preparo</h2><span class="chip warm">≈3h30</span></div>
-      <p class="sub">Comece de manhã: o arroz e o feijão do almoço saem daqui. A ordem importa, porque a panela de pressão trabalha duas vezes. Em dupla fica bem mais rápido.</p>${prog('d-')}
+    <div class="card"><div class="row spread"><h2>Domingo: preparo</h2><span class="chip warm">≈3h</span></div>
+      <p class="sub">Comece de manhã: o arroz do almoço das crianças sai daqui. A ordem importa: o que demora vai ao fogo primeiro. Em dupla fica bem mais rápido.</p>${prog('d-')}
       <div class="row" style="margin-top:10px"><button class="btn ghost" data-reset="v-,d-">Recomeçar checklist</button></div></div>
     ${DIAD.map((b,a)=>`<div class="card"><div class="row"><span class="time">${b.h}</span><h3>${b.t}</h3></div>${b.s.map((x,i)=>chk(`d-${a}-${i}`,x[0],x[1])).join('')}</div>`).join('')}
   </div>
@@ -242,10 +242,10 @@ function vFamilia(){
   const tot=k=>PESSOAS.reduce((a,p)=>a+p[k],0);
   $('#v-familia').innerHTML=`
   <div class="card"><h2>Como o plano foi montado</h2>
-    <p>O prato da Raquel é a régua: proteína + carboidrato integral + feijão no almoço + vegetais à vontade, sem fritura e sem molho branco. Os cinco comem a mesma comida, com o mesmo tempero, em porções diferentes.</p>
-    <div class="scroll"><table><tr><th>Quem</th><th class="n">Proteína</th><th class="n">Arroz/purê</th><th class="n">Feijão</th></tr>
-    ${PESSOAS.map(p=>`<tr><td><b>${p.n}</b><br><small>${p.tag}</small></td><td class="n">${p.prot} g</td><td class="n">${p.carb} g</td><td class="n">${p.fei} g</td></tr>`).join('')}
-    <tr><td><b>Mesa toda</b></td><td class="n"><b>${tot('prot')} g</b></td><td class="n"><b>${tot('carb')} g</b></td><td class="n"><b>${tot('fei')} g</b></td></tr></table></div>
+    <p>O prato da Raquel é a régua: proteína + vegetais à vontade, sem fritura e sem molho branco. Os cinco comem a mesma comida, com o mesmo tempero. Arroz e feijão são só das crianças: o arroz é feito no preparo e o feijão é enlatado. Purê, macarrão e batata-doce são para todos.</p>
+    <div class="scroll"><table><tr><th>Quem</th><th class="n">Proteína</th><th class="n">Purê ou massa</th><th class="n">Arroz</th><th class="n">Feijão</th></tr>
+    ${PESSOAS.map(p=>`<tr><td><b>${p.n}</b><br><small>${p.tag}</small></td><td class="n">${p.prot} g</td><td class="n">${p.carb} g</td><td class="n">${p.ad?'—':p.carb+' g'}</td><td class="n">${p.ad?'—':p.fei+' g'}</td></tr>`).join('')}
+</table></div>
     <p class="small">Pesos do alimento já cozido, por refeição.</p></div>
   <div class="card"><h3>Sobre as porções</h3>
     <p>As da Raquel vêm do plano dela. As do Lucas e das crianças são um ponto de partida que eu estimei para dimensionar as compras, não uma prescrição. Para o Lucas, vale pedir os números ao mesmo profissional que acompanha a Raquel. Para Sigrid, Francisco e José, quem regula é a fome deles e o pediatra.</p></div>
@@ -260,7 +260,7 @@ function vFamilia(){
     <tr><td>Meu cardápio (Raquel)</td><td>Estrutura do dia, cafés, lanches, quantidades, crepioca</td></tr>
     <tr><td>Semana Resolvida, cardápio 1</td><td>Sequência de preparo, tempero verde, purê, frango, iscas, escondidinho, branqueamento</td></tr>
     <tr><td>Marmitinhas, cardápio 1</td><td>Frango que vira strogonoff, carne moída com vagem, almôndegas ao pomodoro</td></tr>
-    <tr><td>Refeições Saudáveis para Congelar</td><td>Arroz integral, feijão, almôndegas, regras de congelar e descongelar</td></tr>
+    <tr><td>Refeições Saudáveis para Congelar</td><td>Arroz, almôndegas, carne moída, regras de congelar e descongelar</td></tr>
     <tr><td>Guias de utensílios e embalagens</td><td>Aba Itens</td></tr></table></div></div>`;
 }
 
