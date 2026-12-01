@@ -4,7 +4,7 @@
 //   achar: alternativas; cada alternativa é uma lista de trechos que precisam aparecer todos no título (sem acento, minúsculas)
 //   fora:  trechos que NÃO podem aparecer (para não pegar outro livro de nome parecido)
 //   prefere: se houver mais de um título que serve, ganha o que tiver um destes trechos (em geral o sobrenome de quem escreveu)
-//   requer:  id de outra trilha; esta só abre para quem concluiu aquela (a admin vê sempre)
+//   requer:  id de outra trilha, ou lista de ids; esta só abre para quem concluiu todas (a admin vê sempre)
 //   leque:   ids dos três livros cujas capas aparecem no topo
 // Se a admin trocar o arquivo de um livro na Estante, a trilha continua achando pelo título.
 // Ao mudar este arquivo, suba o ?v= no index.html e o CACHE no sw.js.
@@ -77,7 +77,7 @@ window.TRILHAS=[
     leque:['mitologia-grega','teogonia','circle-hekate'],
     titulo:'Deuses gregos: do mito à devoção',
     resumo:'Nove leituras em três etapas: os mitos nas fontes gregas, os Mistérios e a filosofia que cresceram com eles e, por fim, o estudo de uma divindade com constância e respeito.',
-    porque:'É o caminho para quem já tem a prática em casa e quer conhecer os deuses pelo que os gregos deixaram escrito. Hécate atravessa a trilha inteira: repare onde ela aparece.',
+    porque:'É o caminho para quem já tem a prática em casa e quer conhecer os deuses pelo que os gregos deixaram escrito. Hekate atravessa a trilha inteira: repare onde ela aparece.',
     etapas:[
       {
         id:'e1', nome:'Fundamentos',
@@ -87,14 +87,14 @@ window.TRILHAS=[
             nota:'O grande estudo brasileiro sobre o tema. Começa pelo que é mito e rito, passa pela Grécia antes dos gregos, por Homero e Hesíodo, e chega às gerações divinas, sempre explicando a origem dos nomes. Deixe à mão durante toda a trilha, como livro de consulta.',
             achar:[['mitologia grega']], fora:['vol. 2','vol. 3','vol 2','vol 3','volume 2','volume 3','vol. ii','volume ii'], prefere:['junito','brandao','vol. 1','volume 1']},
           {id:'teogonia', titulo:'Teogonia: a origem dos deuses', autor:'Hesíodo, com estudo e tradução de Jaa Torrano',
-            nota:'O poema mais antigo sobre o nascimento do mundo e dos deuses, do Caos ao reinado de Zeus. O estudo que abre o livro ajuda a ler o poema como pensamento religioso. No meio dele está o hino a Hécate, a fonte mais antiga sobre a Deusa.',
+            nota:'O poema mais antigo sobre o nascimento do mundo e dos deuses, do Caos ao reinado de Zeus. O estudo que abre o livro ajuda a ler o poema como pensamento religioso. No meio dele está o hino a Hekate, a fonte mais antiga sobre a Deusa.',
             achar:[['teogonia']], prefere:['hesiodo','torrano']},
           {id:'iliada', titulo:'Ilíada', autor:'Homero, na tradução de Odorico Mendes',
             nota:'Os deuses em ação: tomam partido, atendem preces, cobram o que lhes é devido. A tradução é do século XIX, em verso e em português antigo. Leia um canto por vez, reparando em como se reza, se jura e se oferece.',
             achar:[['iliada']], fora:['odisseia'], prefere:['homero','odorico']}
         ],
         pratica:{id:'p1',
-          texto:'Abra duas páginas do grimório. Na primeira, desenhe as três gerações divinas da Teogonia: a de Urano, a de Crono e a de Zeus, com quem nasce de quem. Na segunda, copie com as suas palavras as honras que o hino a Hécate dá à Deusa na terra, no mar e no céu.',
+          texto:'Abra duas páginas do grimório. Na primeira, desenhe as três gerações divinas da Teogonia: a de Urano, a de Crono e a de Zeus, com quem nasce de quem. Na segunda, copie com as suas palavras as honras que o hino a Hekate dá à Deusa na terra, no mar e no céu.',
           dica:'O hino fica perto da metade do poema, entre os versos 404 e 453. O estudo de Torrano comenta esse trecho.'}
       },
       {
@@ -115,7 +115,7 @@ window.TRILHAS=[
             achar:[['vidas de pitagoras'],['vida de pitagoras']], prefere:['hernandez','fuente']}
         ],
         pratica:{id:'p2',
-          texto:'Releia o mito de Deméter e Perséfone e marque os três momentos de Hécate: quando ela ouve o rapto, quando procura Deméter com as tochas e quando passa a acompanhar Perséfone. Escreva o que cada gesto ensina sobre atravessar uma perda. Guarde a página e volte a ela na próxima Lua nova.',
+          texto:'Releia o mito de Deméter e Perséfone e marque os três momentos de Hekate: quando ela ouve o rapto, quando procura Deméter com as tochas e quando passa a acompanhar Perséfone. Escreva o que cada gesto ensina sobre atravessar uma perda. Guarde a página e volte a ela na próxima Lua nova.',
           dica:'Esses momentos estão no Hino Homérico a Deméter, que Junito e Kerényi resumem. A data da Lua nova está na aba Lua.'}
       },
       {
@@ -126,14 +126,77 @@ window.TRILHAS=[
             nota:'Uma psiquiatra junguiana lê sete deusas gregas como padrões da vida interior. É psicologia moderna, e não religião grega: ajuda a perceber que deusa fala mais alto em você, mas não substitui as fontes antigas.',
             achar:[['deusas e a mulher']], prefere:['bolen']},
           {id:'circle-hekate', titulo:'Circle for Hekate, volume 1', autor:'Sorita d\'Este',
-            nota:'Em inglês. Reúne a história e a mitologia de Hécate a partir das fontes antigas: ancestrais, nomes, lugares de culto e símbolos. É o exemplo de como se estuda uma divindade antes de cultuá-la.',
+            nota:'Em inglês. Reúne a história e a mitologia de Hekate a partir das fontes antigas: ancestrais, nomes, lugares de culto e símbolos. É o exemplo de como se estuda uma divindade antes de cultuá-la.',
             achar:[['circle for hekate']], prefere:['sorita','este']}
         ],
         pratica:{id:'p3',
           texto:'Escolha uma divindade e faça a ficha dela no grimório: nomes e epítetos, símbolos, oferendas tradicionais e as fontes em que aparece. Depois, durante um ciclo inteiro da Lua, reserve um momento por semana para ler um trecho sobre ela, deixar uma oferenda simples (água, pão, uma flor) e anotar o que percebeu.',
-          dica:'Se acender vela, use um pires firme e fique por perto até ela apagar. Para Hécate, a Biblioteca tem o grupo Jardim de Hekate, com as plantas e os epítetos.'}
+          dica:'Se acender vela, use um pires firme e fique por perto até ela apagar. Para Hekate, a Biblioteca tem o grupo Jardim de Hekate, com as plantas e os epítetos.'}
       }
     ],
     fim:'Você chegou ao fim da segunda trilha. A devoção continua depois do último livro: mantenha a ficha da sua divindade viva, volte às fontes sempre que surgir uma dúvida e conte no Covil de Estudos o que encontrou.'
+  },
+  {
+    id:'hekate',
+    selo:'Terceira trilha',
+    requer:['bruxaria-natural','deuses-gregos'],     // só abre com as duas trilhas anteriores concluídas
+    leque:['hekate-ctonica','caverna-de-hecate','hekates-cauldron'],
+    titulo:'Hekate: a tocha, a chave e a encruzilhada',
+    resumo:'Oito leituras sobre a Deusa, em português e em inglês, em três etapas: quem ela é pela história, o que ela ensina na escuridão e como se cultua no dia a dia.',
+    porque:'Esta trilha parte do Circle for Hekate, de Sorita d\'Este, que você leu na segunda. Aqui a ordem importa: primeiro a história, depois a sombra, e só então o rito.',
+    etapas:[
+      {
+        id:'e1', nome:'Fundamentos',
+        objetivo:'Saber quem é Hekate pelas fontes e pela história, antes de qualquer rito.',
+        livros:[
+          {id:'hekate-ctonica', titulo:'Hekate, de deusa ctônica à deusa da feitiçaria', autor:'Tricia Magalhães Carnevale',
+            nota:'Dissertação de mestrado em História, defendida na UERJ sob orientação de Maria Regina Candido, a autora do artigo sobre Homero da segunda trilha. Reúne os mitos, a arqueologia, os lugares de culto e o vocabulário da magia grega, e mostra como a Deusa dos atenienses virou a deusa da feitiçaria no imaginário do Ocidente. É leitura de estudo: vá por capítulos.',
+            achar:[['hekate','ctonica']], prefere:['carnevale']},
+          {id:'hecate-deusa-das-bruxas', titulo:'Hécate: a Deusa das Bruxas', autor:'Courtney Weber',
+            nota:'Uma bruxa de hoje percorre a história, a família e os símbolos da Deusa e conta a própria caminhada com ela. É a ponte entre o estudo e a prática: traz ritos simples para o primeiro encontro. Compare o que ela afirma com o que você leu na dissertação.',
+            achar:[['hecate','deusa das bruxas']], prefere:['weber']}
+        ],
+        pratica:{id:'p1',
+          texto:'Faça a sua página de Hekate no grimório. Anote três fontes antigas em que ela aparece, cinco epítetos com o sentido de cada um e os símbolos que a acompanham: as tochas, a chave, o cão e a encruzilhada. Ao lado de cada informação, escreva de que livro ela veio.',
+          dica:'O hino da Teogonia e o mito de Deméter e Perséfone, da segunda trilha, já são duas das fontes. Na Biblioteca, o grupo Jardim de Hekate mostra epítetos ligados às plantas.'}
+      },
+      {
+        id:'e2', nome:'Aprofundamento',
+        objetivo:'Entrar na parte escura do ciclo: a Lua negra, a descida e o que precisa ser visto para poder sair.',
+        livros:[
+          {id:'misterios-da-lua-negra', titulo:'Mistérios da Lua Negra', autor:'Demetra George',
+            nota:'A fase escura da Lua como tempo de recolhimento, fim e renovação, e as deusas ligadas a ela. O capítulo sobre Deméter e Perséfone retoma o mito da segunda trilha por outro ângulo. A leitura é de uma astróloga e pensadora de hoje, e não de uma historiadora: leia como interpretação.',
+            achar:[['misterios da lua negra']], prefere:['demetra','george']},
+          {id:'caverna-de-hecate', titulo:'Entrando na Caverna de Hécate', autor:'Cyndi Brannen',
+            nota:'Um caminho de trabalho com a sombra em quinze passos, cada um sob um epíteto da Deusa, da encruzilhada à descida e ao retorno. A edição da Estante é uma tradução automática, e o texto tropeça em alguns trechos. O livro mexe fundo: leia devagar, um capítulo por vez.',
+            achar:[['caverna de hecate'],['caverna','hekate']], prefere:['brannen']}
+        ],
+        pratica:{id:'p2',
+          texto:'Na próxima Lua nova, faça a noite de Hekate. Limpe a casa e separe o que precisa sair da sua vida. Escreva em um papel o que você deixa para trás. Ponha uma oferenda simples no altar ou na soleira (alho, ovo, pão ou mel) e fique um tempo em silêncio, com uma única chama acesa. No dia seguinte, devolva a oferenda à terra e anote o que percebeu.',
+          dica:'A data da Lua nova está na aba Lua. A vela fica em um pires firme, com você por perto. Se a leitura da Caverna tocar em dores antigas, respeite o seu ritmo e procure o apoio de um profissional.'}
+      },
+      {
+        id:'e3', nome:'Prática',
+        objetivo:'Levar o culto para o dia a dia: o altar, as plantas, os ritos e a constância.',
+        livros:[
+          {id:'bruxaria-hekatina', titulo:'Bruxaria Hekatina', autor:'Marcia C. Silva',
+            nota:'O guia brasileiro para começar: quem é a Deusa, os símbolos e as correspondências, como montar o altar, a devoção diária, as oferendas e as datas do mês e do ano. É o mais direto dos livros da trilha. Use como roteiro e ajuste ao que você aprendeu nas etapas anteriores.',
+            achar:[['bruxaria hekatina']], prefere:['marcia']},
+          {id:'hekates-garden', titulo:'Entering Hekate\'s Garden', autor:'Cyndi Brannen',
+            nota:'Em inglês. A bruxaria das plantas sob Hekate, Circe e Medeia, com trinta e nove plantas, cada uma ligada a um epíteto. Várias são venenosas, e o livro descreve preparos com elas: fique no estudo e consulte a ficha de cada planta na Biblioteca antes de qualquer uso.',
+            achar:[['hekates garden'],['hekate','garden']], prefere:['brannen']},
+          {id:'hekates-cauldron', titulo:'Entering Hekate\'s Cauldron', autor:'Cyndi Brannen',
+            nota:'Em inglês. O livro mais prático da autora: o altar e a chama, a Lua negra, a história e os títulos da Deusa, a feitura de feitiços e sigilos, os espíritos e a iniciação. Traz muitos ritos. Escolha um e fique nele até fazer sentido, em vez de tentar todos.',
+            achar:[['cauldron','hekate']], prefere:['brannen']},
+          {id:'banimento-de-hecate', titulo:'Banimento de Hécate e Pó de Sumiço', autor:'',
+            nota:'Duas páginas, sem autoria: uma receita popular de origem italiana e uma oração de banimento. Leia como exemplo de magia de tradição oral, e repare no que ela tem em comum com o que os livros ensinam e no que não tem. Se for queimar papel, use um recipiente firme e fique por perto.',
+            achar:[['banimento','hecate']]}
+        ],
+        pratica:{id:'p3',
+          texto:'Escreva a sua própria prece a Hekate, com três epítetos escolhidos por você e um pedido simples. Monte um altar pequeno: uma chama, uma chave e uma planta segura do Jardim de Hekate, como alecrim, louro ou lavanda. Mantenha a prece por um ciclo inteiro da Lua, sempre na mesma hora, e anote o que acontecer.',
+          dica:'Comece e termine na Lua nova. Ao fim do ciclo, releia no grimório as páginas das três trilhas.'}
+      }
+    ],
+    fim:'Você atravessou as três trilhas: da erva no quintal aos deuses da Grécia e, deles, à Deusa das tochas. Daqui em diante o caminho é seu. Volte às fontes, cuide da chama e leve ao Coven o que aprendeu. Flamma et Furor.'
   }
 ];
