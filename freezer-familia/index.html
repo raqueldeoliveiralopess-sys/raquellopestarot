@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161a17" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Freezer">
+<title>Freezer da Família</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5c4a'/%3E%3Cpath d='M32 12v40M14.7 22l34.6 20M14.7 42l34.6-20' stroke='%23f4efe6' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4efe6; --card:#fffdf8; --ink:#1d2420; --mute:#5d675f; --line:#e2dacb;
+  --brand:#1f5c4a; --brand-ink:#fff; --soft:#e3efe8; --warm:#c8572b; --warm-soft:#fbe9df;
+  --kid:#7a4fb0; --kid-soft:#efe7f8; --ok:#1f7a4f;
+  --shadow:0 1px 2px rgba(40,30,10,.06),0 6px 18px rgba(40,30,10,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161a17; --card:#1f2521; --ink:#eef1ec; --mute:#a3ada5; --line:#323a34;
+    --brand:#7fd1b0; --brand-ink:#0d241b; --soft:#23362e; --warm:#f29a72; --warm-soft:#3a271f;
+    --kid:#c5a6f0; --kid-soft:#2e2640; --ok:#7fd1b0; --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:1.7rem} h2{font-size:1.35rem} h3{font-size:1.08rem}
+p{margin:.4em 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{padding:calc(18px + env(safe-area-inset-top)) 0 10px}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--brand)}
+.sub{color:var(--mute);font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.chip{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--brand);white-space:nowrap}
+.chip.warm{background:var(--warm-soft);color:var(--warm)}
+.chip.kid{background:var(--kid-soft);color:var(--kid)}
+.note{border-left:4px solid var(--warm);background:var(--warm-soft);padding:10px 12px;border-radius:0 12px 12px 0;font-size:.93rem;margin:10px 0}
+.note.kid{border-color:var(--kid);background:var(--kid-soft)}
+.note.green{border-color:var(--brand);background:var(--soft)}
+.note b{font-weight:700}
+small,.small{font-size:.86rem;color:var(--mute)}
+/* nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:5;
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+nav.tabs button{background:none;border:0;border-radius:12px;padding:7px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:600;color:var(--mute);min-height:52px}
+nav.tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-selected=true]{background:var(--soft);color:var(--brand)}
+section.view{display:none} section.view.on{display:block}
+/* progress */
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;flex:1;min-width:80px}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .25s}
+/* checklist */
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk:first-of-type{border-top:0}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border:2px solid var(--mute);border-radius:8px;margin:1px 0 0;display:grid;place-items:center;background:transparent}
+.chk input:checked{background:var(--brand);border-color:var(--brand)}
+.chk input:checked::after{content:"";width:11px;height:6px;border:solid var(--brand-ink);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+.chk input:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.chk .t{flex:1;min-width:0}
+.chk .q{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chk input:checked ~ .t, .chk input:checked ~ .q{opacity:.45;text-decoration:line-through}
+.chk .t small{display:block;text-decoration:none}
+/* menu */
+.day h2{display:flex;align-items:baseline;gap:8px}
+.meal{border-top:1px dashed var(--line);padding:12px 0 2px;margin-top:12px}
+.meal h3{margin:4px 0 2px}
+.meal ul{margin:6px 0;padding-left:18px}
+.meal li{margin:2px 0}
+details{border-top:1px solid var(--line)}
+details:first-of-type{border-top:0}
+summary{list-style:none;cursor:pointer;padding:12px 0;display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);flex:none;margin-right:4px;transition:transform .2s}
+details[open]>summary::after{transform:rotate(-135deg)}
+.meal details{border:0}
+.meal summary{padding:6px 0;font-size:.9rem;color:var(--brand)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:7px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);border-top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.btn{background:var(--brand);color:var(--brand-ink);border:0;border-radius:12px;padding:11px 16px;font-weight:700;min-height:44px}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--line);border-radius:12px;padding:3px;gap:3px;margin:12px 0}
+.seg button{border:0;background:none;border-radius:10px;padding:9px 6px;font-weight:600;font-size:.9rem;color:var(--mute);min-height:40px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.pane{display:none}.pane.on{display:block}
+.time{font-family:Fraunces,serif;font-weight:700;color:var(--warm);white-space:nowrap}
+ol.steps{padding-left:20px;margin:8px 0} ol.steps li{margin:5px 0}
+ul.ing{padding-left:18px;margin:6px 0}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.who .p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.who .p b{font-family:Fraunces,serif;font-size:1.1rem}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+@media print{nav.tabs,.btn,.seg{display:none!important} section.view,.pane{display:block!important} body{padding:0;background:#fff} .card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Lucas · Raquel · Sigrid · Francisco · José</div>
+  <h1>Freezer da Família</h1>
+  <p class="sub" id="subtitle"></p>
+</header>
+
+<section class="view on" id="v-cardapio"></section>
+<section class="view" id="v-compras"></section>
+<section class="view" id="v-preparo"></section>
+<section class="view" id="v-itens"></section>
+<section class="view" id="v-familia"></section>
+</div>
+
+<nav class="tabs" aria-label="Seções"><div class="in" role="tablist">
+  <button role="tab" data-v="cardapio" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Cardápio</button>
+  <button role="tab" data-v="compras"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>Compras</button>
+  <button role="tab" data-v="preparo"><svg viewBox="0 0 24 24"><path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM2 11h20M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg>Preparo</button>
+  <button role="tab" data-v="itens"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M3 8h18M8 8V5h8v3"/></svg>Itens</button>
+  <button role="tab" data-v="familia"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="10" r="2.3"/><path d="M2.5 20c.4-3.5 2.6-5.5 5.5-5.5s5.1 2 5.5 5.5M14.5 20c.2-2.3 1.3-3.7 3-3.7s2.8 1.4 3 3.7"/></svg>Família</button>
+</div></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ================= DADOS ================= */
+const PESSOAS=[
+ {id:'lucas',n:'Lucas',tag:'adulto',prot:150,carb:110,fei:100,obs:'Mesmo prato da Raquel, porção maior. É estimativa minha, não prescrição.'},
+ {id:'raquel',n:'Raquel',tag:'plano da nutri',prot:110,carb:80,fei:80,obs:'Exatamente as quantidades do “Meu cardápio” dela.'},
+ {id:'sigrid',n:'Sigrid',tag:'7 anos',prot:70,carb:80,fei:60,obs:'Mesma comida da família. O apetite dela decide repetir ou parar.'},
+ {id:'francisco',n:'Francisco',tag:'2 anos · BLW',prot:40,carb:50,fei:40,obs:'Pouco sal, cortes em tiras, tudo macio.'},
+ {id:'jose',n:'José',tag:'1 ano · BLW',prot:30,carb:40,fei:30,obs:'Sem sal adicionado, sem shoyu e sem bacon. Palitos macios.'}
+];
+
+const F='Na véspera, passe do freezer para a geladeira. ';
+const DIAS=[
+ {d:'Segunda',a:{t:'Frango ao pomodoro',ac:['Arroz integral','Feijão carioca','Legumes branqueados na manteiga'],
+   fz:['Pote 640 ml “Frango pomodoro”','Saco “Arroz integral”','Pote 370 ml “Feijão”','Saco “Legumes”','Potinho pequenos “Frango”'],
+   fin:'Micro-ondas 10–12 min direto do freezer (ou 5–7 se descongelou na geladeira). Legumes: frigideira tampada 5 min com 1 colher (chá) de manteiga.',
+   kid:'Potinho de frango desfiado sem sal + arroz em bolinhos amassados + legumes do saco “bem macios”.'},
+  j:{t:'Iscas de carne à moda oriental',ac:['Arroz integral','Alface e pepino'],
+   fz:['Pote 640 ml “Iscas orientais”','Saco “Arroz integral”','Potinho pequenos “Carne moída”'],
+   fin:'Micro-ondas 10–12 min, ou panela com 2 colheres de água.',
+   kid:'Francisco e José não comem as iscas (shoyu). Para eles: potinho de carne moída com legumes + arroz.'}},
+ {d:'Terça',a:{t:'Carne moída com tomate e vagem',ac:['Arroz integral','Feijão carioca','Salada de folhas e tomate'],
+   fz:['Pote 640 ml “Carne moída”','Saco “Arroz integral”','Pote 370 ml “Feijão”','Potinho pequenos “Carne moída”'],
+   fin:'Micro-ondas 10–12 min ou panela com um pouco de água.',
+   kid:'Potinho de carne moída sem sal. Tomate da salada em gomos sem pele para o José.'},
+  j:{t:'Crepioca recheada de frango',ac:['Salada à vontade'],
+   fz:['Pote 370 ml “Frango desfiado (crepioca)”','Potinho pequenos “Frango”'],
+   fin:'Feita na hora, 10 min: por adulto, 2 ovos + 20 g de tapioca + pitada de sal; frigideira antiaderente tampada, fogo baixo, vira e recheia com 80 g de frango + 1 fatia de muçarela. É a opção 2 do jantar da Raquel.',
+   kid:'Crepioca sem sal (1 ovo + 10 g de tapioca) cortada em tiras, recheio de frango do potinho.'}},
+ {d:'Quarta',a:{t:'Escondidinho de frango',ac:['Salada de folhas, pepino e tomate'],
+   fz:['Travessa/alumínio “Escondidinho família”','Pote 370 ml “Escondidinho pequenos”'],
+   fin:'Do freezer direto: forno 200 °C por 35–40 min (ligue o forno só depois de colocar a travessa) ou air fryer 180 °C por 20–30 min, até gratinar. Sem tampa.',
+   kid:'Escondidinho sem sal no pote próprio, amornado. Sem feijão neste almoço: o purê já é o carboidrato.'},
+  j:{t:'Almôndegas ao pomodoro',ac:['Purê de batata com cenoura','Legumes branqueados'],
+   fz:['Saco “Almôndegas” (10 unidades)','Saco “Dedinhos pequenos” (6)','Pote 370 ml “Molho pomodoro”','Pote 640 ml “Purê”','Saco “Legumes”'],
+   fin:'Almôndegas cruas direto do freezer: air fryer 180 °C por 25 min. Aqueça o molho e junte. Purê: micro-ondas 8–10 min, mexendo na metade; acerte o sal dos adultos.',
+   kid:'Dedinhos de carne sem sal na air fryer junto com as almôndegas. Abra um para conferir que cozinhou por dentro.'}},
+ {d:'Quinta',a:{t:'Strogonoff saudável de frango',ac:['Arroz integral','Feijão carioca','Legumes branqueados'],
+   fz:['Pote 640 ml “Frango pomodoro”','Saco “Arroz integral”','Pote 370 ml “Feijão”','Saco “Legumes”','Potinho pequenos “Frango”'],
+   fin:'Aqueça o frango ao pomodoro e misture 3 colheres (sopa) de creme de ricota light: vira strogonoff sem fazer outra receita.',
+   kid:'Potinho de frango sem sal (pode levar 1 colher de creme de ricota).'},
+  j:{t:'Carne moída com tomate e vagem',ac:['Purê de batata com cenoura','Salada'],
+   fz:['Pote 640 ml “Carne moída”','Pote 640 ml “Purê”','Potinho pequenos “Carne moída”'],
+   fin:'Micro-ondas 10–12 min cada pote.',
+   kid:'Carne moída sem sal sobre o purê: fica fácil de pegar com a mão.'}},
+ {d:'Sexta',a:{t:'Iscas de carne à moda oriental',ac:['Arroz integral','Feijão carioca','Salada'],
+   fz:['Pote 640 ml “Iscas orientais”','Saco “Arroz integral”','Pote 370 ml “Feijão”','Potinho pequenos “Frango”'],
+   fin:'Micro-ondas 10–12 min ou panela.',
+   kid:'Potinho de frango desfiado no lugar das iscas.'},
+  j:{t:'Almôndegas na air fryer',ac:['Arroz integral','Salada grande ou legumes que sobraram'],
+   fz:['Saco “Almôndegas” (o restante)','Saco “Dedinhos pequenos” (6)','Saco “Arroz integral”'],
+   fin:'Air fryer 180 °C por 25 min, direto do freezer.',
+   kid:'Dedinhos sem sal + arroz + pepino em palitos sem casca.'}}
+];
+
+const COMPRAS=[
+ {s:'Açougue',i:[
+  ['Filé de frango em tiras','2 kg','Frango ao pomodoro, strogonoff, escondidinho, crepioca'],
+  ['Patinho moído','2 kg','1 kg carne moída com tomate + 1 kg almôndegas'],
+  ['Alcatra ou coxão mole em tiras','1 kg','Iscas orientais']]},
+ {s:'Hortifruti',i:[
+  ['Batata inglesa','1,2 kg','Purê'],
+  ['Cenoura','1,5 kg (≈10 un.)','Purê, iscas, branqueamento, feijão'],
+  ['Brócolis ninja','3 un.','2 para branquear, 1 nas iscas'],
+  ['Vagem','700 g','200 g na carne moída, 500 g para branquear'],
+  ['Cebola','8 un.','Frango 2, iscas 2, almôndegas 2, carne moída 1, feijão 1'],
+  ['Alho descascado','500 g','Tabletes de tempero verde (rende ≈20)'],
+  ['Cheiro-verde','2 maços','Tabletes + carne moída + almôndegas'],
+  ['Tomate','6 un.','1 no feijão, o resto na salada'],
+  ['Alface crespa','3 pés','Saladas da semana (não congela)'],
+  ['Pepino','3 un.','Saladas (não congela)'],
+  ['Louro','1 folha','Feijão'],
+  ['Kiwi','7 un.','Lanche da manhã da Raquel, todo dia'],
+  ['Morango','500 g','5 kits de smoothie para congelar'],
+  ['Mamão','1 un.','Café da manhã opção 1 (150 g por dia)'],
+  ['Banana','1 dúzia','Mini panqueca, crianças; a madura demais vai em cubos para o freezer']]},
+ {s:'Mercearia',i:[
+  ['Arroz integral','1 kg','Usa 810 g crus → ≈2,2 kg cozidos, 6 refeições'],
+  ['Feijão carioca','1 kg','Usa 600 g secos → ≈1,2 kg, 4 almoços'],
+  ['Tomate pelado','4 latas','Frango 2, carne moída 1, molho das almôndegas 1'],
+  ['Azeite de oliva extravirgem','500 ml',''],
+  ['Shoyu light','150 ml','Iscas (usa 100 ml)'],
+  ['Óleo de gergelim','1 frasco pequeno','Iscas'],
+  ['Amido de milho','1 caixinha','Iscas'],
+  ['Gergelim','1 potinho','Iscas'],
+  ['Farelo de aveia','1 pacote','Almôndegas (6 colheres de sopa)'],
+  ['Tapioca (goma)','500 g','Crepioca, tapiovo, mini panqueca'],
+  ['Aveia em flocos finos','1 pacote','Lanche da manhã da Raquel (15 g/dia)'],
+  ['Chia em grãos','200 g','Lanche da manhã + kits de smoothie'],
+  ['Psyllium','1 pote','Lanche da manhã (5 g/dia)'],
+  ['Castanhas','150 g','Pós-almoço da Raquel (15 g/dia). Para Francisco e José, só trituradas'],
+  ['Chá de cavalinha','1 caixa','Pós-almoço da Raquel'],
+  ['Whey protein','conferir o pote','Smoothie e mini panqueca'],
+  ['Café','conferir','']]},
+ {s:'Temperos',i:[
+  ['Sal','1 kg',''],['Pimenta-do-reino','1 pacotinho',''],['Alho em pó','1 pote','Carne moída'],
+  ['Cebola em pó (sem aditivos)','1 pote','Almôndegas'],['Chimichurri','1 pote','Carne moída'],['Canela em pó','1 pote','Mamão da Raquel']]},
+ {s:'Laticínios e ovos',i:[
+  ['Ovos','30 un.','Crepioca ≈8, almôndegas 2, cafés da manhã'],
+  ['Muçarela fatiada','400 g (≈20 fatias)','Escondidinho 6, crepioca 5, cafés da manhã'],
+  ['Creme de leite','1 caixinha 200 g','Purê (usa 150 g)'],
+  ['Creme de ricota light','1 pote','Strogonoff de quinta'],
+  ['Manteiga','1 pote 200 g','Purê e legumes'],
+  ['Iogurte natural desnatado 170 ml','7 un.','Lanche da manhã da Raquel'],
+  ['Iogurte natural integral','4–6 un.','Lanche das crianças, sem açúcar'],
+  ['Leite desnatado','2 L','Smoothie da Raquel (200 ml)'],
+  ['Probiótico','conferir','Raquel, antes de dormir']]},
+ {s:'Embalagens e limpeza',i:[
+  ['Potes herméticos 640 ml','8 un.','Vidro de preferência. Veja a aba Itens'],
+  ['Potes herméticos 370 ml','7 un.',''],
+  ['Potinhos 150–200 ml','8 un.','Porções do Francisco e do José'],
+  ['Sacos zip 26×27 cm para freezer','20 un.',''],
+  ['Saco plástico 30×40 cm','1 un.','Placa de tempero verde'],
+  ['Embalagem de alumínio ≈1,5 L com tampa','1 un.','Escondidinho (ou use travessa de vidro)'],
+  ['Filme plástico','1 rolo',''],
+  ['Etiquetas + caneta marcadora','1 kit',''],
+  ['Hipoclorito para vegetais','1 frasco',''],
+  ['Gelo','4 formas cheias','Choque térmico do branqueamento']]}
+];
+
+const VESPERA=[
+ ['Abrir espaço no freezer e deixar uma prateleira livre','Uma assadeira ou tampa plana precisa caber para congelar as almôndegas uma a uma.'],
+ ['Conferir potes, tampas, sacos zip e etiquetas','Contagem completa na aba Itens.'],
+ ['Colocar 600 g de feijão de molho por 12 h',''],
+ ['Encher 4 formas de gelo',''],
+ ['Higienizar o cheiro-verde','15 min em água com hipoclorito, enxaguar e secar muito bem.'],
+ ['Bater 500 g de alho + 1 maço de cheiro-verde no processador','Pasta grossa. Pode precisar bater em duas levas.'],
+ ['Separar 6 colheres (sopa) da pasta num potinho na geladeira','1 colher = 1 tablete. São as que você usa amanhã.'],
+ ['Espalhar o resto no saco 30×40, marcar com régua e levar ao freezer','No mínimo 12 h. Amanhã é só quebrar e guardar em saco zip.'],
+ ['Carnes na geladeira','Se estiverem congeladas, descongele na geladeira, nunca na bancada.'],
+ ['Preencher as etiquetas','Nome, data de hoje e validade (3 meses).']
+];
+
+const DIAD=[
+ {h:'0:00',t:'Arrancada',s:[
+  ['Lavar as mãos, limpar a bancada, pôr uma tigela de descarte na pia',''],
+  ['Vegetais de molho no hipoclorito por 15 min','Brócolis, vagem, cenouras do branqueamento, alface.'],
+  ['Chaleira no fogo e panela grande com água para ferver','']]},
+ {h:'0:05',t:'Três bocas acesas',s:[
+  ['Panela grande: 1,2 kg de batata + 300 g de cenoura, descascadas','Cenoura sai aos 15 min; batata aos 25–30.'],
+  ['Pressão: feijão','Refogar cebola + 1 colher da pasta no azeite, juntar feijão, tomate, cenoura em cubos e louro. Água fervente 3 cm acima. SEM sal. 7–8 min após apitar.'],
+  ['Panela média: arroz integral','810 g de arroz + 1 colher da pasta no azeite, 2,2 L de água fervente. SEM sal. 25–30 min semi-tampado.']]},
+ {h:'0:15',t:'Enquanto cozinham: cortes e almôndegas',s:[
+  ['Picar todas as cebolas','5 em cubinhos (frango 2, almôndegas 2, carne moída 1) e 2 em pétalas (iscas). A do feijão já foi para a panela.'],
+  ['Cortar cenouras','2 em meia-lua fina (iscas), 4 em fatias de 1 cm (branquear).'],
+  ['Brócolis em floretes, vagem sem pontas','200 g da vagem em cubinhos para a carne moída.'],
+  ['Massa das almôndegas SEM sal','1 kg de patinho, 2 ovos, 2 cebolas em cubinhos, 2 colheres (sopa) de cebola em pó, 6 colheres (sopa) de farelo de aveia, 8 colheres (sopa) de cheiro-verde.'],
+  ['Modelar 12 “dedinhos” para Francisco e José','Formato de dedo, ≈25 g. Vão num lado da assadeira.'],
+  ['Agora salgar o resto (1½ colher de chá) e modelar ≈20 almôndegas',''],
+  ['Assadeira no freezer, sem tampa','6 h ou até firmar. Depois, sacos zip separados.']]},
+ {h:'0:50',t:'Troca de panelas',s:[
+  ['Feijão: esperar a pressão sair, bater o tomate e a cenoura com 1 concha e devolver','Espalhar em travessa rasa para esfriar. Lavar a panela de pressão.'],
+  ['Arroz pronto: espalhar em travessa rasa',''],
+  ['Purê: na panela vazia, refogar 2 colheres da pasta na manteiga, amassar batata e cenoura, juntar 150 g de creme de leite','SEM sal: os adultos acertam na hora de aquecer.'],
+  ['Pressão: frango ao pomodoro','Refogar 2 cebolas + 1 colher da pasta, selar 2 kg de frango em tiras por 5 min, 2 latas de tomate pelado, pimenta. SEM sal por enquanto. 10 min após pegar pressão.'],
+  ['Frigideira grande: carne moída','Refogar 1 cebola + 1 colher da pasta, dourar bem 1 kg de patinho, 1 lata de tomate pelado, 150 ml de água, vagem em cubinhos. 10 min.']]},
+ {h:'1:30',t:'Separar os pequenos, depois salgar',s:[
+  ['Carne moída: tirar 300 g para 4 potinhos (sem sal)','Só então: 2 colheres (chá) rasas de sal, alho em pó, chimichurri, pimenta e cheiro-verde no restante.'],
+  ['Frango: abrir a pressão, tirar 380 g e desfiar (sem sal)','300 g em 4 potinhos + 80 g reservados para o escondidinho deles. No restante: 1 colher (sopa) de sal, mexer, cebolinha.'],
+  ['Porcionar 2 potes de 640 ml de frango em tiras (≈450 g cada)',''],
+  ['Desfiar o resto com o fuê na própria panela','210 g vão para o pote da crepioca; ≈350 g para o escondidinho.'],
+  ['Montar o escondidinho na travessa','Purê (≈350 g) → frango desfiado (≈350 g) → purê (≈350 g) → 6 fatias de muçarela.'],
+  ['Montar o escondidinho dos pequenos no pote de 370 ml','Purê (≈80 g) + os 80 g de frango sem sal reservados + purê (≈80 g). Meia fatia de muçarela por cima.'],
+  ['Molho rápido das almôndegas','1 lata de tomate pelado + 1 colher da pasta refogada + ½ lata de água, 8 min. Sem sal.']]},
+ {h:'2:15',t:'Iscas orientais',s:[
+  ['Dissolver 100 ml de shoyu + 70 ml de água + 2 colheres (chá) de amido',''],
+  ['Selar 1 kg de carne em levas, fogo alto, sem amontoar. Reservar',''],
+  ['Na mesma frigideira: 2 colheres (chá) de óleo de gergelim, cebola em pétalas, 1 brócolis, 2 cenouras','Metade do molho, tampar 3–4 min.'],
+  ['Voltar a carne, resto do molho, 2 min. Gergelim por cima','Divide em 2 potes de 640 ml.']]},
+ {h:'2:45',t:'Branqueamento',s:[
+  ['Panela grande com água fervendo + bacia de água com gelo ao lado',''],
+  ['Cenoura: 5 min na água, 5 min no gelo',''],
+  ['Vagem: 3 min na água, 3 min no gelo',''],
+  ['Brócolis: 3 min na água, 3 min no gelo',''],
+  ['Porção dos pequenos: deixar um punhado de cada cozinhar 8–10 min a mais','Tem de amassar fácil entre dois dedos. Vagem e cenoura em palitos.'],
+  ['Secar tudo muito bem com pano limpo','Água sobrando vira cristal de gelo.']]},
+ {h:'3:10',t:'Porcionar, resfriar e congelar',s:[
+  ['Arroz: 6 sacos zip de ≈360 g, achatados, sem ar',''],
+  ['Feijão: 4 potes de 370 ml (≈300 g)',''],
+  ['Purê: 2 potes de 640 ml (≈360 g)',''],
+  ['Carne moída: 2 potes de 640 ml',''],
+  ['Legumes: 3 sacos zip família + 1 saco “pequenos, bem macios”',''],
+  ['Tudo sem tampa na geladeira por ≈1 h','Nunca tampe nem congele quente.'],
+  ['Tampar, etiquetar e levar ao freezer com espaço entre os potes',''],
+  ['Quebrar a placa de tempero verde em tabletes → saco zip',''],
+  ['Almôndegas firmes → 2 sacos (adultos) + 1 saco (dedinhos)','']]},
+ {h:'Bônus',t:'Se sobrar fôlego (30 min)',s:[
+  ['5 kits de smoothie da Raquel','Em cada saquinho: 100 g de morango + 15 g de chia. Na hora: bater com 200 ml de leite desnatado + 30 g de whey.'],
+  ['Banana madura em cubos no freezer','Para mini panqueca e vitaminas.'],
+  ['Muffins de legumes para lanche das crianças (livro, p. 165)','Faça sem sal e troque o milho por abobrinha ralada para o José.']]}
+];
+
+const RECEITAS=[
+ {n:'Tablete de tempero verde',f:'Semana Resolvida',r:'≈20 tabletes',ing:['500 g de alho descascado','1 maço pequeno de cheiro-verde'],
+  p:'Bata até virar pasta grossa. Espalhe num saco 30×40, marque quadrados com régua, congele 12 h, quebre e guarde em saco zip. Vai do freezer direto para a panela.'},
+ {n:'Arroz integral',f:'Livro, p. 42 (×3)',r:'≈2,2 kg',ing:['810 g de arroz integral','2,2 L de água fervente','3 colheres (sopa) de azeite','1 tablete/colher da pasta de alho'],
+  p:'Refogue a pasta no azeite, junte o arroz (não precisa lavar) por 2 min, água fervente, fogo baixo semi-tampado, 25–30 min. Feito sem sal para servir aos cinco.'},
+ {n:'Feijão carioca',f:'Livro, p. 45',r:'≈1,2 kg',ing:['600 g de feijão hidratado 12 h','1 cebola','1 colher da pasta de alho','2 colheres (sopa) de azeite','1 folha de louro','1 tomate inteiro','1 cenoura em cubos'],
+  p:'Refogue, junte tudo, água fervente 3 cm acima. 7–8 min após apitar. Bata o tomate e a cenoura com 1 concha de feijão e devolva: o caldo engrossa.'},
+ {n:'Frango em tiras ao pomodoro',f:'Semana Resolvida + Livro, p. 47',r:'≈1,5 kg',ing:['2 kg de filé de frango em tiras','2 cebolas','1–2 tabletes de tempero','2 latas de tomate pelado','2 colheres (sopa) de azeite','1 colher (sopa) de sal — depois de separar os pequenos','Cebolinha'],
+  p:'Na pressão: refogue, sele o frango 5 min, tomate, 10 min após pegar pressão. Técnica multiplica: 2 potes em tiras, o resto desfiado vira escondidinho e recheio de crepioca. Com 3 colheres de creme de ricota vira strogonoff.'},
+ {n:'Purê de batata vitaminado com cenoura',f:'Semana Resolvida (meia receita)',r:'≈1,6 kg',ing:['1,2 kg de batata','300 g de cenoura','150 g de creme de leite','1 colher (sopa) rasa de manteiga','2 tabletes de tempero'],
+  p:'A gordura do creme de leite é o que impede o purê de cristalizar no freezer: não corte.'},
+ {n:'Carne moída com tomate e vagem',f:'Livro, p. 44 + Marmitinhas',r:'≈1,2 kg',ing:['1 kg de patinho moído','1 cebola grande','1 colher da pasta de alho','1 lata de tomate pelado','150 ml de água','200 g de vagem em cubinhos','Alho em pó, chimichurri, 2 colheres (chá) rasas de sal, cheiro-verde'],
+  p:'Quanto mais dourada a carne antes do tomate, mais sabor.'},
+ {n:'Almôndegas',f:'Livro, p. 67 (×2)',r:'≈20 + 12 dedinhos',ing:['1 kg de patinho moído','2 ovos','2 cebolas em cubinhos','2 colheres (sopa) de cebola em pó','6 colheres (sopa) de farelo de aveia','8 colheres (sopa) de cheiro-verde','1½ colher (chá) de sal — depois dos dedinhos'],
+  p:'Congele cruas, uma a uma, e só então ensaque. Air fryer 180 °C por 25 min direto do freezer.'},
+ {n:'Iscas de carne à moda oriental',f:'Semana Resolvida (⅔)',r:'2 potes de 640 ml',ing:['1 kg de alcatra ou coxão mole em tiras','2 cebolas em pétalas','1 brócolis ninja','2 cenouras em lâminas','100 ml de shoyu light','70 ml de água','2 colheres (chá) de amido','2 colheres (chá) de óleo de gergelim','2 tabletes de tempero','Gergelim'],
+  p:'Só para Lucas, Raquel e Sigrid.'},
+ {n:'Legumes branqueados',f:'Semana Resolvida + Livro, p. 58',r:'≈15 porções',ing:['2 brócolis ninja','4 cenouras em fatias de 1 cm','500 g de vagem','Água com gelo'],
+  p:'Cenoura 5 + 5 min; vagem e brócolis 3 + 3 min. Secar bem. Finalizar na frigideira com manteiga, azeite e sal.'},
+ {n:'Escondidinho de frango',f:'Semana Resolvida',r:'1 travessa + 1 pote',ing:['≈700 g de purê','≈350 g de frango desfiado','6 fatias de muçarela'],
+  p:'Purê, frango, purê, queijo. Gratina no forno ou air fryer na hora de comer.'}
+];
+
+const REGRAS=[
+ ['Nunca congele quente','Porções rasas, sem tampa, ≈1 h na geladeira. Depois tampa e freezer.'],
+ ['Sem ar','Sacos bem achatados; potes cheios quase até a tampa. Líquidos (molho, feijão): deixe 3 dedos livres no vidro.'],
+ ['Etiqueta sempre','Nome, data e validade. No freezer a −18 °C: 3 meses. Na geladeira: 3 dias.'],
+ ['Descongelar devagar','Do freezer para a geladeira na véspera. Fora da geladeira, no máximo 2 h.'],
+ ['Não recongele','O que descongelou e não foi comido não volta ao freezer.'],
+ ['Micro-ondas do jeito certo','Passe do plástico para um prato de vidro, 2–3 colheres de água por cima, mexa na metade.'],
+ ['Forno','Travessa de vidro congelada entra no forno frio; ligue depois.'],
+ ['O que não vai ao freezer','Alface, rúcula, pepino, rabanete, batata cozida pura, ricota, minas frescal, ovo inteiro.']
+];
+
+const ITENS=[
+ {s:'Potes e embalagens deste cardápio',k:'e',i:[
+  ['8 potes herméticos de 640 ml','Frango 2 · carne moída 2 · iscas 2 · purê 2'],
+  ['7 potes herméticos de 370 ml','Feijão 4 · frango da crepioca 1 · molho 1 · escondidinho pequenos 1'],
+  ['8 potinhos de 150–200 ml','Frango sem sal 4 · carne moída sem sal 4'],
+  ['1 travessa de vidro ou embalagem de alumínio ≈1,5 L','Escondidinho. Alumínio vai ao forno sem a tampa'],
+  ['≈20 sacos zip 26×27 cm','Arroz 6 · legumes 4 · almôndegas 3 · tabletes 1 · smoothie 5'],
+  ['1 saco plástico 30×40 cm','Placa de tempero verde'],
+  ['Filme plástico, etiquetas e caneta marcadora','']]},
+ {s:'Indispensáveis no dia do preparo',k:'u',i:[
+  ['Panela de pressão 4,5 L','Feijão e depois frango'],
+  ['Panela grande','Batata e cenoura, purê, branqueamento'],
+  ['Panela média','Arroz integral'],
+  ['Frigideira grande ou wok','Carne moída e iscas'],
+  ['Processador de alimentos','Tempero verde'],
+  ['Fuê de silicone','Desfiar o frango na própria panela'],
+  ['Escumadeira e peneira grande','Branqueamento'],
+  ['2 bacias ou tigelas grandes','Hipoclorito e água com gelo'],
+  ['Assadeira ou tampa plana que caiba no freezer','Congelar almôndegas uma a uma'],
+  ['2 travessas rasas','Esfriar arroz e feijão rápido'],
+  ['Balança digital de cozinha','Porcionar'],
+  ['Descascador de legumes, tábua grande, faca afiada',''],
+  ['Régua','Marcar os tabletes'],
+  ['4 formas de gelo',''],
+  ['Panos de prato limpos','']]},
+ {s:'Para finalizar durante a semana',k:'f',i:[
+  ['Micro-ondas',''],['Air fryer','Almôndegas e escondidinho'],['Forno','Alternativa para o escondidinho'],
+  ['Frigideira antiaderente com tampa','Crepioca e legumes']]},
+ {s:'Vale investir aos poucos (guia de utensílios)',k:'v',i:[
+  ['Amolador de facas',''],['Centrífuga de folhas','Salada seca dura mais'],['Cesto para cozimento a vapor','Ótimo para os legumes macios do BLW'],
+  ['Copo medidor de vidro',''],['Espremedor de limão',''],['Mandolin',''],['Mini processador manual',''],
+  ['Ralador 4 faces',''],['Forminhas de silicone para muffin',''],['Formas de gelo de silicone','Molho e caldo em cubos; uma forma por tipo de alimento'],
+  ['Jogo de assadeiras antiaderentes','']]}
+];
+
+/* ================= ESTADO ================= */
+const KEY='freezer-familia-v1';
+let st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+const chk=(id,title,sub,q)=>`<label class="chk"><input type="checkbox" data-id="${id}" ${st[id]?'checked':''}><span class="t">${esc(title)}${sub?`<small>${esc(sub)}</small>`:''}</span>${q?`<span class="q">${esc(q)}</span>`:''}</label>`;
+const prog=g=>`<div class="row" data-prog="${g}"><div class="bar"><i></i></div><small class="pc"></small></div>`;
+function refreshProg(){document.querySelectorAll('[data-prog]').forEach(el=>{
+  const g=el.dataset.prog,all=[...document.querySelectorAll(`input[data-id^="${g}"]`)],d=all.filter(i=>i.checked).length;
+  $('i',el).style.width=(all.length?d/all.length*100:0)+'%';$('.pc',el).textContent=`${d} de ${all.length}`;})}
+
+/* ================= TELAS ================= */
+function vCardapio(){
+  const tot=k=>PESSOAS.reduce((a,p)=>a+p[k],0);
+  const meal=(m,lab,id)=>`<div class="meal"><span class="chip ${lab==='Jantar'?'warm':''}">${lab}</span>
+    <h3>${esc(m.t)}</h3><div class="small">${m.ac.map(esc).join(' · ')}</div>
+    <details><summary>Tirar do freezer e finalizar</summary>
+      <ul>${m.fz.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      <p>${esc(m.fin)}</p>
+      <div class="note kid"><b>Francisco e José:</b> ${esc(m.kid)}</div>
+    </details></div>`;
+  $('#v-cardapio').innerHTML=`
+  <div class="card"><h2>Semana resolvida, de segunda a sexta</h2>
+    <p class="sub">10 refeições para os cinco saindo do freezer. Um dia de preparo de umas 3h30. Fim de semana fica livre.</p>
+    <div class="note green"><b>Rotina que funciona:</b> toda noite, olhe o dia seguinte e passe os potes do freezer para a geladeira.</div>
+    <details><summary>Quanto vai no prato de cada um</summary>
+    <div class="scroll"><table><tr><th>Quem</th><th class="n">Proteína</th><th class="n">Arroz/purê</th><th class="n">Feijão</th></tr>
+    ${PESSOAS.map(p=>`<tr><td><b>${p.n}</b><br><small>${p.tag}</small></td><td class="n">${p.prot} g</td><td class="n">${p.carb} g</td><td class="n">${p.fei} g</td></tr>`).join('')}
+    <tr><td><b>Mesa toda</b></td><td class="n"><b>${tot('prot')} g</b></td><td class="n"><b>${tot('carb')} g</b></td><td class="n"><b>${tot('fei')} g</b></td></tr></table></div>
+    <p class="small">Pesos do alimento já cozido. Vegetais e salada à vontade para todos. Feijão só no almoço, como no plano da Raquel.</p></details>
+  </div>
+  ${DIAS.map((d,i)=>`<div class="card day"><h2>${d.d}</h2>${meal(d.a,'Almoço')}${meal(d.j,'Jantar')}</div>`).join('')}
+  <div class="card"><h2>Cafés e lanches</h2>
+    <p><b>Raquel</b> segue o plano dela sem mudança: café da manhã (1 das 4 opções), lanche da manhã fixo de iogurte + kiwi + psyllium + chia + aveia, chá de cavalinha com castanhas às 13:30, lanche da tarde (1 das 4 opções) e probiótico à noite.</p>
+    <p><b>Do freezer para o plano dela:</b> kits de smoothie de morango (lanche da tarde, opção 1) e frango desfiado para o wrap (opção 2).</p>
+    <p><b>Lucas:</b> as mesmas opções de café servem (ovos + queijo + mamão, ou tapiovo).</p>
+    <p><b>Crianças:</b> fruta em pedaços seguros, ovo mexido, iogurte natural sem açúcar, banana, muffin de legumes do freezer.</p>
+  </div>`;
+}
+
+function vCompras(){
+  $('#v-compras').innerHTML=`
+  <div class="card"><div class="row spread"><h2>Lista de compras</h2><span class="chip">1 semana · 5 pessoas</span></div>
+    <p class="sub">Tudo o que as receitas pedem, já somado, mais os itens fixos do plano da Raquel.</p>
+    ${prog('c-')}
+    <div class="row" style="margin-top:12px"><button class="btn" id="share">Enviar o que falta</button><button class="btn ghost" data-reset="c-">Desmarcar tudo</button></div>
+  </div>
+  ${COMPRAS.map((s,a)=>`<div class="card"><h3>${s.s}</h3>${s.i.map((x,b)=>chk(`c-${a}-${b}`,x[0],x[2],x[1])).join('')}</div>`).join('')}
+  <div class="note">Antes de sair: confira o que já tem em casa de azeite, sal, temperos, whey e probiótico.</div>`;
+}
+
+function vPreparo(){
+  $('#v-preparo').innerHTML=`
+  <div class="seg" role="group" aria-label="Preparo">
+    <button data-p="passo" aria-pressed="true">Passo a passo</button><button data-p="receitas" aria-pressed="false">Receitas</button><button data-p="regras" aria-pressed="false">Regras do freezer</button></div>
+  <div class="pane on" id="p-passo">
+    <div class="card"><div class="row spread"><h2>Véspera</h2><span class="chip">≈40 min</span></div>${prog('v-')}
+      ${VESPERA.map((x,i)=>chk('v-'+i,x[0],x[1])).join('')}</div>
+    <div class="card"><div class="row spread"><h2>Dia do preparo</h2><span class="chip warm">≈3h30</span></div>
+      <p class="sub">A ordem importa: o que demora vai ao fogo primeiro, e a panela de pressão trabalha duas vezes. Em dupla fica bem mais rápido.</p>${prog('d-')}
+      <div class="note kid"><b>Regra dos pequenos:</b> arroz, feijão, purê e legumes são feitos sem sal para servir a todos. Nas proteínas, a porção do Francisco e do José sai da panela antes do sal.</div>
+      <div class="row" style="margin-top:10px"><button class="btn ghost" data-reset="v-,d-">Recomeçar checklist</button></div></div>
+    ${DIAD.map((b,a)=>`<div class="card"><div class="row"><span class="time">${b.h}</span><h3>${b.t}</h3></div>${b.s.map((x,i)=>chk(`d-${a}-${i}`,x[0],x[1])).join('')}</div>`).join('')}
+  </div>
+  <div class="pane" id="p-receitas"><div class="card"><h2>Receitas na medida da família</h2>
+    <p class="sub">Quantidades recalculadas para as 10 refeições. O modo de preparo completo está nos seus materiais, na página indicada.</p>
+    ${RECEITAS.map(r=>`<details><summary><span>${esc(r.n)}<br><small>${esc(r.f)} · rende ${esc(r.r)}</small></span></summary>
+      <ul class="ing">${r.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><p>${esc(r.p)}</p></details>`).join('')}</div></div>
+  <div class="pane" id="p-regras"><div class="card"><h2>Regras do freezer</h2>
+    ${REGRAS.map(r=>`<p><b>${esc(r[0])}.</b> ${esc(r[1])}</p>`).join('')}</div></div>`;
+}
+
+function vItens(){
+  $('#v-itens').innerHTML=`
+  <div class="card"><h2>Itens necessários</h2><p class="sub">Marque o que já tem em casa. O que ficar em branco é o que falta providenciar.</p>${prog('i-')}</div>
+  ${ITENS.map(s=>`<div class="card"><h3>${s.s}</h3>${s.i.map((x,b)=>chk(`i-${s.k}-${b}`,x[0],x[1])).join('')}</div>`).join('')}
+  <div class="card"><h3>Qual embalagem para quê</h3>
+    <p><b>Vidro</b> é a primeira escolha: vai da geladeira ao freezer, micro-ondas, forno e air fryer (confira a marca).</p>
+    <p><b>Plástico sem BPA</b> serve para freezer; na hora de aquecer, passe a comida para um prato de vidro.</p>
+    <p><b>Saco zip</b> para grãos, almôndegas, legumes e molhos: tire todo o ar e congele deitado numa assadeira para empilhar depois.</p>
+    <p><b>Alumínio</b> para o que vai gratinar. Sempre sem a tampa no forno.</p>
+    <p><b>Panela nova:</b> lave, seque, unte com óleo, 2 min em fogo baixo, esfrie e lave de novo antes do primeiro uso.</p></div>`;
+}
+
+function vFamilia(){
+  $('#v-familia').innerHTML=`
+  <div class="card"><h2>Como o plano foi montado</h2>
+    <p>O prato da Raquel é a régua: proteína + carboidrato integral + feijão no almoço + vegetais à vontade, sem fritura e sem molho branco. Os outros quatro comem a mesma comida, em porções diferentes.</p></div>
+  <div class="who">${PESSOAS.map(p=>`<div class="p"><b>${p.n}</b><br><span class="chip ${/BLW/.test(p.tag)?'kid':''}">${p.tag}</span><p class="small">${p.obs}</p></div>`).join('')}</div>
+  <div class="card"><h3>BLW com segurança: Francisco e José</h3>
+    <p><b>Formato:</b> palitos do tamanho de um dedo adulto. Nada redondo e firme: uva e tomate-cereja cortados em quatro no comprimento; castanha só triturada.</p>
+    <p><b>Textura:</b> tem de amassar entre o polegar e o indicador. O legume branqueado “al dente” dos adultos é duro demais; por isso há um saco só deles, cozido por mais tempo.</p>
+    <p><b>Carne:</b> desfiada, moída ou em dedinhos. As iscas em tiras são fibrosas e levam shoyu, então ficam de fora.</p>
+    <p><b>Sal e açúcar:</b> José sem sal adicionado; Francisco com o mínimo. Açúcar fora do cardápio dos dois.</p>
+    <p><b>Alérgenos presentes:</b> ovo (almôndegas, crepioca), leite (purê, queijo), aveia e trigo possível no farelo, soja e gergelim só nas iscas.</p>
+    <p><b>Sempre:</b> sentados, com um adulto olhando, comida morna.</p></div>
+  <div class="card"><h3>Sobre as porções</h3>
+    <p>As da Raquel vêm do plano dela. As do Lucas e das crianças são um ponto de partida que eu estimei para dimensionar as compras, não uma prescrição. Para o Lucas, vale pedir os números ao mesmo profissional que acompanha a Raquel. Para Sigrid, Francisco e José, quem regula é a fome deles e o pediatra.</p></div>
+  <div class="card"><h3>De onde veio cada coisa</h3>
+    <div class="scroll"><table>
+    <tr><th>Material</th><th>O que entrou</th></tr>
+    <tr><td>Meu cardápio (Raquel)</td><td>Estrutura do prato, quantidades, crepioca, smoothie, lanches fixos</td></tr>
+    <tr><td>Semana Resolvida, cardápio 1</td><td>Sequência de preparo, tempero verde, purê, frango, iscas, escondidinho, branqueamento</td></tr>
+    <tr><td>Marmitinhas, cardápio 1</td><td>Frango que vira strogonoff, carne moída com vagem, almôndegas ao pomodoro</td></tr>
+    <tr><td>Refeições Saudáveis para Congelar</td><td>Arroz integral, feijão, almôndegas, regras de congelar e descongelar</td></tr>
+    <tr><td>Guias de utensílios e embalagens</td><td>Aba Itens</td></tr></table></div>
+    <p class="small">Ficaram de fora, por causa dos pequenos e do plano da Raquel: bife à rolê com bacon e pão francês recheado.</p></div>`;
+}
+
+/* ================= EVENTOS ================= */
+vCardapio();vCompras();vPreparo();vItens();vFamilia();refreshProg();
+$('#subtitle').textContent='Cardápio congelável, compras e preparo para a semana dos cinco.';
+function go(v){document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+  window.scrollTo(0,0);try{history.replaceState(null,'','#'+v)}catch(e){}}
+document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
+const h=location.hash.slice(1);if(['cardapio','compras','preparo','itens','familia'].includes(h))go(h);
+document.addEventListener('change',e=>{const i=e.target;if(i.matches('input[data-id]')){if(i.checked)st[i.dataset.id]=1;else delete st[i.dataset.id];save();refreshProg()}});
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-p]');
+  if(p){document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b===p));
+    document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p.dataset.p));return}
+  const r=e.target.closest('[data-reset]');
+  if(r){if(!confirm('Desmarcar todos os itens desta lista?'))return;
+    const pre=r.dataset.reset.split(',');Object.keys(st).forEach(k=>{if(pre.some(x=>k.startsWith(x)))delete st[k]});save();
+    document.querySelectorAll('input[data-id]').forEach(i=>{if(pre.some(x=>i.dataset.id.startsWith(x)))i.checked=false});refreshProg();return}
+  if(e.target.closest('#share')){
+    let txt='Lista de compras — Freezer da Família\n';
+    COMPRAS.forEach((s,a)=>{const f=s.i.filter((x,b)=>!st[`c-${a}-${b}`]);if(f.length)txt+=`\n${s.s.toUpperCase()}\n`+f.map(x=>`• ${x[0]} — ${x[1]}`).join('\n')+'\n'});
+    if(navigator.share){navigator.share({text:txt}).catch(()=>{})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast('Lista copiada'),()=>toast('Não consegui copiar'))}
+    else toast('Seu navegador não permite compartilhar');
+  }});
+</script>
+</body>
+</html>
