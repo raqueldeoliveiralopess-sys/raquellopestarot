@@ -110,7 +110,7 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 'use strict';
 var KEY='ritmo-casa-v1',S;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S.dias=S.dias||{};S.ov=S.ov||{};S.med=S.med||[];S.notas=S.notas||[];S.chegada=S.chegada||'18:00';
+S.dias=S.dias||{};S.ov=S.ov||{};S.med=S.med||[];S.notas=S.notas||[];if(!S.cgv){S.cgv=1;if(!S.chegada||S.chegada==='18:00')S.chegada='17:45'}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function $(s,r){return (r||document).querySelector(s)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}

@@ -115,12 +115,13 @@ function blocos(dt,opt){
     B('almoco','11:00','12:00','Almoço: '+C.a,{k:'ancora',al:1,xp:'almoco',
       p:['11h00: aquecer os potes','11h15: mesa em família','Chá de cavalinha e castanhas depois'],d:C.ac,lv:{d:C.ac}});
     B('sair','12:00','12:15','Arrumar-se e sair de casa',{k:'ancora',al:1,p:['Escovar os dentes, uniforme e calçado','Conferir mochila, bolsa, lanche e chaves','Sair às 12h15'],
-      d:'Trinta minutos até a faculdade e mais dez até a escola, que abre às 13h.',lv:{}});
+      d:'Carona do seu marido: trinta minutos até a faculdade; depois ele segue para a escola, que abre às 13h.',lv:{}});
     B('estudo','12:45','13:50','Leitura e estudo na faculdade',{k:'cuidado',al:1,xp:'estudo',tm:60,
       p:['Escolher um lugar fixo: biblioteca ou sala vazia','Ler a matéria da aula de hoje','Últimos dez minutos: anotar dúvidas e ir para a sala'],
       d:'Pouco mais de uma hora livre antes da aula das 14h. Estudar aqui tira o estudo da noite.',
       lv:{t:'Leitura leve na faculdade',tm:30,p:['Ler um trecho da matéria de hoje','Descansar o resto do tempo']}});
-    B('aula','14:00',toH(toMin(opt.chegada||'18:00')-30),'Aula na faculdade',{k:'trabalho',d:'Lanche da tarde no intervalo: o que veio de casa.',lv:{}});
+    B('aula','14:00','17:00','Aula na faculdade',{k:'trabalho',d:'Lanche da tarde no intervalo: o que veio de casa.',lv:{}});
+    B('volta','17:00',opt.chegada||'17:45','Volta para casa',{k:'familia',p:['Enquanto espera a carona: guardar o material','Anotar em uma linha o que ler amanhã','No carro: desligar da faculdade'],d:'A escola e a faculdade terminam às 17h. Ele busca a pequena primeiro e passa na faculdade em seguida.',lv:{}});
   }else{
   B('almoco','11:30','12:30','Almoço: '+C.a,{k:'ancora',al:1,xp:'almoco',
     p:['11h30: aquecer os potes','11h45: mesa em família','Chá de cavalinha e castanhas depois','Conferir se o jantar já está na geladeira'],d:C.ac,lv:{d:C.ac+'. Em dia leve vale a porção reserva.'}});
@@ -137,7 +138,7 @@ function blocos(dt,opt){
     p:['Antes de sair: deixar toalhas e roupas das crianças à mão','Caminhada curta antes do pôr do sol'],lv:{}});
   }
   // Noite: com aula, tudo parte da hora em que você chega em casa.
-  var A=au?toMin(opt.chegada||'18:00'):0,tarde=au&&A>17*60;
+  var A=au?toMin(opt.chegada||'17:45'):0,tarde=au&&A>17*60;
   var jh=tarde?A+10:17*60+10,bh=tarde?jh+45:18*60,ch=bh+30,kh=tarde?ch+30:19*60,kd=tarde?45:60,fh=kh+kd;
   B('jantar',toH(jh),toH(jh+45),'Jantar: '+C.j,{k:'ancora',al:1,xp:'jantar',p:(dow===3?['Ligar a air fryer com 900 g de batata-doce (adultos, quinta e sexta)']:[]).concat(['Aquecer ou finalizar','Mesa em família']),d:C.jc,lv:{d:C.jc}});
   B('banho',toH(bh),toH(bh+30),'Banho das crianças',{k:'ancora',al:1,xp:'banho',
