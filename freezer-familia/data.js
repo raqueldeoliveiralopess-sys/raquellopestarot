@@ -1,7 +1,7 @@
 /* Dados do Freezer da Família — usados pela página e pelo gerador de alertas (build-ics.js) */
 var PESSOAS=[
- {n:'Lucas',tag:'adulto',ad:1,prot:150,carb:110,fei:100,obs:'Mesmo prato da Raquel, porção maior, sem arroz e sem feijão. É estimativa minha, não prescrição.'},
- {n:'Raquel',tag:'plano da nutri',ad:1,prot:110,carb:80,fei:80,obs:'Quantidades do “Meu cardápio” dela, sem arroz e sem feijão.'},
+ {n:'Lucas',tag:'adulto',ad:1,bd:140,prot:150,carb:110,fei:100,obs:'Mesmo prato da Raquel, porção maior, com batata-doce no lugar do arroz e sem feijão. É estimativa minha, não prescrição.'},
+ {n:'Raquel',tag:'plano da nutri',ad:1,bd:100,prot:110,carb:80,fei:80,obs:'Quantidades do “Meu cardápio” dela, com batata-doce no lugar do arroz e sem feijão.'},
  {n:'Sigrid',tag:'7 anos',prot:70,carb:80,fei:60,obs:'Mesma comida e mesmo tempero. O apetite dela decide repetir ou parar.'},
  {n:'Francisco',tag:'2 anos · BLW',prot:40,carb:50,fei:40,obs:'Mesma comida e mesmo tempero, em tiras ou pedaços pequenos.'},
  {n:'José',tag:'1 ano · BLW',prot:30,carb:40,fei:30,obs:'Mesma comida e mesmo tempero, em palitos macios.'}
@@ -68,13 +68,13 @@ var NOITE={t:'Probiótico',q:[['Raquel','1 dose antes de dormir (opção: Simfor
 var DIAS=[
  {d:'Segunda',c:'seg',cafe:'ovos',tarde:'smoothie',
   v:['Pote “Frango pomodoro”','Pote “Iscas orientais”','2 saquinhos “Arroz”','Saco “Legumes”'],
-  a:{t:'Frango ao pomodoro',ac:'Arroz e feijão para as crianças · legumes branqueados na manteiga',
+  a:{t:'Frango ao pomodoro',ac:'Arroz e feijão (crianças) · batata-doce (adultos) · legumes branqueados na manteiga',
      fin:'Micro-ondas 5–7 min cada pote (10–12 se ainda congelado). Legumes: frigideira tampada 5 min com 1 colher (chá) de manteiga, azeite e sal.'},
-  j:{t:'Iscas de carne à moda oriental',ac:'Arroz para as crianças · alface e pepino',
+  j:{t:'Iscas de carne à moda oriental',ac:'Arroz (crianças) · batata-doce (adultos) · alface e pepino',
      fin:'Micro-ondas 5–7 min, ou panela com 2 colheres de água. Para Francisco e José, pique as tiras de carne em pedaços pequenos.'}},
  {d:'Terça',c:'ter',cafe:'tapiovo',tarde:'bolinho',
   v:['Pote “Carne moída”','Saquinho “Arroz”','Pote “Frango desfiado (crepioca)”'],
-  a:{t:'Carne moída com tomate e vagem',ac:'Arroz e feijão para as crianças · salada de folhas e tomate',
+  a:{t:'Carne moída com tomate e vagem',ac:'Arroz e feijão (crianças) · batata-doce (adultos) · salada de folhas e tomate',
      fin:'Micro-ondas 5–7 min ou panela com um pouco de água.'},
   j:{t:'Crepioca recheada de frango',ac:'Salada à vontade',
      fin:'Feita na hora, 10 min. Por adulto: 2 ovos + 20 g de tapioca + 1 pitada de sal, batidos com garfo. Frigideira antiaderente, fogo baixo, tampada. Vire e recheie com 80 g de frango desfiado + 1 fatia de muçarela. Crianças: 1 ovo + 10 g de tapioca, em tiras.'}},
@@ -85,16 +85,16 @@ var DIAS=[
   j:{t:'Almôndegas ao pomodoro',ac:'Purê de batata com cenoura · legumes branqueados',
      fin:'Almôndegas cruas direto do freezer (saco 1): air fryer 180 °C por 25 min. Aqueça o molho e junte. Purê: micro-ondas 5–7 min, mexendo na metade.'}},
  {d:'Quinta',c:'qui',cafe:'ovos',tarde:'smoothie',
-  v:['Pote “Frango pomodoro”','Saquinho “Arroz”','Saco “Legumes”','Pote “Carne moída”','Pote “Purê”'],
-  a:{t:'Strogonoff saudável de frango',ac:'Arroz e feijão para as crianças · legumes branqueados',
+  v:['Pote “Frango pomodoro”','Saquinho “Arroz”','Saco “Legumes”','Pote “Carne moída”','Pote “Purê”','Extra: assar 900 g de batata-doce na air fryer (adultos, quinta e sexta)'],
+  a:{t:'Strogonoff saudável de frango',ac:'Arroz e feijão (crianças) · batata-doce (adultos) · legumes branqueados',
      fin:'Aqueça o frango ao pomodoro e misture 3 colheres (sopa) de creme de ricota light: vira strogonoff sem fazer outra receita.'},
   j:{t:'Carne moída com tomate e vagem',ac:'Purê de batata com cenoura · salada',
      fin:'Micro-ondas 5–7 min cada pote.'}},
  {d:'Sexta',c:'sex',cafe:'tapiovo',tarde:'brigadeiro',
   v:['Pote “Iscas orientais”','2 saquinhos “Arroz”'],
-  a:{t:'Iscas de carne à moda oriental',ac:'Arroz e feijão para as crianças · salada',
+  a:{t:'Iscas de carne à moda oriental',ac:'Arroz e feijão (crianças) · batata-doce (adultos) · salada',
      fin:'Micro-ondas 5–7 min ou panela.'},
-  j:{t:'Almôndegas na air fryer',ac:'Arroz para as crianças · salada grande',
+  j:{t:'Almôndegas na air fryer',ac:'Arroz (crianças) · batata-doce (adultos) · salada grande',
      fin:'Almôndegas direto do freezer (saco 2): air fryer 180 °C por 25 min.'}},
  {d:'Sábado',c:'sab',cafe:'panqueca',tarde:'smoothie',
   v:['Pote “Carne moída”','Pote “Frango pomodoro”'],
@@ -104,7 +104,7 @@ var DIAS=[
      fin:'500 g de batata-doce em cubos com azeite e sal: air fryer 200 °C por 20 min, mexendo na metade. Frango: micro-ondas 5–7 min.'}},
  {d:'Domingo',c:'dom',cafe:'ovos',tarde:'bolinho',
   v:['Filé de tilápia (se estiver congelado)','Tempero verde e o resto da véspera: aba Preparo'],
-  a:{t:'Tilápia grelhada',ac:'Arroz e feijão para as crianças · salada',
+  a:{t:'Tilápia grelhada',ac:'Arroz e feijão (crianças) · batata-doce (adultos) · salada',
      fin:'Dia de preparo. O arroz das crianças sai da panela direto para a mesa; o feijão é o enlatado, aquecido. Tilápia (600 g) temperada com sal, limão e pimenta: frigideira antiaderente com um fio de azeite, 3–4 min de cada lado. Confira espinhas antes de servir aos pequenos.'},
   j:{t:'Crepioca recheada de carne moída',ac:'Salada à vontade',
      fin:'Mesma crepioca de terça, com a carne moída separada no preparo de hoje (270 g, na geladeira) + 1 fatia de muçarela.'}}
@@ -118,7 +118,7 @@ var COMPRAS=[
   ['Filé de tilápia','600 g','Almoço de domingo']]},
  {s:'Hortifruti',i:[
   ['Batata inglesa','1,2 kg','Purê'],
-  ['Batata-doce','500 g','Jantar de sábado'],
+  ['Batata-doce','2,6 kg','Adultos no lugar do arroz (1,2 kg no domingo + 900 g na quarta) e jantar de sábado (500 g)'],
   ['Cenoura','1,4 kg (≈9 un.)','Purê, iscas, branqueamento'],
   ['Brócolis ninja','3 un.','2 para branquear, 1 nas iscas'],
   ['Vagem','800 g','300 g na carne moída, 500 g para branquear'],
@@ -135,7 +135,7 @@ var COMPRAS=[
   ['Mamão','2 un.','Café da manhã de segunda, quinta e domingo'],
   ['Banana','2 dúzias','Panqueca, smoothie das crianças, lanches']]},
  {s:'Mercearia',i:[
-  ['Arroz','1 kg','Usa 500 g → ≈1,3 kg cozido, 7 refeições das crianças'],
+  ['Arroz branco','1 kg','Usa 500 g → ≈1,3 kg cozido, 7 refeições das crianças'],
   ['Feijão pronto enlatado','3 latas','5 almoços das crianças (≈130 g por almoço). Lata aberta: pote fechado na geladeira, até 3 dias'],
   ['Macarrão integral','500 g','Usa 150 g no sábado'],
   ['Tomate pelado','5 latas','Frango 2, carne moída 2, molho das almôndegas 1'],
@@ -206,7 +206,8 @@ var DIAD=[
  {h:'0:05',t:'Três bocas acesas',s:[
   ['Panela grande: 1,2 kg de batata + 300 g de cenoura, descascadas','Cenoura sai aos 15 min; batata aos 25–30.'],
   ['Pressão: frango ao pomodoro','Picar 2 cebolas, refogar com 1 colher da pasta, selar 2,8 kg de frango em tiras por 5 min, 2 latas de tomate pelado, 2 colheres (sopa) de sal, pimenta. 10 min após pegar pressão.'],
-  ['Panela média: arroz das crianças','500 g de arroz + 1 colher da pasta no azeite, água fervente (1 L para o branco, 1,35 L para o integral), 1 colher (chá) de sal. Branco: ≈15 min; integral: 25–30 min.']]},
+  ['Panela média: arroz branco das crianças','500 g de arroz + 1 colher da pasta no azeite, 1 L de água fervente, 1 colher (chá) de sal. ≈15 min, fogo baixo, semi-tampado.'],
+  ['Forno: batata-doce dos adultos','1,2 kg em cubos de 2 cm, azeite, sal e páprica numa assadeira. 200 °C por 30–35 min, mexendo na metade. Esfriar e guardar em pote na geladeira: é a de domingo, segunda e terça. Não congele.']]},
  {h:'0:15',t:'Enquanto cozinham: cortes e almôndegas',s:[
   ['Picar as cebolas','4 em cubinhos (almôndegas 2, carne moída 2) e 2 em pétalas (iscas).'],
   ['Cortar cenouras','2 em meia-lua fina (iscas), 4 em fatias de 1 cm (branquear).'],
@@ -251,8 +252,10 @@ var DIAD=[
 var RECEITAS=[
  {n:'Tablete de tempero verde',f:'Semana Resolvida',r:'≈20 tabletes',ing:['500 g de alho descascado','1 maço pequeno de cheiro-verde'],
   p:'Bata até virar pasta grossa. Espalhe num saco 30×40, marque quadrados com régua, congele 12 h, quebre e guarde em saco zip. Vai do freezer direto para a panela.'},
- {n:'Arroz das crianças',f:'Livro, p. 42–43',r:'≈1,3 kg',ing:['500 g de arroz','1 L de água fervente (branco) ou 1,35 L (integral)','2 colheres (sopa) de azeite','1 colher da pasta de alho','1 colher (chá) de sal'],
-  p:'Refogue a pasta no azeite, junte o arroz por 2 min, água fervente, fogo baixo semi-tampado. Branco ≈15 min; integral 25–30 min.'},
+ {n:'Arroz das crianças',f:'Livro, p. 43',r:'≈1,3 kg',ing:['500 g de arroz branco','1 L de água fervente','2 colheres (sopa) de azeite','1 colher da pasta de alho','1 colher (chá) de sal'],
+  p:'Refogue a pasta no azeite, junte o arroz por 2 min, água fervente, fogo baixo semi-tampado, ≈15 min.'},
+ {n:'Batata-doce assada dos adultos',f:'Carboidrato do plano da Raquel',r:'≈950 g por fornada',ing:['1,2 kg de batata-doce em cubos de 2 cm (domingo) · 900 g (quarta à noite)','2 colheres (sopa) de azeite','Sal e páprica'],
+  p:'Forno 200 °C por 30–35 min ou air fryer 200 °C por 20 min, mexendo na metade. Fica na geladeira por até 3 dias; por isso são duas fornadas na semana. Batata cozida pura não congela bem.'},
  {n:'Frango em tiras ao pomodoro',f:'Semana Resolvida',r:'≈2,1 kg',ing:['2,8 kg de filé de frango em tiras','2 cebolas','1–2 tabletes de tempero','2 latas de tomate pelado','2 colheres (sopa) de azeite','2 colheres (sopa) de sal','Pimenta-do-reino, cebolinha'],
   p:'Na pressão: refogue, sele o frango 5 min, tomate, 10 min após pegar pressão. Técnica multiplica: 3 potes em tiras, o resto desfiado vira escondidinho e recheio de crepioca. Com 3 colheres de creme de ricota vira strogonoff.'},
  {n:'Purê de batata vitaminado com cenoura',f:'Semana Resolvida (meia receita)',r:'≈1,6 kg',ing:['1,2 kg de batata','300 g de cenoura','150 g de creme de leite','1 colher (sopa) rasa de manteiga','2 tabletes de tempero','1 colher (chá) de sal'],
@@ -287,6 +290,7 @@ var ITENS=[
   ['1 travessa de vidro ou embalagem de alumínio ≈2 L','Escondidinho. Alumínio vai ao forno sem a tampa'],
   ['≈20 sacos zip 26×27 cm','Arroz 6 (pequenos) · smoothie 6 · legumes 3 · almôndegas 2 · tabletes 1'],
   ['1 saco plástico 30×40 cm','Placa de tempero verde'],
+  ['1 pote grande com tampa (≈1,5 L)','Batata-doce dos adultos, na geladeira'],
   ['Filme plástico, etiquetas e caneta marcadora','']]},
  {s:'Indispensáveis no dia do preparo',k:'u',i:[
   ['Panela de pressão 4,5 L','Frango ao pomodoro'],
@@ -305,7 +309,7 @@ var ITENS=[
   ['4 formas de gelo',''],
   ['Panos de prato limpos','']]},
  {s:'Para o dia a dia',k:'f',i:[
-  ['Micro-ondas',''],['Air fryer','Almôndegas, escondidinho, batata-doce'],['Forno','Alternativa para o escondidinho'],
+  ['Micro-ondas',''],['Air fryer','Almôndegas, escondidinho, batata-doce'],['Forno','Batata-doce e alternativa para o escondidinho'],
   ['Frigideira antiaderente com tampa','Crepioca, tapiovo, panqueca, legumes'],['Liquidificador','Smoothies'],['Caneca grande para micro-ondas','Bolinho']]},
  {s:'Vale investir aos poucos (guia de utensílios)',k:'v',i:[
   ['Amolador de facas',''],['Centrífuga de folhas','Salada seca dura mais'],['Cesto para cozimento a vapor','Legumes macios para os pequenos'],

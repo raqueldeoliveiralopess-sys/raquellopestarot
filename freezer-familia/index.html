@@ -169,8 +169,8 @@ function bloco(hora,rot,o,cls){
    ${o.fz?`<div class="small fz">Do freezer: ${esc(o.fz)}</div>`:''}
    <details><summary>${o.p||o.fin?'Quanto para cada um e como fazer':'Quanto para cada um'}</summary>${quem(o.q)}${o.p?`<p>${esc(o.p)}</p>`:''}${o.fin?`<p>${esc(o.fin)}</p>`:''}</details></div>`}
 function prato(m,temFeijao,carb){
-  const q=PESSOAS.map(p=>[p.n,`${p.prot} g de proteína`+(carb&&!(p.ad&&carb==='arroz')?` · ${p.carb} g de ${carb}`:'')+(temFeijao&&!p.ad?` · ${p.fei} g de feijão`:'')+' · vegetais à vontade']);
-  return Object.assign({},m,{q})}
+  const q=PESSOAS.map(p=>[p.n,`${p.prot} g de proteína`+(carb?(p.ad&&carb==='arroz'?` · ${p.bd} g de batata-doce`:` · ${p.carb} g de ${carb}`):'')+(temFeijao&&!p.ad?` · ${p.fei} g de feijão`:'')+' · vegetais à vontade']);
+  return Object.assign({},m,{q,fin:m.fin+(carb==='arroz'?' Batata-doce dos adultos: do pote da geladeira, 2 min no micro-ondas ou 5 min na air fryer.':'')})}
 function carbDe(m){const s=(m.t+' '+m.ac).toLowerCase();
   if(/crepioca/.test(s))return '';if(/escondidinho|purê/.test(s))return 'purê';if(/macarrão/.test(s))return 'macarrão';if(/batata-doce/.test(s))return 'batata-doce';return 'arroz'}
 function vHoje(){
@@ -242,9 +242,9 @@ function vFamilia(){
   const tot=k=>PESSOAS.reduce((a,p)=>a+p[k],0);
   $('#v-familia').innerHTML=`
   <div class="card"><h2>Como o plano foi montado</h2>
-    <p>O prato da Raquel é a régua: proteína + vegetais à vontade, sem fritura e sem molho branco. Os cinco comem a mesma comida, com o mesmo tempero. Arroz e feijão são só das crianças: o arroz é feito no preparo e o feijão é enlatado. Purê, macarrão e batata-doce são para todos.</p>
-    <div class="scroll"><table><tr><th>Quem</th><th class="n">Proteína</th><th class="n">Purê ou massa</th><th class="n">Arroz</th><th class="n">Feijão</th></tr>
-    ${PESSOAS.map(p=>`<tr><td><b>${p.n}</b><br><small>${p.tag}</small></td><td class="n">${p.prot} g</td><td class="n">${p.carb} g</td><td class="n">${p.ad?'—':p.carb+' g'}</td><td class="n">${p.ad?'—':p.fei+' g'}</td></tr>`).join('')}
+    <p>O prato da Raquel é a régua: proteína + vegetais à vontade, sem fritura e sem molho branco. Os cinco comem a mesma comida, com o mesmo tempero. Arroz branco e feijão são só das crianças: o arroz é feito no preparo e o feijão é enlatado. Nesses dias, Raquel e Lucas comem batata-doce assada (100 g e 140 g). Purê e macarrão são para todos.</p>
+    <div class="scroll"><table><tr><th>Quem</th><th class="n">Proteína</th><th class="n">Purê ou massa</th><th class="n">Arroz / batata-doce</th><th class="n">Feijão</th></tr>
+    ${PESSOAS.map(p=>`<tr><td><b>${p.n}</b><br><small>${p.tag}</small></td><td class="n">${p.prot} g</td><td class="n">${p.carb} g</td><td class="n">${p.ad?p.bd+' g (b.-doce)':p.carb+' g'}</td><td class="n">${p.ad?'—':p.fei+' g'}</td></tr>`).join('')}
 </table></div>
     <p class="small">Pesos do alimento já cozido, por refeição.</p></div>
   <div class="card"><h3>Sobre as porções</h3>

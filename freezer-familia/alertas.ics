@@ -66,8 +66,9 @@ RRULE:FREQ=WEEKLY;BYDAY=WE
 SUMMARY:Freezer → geladeira para quinta
 DESCRIPTION:Passar do freezer para a geladeira:\n• Pote “Frango pomod
  oro”\n• Saquinho “Arroz”\n• Saco “Legumes”\n• Pote “Ca
- rne moída”\n• Pote “Purê”\n\nAmanhã (Quinta): almoço Strogon
- off saudável de frango\; jantar Carne moída com tomate e vagem.
+ rne moída”\n• Pote “Purê”\n• Extra: assar 900 g de batata-do
+ ce na air fryer (adultos\, quinta e sexta)\n\nAmanhã (Quinta): almoço 
+ Strogonoff saudável de frango\; jantar Carne moída com tomate e vagem.
 URL:https://freezer-da-familia.netlify.app/
 BEGIN:VALARM
 ACTION:DISPLAY
