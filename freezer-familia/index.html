@@ -116,6 +116,18 @@ dl.quem{margin:4px 0 8px}dl.quem dt{font-weight:700;margin-top:8px}dl.quem dd{ma
 .vesp{border-color:var(--warm)}
 a.btn{display:block;text-align:center;text-decoration:none;margin-top:10px;line-height:22px}
 .btn.sm{padding:6px 12px;min-height:36px;font-size:.85rem}
+form[data-m]{display:grid;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+form[data-m] label{display:grid;gap:4px;font-size:.82rem;font-weight:600;color:var(--mute)}
+form[data-m] input:not([type=checkbox]),form[data-m] select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px;width:100%;min-height:44px}
+form[data-m] input:focus-visible,form[data-m] select:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
+form[data-m] label.lin{display:flex;align-items:center;gap:10px;font-size:.95rem;color:var(--ink);font-weight:500}
+form[data-m] label.lin input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+form[data-m] fieldset{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0;display:grid;gap:10px;min-width:0}
+form[data-m] fieldset:disabled{opacity:.55}
+form[data-m] legend{font-size:.82rem;font-weight:700;color:var(--mute);padding:0 6px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end}
+.btn.wide{display:block;width:100%;margin:12px 0}
+.btn.perigo{color:var(--warm);border-color:var(--warm);margin-left:auto}
 @media print{nav.tabs,.btn,.seg{display:none!important} section.view,.pane{display:block!important} body{padding:0;background:#fff} .card{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
@@ -146,33 +158,84 @@ a.btn{display:block;text-align:center;text-decoration:none;margin-top:10px;line-
 <script src="data.js"></script>
 <script>
 /* ================= ESTADO ================= */
-const KEY='freezer-familia-v2';
+const KEY='freezer-familia-v2',FKEY='freezer-familia-pessoas-v1';
 let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2400)}
 const chk=(id,title,sub,q)=>`<label class="chk"><input type="checkbox" data-id="${id}" ${st[id]?'checked':''}><span class="t">${esc(title)}${sub?`<small>${esc(sub)}</small>`:''}</span>${q?`<span class="q">${esc(q)}</span>`:''}</label>`;
 const prog=g=>`<div class="row" data-prog="${g}"><div class="bar"><i></i></div><small class="pc"></small></div>`;
 function refreshProg(){document.querySelectorAll('[data-prog]').forEach(el=>{
   const g=el.dataset.prog,all=[...document.querySelectorAll(`input[data-id^="${g}"]`)],d=all.filter(i=>i.checked).length;
   $('i',el).style.width=(all.length?d/all.length*100:0)+'%';$('.pc',el).textContent=`${d} de ${all.length}`;})}
 
+/* ================= FAMÍLIA ================= */
+const clone=o=>JSON.parse(JSON.stringify(o));
+let FAM=null,famEditada=false;
+try{const f=JSON.parse(localStorage.getItem(FKEY)||'null');if(Array.isArray(f)&&f.length){FAM=f;famEditada=true}}catch(e){}
+if(!FAM)FAM=clone(PESSOAS);
+const saveFam=()=>{famEditada=true;try{localStorage.setItem(FKEY,JSON.stringify(FAM))}catch(e){}};
+const r10=x=>Math.round(x/10)*10;
+/* Porção sugerida (alimento cozido, por refeição). Crianças: só pela idade. Adultos: pelo peso, se informado. */
+function sugestao(m){
+  const a=+m.idade||0;let prot,carb,fei;
+  if(a<2){prot=30;carb=40;fei=30}else if(a<4){prot=40;carb=50;fei=40}else if(a<9){prot=70;carb=80;fei=60}
+  else if(a<14){prot=90;carb=100;fei=80}else if(a<18){prot=110;carb=110;fei=90}
+  else{prot=+m.peso?Math.min(180,Math.max(100,r10(m.peso*1.5))):130;carb=r10(prot*.73);fei=r10(prot*.67)}
+  return {prot,carb,fei,bd:r10(prot*.93)}}
+function porcao(m){const s=sugestao(m);if(m.auto)return s;
+  return {prot:+m.prot||s.prot,carb:+m.carb||s.carb,fei:+m.fei||s.fei,bd:+m.bd||s.bd}}
+const adulto=m=>(+m.idade||0)>=18;
+function fatores(){
+  const t={prot:0,carb:0,arroz:0,fei:0,bd:0};
+  FAM.forEach(m=>{const p=porcao(m);t.prot+=p.prot;t.carb+=p.carb;if(m.tipo==='bd')t.bd+=p.bd;else{t.arroz+=p.carb;t.fei+=p.fei}});
+  const ad=FAM.filter(adulto).length,n=FAM.length;
+  return {p:t.prot/BASE.prot,a:t.arroz/BASE.arroz,f:t.fei/BASE.fei,b:t.bd/BASE.bd,n:n/BASE.n,ad:ad/BASE.ad,k:(n-ad)/BASE.k,t}}
+const igual=f=>Math.abs(f-1)<0.005;
+const num=x=>(Math.round(x*10)/10).toString().replace('.',',');
+const vezes=f=>'×'+(Math.round(f*100)/100).toFixed(2).replace('.',',');
+/* Compras: arredonda para cima */
+function escalaQtd(q,f){
+  if(f==null||igual(f))return q; if(f<=0)return 'não precisa';
+  const m=q.match(/^(≈?)(\d+(?:,\d+)?)\s*(kg|g|L|ml)?(?![\d,–])(.*)$/); if(!m)return q;
+  let v=parseFloat(m[2].replace(',','.'))*f,u=m[3]||'',resto=m[4].replace(/\s*\(.*\)\s*$/,'');
+  if(u==='kg'){if(v<1){v=Math.ceil(v*20-1e-9)*50;u='g'}else v=Math.ceil(v*10-1e-9)/10}
+  else if(u==='g'){if(v>=1000){v=Math.ceil(v/100-1e-9)/10;u='kg'}else v=Math.ceil(v/50-1e-9)*50}
+  else if(u==='L')v=Math.ceil(v*2-1e-9)/2; else if(u==='ml')v=Math.ceil(v/50-1e-9)*50; else v=Math.ceil(v-1e-9);
+  return m[1]+num(v)+(u?' '+u:'')+(resto&&!/^[\s,.)]/.test(resto)?' ':'')+resto}
+/* Receitas: arredonda para o mais próximo */
+function escalaIng(q,f){
+  if(f==null||igual(f)||f<=0)return q;
+  const m=q.match(/^(≈?)(\d+(?:,\d+)?|½)\s*(kg|g|L|ml)?(?![\d,–])(.*)$/); if(!m)return q;
+  let v=(m[2]==='½'?.5:parseFloat(m[2].replace(',','.')))*f,u=m[3]||'';
+  if(u==='kg'){if(v<1){v=r10(v*1000);u='g'}else v=Math.round(v*10)/10}
+  else if(u==='g'){if(v>=1000){v=Math.round(v/100)/10;u='kg'}else v=Math.max(5,v<50?Math.round(v/5)*5:r10(v))}
+  else if(u==='L')v=Math.round(v*10)/10; else if(u==='ml')v=r10(v); else v=Math.max(.5,Math.round(v*2)/2);
+  return m[1]+num(v)+(u?' '+u:'')+(m[4]&&!/^[\s,.)]/.test(m[4])?' ':'')+m[4]}
+function nomes(g){
+  const sel={ad:adulto,k:m=>!adulto(m)&&(+m.idade||0)>=4,b:m=>(+m.idade||0)<4,kb:m=>!adulto(m)}[g];
+  if(!sel)return g;
+  const l=FAM.filter(sel).map(m=>m.n);if(!l.length)return null;
+  return l.length>1?l.slice(0,-1).join(', ')+' e '+l[l.length-1]:l[0]}
+
 /* ================= HOJE ================= */
 const hojeIdx=()=>(new Date().getDay()+6)%7;      // 0 = segunda
 let dia=hojeIdx();
-const quem=q=>`<dl class="quem">${q.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`;
+const quem=q=>`<dl class="quem">${q.map(x=>[nomes(x[0]),x[1]]).filter(x=>x[0]).map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`;
 function bloco(hora,rot,o,cls){
   return `<div class="card ref"><div class="row"><span class="chip ${cls||''}">${rot}</span><span class="small">${hora}</span></div>
    <h3>${esc(o.t)}</h3>${o.ac?`<div class="small">${esc(o.ac)}</div>`:''}
    ${o.fz?`<div class="small fz">Do freezer: ${esc(o.fz)}</div>`:''}
    <details><summary>${o.p||o.fin?'Quanto para cada um e como fazer':'Quanto para cada um'}</summary>${quem(o.q)}${o.p?`<p>${esc(o.p)}</p>`:''}${o.fin?`<p>${esc(o.fin)}</p>`:''}</details></div>`}
 function prato(m,temFeijao,carb){
-  const q=PESSOAS.map(p=>[p.n,`${p.prot} g de proteína`+(carb?(p.ad&&carb==='arroz'?` · ${p.bd} g de batata-doce`:` · ${p.carb} g de ${carb}`):'')+(temFeijao&&!p.ad?` · ${p.fei} g de feijão`:'')+' · vegetais à vontade']);
-  return Object.assign({},m,{q,fin:m.fin+(carb==='arroz'?' Batata-doce dos adultos: do pote da geladeira, 2 min no micro-ondas ou 5 min na air fryer.':'')})}
+  const q=FAM.map(x=>{const p=porcao(x),bd=x.tipo==='bd';
+    return [x.n,`${p.prot} g de proteína`+(carb?(bd&&carb==='arroz'?` · ${p.bd} g de batata-doce`:` · ${p.carb} g de ${carb}`):'')+(temFeijao&&!bd?` · ${p.fei} g de feijão`:'')+' · vegetais à vontade']});
+  const temBd=FAM.some(x=>x.tipo==='bd');
+  return Object.assign({},m,{q,fin:m.fin+(carb==='arroz'&&temBd?' Batata-doce: do pote da geladeira, 2 min no micro-ondas ou 5 min na air fryer.':'')})}
 function carbDe(m){const s=(m.t+' '+m.ac).toLowerCase();
-  if(/crepioca/.test(s))return '';if(/escondidinho|purê/.test(s))return 'purê';if(/macarrão/.test(s))return 'macarrão';if(/batata-doce/.test(s))return 'batata-doce';return 'arroz'}
+  if(/crepioca/.test(s))return '';if(/escondidinho|purê/.test(s))return 'purê';if(/macarrão/.test(s))return 'macarrão';if(/batata-doce na/.test(s))return 'batata-doce';return 'arroz'}
 function vHoje(){
   const d=DIAS[dia],am=DIAS[(dia+1)%7],eHoje=dia===hojeIdx(),noite=new Date().getHours()>=17&&eHoje;
   const vesp=`<div class="card vesp"><div class="row spread"><h3>${eHoje?'Hoje à noite':'Na noite de '+d.d.toLowerCase()}: freezer → geladeira</h3><span class="chip warm">para ${am.d.toLowerCase()}</span></div>
@@ -198,21 +261,31 @@ function vHoje(){
 }
 
 /* ================= OUTRAS TELAS ================= */
+const ROT={p:'Carnes, purê e legumes',a:'Arroz',f:'Feijão',b:'Batata-doce',n:'Cafés e lanches (todos)',ad:'Itens dos adultos',k:'Itens das crianças'};
+function aviso(F,chaves,txt){
+  const m=chaves.filter(k=>!igual(F[k]));if(!m.length)return '';
+  return `<div class="note green"><b>Recalculado para a família atual.</b> ${txt} ${m.map(k=>`${ROT[k]} ${F[k]<=0?'não entra':vezes(F[k])}`).join(' · ')}.</div>`}
 function vCompras(){
+  const F=fatores();
   $('#v-compras').innerHTML=`
-  <div class="card"><div class="row spread"><h2>Lista de compras</h2><span class="chip">7 dias · 5 pessoas</span></div>
+  <div class="card"><div class="row spread"><h2>Lista de compras</h2><span class="chip">7 dias · ${FAM.length} ${FAM.length===1?'pessoa':'pessoas'}</span></div>
     <p class="sub">Tudo somado: preparo do freezer, cafés, lanches e fim de semana.</p>
     ${prog('c-')}
+    ${aviso(F,['p','a','f','b','n','ad','k'],'As quantidades abaixo já estão ajustadas:')}
     <div class="row" style="margin-top:12px"><button class="btn" id="share">Enviar o que falta</button><button class="btn ghost" data-reset="c-">Desmarcar tudo</button></div>
   </div>
-  ${COMPRAS.map((s,a)=>`<div class="card"><h3>${s.s}</h3>${s.i.map((x,b)=>chk(`c-${a}-${b}`,x[0],x[2],x[1])).join('')}</div>`).join('')}
+  ${COMPRAS.map((s,a)=>`<div class="card"><h3>${s.s}</h3>${s.i.map((x,b)=>{const f=x[3]?F[x[3]]:null,mud=f!=null&&!igual(f);
+    return chk(`c-${a}-${b}`,x[0],mud&&/\d/.test(x[2])?'':x[2],escalaQtd(x[1],f))}).join('')}</div>`).join('')}
   <div class="note">Antes de sair: confira o que já tem em casa de azeite, sal, temperos, whey e probiótico.</div>`;
 }
+function qtdCompra(a,b){const x=COMPRAS[a].i[b];return escalaQtd(x[1],x[3]?fatores()[x[3]]:null)}
 function vPreparo(){
+  const F=fatores(),aba=($('[data-p][aria-pressed=true]')||{dataset:{p:'passo'}}).dataset.p;
   $('#v-preparo').innerHTML=`
   <div class="seg" role="group" aria-label="Preparo">
     <button data-p="passo" aria-pressed="true">Passo a passo</button><button data-p="receitas" aria-pressed="false">Receitas</button><button data-p="regras" aria-pressed="false">Regras do freezer</button></div>
   <div class="pane on" id="p-passo">
+    ${aviso(F,['p','a','b'],'Os passos abaixo trazem as medidas da família original; use as quantidades da aba Receitas, que já estão ajustadas, ou multiplique:')}
     <div class="card"><div class="row spread"><h2>Sábado: véspera</h2><span class="chip">≈40 min</span></div>${prog('v-')}
       ${VESPERA.map((x,i)=>chk('v-'+i,x[0],x[1])).join('')}</div>
     <div class="card"><div class="row spread"><h2>Domingo: preparo</h2><span class="chip warm">≈3h</span></div>
@@ -221,15 +294,22 @@ function vPreparo(){
     ${DIAD.map((b,a)=>`<div class="card"><div class="row"><span class="time">${b.h}</span><h3>${b.t}</h3></div>${b.s.map((x,i)=>chk(`d-${a}-${i}`,x[0],x[1])).join('')}</div>`).join('')}
   </div>
   <div class="pane" id="p-receitas"><div class="card"><h2>Receitas na medida da família</h2>
-    <p class="sub">Quantidades recalculadas para a semana. O modo de preparo completo está nos seus materiais, na página indicada.</p>
-    ${RECEITAS.map(r=>`<details><summary><span>${esc(r.n)}<br><small>${esc(r.f)} · rende ${esc(r.r)}</small></span></summary>
-      <ul class="ing">${r.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><p>${esc(r.p)}</p></details>`).join('')}</div></div>
+    <p class="sub">Quantidades calculadas para quem está cadastrado na aba Família. O modo de preparo completo está nos seus materiais, na página indicada.</p>
+    ${RECEITAS.map(r=>{const f=r.k?F[r.k]:null,mud=f!=null&&!igual(f);if(f!=null&&f<=0)return '';
+      return `<details><summary><span>${esc(r.n)}<br><small>${esc(r.f)} · ${mud?'receita '+vezes(f):'rende '+esc(r.r)}</small></span></summary>
+      <ul class="ing">${r.ing.map(i=>`<li>${esc(escalaIng(i,f))}</li>`).join('')}</ul><p>${esc(r.p)}</p></details>`}).join('')}</div></div>
   <div class="pane" id="p-regras"><div class="card"><h2>Regras do freezer</h2>
     ${REGRAS.map(r=>`<p><b>${esc(r[0])}.</b> ${esc(r[1])}</p>`).join('')}</div></div>`;
+  if(aba!=='passo')abaPreparo(aba);
 }
+function abaPreparo(p){document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
+  document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p))}
 function vItens(){
+  const F=fatores();let pote='';
+  if(F.p>1.15)pote=`<div class="note green"><b>Porções maiores (${vezes(F.p)}).</b> Troque os potes de 640 ml por potes de 1 L, ou use dois potes por refeição, e uma travessa maior para o escondidinho.</div>`;
+  else if(F.p<0.8)pote=`<div class="note green"><b>Porções menores (${vezes(F.p)}).</b> Os potes de 640 ml sobram: potes de 370–500 ml resolvem, e fica menos ar dentro.</div>`;
   $('#v-itens').innerHTML=`
-  <div class="card"><h2>Itens necessários</h2><p class="sub">Marque o que já tem em casa. O que ficar em branco é o que falta providenciar.</p>${prog('i-')}</div>
+  <div class="card"><h2>Itens necessários</h2><p class="sub">Marque o que já tem em casa. O que ficar em branco é o que falta providenciar.</p>${prog('i-')}${pote}</div>
   ${ITENS.map(s=>`<div class="card"><h3>${s.s}</h3>${s.i.map((x,b)=>chk(`i-${s.k}-${b}`,x[0],x[1])).join('')}</div>`).join('')}
   <div class="card"><h3>Qual embalagem para quê</h3>
     <p><b>Vidro</b> é a primeira escolha: vai da geladeira ao freezer, micro-ondas, forno e air fryer (confira a marca).</p>
@@ -238,18 +318,42 @@ function vItens(){
     <p><b>Alumínio</b> para o que vai gratinar. Sempre sem a tampa no forno.</p>
     <p><b>Panela nova:</b> lave, seque, unte com óleo, 2 min em fogo baixo, esfrie e lave de novo antes do primeiro uso.</p></div>`;
 }
+let editando=null;
+function ficha(m){
+  const p=porcao(m),s=sugestao(m),bd=m.tipo==='bd',novo=m.id==='novo';
+  const dados=[m.idade!==''&&m.idade!=null?`${m.idade} ${+m.idade===1?'ano':'anos'}`:'',m.alt?`${num(+m.alt)} cm`:'',m.peso?`${num(+m.peso)} kg`:''].filter(Boolean).join(' · ');
+  const inp=(nm,rot,val,ex)=>`<label>${rot}<input name="${nm}" value="${esc(val==null?'':val)}" ${ex||''}></label>`;
+  const form=`<form data-m="${m.id}" novalidate>
+    ${inp('n','Nome',m.n,'required maxlength="24" autocomplete="off"')}
+    <div class="g3">${inp('idade','Idade (anos)',m.idade,'inputmode="numeric" pattern="[0-9]*"')}${inp('alt','Altura (cm)',m.alt,'inputmode="decimal"')}${inp('peso','Peso (kg)',m.peso,'inputmode="decimal"')}</div>
+    <label>Acompanhamento do prato<select name="tipo"><option value="arroz" ${bd?'':'selected'}>Arroz e feijão</option><option value="bd" ${bd?'selected':''}>Batata-doce, sem feijão</option></select></label>
+    <label class="lin"><input type="checkbox" name="auto" ${m.auto?'checked':''}> Calcular as porções pela idade e pelo peso</label>
+    <fieldset ${m.auto?'disabled':''}><legend>Porções por refeição, alimento cozido (g)</legend>
+      <div class="g3">${inp('prot','Proteína',m.auto?s.prot:p.prot,'inputmode="numeric"')}${inp('carb','Arroz, purê ou massa',m.auto?s.carb:p.carb,'inputmode="numeric"')}${inp('fei','Feijão',m.auto?s.fei:p.fei,'inputmode="numeric"')}</div>
+      ${inp('bd','Batata-doce',m.auto?s.bd:p.bd,'inputmode="numeric"')}</fieldset>
+    <div class="row"><button class="btn" type="submit">${novo?'Adicionar':'Salvar'}</button><button class="btn ghost" type="button" data-cancel>Cancelar</button>${novo?'':`<button class="btn ghost perigo" type="button" data-del="${m.id}">Remover</button>`}</div>
+  </form>`;
+  if(novo)return `<div class="card"><h3>Novo integrante</h3>${form}</div>`;
+  return `<div class="card pess"><div class="row spread"><div><h3>${esc(m.n)}</h3><div class="small">${dados||'Sem idade, altura e peso'}</div></div>
+    <button class="btn ghost sm" data-edit="${m.id}" aria-expanded="${editando===m.id}">Editar</button></div>
+    <p class="small"><b>${p.prot} g</b> de proteína · ${bd?`<b>${p.bd} g</b> de batata-doce, sem feijão`:`<b>${p.carb} g</b> de arroz · <b>${p.fei} g</b> de feijão`} · ${m.auto?'porção automática':'porção definida à mão'}</p>
+    ${editando===m.id?form:''}</div>`}
 function vFamilia(){
-  const tot=k=>PESSOAS.reduce((a,p)=>a+p[k],0);
+  const F=fatores();
   $('#v-familia').innerHTML=`
-  <div class="card"><h2>Como o plano foi montado</h2>
-    <p>O prato da Raquel é a régua: proteína + vegetais à vontade, sem fritura e sem molho branco. Os cinco comem a mesma comida, com o mesmo tempero. Arroz branco e feijão são só das crianças: o arroz é feito no preparo e o feijão é enlatado. Nesses dias, Raquel e Lucas comem batata-doce assada (100 g e 140 g). Purê e macarrão são para todos.</p>
-    <div class="scroll"><table><tr><th>Quem</th><th class="n">Proteína</th><th class="n">Purê ou massa</th><th class="n">Arroz / batata-doce</th><th class="n">Feijão</th></tr>
-    ${PESSOAS.map(p=>`<tr><td><b>${p.n}</b><br><small>${p.tag}</small></td><td class="n">${p.prot} g</td><td class="n">${p.carb} g</td><td class="n">${p.ad?p.bd+' g (b.-doce)':p.carb+' g'}</td><td class="n">${p.ad?'—':p.fei+' g'}</td></tr>`).join('')}
-</table></div>
-    <p class="small">Pesos do alimento já cozido, por refeição.</p></div>
-  <div class="card"><h3>Sobre as porções</h3>
-    <p>As da Raquel vêm do plano dela. As do Lucas e das crianças são um ponto de partida que eu estimei para dimensionar as compras, não uma prescrição. Para o Lucas, vale pedir os números ao mesmo profissional que acompanha a Raquel. Para Sigrid, Francisco e José, quem regula é a fome deles e o pediatra.</p></div>
-  <div class="card"><h3>Francisco e José comendo com a mão</h3>
+  <div class="card"><h2>Família</h2>
+    <p class="sub">Atualize idade, altura e peso quando mudarem, ou adicione e remova pessoas. Pratos, lista de compras e receitas se recalculam na hora.</p>
+    ${aviso(F,['p','a','f','b','n','ad','k'],'Em relação ao plano original:')}
+    <p class="small">Mesa toda, por refeição: ${Math.round(F.t.prot)} g de proteína · ${Math.round(F.t.arroz)} g de arroz · ${Math.round(F.t.fei)} g de feijão · ${Math.round(F.t.bd)} g de batata-doce.</p></div>
+  ${FAM.map(ficha).join('')}
+  ${editando==='novo'?ficha({id:'novo',n:'',idade:'',alt:'',peso:'',tipo:'arroz',auto:true}):`<button class="btn wide" data-edit="novo">Adicionar integrante</button>`}
+  ${famEditada?'<button class="btn ghost wide" id="famreset">Restaurar a família original</button>':''}
+  <div class="card"><h3>Como as porções são calculadas</h3>
+    <p><b>Automática:</b> até 17 anos, só pela faixa de idade (o peso não entra na conta de criança). Adultos: cerca de 1,5 g de carne cozida por quilo de peso em cada refeição, entre 100 e 180 g; sem peso informado, 130 g.</p>
+    <p><b>À mão:</b> desmarque o cálculo automático e digite os números, como os do plano da Raquel.</p>
+    <p>São pontos de partida para dimensionar as compras, não prescrição. Para adultos, vale o número do profissional que acompanha; para as crianças, quem regula é a fome delas e o pediatra.</p>
+    <p class="small">Idade, altura e peso ficam guardados só neste aparelho. Não vão para a internet e não aparecem no celular de outra pessoa.</p></div>
+  <div class="card"><h3>Quem come com a mão</h3>
     <p><b>Formato:</b> palitos ou tiras do tamanho de um dedo. Nada redondo e firme: uva e tomate-cereja cortados em quatro no comprimento; castanha só triturada.</p>
     <p><b>Textura:</b> legumes que amassam entre dois dedos; as tiras de carne das iscas, picadas pequeno.</p>
     <p><b>Peixe:</b> confira espinhas na tilápia de domingo.</p>
@@ -257,15 +361,16 @@ function vFamilia(){
   <div class="card"><h3>De onde veio cada coisa</h3>
     <div class="scroll"><table>
     <tr><th>Material</th><th>O que entrou</th></tr>
-    <tr><td>Meu cardápio (Raquel)</td><td>Estrutura do dia, cafés, lanches, quantidades, crepioca</td></tr>
+    <tr><td>Meu cardápio (Raquel)</td><td>Estrutura do dia, cafés, lanches, quantidades, crepioca, batata-doce</td></tr>
     <tr><td>Semana Resolvida, cardápio 1</td><td>Sequência de preparo, tempero verde, purê, frango, iscas, escondidinho, branqueamento</td></tr>
     <tr><td>Marmitinhas, cardápio 1</td><td>Frango que vira strogonoff, carne moída com vagem, almôndegas ao pomodoro</td></tr>
     <tr><td>Refeições Saudáveis para Congelar</td><td>Arroz, almôndegas, carne moída, regras de congelar e descongelar</td></tr>
     <tr><td>Guias de utensílios e embalagens</td><td>Aba Itens</td></tr></table></div></div>`;
 }
+function tudo(){vHoje();vCompras();vPreparo();vItens();vFamilia();refreshProg()}
 
 /* ================= EVENTOS ================= */
-vHoje();vCompras();vPreparo();vItens();vFamilia();refreshProg();
+tudo();
 const VIEWS=['hoje','compras','preparo','itens','familia'];
 function go(v){document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
@@ -273,20 +378,41 @@ function go(v){document.querySelectorAll('section.view').forEach(s=>s.classList.
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.v==='hoje'){dia=hojeIdx();vHoje()}go(b.dataset.v)}});
 const h=location.hash.slice(1);if(VIEWS.includes(h))go(h);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#v-hoje').classList.contains('on')){dia=hojeIdx();vHoje()}});
-document.addEventListener('change',e=>{const i=e.target;if(i.matches('input[data-id]')){if(i.checked)st[i.dataset.id]=1;else delete st[i.dataset.id];save();refreshProg()}});
+document.addEventListener('change',e=>{const i=e.target;
+  if(i.matches('input[data-id]')){if(i.checked)st[i.dataset.id]=1;else delete st[i.dataset.id];save();refreshProg();return}
+  if(i.matches('form[data-m] [name=auto]')){$('fieldset',i.form).disabled=i.checked}});
+const lerNum=v=>{v=String(v).trim().replace(',','.');if(v==='')return '';const x=parseFloat(v);return isFinite(x)&&x>=0?x:''};
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('form[data-m]');if(!f)return;e.preventDefault();
+  const d=new FormData(f),n=String(d.get('n')||'').trim();
+  if(!n){toast('Digite o nome');f.elements.n.focus();return}
+  const auto=!!d.get('auto'),id=f.dataset.m;
+  const m=id==='novo'?{id:'m'+Date.now()}:FAM.find(x=>x.id===id);if(!m)return;
+  Object.assign(m,{n,idade:lerNum(d.get('idade')),alt:lerNum(d.get('alt')),peso:lerNum(d.get('peso')),tipo:d.get('tipo')==='bd'?'bd':'arroz',auto});
+  if(m.idade!=='')m.idade=Math.floor(m.idade);
+  if(!auto)['prot','carb','fei','bd'].forEach(k=>{const v=lerNum(d.get(k));if(v!=='')m[k]=Math.round(v)});
+  if(id==='novo')FAM.push(m);
+  editando=null;saveFam();tudo();toast('Salvo. Quantidades recalculadas')});
 document.addEventListener('click',e=>{
+  const ed=e.target.closest('[data-edit]');
+  if(ed){editando=editando===ed.dataset.edit?null:ed.dataset.edit;vFamilia();const f=$('form[data-m]');if(f)f.scrollIntoView({block:'center'});return}
+  if(e.target.closest('[data-cancel]')){editando=null;vFamilia();return}
+  const del=e.target.closest('[data-del]');
+  if(del){const m=FAM.find(x=>x.id===del.dataset.del);if(!m||!confirm(`Remover ${m.n} da família? As quantidades serão recalculadas.`))return;
+    FAM=FAM.filter(x=>x!==m);editando=null;saveFam();tudo();toast(`${m.n} removido. Quantidades recalculadas`);return}
+  if(e.target.closest('#famreset')){if(!confirm('Voltar para a família original? Idade, altura, peso e porções editados neste aparelho serão apagados.'))return;
+    FAM=clone(PESSOAS);famEditada=false;editando=null;try{localStorage.removeItem(FKEY)}catch(x){}tudo();toast('Família original restaurada');return}
   const dd=e.target.closest('[data-dia]');
   if(dd){dia=+dd.dataset.dia;vHoje();window.scrollTo(0,0);return}
   const p=e.target.closest('[data-p]');
-  if(p){document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b===p));
-    document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p.dataset.p));return}
+  if(p){abaPreparo(p.dataset.p);return}
   const r=e.target.closest('[data-reset]');
   if(r){if(!confirm('Desmarcar todos os itens desta lista?'))return;
     const pre=r.dataset.reset.split(',');Object.keys(st).forEach(k=>{if(pre.some(x=>k.startsWith(x)))delete st[k]});save();
     document.querySelectorAll('input[data-id]').forEach(i=>{if(pre.some(x=>i.dataset.id.startsWith(x)))i.checked=false});refreshProg();return}
   if(e.target.closest('#share')){
     let txt='Lista de compras — Freezer da Família\n';
-    COMPRAS.forEach((s,a)=>{const f=s.i.filter((x,b)=>!st[`c-${a}-${b}`]);if(f.length)txt+=`\n${s.s.toUpperCase()}\n`+f.map(x=>`• ${x[0]} — ${x[1]}`).join('\n')+'\n'});
+    COMPRAS.forEach((s,a)=>{const f=s.i.map((x,b)=>[x[0],qtdCompra(a,b),b]).filter(x=>!st[`c-${a}-${x[2]}`]&&x[1]!=='não precisa');if(f.length)txt+=`\n${s.s.toUpperCase()}\n`+f.map(x=>`• ${x[0]} — ${x[1]}`).join('\n')+'\n'});
     if(navigator.share){navigator.share({text:txt}).catch(()=>{})}
     else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast('Lista copiada'),()=>toast('Não consegui copiar'))}
     else toast('Seu navegador não permite compartilhar');

@@ -1,68 +1,62 @@
 /* Dados do Freezer da Família — usados pela página e pelo gerador de alertas (build-ics.js) */
 var PESSOAS=[
- {n:'Lucas',tag:'adulto',ad:1,bd:140,prot:150,carb:110,fei:100,obs:'Mesmo prato da Raquel, porção maior, com batata-doce no lugar do arroz e sem feijão. É estimativa minha, não prescrição.'},
- {n:'Raquel',tag:'plano da nutri',ad:1,bd:100,prot:110,carb:80,fei:80,obs:'Quantidades do “Meu cardápio” dela, com batata-doce no lugar do arroz e sem feijão.'},
- {n:'Sigrid',tag:'7 anos',prot:70,carb:80,fei:60,obs:'Mesma comida e mesmo tempero. O apetite dela decide repetir ou parar.'},
- {n:'Francisco',tag:'2 anos · BLW',prot:40,carb:50,fei:40,obs:'Mesma comida e mesmo tempero, em tiras ou pedaços pequenos.'},
- {n:'José',tag:'1 ano · BLW',prot:30,carb:40,fei:30,obs:'Mesma comida e mesmo tempero, em palitos macios.'}
+ {id:'lucas',n:'Lucas',idade:34,alt:'',peso:'',tipo:'bd',auto:false,prot:150,carb:110,fei:100,bd:140},
+ {id:'raquel',n:'Raquel',idade:27,alt:'',peso:'',tipo:'bd',auto:false,prot:110,carb:80,fei:80,bd:100},
+ {id:'sigrid',n:'Sigrid',idade:7,alt:'',peso:'',tipo:'arroz',auto:true},
+ {id:'francisco',n:'Francisco',idade:2,alt:'',peso:'',tipo:'arroz',auto:true},
+ {id:'jose',n:'José',idade:1,alt:'',peso:'',tipo:'arroz',auto:true}
 ];
+/* Família de referência das quantidades escritas neste arquivo */
+var BASE={prot:400,carb:360,arroz:170,fei:130,bd:240,n:5,ad:2,k:3};
 
 /* Cafés da manhã (as opções do plano da Raquel, distribuídas na semana) */
 var CAFES={
  ovos:{t:'Ovos, queijo e mamão',
-  q:[['Raquel','2 ovos · 1 fatia de queijo (cottage, ricota ou muçarela) · 150 g de mamão com canela · café preto'],
-     ['Lucas','O mesmo da Raquel'],
-     ['Sigrid','1 a 2 ovos · 1 fatia de queijo · mamão'],
-     ['Francisco e José','1 ovo mexido cada · queijo em tiras · mamão em pedaços']],
-  p:'Uma frigideira só: 7 ovos mexidos em fogo baixo. Mamão cortado e canela por cima.'},
+  q:[['ad','2 ovos · 1 fatia de queijo (cottage, ricota ou muçarela) · 150 g de mamão com canela · café preto'],
+     ['k','1 a 2 ovos · 1 fatia de queijo · mamão'],
+     ['b','1 ovo mexido cada · queijo em tiras · mamão em pedaços']],
+  p:'Uma frigideira só, ovos mexidos em fogo baixo. Mamão cortado e canela por cima.'},
  tapiovo:{t:'Tapiovo',
-  q:[['Raquel','30 g de tapioca · 2 ovos · 2 fatias de muçarela · cebolinha (opcional) · café preto'],
-     ['Lucas','O mesmo da Raquel'],
-     ['Sigrid','20 g de tapioca · 1 ovo · 1 fatia de muçarela'],
-     ['Francisco e José','Meio tapiovo cada, cortado em tiras']],
+  q:[['ad','30 g de tapioca · 2 ovos · 2 fatias de muçarela · cebolinha (opcional) · café preto'],
+     ['k','20 g de tapioca · 1 ovo · 1 fatia de muçarela'],
+     ['b','Meio tapiovo cada, cortado em tiras']],
   p:'Misture os ovos com a tapioca (e a cebolinha). Frigideira antiaderente, fogo baixo, tampada. Quando firmar, vire, recheie com o queijo e dobre ao meio.'},
  panqueca:{t:'Mini panqueca doce',
-  q:[['Raquel','1 ovo · 15 g de whey · 20 g de tapioca · 50 g de banana · 15 g de pasta de amendoim sabor chocolate por cima · café preto'],
-     ['Lucas','O mesmo da Raquel'],
-     ['Sigrid, Francisco e José','1 ovo · 20 g de tapioca · 50 g de banana, sem whey · um fio de pasta de amendoim']],
+  q:[['ad','1 ovo · 15 g de whey · 20 g de tapioca · 50 g de banana · 15 g de pasta de amendoim sabor chocolate por cima · café preto'],
+     ['kb','1 ovo · 20 g de tapioca · 50 g de banana, sem whey · um fio de pasta de amendoim']],
   p:'Quebre o ovo, junte tapioca, whey e banana, misture bem. Frigideira antiaderente, fogo baixo, tampada. Quando virar uma massinha, pasta de amendoim por cima. A banana pode ir na massa, por cima ou dividida.'}
 };
 var CAFE_RESERVA='Zero fome? 200 ml de leite desnatado (ou iogurte zero, ou água) + 1 dose de whey.';
 
 var LANCHE_MANHA={t:'Iogurte com kiwi e fibras',
- q:[['Raquel','170 ml de iogurte Batavo Pense Zero ou natural desnatado · 1 kiwi · 5 g de psyllium · 15 g de chia · 15 g de aveia em flocos finos'],
-    ['Lucas','O mesmo da Raquel'],
-    ['Sigrid, Francisco e José','Iogurte natural · fruta picada · 1 colher de aveia. Sem psyllium']],
- p:'Iogurte no pote, kiwi fatiado, psyllium, chia e aveia por cima. Para a Raquel esta é a refeição que não pode faltar.'};
+ q:[['ad','170 ml de iogurte Batavo Pense Zero ou natural desnatado · 1 kiwi · 5 g de psyllium · 15 g de chia · 15 g de aveia em flocos finos'],
+    ['kb','Iogurte natural · fruta picada · 1 colher de aveia. Sem psyllium']],
+ p:'Iogurte no pote, kiwi fatiado, psyllium, chia e aveia por cima. No plano da Raquel esta é a refeição que não pode faltar.'};
 
 var POS_ALMOCO={t:'Chá de cavalinha e castanhas',
- q:[['Raquel','1 xícara de chá de cavalinha · 15 g de castanhas'],['Lucas','Castanhas, se quiser']],p:''};
+ q:[['Plano da Raquel','1 xícara de chá de cavalinha · 15 g de castanhas'],['Outros adultos','Castanhas, se quiserem']],p:''};
 
 var TARDES={
  smoothie:{t:'Smoothie de morango',fz:'Kit smoothie (adultos + crianças)',
-  q:[['Raquel','200 ml de leite desnatado · 30 g de whey · morangos congelados · 15 g de chia'],
-     ['Lucas','O mesmo da Raquel'],
-     ['Sigrid, Francisco e José','Leite · morango · banana, sem whey']],
+  q:[['ad','200 ml de leite desnatado · 30 g de whey · morangos congelados · 15 g de chia'],
+     ['kb','Leite · morango · banana, sem whey']],
   p:'Direto do freezer para o liquidificador. Bata primeiro o saco dos adultos com leite e whey; depois o das crianças com leite.'},
  bolinho:{t:'Bolinho de micro-ondas',
-  q:[['Raquel','15 g de aveia · 20 g de cacau 100% · 50 ml de leite desnatado · 1 colher (café) de fermento. Calda: 1 dose de whey + leite até virar caldinha'],
-     ['Lucas','O mesmo da Raquel'],
-     ['Sigrid, Francisco e José','O mesmo bolinho, com banana amassada por cima no lugar da calda de whey']],
+  q:[['ad','15 g de aveia · 20 g de cacau 100% · 50 ml de leite desnatado · 1 colher (café) de fermento. Calda: 1 dose de whey + leite até virar caldinha'],
+     ['kb','O mesmo bolinho, com banana amassada por cima no lugar da calda de whey']],
   p:'Misture aveia, cacau, leite e fermento numa caneca até ficar homogêneo. Micro-ondas ≈1min30 em potência alta. Cubra com a calda.'},
  wrap:{t:'Wrap de carne moída',fz:'Pote 370 ml “Carne moída (wrap)”',
-  q:[['Raquel','1 Rap10 integral (ou 2 fatias de pão integral) · 20 g de queijo cottage · 70 g de carne moída · alface e tomate'],
-     ['Lucas','O mesmo, com 100 g de carne'],
-     ['Sigrid','1 wrap com 50 g de carne'],
-     ['Francisco e José','Meio wrap cada, cortado em rolinhos']],
+  q:[['ad','1 Rap10 integral (ou 2 fatias de pão integral) · 20 g de queijo cottage · 70 g de carne moída (100 g para quem come mais) · alface e tomate'],
+     ['k','1 wrap com 50 g de carne'],
+     ['b','Meio wrap cada, cortado em rolinhos']],
   p:'Aqueça a carne moída, espalhe o cottage no wrap, recheie e enrole.'},
  brigadeiro:{t:'Brigadeiro de pudim',
-  q:[['Raquel','200 ml de leite semidesnatado · 30 g de whey sabor chocolate · 1 caixinha de pudim diet de chocolate (Dr. Oetker ou Lowçúcar)'],
-     ['Lucas','O mesmo da Raquel'],
-     ['Sigrid, Francisco e José','Banana com pasta de amendoim ou iogurte com fruta']],
+  q:[['ad','200 ml de leite semidesnatado · 30 g de whey sabor chocolate · 1 caixinha de pudim diet de chocolate (Dr. Oetker ou Lowçúcar)'],
+     ['kb','Banana com pasta de amendoim ou iogurte com fruta']],
   p:'Prepare o pudim com o leite conforme a caixinha, misture o whey e leve à geladeira.'}
 };
 
-var NOITE={t:'Probiótico',q:[['Raquel','1 dose antes de dormir (opção: Simfort Plus)']],p:''};
+var NOITE={t:'Probiótico',q:[['Plano da Raquel','1 dose antes de dormir (opção: Simfort Plus)']],p:''};
 
 /* Dias: v = o que passar do freezer para a geladeira NA NOITE ANTERIOR */
 var DIAS=[
@@ -112,40 +106,41 @@ var DIAS=[
 
 var COMPRAS=[
  {s:'Açougue e peixaria',i:[
-  ['Filé de frango em tiras','2,8 kg','Pomodoro ×3, escondidinho, crepioca'],
-  ['Patinho moído','2,5 kg','1,5 kg carne moída com tomate + 1 kg almôndegas'],
-  ['Alcatra ou coxão mole em tiras','1,2 kg','Iscas orientais ×2'],
-  ['Filé de tilápia','600 g','Almoço de domingo']]},
+  ['Filé de frango em tiras','2,8 kg','Pomodoro ×3, escondidinho, crepioca','p'],
+  ['Patinho moído','2,5 kg','1,5 kg carne moída com tomate + 1 kg almôndegas','p'],
+  ['Alcatra ou coxão mole em tiras','1,2 kg','Iscas orientais ×2','p'],
+  ['Filé de tilápia','600 g','Almoço de domingo','p']]},
  {s:'Hortifruti',i:[
-  ['Batata inglesa','1,2 kg','Purê'],
-  ['Batata-doce','2,6 kg','Adultos no lugar do arroz (1,2 kg no domingo + 900 g na quarta) e jantar de sábado (500 g)'],
-  ['Cenoura','1,4 kg (≈9 un.)','Purê, iscas, branqueamento'],
-  ['Brócolis ninja','3 un.','2 para branquear, 1 nas iscas'],
-  ['Vagem','800 g','300 g na carne moída, 500 g para branquear'],
-  ['Cebola','8 un.','Frango 2, iscas 2, almôndegas 2, carne moída 2'],
+  ['Batata inglesa','1,2 kg','Purê','p'],
+  ['Batata-doce (no lugar do arroz)','2,1 kg','Duas fornadas: domingo e quarta à noite','b'],
+  ['Batata-doce (jantar de sábado)','500 g','Para todos','p'],
+  ['Cenoura','1,4 kg (≈9 un.)','Purê, iscas, branqueamento','p'],
+  ['Brócolis ninja','3 un.','2 para branquear, 1 nas iscas','p'],
+  ['Vagem','800 g','300 g na carne moída, 500 g para branquear','p'],
+  ['Cebola','8 un.','Frango 2, iscas 2, almôndegas 2, carne moída 2','p'],
   ['Alho descascado','500 g','Tabletes de tempero verde (rende ≈20)'],
   ['Cheiro-verde','2 maços','Tabletes, carne moída, almôndegas, tapiovo'],
-  ['Tomate','7 un.','Saladas e wrap'],
-  ['Alface crespa','4 pés','Saladas (não congela)'],
-  ['Pepino','4 un.','Saladas (não congela)'],
+  ['Tomate','7 un.','Saladas e wrap','p'],
+  ['Alface crespa','4 pés','Saladas (não congela)','p'],
+  ['Pepino','4 un.','Saladas (não congela)','p'],
   ['Limão','2 un.','Tilápia'],
-  ['Kiwi','14 un.','Lanche da manhã de Raquel e Lucas'],
-  ['Frutas da estação','2 kg','Lanche da manhã das crianças'],
-  ['Morango','1,2 kg','6 sacos de smoothie (3 dias)'],
-  ['Mamão','2 un.','Café da manhã de segunda, quinta e domingo'],
-  ['Banana','2 dúzias','Panqueca, smoothie das crianças, lanches']]},
+  ['Kiwi','14 un.','Lanche da manhã dos adultos','ad'],
+  ['Frutas da estação','2 kg','Lanche da manhã das crianças','k'],
+  ['Morango','1,2 kg','6 sacos de smoothie (3 dias)','n'],
+  ['Mamão','2 un.','Café da manhã de segunda, quinta e domingo','n'],
+  ['Banana','2 dúzias','Panqueca, smoothie das crianças, lanches','n']]},
  {s:'Mercearia',i:[
-  ['Arroz branco','1 kg','Usa 500 g → ≈1,3 kg cozido, 7 refeições das crianças'],
-  ['Feijão pronto enlatado','3 latas','5 almoços das crianças (≈130 g por almoço). Lata aberta: pote fechado na geladeira, até 3 dias'],
+  ['Arroz branco','500 g','7 refeições de quem come arroz','a'],
+  ['Feijão pronto enlatado','3 latas','5 almoços das crianças (≈130 g por almoço). Lata aberta: pote fechado na geladeira, até 3 dias','f'],
   ['Macarrão integral','500 g','Usa 150 g no sábado'],
-  ['Tomate pelado','5 latas','Frango 2, carne moída 2, molho das almôndegas 1'],
+  ['Tomate pelado','5 latas','Frango 2, carne moída 2, molho das almôndegas 1','p'],
   ['Azeite de oliva extravirgem','500 ml',''],
   ['Shoyu light','150 ml','Iscas (usa 120 ml)'],
   ['Óleo de gergelim','1 frasco pequeno','Iscas'],
   ['Amido de milho','1 caixinha','Iscas'],
   ['Gergelim','1 potinho','Iscas'],
   ['Farelo de aveia','1 pacote','Almôndegas'],
-  ['Tapioca (goma)','1 kg','Tapiovo ×2, panqueca ×2, crepioca ×2'],
+  ['Tapioca (goma)','1 kg','Tapiovo ×2, panqueca ×2, crepioca ×2','n'],
   ['Rap10 integral','1 pacote','Wrap de quarta'],
   ['Aveia em flocos finos','500 g','Lanche da manhã e bolinho'],
   ['Chia em grãos','300 g','Lanche da manhã e smoothies'],
@@ -162,16 +157,16 @@ var COMPRAS=[
   ['Sal','1 kg',''],['Pimenta-do-reino','1 pacotinho',''],['Alho em pó','1 pote','Carne moída'],
   ['Cebola em pó (sem aditivos)','1 pote','Almôndegas'],['Chimichurri','1 pote','Carne moída'],['Canela em pó','1 pote','Mamão']]},
  {s:'Laticínios e ovos',i:[
-  ['Ovos','66 un. (2 bandejas + ½ dúzia)','Cafés ≈45, crepiocas ≈16, almôndegas 2'],
-  ['Muçarela fatiada','900 g (≈45 fatias)','Cafés ≈29, crepiocas 10, escondidinho 6'],
+  ['Ovos','66 un. (2 bandejas + ½ dúzia)','Cafés ≈45, crepiocas ≈16, almôndegas 2','n'],
+  ['Muçarela fatiada','900 g (≈45 fatias)','Cafés ≈29, crepiocas 10, escondidinho 6','n'],
   ['Queijo cottage','1 pote','Wrap'],
   ['Creme de leite','1 caixinha 200 g','Purê (usa 150 g)'],
   ['Creme de ricota light','1 pote','Strogonoff de quinta'],
   ['Manteiga','1 pote 200 g','Purê e legumes'],
-  ['Iogurte natural desnatado 170 ml','14 un.','Lanche da manhã de Raquel e Lucas'],
-  ['Iogurte natural','2 kg','Lanche da manhã das crianças'],
-  ['Leite desnatado','3 L','Smoothies, bolinho, panqueca'],
-  ['Leite das crianças','3 L','Smoothies e café da manhã'],
+  ['Iogurte natural desnatado 170 ml','14 un.','Lanche da manhã dos adultos','ad'],
+  ['Iogurte natural','2 kg','Lanche da manhã das crianças','k'],
+  ['Leite desnatado','3 L','Smoothies, bolinho, panqueca','ad'],
+  ['Leite das crianças','3 L','Smoothies e café da manhã','k'],
   ['Leite semidesnatado','1 L','Brigadeiro de pudim'],
   ['Probiótico','conferir','Raquel, antes de dormir']]},
  {s:'Embalagens e limpeza',i:[
@@ -252,23 +247,23 @@ var DIAD=[
 var RECEITAS=[
  {n:'Tablete de tempero verde',f:'Semana Resolvida',r:'≈20 tabletes',ing:['500 g de alho descascado','1 maço pequeno de cheiro-verde'],
   p:'Bata até virar pasta grossa. Espalhe num saco 30×40, marque quadrados com régua, congele 12 h, quebre e guarde em saco zip. Vai do freezer direto para a panela.'},
- {n:'Arroz das crianças',f:'Livro, p. 43',r:'≈1,3 kg',ing:['500 g de arroz branco','1 L de água fervente','2 colheres (sopa) de azeite','1 colher da pasta de alho','1 colher (chá) de sal'],
+ {n:'Arroz das crianças',k:'a',f:'Livro, p. 43',r:'≈1,3 kg',ing:['500 g de arroz branco','1 L de água fervente','2 colheres (sopa) de azeite','1 colher da pasta de alho','1 colher (chá) de sal'],
   p:'Refogue a pasta no azeite, junte o arroz por 2 min, água fervente, fogo baixo semi-tampado, ≈15 min.'},
- {n:'Batata-doce assada dos adultos',f:'Carboidrato do plano da Raquel',r:'≈950 g por fornada',ing:['1,2 kg de batata-doce em cubos de 2 cm (domingo) · 900 g (quarta à noite)','2 colheres (sopa) de azeite','Sal e páprica'],
+ {n:'Batata-doce assada dos adultos',k:'b',f:'Carboidrato do plano da Raquel',r:'≈950 g por fornada',ing:['1,2 kg de batata-doce em cubos de 2 cm no domingo','900 g de batata-doce na quarta à noite','2 colheres (sopa) de azeite por fornada','Sal e páprica'],
   p:'Forno 200 °C por 30–35 min ou air fryer 200 °C por 20 min, mexendo na metade. Fica na geladeira por até 3 dias; por isso são duas fornadas na semana. Batata cozida pura não congela bem.'},
- {n:'Frango em tiras ao pomodoro',f:'Semana Resolvida',r:'≈2,1 kg',ing:['2,8 kg de filé de frango em tiras','2 cebolas','1–2 tabletes de tempero','2 latas de tomate pelado','2 colheres (sopa) de azeite','2 colheres (sopa) de sal','Pimenta-do-reino, cebolinha'],
+ {n:'Frango em tiras ao pomodoro',k:'p',f:'Semana Resolvida',r:'≈2,1 kg',ing:['2,8 kg de filé de frango em tiras','2 cebolas','1–2 tabletes de tempero','2 latas de tomate pelado','2 colheres (sopa) de azeite','2 colheres (sopa) de sal','Pimenta-do-reino, cebolinha'],
   p:'Na pressão: refogue, sele o frango 5 min, tomate, 10 min após pegar pressão. Técnica multiplica: 3 potes em tiras, o resto desfiado vira escondidinho e recheio de crepioca. Com 3 colheres de creme de ricota vira strogonoff.'},
- {n:'Purê de batata vitaminado com cenoura',f:'Semana Resolvida (meia receita)',r:'≈1,6 kg',ing:['1,2 kg de batata','300 g de cenoura','150 g de creme de leite','1 colher (sopa) rasa de manteiga','2 tabletes de tempero','1 colher (chá) de sal'],
+ {n:'Purê de batata vitaminado com cenoura',k:'p',f:'Semana Resolvida (meia receita)',r:'≈1,6 kg',ing:['1,2 kg de batata','300 g de cenoura','150 g de creme de leite','1 colher (sopa) rasa de manteiga','2 tabletes de tempero','1 colher (chá) de sal'],
   p:'A gordura do creme de leite é o que impede o purê de cristalizar no freezer: não corte.'},
- {n:'Carne moída com tomate e vagem',f:'Livro, p. 44 + Marmitinhas (×1,5)',r:'≈1,75 kg',ing:['1,5 kg de patinho moído','2 cebolas','1 colher da pasta de alho','2 latas de tomate pelado','200 ml de água','300 g de vagem em cubinhos','1 colher (sopa) rasa de sal, alho em pó, chimichurri, pimenta, cheiro-verde'],
+ {n:'Carne moída com tomate e vagem',k:'p',f:'Livro, p. 44 + Marmitinhas (×1,5)',r:'≈1,75 kg',ing:['1,5 kg de patinho moído','2 cebolas','1 colher da pasta de alho','2 latas de tomate pelado','200 ml de água','300 g de vagem em cubinhos','1 colher (sopa) rasa de sal, alho em pó, chimichurri, pimenta, cheiro-verde'],
   p:'Quanto mais dourada a carne antes do tomate, mais sabor. Vira bolonhesa no sábado e recheio de wrap e crepioca.'},
- {n:'Almôndegas',f:'Livro, p. 67 (×2)',r:'≈28 unidades',ing:['1 kg de patinho moído','2 ovos','2 cebolas em cubinhos','2 colheres (sopa) de cebola em pó','6 colheres (sopa) de farelo de aveia','8 colheres (sopa) de cheiro-verde','2 colheres (chá) de sal, pimenta'],
+ {n:'Almôndegas',k:'p',f:'Livro, p. 67 (×2)',r:'≈28 unidades',ing:['1 kg de patinho moído','2 ovos','2 cebolas em cubinhos','2 colheres (sopa) de cebola em pó','6 colheres (sopa) de farelo de aveia','8 colheres (sopa) de cheiro-verde','2 colheres (chá) de sal, pimenta'],
   p:'Congele cruas, uma a uma, e só então ensaque. Air fryer 180 °C por 25 min direto do freezer.'},
- {n:'Iscas de carne à moda oriental',f:'Semana Resolvida (×0,8)',r:'2 potes de 640 ml',ing:['1,2 kg de alcatra ou coxão mole em tiras','2 cebolas em pétalas','1 brócolis ninja','2 cenouras em lâminas','120 ml de shoyu light','80 ml de água','1 colher (sopa) rasa de amido','1 colher (sopa) rasa de óleo de gergelim','1–2 tabletes de tempero','Gergelim'],
+ {n:'Iscas de carne à moda oriental',k:'p',f:'Semana Resolvida (×0,8)',r:'2 potes de 640 ml',ing:['1,2 kg de alcatra ou coxão mole em tiras','2 cebolas em pétalas','1 brócolis ninja','2 cenouras em lâminas','120 ml de shoyu light','80 ml de água','1 colher (sopa) rasa de amido','1 colher (sopa) rasa de óleo de gergelim','1–2 tabletes de tempero','Gergelim'],
   p:'Sele a carne em levas, fogo alto. Legumes al dente.'},
- {n:'Legumes branqueados',f:'Semana Resolvida + Livro, p. 58',r:'3 sacos',ing:['2 brócolis ninja','4 cenouras em fatias de 1 cm','500 g de vagem','Água com gelo'],
+ {n:'Legumes branqueados',k:'p',f:'Semana Resolvida + Livro, p. 58',r:'3 sacos',ing:['2 brócolis ninja','4 cenouras em fatias de 1 cm','500 g de vagem','Água com gelo'],
   p:'Cenoura 5 + 5 min; vagem e brócolis 3 + 3 min. Secar bem. Finalizar na frigideira com manteiga, azeite e sal.'},
- {n:'Escondidinho de frango',f:'Semana Resolvida',r:'1 travessa família',ing:['≈800 g de purê','≈400 g de frango desfiado','6 fatias de muçarela'],
+ {n:'Escondidinho de frango',k:'p',f:'Semana Resolvida',r:'1 travessa família',ing:['≈800 g de purê','≈400 g de frango desfiado','6 fatias de muçarela'],
   p:'Purê, frango, purê, queijo. Gratina no forno ou air fryer na hora de comer.'}
 ];
 
@@ -318,3 +313,4 @@ var ITENS=[
   ['Jogo de assadeiras antiaderentes','']]}
 ];
 if(typeof module!=='undefined')module.exports={DIAS:DIAS};
+
