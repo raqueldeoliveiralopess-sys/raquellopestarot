@@ -44,10 +44,18 @@ function blocos(dt,opt){
   opt=opt||{};var dow=dt.getDay(),mi=(dow+6)%7,C=COMIDA[mi],AM=COMIDA[(mi+1)%7],util=dow>=1&&dow<=5,seg=dow===1,L=[];
   function B(id,h,f,t,o){o=o||{};o.id=id;o.h=h;o.f=f;o.t=t;L.push(o)}
 
+  var rep=!!opt.repouso;   // Black em repouso pós-cirurgia: sem passeio, só cuidados
+  if(rep){
+    B('acordar','07:15','07:40','Acordar e cuidar do Black',{k:'ancora',al:1,
+      p:['Levantar e beber água','Abrir a casa e pegar luz do dia','Black: saída curta na guia, só para as necessidades','Black: remédio da manhã e olhar a cirurgia, como o veterinário orientou','Black de volta ao cantinho de repouso'],
+      lv:{t:'Acordar no horário',p:['Levantar e beber água','Abrir a janela e pegar luz do dia','Black: saída curta na guia e remédio da manhã']}});
+    B('bike','07:40','07:55','Bicicleta ou caminhada sua, 15 min',{k:'cuidado',xp:'cuidado',tm:15,op:1,d:'Sem o passeio com o Black, este é o seu movimento do dia. Pular não desmonta o dia.'});
+  }else{
   B('acordar','07:15','07:40','Acordar e passear com o Black',{k:'ancora',al:1,xp:'cuidado',
     p:['Levantar e beber água','Abrir a casa e pegar luz do dia','Primeira caminhada com o Black'],
     lv:{t:'Acordar no horário',p:['Levantar e beber água','Abrir a janela e pegar luz do dia']}});
   B('bike','07:40','07:55','Bicicleta por 15 min',{k:'cuidado',xp:'cuidado',tm:15,op:1,d:'Só quando couber. Pular não desmonta o dia.'});
+  }
   B('cafe','07:55','08:35','Banho, roupa e café: '+C.cafe,{k:'ancora',
     p:['Separar a roupa e tomar banho','Vestir roupa e calçado','Café da manhã em família: '+C.cafe],
     d:'Sem fome? 200 ml de leite ou iogurte com 1 dose de whey.',
@@ -134,7 +142,10 @@ function blocos(dt,opt){
     d:'Hora mais quente do dia: nada de limpeza. Descansar de propósito conta como cuidado.',lv:{}});
   B('lanche2','15:30','15:50','Lanche da tarde: '+C.tarde,{k:'ancora',al:1,lv:{}});
   B('extra','16:15','16:30','Um extra de 15 min',{k:'cuidado',op:1,en:1,tm:15,p:['Escolher um só: organizar a cômoda, separar um briefing ou adiantar uma porção','Parar quando o timer tocar'],d:'Só em dia com energia. Um extra, não três.'});
-  B('passeio','16:45','17:00','Passeio da tarde com o Black',{k:'cuidado',al:1,xp:'cuidado',
+  if(rep)B('passeio','16:45','17:00','Cuidados da tarde do Black',{k:'cuidado',al:1,
+    p:['Saída curta na guia, só para as necessidades','Remédio da tarde, se houver','Olhar a cirurgia: inchaço, secreção ou lambedura','Deixar toalhas e roupas das crianças à mão'],
+    d:'Repouso é o tratamento: sem correr, pular ou subir em móveis. Qualquer mudança na cirurgia, avise o veterinário.',lv:{}});
+  else B('passeio','16:45','17:00','Passeio da tarde com o Black',{k:'cuidado',al:1,xp:'cuidado',
     p:['Antes de sair: deixar toalhas e roupas das crianças à mão','Caminhada curta antes do pôr do sol'],lv:{}});
   }
   // Noite: com aula, tudo parte da hora em que você chega em casa.
@@ -151,10 +162,10 @@ function blocos(dt,opt){
     d:'Às '+toH(fh).replace(':','h')+' o computador fecha, mesmo que falte algo. O que faltar entra amanhã.',
     lv:{t:'Postar um carrossel de reserva',tm:20,p:['Pegar um carrossel de reserva já revisado','Conferir os links e publicar','Testar a DM'],d:'Se não couber hoje, fica para amanhã.'}});
   B('fechar',toH(fh),toH(fh+20),'Fechar a casa e preparar amanhã',{k:'casa',al:1,tm:20,
-    p:['Freezer para a geladeira: '+VA.join(', ')].concat(['Lavar a pia e deixá-la livre','Guardar o que saiu do lugar por 2 min',
-      opt.aulas&&(dow<5)?'Separar roupas, uniforme e material de amanhã':'Separar as roupas de amanhã']),
+    p:['Freezer para a geladeira: '+VA.join(', ')].concat((rep?['Black: última saída na guia e remédio da noite, se houver']:[]).concat(['Lavar a pia e deixá-la livre','Guardar o que saiu do lugar por 2 min',
+      opt.aulas&&(dow<5)?'Separar roupas, uniforme e material de amanhã':'Separar as roupas de amanhã'])),
     d:'Amanhã: almoço '+AM.a+'; jantar '+AM.j+'. Depois deste bloco as tarefas do dia acabam.',
-    lv:{t:'Freezer para a geladeira',tm:5,p:['Freezer para a geladeira: '+VA.join(', '),'Pia encaminhada']}});
+    lv:{t:'Freezer para a geladeira',tm:5,p:['Freezer para a geladeira: '+VA.join(', '),'Pia encaminhada'].concat(rep?['Black: última saída na guia e remédio da noite']:[])}});
   B('desacelerar','21:30','22:15','Desacelerar',{k:'ancora',al:1,
     p:['Telas e luzes baixas','Sua rotina pessoal','Probiótico','Medicação no horário orientado pela sua equipe'],lv:{}});
   B('sono','22:15','22:30','Estar dormindo',{k:'ancora',d:'Nove horas até as 07h15. O sono é a âncora mais importante da rotina.',lv:{}});
@@ -171,7 +182,7 @@ function blocos(dt,opt){
 
 // Calendário com um lembrete semanal por bloco importante.
 function ics(opt){
-  opt=opt||{};var o={ov:opt.ov,med:opt.med,gen:true,aulas:opt.aulas,chegada:opt.chegada},BY=['SU','MO','TU','WE','TH','FR','SA'];
+  opt=opt||{};var o={ov:opt.ov,med:opt.med,gen:true,aulas:opt.aulas,chegada:opt.chegada,repouso:opt.repouso},BY=['SU','MO','TU','WE','TH','FR','SA'];
   function esc(s){return s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
   function len(s){return unescape(encodeURIComponent(s)).length}
   function fold(l){var out=[];while(len(l)>73){var n=73;while(len(l.slice(0,n))>73)n--;out.push(l.slice(0,n));l=' '+l.slice(n)}out.push(l);return out.join('\r\n')}

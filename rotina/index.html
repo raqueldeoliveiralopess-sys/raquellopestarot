@@ -110,7 +110,8 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 'use strict';
 var KEY='ritmo-casa-v1',S;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S.dias=S.dias||{};S.ov=S.ov||{};S.med=S.med||[];S.notas=S.notas||[];if(!S.cgv){S.cgv=1;if(!S.chegada||S.chegada==='18:00')S.chegada='17:45'}
+S.dias=S.dias||{};S.ov=S.ov||{};S.med=S.med||[];S.notas=S.notas||[];if(S.blackAte===undefined)S.blackAte='2027-03-02';
+if(!S.cgv){S.cgv=1;if(!S.chegada||S.chegada==='18:00')S.chegada='17:45'}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function $(s,r){return (r||document).querySelector(s)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -118,6 +119,7 @@ function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+('-0
 function hoje(){return new Date()}
 function dia(k){k=k||ymd(hoje());return S.dias[k]=S.dias[k]||{r:'h',ok:{},st:{},reg:{}}}
 function emAulas(dt){return S.modo==='aulas'||(!!S.aulasDe&&ymd(dt)>=S.aulasDe)}
+function repouso(dt){return !!S.blackAte&&ymd(dt)<=S.blackAte}
 function agoraMin(){var d=hoje();return d.getHours()*60+d.getMinutes()}
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2600)}
 // guarda só os últimos 90 dias
@@ -128,7 +130,7 @@ var view='agora',diaSel=null,tm=S.tm&&S.tm.fim>Date.now()?S.tm:null,wl=null,ult=
 
 // Blocos de uma data já no ritmo escolhido (leve esconde o que não é essencial e encurta o resto).
 function lista(dt,ritmo){
-  var L=blocos(dt,{ov:S.ov,med:S.med,aulas:emAulas(dt),chegada:S.chegada}).filter(function(b){return !b.en||ritmo==='e'});
+  var L=blocos(dt,{ov:S.ov,med:S.med,aulas:emAulas(dt),chegada:S.chegada,repouso:repouso(dt)}).filter(function(b){return !b.en||ritmo==='e'});
   if(ritmo==='l')L=L.filter(function(b){return b.lv}).map(function(b){var o={};for(var k in b)o[k]=b[k];for(var j in b.lv)o[j]=b.lv[j];if(!('tm' in b.lv))o.tm=0;return o});
   return L;
 }
@@ -240,11 +242,12 @@ function vAjustes(){
     '<p class="sm mut" style="margin:6px 0 12px">'+(au?'Dias úteis com almoço às 11h, saída às 12h15, estudo na faculdade das 12h45 às 13h50 e aula às 14h.':'Sem escola e sem faculdade: a manhã tem uma tarefa maior da casa e um tempo com as crianças.')+'</p>'+
     (au?'':'<div class="fld"><b><label for="ad">Aulas começam em</label></b><input id="ad" type="date" value="'+(S.aulasDe||'')+'" data-aulas-de style="border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:46px;width:100%"><span class="sm mut">Nesse dia o app troca sozinho para a rotina de aulas.</span></div>')+
     '<div class="fld" style="margin:0"><b><label for="cg">Nos dias de aula, chego em casa às</label></b><input id="cg" type="time" value="'+S.chegada+'" data-chegada><span class="sm mut">Jantar, banho e carrossel se ajustam a esse horário.</span></div></div>';
+  h+='<h2>Black</h2><div class="card"><div class="fld" style="margin:0"><b><label for="bk">Em repouso até</label></b><input id="bk" type="date" value="'+(S.blackAte||'')+'" data-black style="border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:46px;width:100%"><span class="sm mut">Até essa data os passeios viram cuidados: saída curta na guia, remédio e olhar a cirurgia. Depois os passeios voltam sozinhos. Ajuste conforme a alta do veterinário, ou apague a data para voltar já.</span></div></div>';
   h+='<h2>Medicação</h2><div class="card"><p class="sm mut" style="margin:0 0 10px">Informe os horários que sua equipe orientou. Eles viram blocos fixos do dia e entram nos alertas.</p>'+
     S.med.map(function(m,i){return '<div class="ed" style="grid-template-columns:1fr auto"><input type="time" value="'+esc(m)+'" data-med="'+i+'" aria-label="Horário da medicação"><button class="btn gh" data-med-del="'+i+'">Remover</button></div>'}).join('')+
     '<div class="row"><button class="btn" data-med-add>Adicionar horário</button></div></div>';
   h+='<h2>Horários dos blocos</h2><div class="card"><p class="sm mut" style="margin:0 0 6px">Mude o início ou desligue um bloco. Vale para todos os dias em que ele aparece.</p>';
-  var vis={},ord=[];[1,4,6,0].forEach(function(d){var dt=new Date(2026,10,29+d);blocos(dt,{gen:true,aulas:emAulas(hoje()),chegada:S.chegada}).forEach(function(b){if(!vis[b.id]&&!b.med){vis[b.id]=1;ord.push(b)}})});
+  var vis={},ord=[];[1,4,6,0].forEach(function(d){var dt=new Date(2026,10,29+d);blocos(dt,{gen:true,aulas:emAulas(hoje()),chegada:S.chegada,repouso:repouso(hoje())}).forEach(function(b){if(!vis[b.id]&&!b.med){vis[b.id]=1;ord.push(b)}})});
   ord.sort(function(a,b){return toMin(a.h)-toMin(b.h)});
   ord.forEach(function(b){var o=S.ov[b.id]||{},t=b.t.replace(/:.*/,'');
     h+='<div class="ed"><span>'+esc(t)+'</span><input type="time" value="'+(o.h||b.h)+'" data-ov="'+b.id+'" aria-label="Início de '+esc(t)+'"><input type="checkbox" data-on="'+b.id+'"'+(o.off?'':' checked')+' aria-label="Bloco ligado"></div>'});
@@ -273,9 +276,9 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&!document.activeElement.matches('input,textarea'))render()});
 
 function baixaIcs(todos){
-  var custom=Object.keys(S.ov).length||S.med.length||emAulas(hoje());
+  var custom=true;
   if(!custom){location.href=todos?'rotina-completa.ics':'rotina.ics';return}
-  var u=URL.createObjectURL(new Blob([ics({ov:S.ov,med:S.med,todos:todos,aulas:emAulas(hoje()),chegada:S.chegada})],{type:'text/calendar'})),a=document.createElement('a');
+  var u=URL.createObjectURL(new Blob([ics({ov:S.ov,med:S.med,todos:todos,aulas:emAulas(hoje()),chegada:S.chegada,repouso:repouso(hoje())})],{type:'text/calendar'})),a=document.createElement('a');
   a.href=u;a.download='rotina.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);
 }
 function resumo(){
@@ -316,6 +319,7 @@ document.addEventListener('change',function(ev){
   if(d.regi){D.reg[d.regi]=d.regi==='s'?(parseFloat(t.value)||undefined):t.value.trim();save();return}
   if(d.regc){D.reg[d.regc]=t.checked?1:0;save();return}
   if('aulasDe' in d){if(t.value)S.aulasDe=t.value;else delete S.aulasDe;save();return}
+  if('black' in d){S.blackAte=t.value||'';save();return}
   if('chegada' in d){if(t.value){S.chegada=t.value;save()}return}
   if(d.med!==undefined){if(t.value){S.med[+d.med]=t.value;save()}return}
   if(d.ov){var o=S.ov[d.ov]=S.ov[d.ov]||{};if(t.value)o.h=t.value;save();return}

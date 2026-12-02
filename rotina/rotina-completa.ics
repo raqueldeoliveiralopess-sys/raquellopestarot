@@ -9,12 +9,14 @@ DTSTAMP:20261202T000000Z
 DTSTART:20261129T071500
 DTEND:20261129T074000
 RRULE:FREQ=WEEKLY;BYDAY=SU
-SUMMARY:Acordar e passear com o Black
+SUMMARY:Acordar e cuidar do Black
 DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
- ia\n• Primeira caminhada com o Black
+ ia\n• Black: saída curta na guia\, só para as necessidades\n• Blac
+ k: remédio da manhã e olhar a cirurgia\, como o veterinário orientou\
+ n• Black de volta ao cantinho de repouso
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Acordar e passear com o Black
+DESCRIPTION:Acordar e cuidar do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -88,12 +90,15 @@ DTSTAMP:20261202T000000Z
 DTSTART:20261129T164500
 DTEND:20261129T170000
 RRULE:FREQ=WEEKLY;BYDAY=SU
-SUMMARY:Passeio da tarde com o Black
-DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
- ão\n• Caminhada curta antes do pôr do sol
+SUMMARY:Cuidados da tarde do Black
+DESCRIPTION:• Saída curta na guia\, só para as necessidades\n• Rem
+ édio da tarde\, se houver\n• Olhar a cirurgia: inchaço\, secreção 
+ ou lambedura\n• Deixar toalhas e roupas das crianças à mão\n\nRepou
+ so é o tratamento: sem correr\, pular ou subir em móveis. Qualquer mud
+ ança na cirurgia\, avise o veterinário.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Passeio da tarde com o Black
+DESCRIPTION:Cuidados da tarde do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -152,10 +157,11 @@ RRULE:FREQ=WEEKLY;BYDAY=SU
 SUMMARY:Fechar a casa e preparar amanhã
 DESCRIPTION:• Freezer para a geladeira: Pote “Frango pomodoro”\, Po
  te “Iscas orientais”\, 2 saquinhos “Arroz”\, Saco “Legumes”\
- n• Lavar a pia e deixá-la livre\n• Guardar o que saiu do lugar por 
- 2 min\n• Separar as roupas de amanhã\n\nAmanhã: almoço Frango ao po
- modoro\; jantar Iscas de carne à moda oriental. Depois deste bloco as t
- arefas do dia acabam.
+ n• Black: última saída na guia e remédio da noite\, se houver\n• 
+ Lavar a pia e deixá-la livre\n• Guardar o que saiu do lugar por 2 min
+ \n• Separar as roupas de amanhã\n\nAmanhã: almoço Frango ao pomodor
+ o\; jantar Iscas de carne à moda oriental. Depois deste bloco as tarefa
+ s do dia acabam.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Fechar a casa e preparar amanhã
@@ -183,12 +189,14 @@ DTSTAMP:20261202T000000Z
 DTSTART:20261130T071500
 DTEND:20261130T074000
 RRULE:FREQ=WEEKLY;BYDAY=MO
-SUMMARY:Acordar e passear com o Black
+SUMMARY:Acordar e cuidar do Black
 DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
- ia\n• Primeira caminhada com o Black
+ ia\n• Black: saída curta na guia\, só para as necessidades\n• Blac
+ k: remédio da manhã e olhar a cirurgia\, como o veterinário orientou\
+ n• Black de volta ao cantinho de repouso
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Acordar e passear com o Black
+DESCRIPTION:Acordar e cuidar do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -246,12 +254,15 @@ DTSTAMP:20261202T000000Z
 DTSTART:20261130T164500
 DTEND:20261130T170000
 RRULE:FREQ=WEEKLY;BYDAY=MO
-SUMMARY:Passeio da tarde com o Black
-DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
- ão\n• Caminhada curta antes do pôr do sol
+SUMMARY:Cuidados da tarde do Black
+DESCRIPTION:• Saída curta na guia\, só para as necessidades\n• Rem
+ édio da tarde\, se houver\n• Olhar a cirurgia: inchaço\, secreção 
+ ou lambedura\n• Deixar toalhas e roupas das crianças à mão\n\nRepou
+ so é o tratamento: sem correr\, pular ou subir em móveis. Qualquer mud
+ ança na cirurgia\, avise o veterinário.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Passeio da tarde com o Black
+DESCRIPTION:Cuidados da tarde do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -310,11 +321,12 @@ DTEND:20261130T202000
 RRULE:FREQ=WEEKLY;BYDAY=MO
 SUMMARY:Fechar a casa e preparar amanhã
 DESCRIPTION:• Freezer para a geladeira: Pote “Carne moída”\, Saqui
- nho “Arroz”\, Pote “Frango desfiado (crepioca)”\n• Lavar a pia
-  e deixá-la livre\n• Guardar o que saiu do lugar por 2 min\n• Separ
- ar as roupas de amanhã\n\nAmanhã: almoço Carne moída com tomate e va
- gem\; jantar Crepioca recheada de frango. Depois deste bloco as tarefas 
- do dia acabam.
+ nho “Arroz”\, Pote “Frango desfiado (crepioca)”\n• Black: últ
+ ima saída na guia e remédio da noite\, se houver\n• Lavar a pia e de
+ ixá-la livre\n• Guardar o que saiu do lugar por 2 min\n• Separar as
+  roupas de amanhã\n\nAmanhã: almoço Carne moída com tomate e vagem\;
+  jantar Crepioca recheada de frango. Depois deste bloco as tarefas do di
+ a acabam.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Fechar a casa e preparar amanhã
@@ -342,12 +354,14 @@ DTSTAMP:20261202T000000Z
 DTSTART:20261201T071500
 DTEND:20261201T074000
 RRULE:FREQ=WEEKLY;BYDAY=TU
-SUMMARY:Acordar e passear com o Black
+SUMMARY:Acordar e cuidar do Black
 DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
- ia\n• Primeira caminhada com o Black
+ ia\n• Black: saída curta na guia\, só para as necessidades\n• Blac
+ k: remédio da manhã e olhar a cirurgia\, como o veterinário orientou\
+ n• Black de volta ao cantinho de repouso
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Acordar e passear com o Black
+DESCRIPTION:Acordar e cuidar do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -405,12 +419,15 @@ DTSTAMP:20261202T000000Z
 DTSTART:20261201T164500
 DTEND:20261201T170000
 RRULE:FREQ=WEEKLY;BYDAY=TU
-SUMMARY:Passeio da tarde com o Black
-DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
- ão\n• Caminhada curta antes do pôr do sol
+SUMMARY:Cuidados da tarde do Black
+DESCRIPTION:• Saída curta na guia\, só para as necessidades\n• Rem
+ édio da tarde\, se houver\n• Olhar a cirurgia: inchaço\, secreção 
+ ou lambedura\n• Deixar toalhas e roupas das crianças à mão\n\nRepou
+ so é o tratamento: sem correr\, pular ou subir em móveis. Qualquer mud
+ ança na cirurgia\, avise o veterinário.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Passeio da tarde com o Black
+DESCRIPTION:Cuidados da tarde do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -470,10 +487,11 @@ RRULE:FREQ=WEEKLY;BYDAY=TU
 SUMMARY:Fechar a casa e preparar amanhã
 DESCRIPTION:• Freezer para a geladeira: Pote “Molho pomodoro”\, Pot
  e “Purê”\, Saco “Legumes”\, Pote “Carne moída (wrap)”\n•
-  Lavar a pia e deixá-la livre\n• Guardar o que saiu do lugar por 2 mi
- n\n• Separar as roupas de amanhã\n\nAmanhã: almoço Escondidinho de 
- frango\; jantar Almôndegas ao pomodoro. Depois deste bloco as tarefas d
- o dia acabam.
+  Black: última saída na guia e remédio da noite\, se houver\n• Lava
+ r a pia e deixá-la livre\n• Guardar o que saiu do lugar por 2 min\n
+ • Separar as roupas de amanhã\n\nAmanhã: almoço Escondidinho de fra
+ ngo\; jantar Almôndegas ao pomodoro. Depois deste bloco as tarefas do d
+ ia acabam.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Fechar a casa e preparar amanhã
@@ -501,12 +519,14 @@ DTSTAMP:20261202T000000Z
 DTSTART:20261202T071500
 DTEND:20261202T074000
 RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:Acordar e passear com o Black
+SUMMARY:Acordar e cuidar do Black
 DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
- ia\n• Primeira caminhada com o Black
+ ia\n• Black: saída curta na guia\, só para as necessidades\n• Blac
+ k: remédio da manhã e olhar a cirurgia\, como o veterinário orientou\
+ n• Black de volta ao cantinho de repouso
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Acordar e passear com o Black
+DESCRIPTION:Acordar e cuidar do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -563,12 +583,15 @@ DTSTAMP:20261202T000000Z
 DTSTART:20261202T164500
 DTEND:20261202T170000
 RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:Passeio da tarde com o Black
-DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
- ão\n• Caminhada curta antes do pôr do sol
+SUMMARY:Cuidados da tarde do Black
+DESCRIPTION:• Saída curta na guia\, só para as necessidades\n• Rem
+ édio da tarde\, se houver\n• Olhar a cirurgia: inchaço\, secreção 
+ ou lambedura\n• Deixar toalhas e roupas das crianças à mão\n\nRepou
+ so é o tratamento: sem correr\, pular ou subir em móveis. Qualquer mud
+ ança na cirurgia\, avise o veterinário.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Passeio da tarde com o Black
+DESCRIPTION:Cuidados da tarde do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -629,10 +652,11 @@ RRULE:FREQ=WEEKLY;BYDAY=WE
 SUMMARY:Fechar a casa e preparar amanhã
 DESCRIPTION:• Freezer para a geladeira: Pote “Frango pomodoro”\, Sa
  quinho “Arroz”\, Saco “Legumes”\, Pote “Carne moída”\, Pote
-  “Purê”\n• Lavar a pia e deixá-la livre\n• Guardar o que saiu 
- do lugar por 2 min\n• Separar as roupas de amanhã\n\nAmanhã: almoço
-  Strogonoff saudável de frango\; jantar Carne moída com tomate e vagem
- . Depois deste bloco as tarefas do dia acabam.
+  “Purê”\n• Black: última saída na guia e remédio da noite\, se
+  houver\n• Lavar a pia e deixá-la livre\n• Guardar o que saiu do lu
+ gar por 2 min\n• Separar as roupas de amanhã\n\nAmanhã: almoço Stro
+ gonoff saudável de frango\; jantar Carne moída com tomate e vagem. Dep
+ ois deste bloco as tarefas do dia acabam.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Fechar a casa e preparar amanhã
@@ -660,12 +684,14 @@ DTSTAMP:20261202T000000Z
 DTSTART:20261203T071500
 DTEND:20261203T074000
 RRULE:FREQ=WEEKLY;BYDAY=TH
-SUMMARY:Acordar e passear com o Black
+SUMMARY:Acordar e cuidar do Black
 DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
- ia\n• Primeira caminhada com o Black
+ ia\n• Black: saída curta na guia\, só para as necessidades\n• Blac
+ k: remédio da manhã e olhar a cirurgia\, como o veterinário orientou\
+ n• Black de volta ao cantinho de repouso
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Acordar e passear com o Black
+DESCRIPTION:Acordar e cuidar do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -738,12 +764,15 @@ DTSTAMP:20261202T000000Z
 DTSTART:20261203T164500
 DTEND:20261203T170000
 RRULE:FREQ=WEEKLY;BYDAY=TH
-SUMMARY:Passeio da tarde com o Black
-DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
- ão\n• Caminhada curta antes do pôr do sol
+SUMMARY:Cuidados da tarde do Black
+DESCRIPTION:• Saída curta na guia\, só para as necessidades\n• Rem
+ édio da tarde\, se houver\n• Olhar a cirurgia: inchaço\, secreção 
+ ou lambedura\n• Deixar toalhas e roupas das crianças à mão\n\nRepou
+ so é o tratamento: sem correr\, pular ou subir em móveis. Qualquer mud
+ ança na cirurgia\, avise o veterinário.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Passeio da tarde com o Black
+DESCRIPTION:Cuidados da tarde do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -802,10 +831,11 @@ DTEND:20261203T202000
 RRULE:FREQ=WEEKLY;BYDAY=TH
 SUMMARY:Fechar a casa e preparar amanhã
 DESCRIPTION:• Freezer para a geladeira: Pote “Iscas orientais”\, 2 
- saquinhos “Arroz”\n• Lavar a pia e deixá-la livre\n• Guardar o 
- que saiu do lugar por 2 min\n• Separar as roupas de amanhã\n\nAmanhã
- : almoço Iscas de carne à moda oriental\; jantar Almôndegas na air fr
- yer. Depois deste bloco as tarefas do dia acabam.
+ saquinhos “Arroz”\n• Black: última saída na guia e remédio da n
+ oite\, se houver\n• Lavar a pia e deixá-la livre\n• Guardar o que s
+ aiu do lugar por 2 min\n• Separar as roupas de amanhã\n\nAmanhã: alm
+ oço Iscas de carne à moda oriental\; jantar Almôndegas na air fryer. 
+ Depois deste bloco as tarefas do dia acabam.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Fechar a casa e preparar amanhã
@@ -833,12 +863,14 @@ DTSTAMP:20261202T000000Z
 DTSTART:20261204T071500
 DTEND:20261204T074000
 RRULE:FREQ=WEEKLY;BYDAY=FR
-SUMMARY:Acordar e passear com o Black
+SUMMARY:Acordar e cuidar do Black
 DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
- ia\n• Primeira caminhada com o Black
+ ia\n• Black: saída curta na guia\, só para as necessidades\n• Blac
+ k: remédio da manhã e olhar a cirurgia\, como o veterinário orientou\
+ n• Black de volta ao cantinho de repouso
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Acordar e passear com o Black
+DESCRIPTION:Acordar e cuidar do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -895,12 +927,15 @@ DTSTAMP:20261202T000000Z
 DTSTART:20261204T164500
 DTEND:20261204T170000
 RRULE:FREQ=WEEKLY;BYDAY=FR
-SUMMARY:Passeio da tarde com o Black
-DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
- ão\n• Caminhada curta antes do pôr do sol
+SUMMARY:Cuidados da tarde do Black
+DESCRIPTION:• Saída curta na guia\, só para as necessidades\n• Rem
+ édio da tarde\, se houver\n• Olhar a cirurgia: inchaço\, secreção 
+ ou lambedura\n• Deixar toalhas e roupas das crianças à mão\n\nRepou
+ so é o tratamento: sem correr\, pular ou subir em móveis. Qualquer mud
+ ança na cirurgia\, avise o veterinário.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Passeio da tarde com o Black
+DESCRIPTION:Cuidados da tarde do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -960,10 +995,11 @@ DTEND:20261204T202000
 RRULE:FREQ=WEEKLY;BYDAY=FR
 SUMMARY:Fechar a casa e preparar amanhã
 DESCRIPTION:• Freezer para a geladeira: Pote “Carne moída”\, Pote 
- “Frango pomodoro”\n• Lavar a pia e deixá-la livre\n• Guardar o 
- que saiu do lugar por 2 min\n• Separar as roupas de amanhã\n\nAmanhã
- : almoço Macarrão integral à bolonhesa\; jantar Frango ao pomodoro co
- m batata-doce. Depois deste bloco as tarefas do dia acabam.
+ “Frango pomodoro”\n• Black: última saída na guia e remédio da n
+ oite\, se houver\n• Lavar a pia e deixá-la livre\n• Guardar o que s
+ aiu do lugar por 2 min\n• Separar as roupas de amanhã\n\nAmanhã: alm
+ oço Macarrão integral à bolonhesa\; jantar Frango ao pomodoro com bat
+ ata-doce. Depois deste bloco as tarefas do dia acabam.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Fechar a casa e preparar amanhã
@@ -991,12 +1027,14 @@ DTSTAMP:20261202T000000Z
 DTSTART:20261205T071500
 DTEND:20261205T074000
 RRULE:FREQ=WEEKLY;BYDAY=SA
-SUMMARY:Acordar e passear com o Black
+SUMMARY:Acordar e cuidar do Black
 DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
- ia\n• Primeira caminhada com o Black
+ ia\n• Black: saída curta na guia\, só para as necessidades\n• Blac
+ k: remédio da manhã e olhar a cirurgia\, como o veterinário orientou\
+ n• Black de volta ao cantinho de repouso
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Acordar e passear com o Black
+DESCRIPTION:Acordar e cuidar do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -1070,12 +1108,15 @@ DTSTAMP:20261202T000000Z
 DTSTART:20261205T164500
 DTEND:20261205T170000
 RRULE:FREQ=WEEKLY;BYDAY=SA
-SUMMARY:Passeio da tarde com o Black
-DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
- ão\n• Caminhada curta antes do pôr do sol
+SUMMARY:Cuidados da tarde do Black
+DESCRIPTION:• Saída curta na guia\, só para as necessidades\n• Rem
+ édio da tarde\, se houver\n• Olhar a cirurgia: inchaço\, secreção 
+ ou lambedura\n• Deixar toalhas e roupas das crianças à mão\n\nRepou
+ so é o tratamento: sem correr\, pular ou subir em móveis. Qualquer mud
+ ança na cirurgia\, avise o veterinário.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Passeio da tarde com o Black
+DESCRIPTION:Cuidados da tarde do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -1134,10 +1175,11 @@ RRULE:FREQ=WEEKLY;BYDAY=SA
 SUMMARY:Fechar a casa e preparar amanhã
 DESCRIPTION:• Freezer para a geladeira: Filé de tilápia\, se estiver 
  congelado\, Carnes do preparo de domingo\, se estiverem congeladas\n• 
- Lavar a pia e deixá-la livre\n• Guardar o que saiu do lugar por 2 min
- \n• Separar as roupas de amanhã\n\nAmanhã: almoço Tilápia grelhada
- \; jantar Crepioca recheada de carne moída. Depois deste bloco as taref
- as do dia acabam.
+ Black: última saída na guia e remédio da noite\, se houver\n• Lavar
+  a pia e deixá-la livre\n• Guardar o que saiu do lugar por 2 min\n•
+  Separar as roupas de amanhã\n\nAmanhã: almoço Tilápia grelhada\; ja
+ ntar Crepioca recheada de carne moída. Depois deste bloco as tarefas do
+  dia acabam.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Fechar a casa e preparar amanhã
