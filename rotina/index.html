@@ -110,7 +110,7 @@ nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;st
 'use strict';
 var KEY='ritmo-casa-v1',S;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S.dias=S.dias||{};S.ov=S.ov||{};S.med=S.med||[];
+S.dias=S.dias||{};S.ov=S.ov||{};S.med=S.med||[];S.notas=S.notas||[];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function $(s,r){return (r||document).querySelector(s)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -123,13 +123,12 @@ function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearT
 (function(){var lim=new Date();lim.setDate(lim.getDate()-90);var l=ymd(lim);Object.keys(S.dias).forEach(function(k){if(k<l)delete S.dias[k]})})();
 
 var ROT={k:'Âncora',ancora:'Âncora',casa:'Casa',familia:'Família',trabalho:'Trabalho',cuidado:'Cuidado'};
-var view='agora',diaSel=null,tm=null,wl=null;
+var view='agora',diaSel=null,tm=S.tm&&S.tm.fim>Date.now()?S.tm:null,wl=null,ult=null;
 
 // Blocos de uma data já no ritmo escolhido (leve esconde o que não é essencial e encurta o resto).
 function lista(dt,ritmo){
-  var L=blocos(dt,{ov:S.ov,med:S.med});
+  var L=blocos(dt,{ov:S.ov,med:S.med}).filter(function(b){return !b.en||ritmo==='e'});
   if(ritmo==='l')L=L.filter(function(b){return b.lv}).map(function(b){var o={};for(var k in b)o[k]=b[k];for(var j in b.lv)o[j]=b.lv[j];if(!('tm' in b.lv))o.tm=0;return o});
-  if(ritmo==='h')L=L.filter(function(b){return b.id!=='bike'||true});
   return L;
 }
 function hl(h){return h.replace(':','h')}
@@ -151,10 +150,14 @@ function vAgora(){
   h+='<div class="top"><h1>'+DIAS_SEM[dt.getDay()]+', '+dt.getDate()+'/'+(dt.getMonth()+1)+'</h1><small>'+hl(toH(n))+'</small></div>';
   h+='<div class="seg" role="group" aria-label="Ritmo de hoje">'+[['l','Leve'],['h','Habitual'],['e','Com energia']].map(function(r){return '<button data-ritmo="'+r[0]+'" aria-pressed="'+(D.r===r[0])+'">'+r[1]+'</button>'}).join('')+'</div>';
   h+='<p class="sm mut" style="margin:0 2px 14px">'+{l:'Só o essencial: comer, banho das crianças, um cuidado curto da casa e dormir no horário.',h:'Um bloco por vez. Olhe só para o próximo.',e:'Cabe um extra de até 15 min. O horário de fechar continua o mesmo.'}[D.r]+'</p>';
+  var ontem=new Date(dt);ontem.setDate(dt.getDate()-1);var RO=(S.dias[ymd(ontem)]||{}).reg||{};
+  if(D.reg.s===undefined&&n<14*60)h+='<div class="card"><b>Quantas horas você dormiu?</b><div class="pick" style="margin-top:10px">'+[4,5,6,7,8,9].map(function(x){return '<button data-sono="'+x+'">'+(x===4?'4 ou menos':x===9?'9 ou mais':x)+'</button>'}).join('')+'</div></div>';
+  if(D.reg.s<6&&D.r==='h'&&n<14*60)h+='<div class="note">Noite curta. Um dia Leve hoje protege o sono de amanhã.<button data-ritmo="l">Mudar para Leve</button></div>';
+  if(D.r==='e'&&(D.reg.s<6||RO.h>=1))h+='<div class="note">'+(D.reg.s<6?'Energia alta depois de pouco sono':'Energia alta depois de um dia acelerado')+' pede freio: um extra só, e o horário de fechar e de dormir continuam os mesmos.</div>';
   if(atras.length)h+='<div class="note">'+(atras.length===1?'Ficou 1 bloco para trás.':'Ficaram '+atras.length+' blocos para trás.')+' Não precisa compensar: o dia recomeça daqui.<button data-soltar>Soltar o que passou</button></div>';
   if(cur){
     var st=D.st[cur.id]||{};
-    h+='<article class="card now"><span class="tag k-'+cur.k+'">'+ROT[cur.k]+'</span><span class="hr">'+hl(cur.h)+' às '+hl(cur.f)+'</span><h2>'+esc(cur.t)+'</h2>';
+    h+='<article class="card now"><span class="tag k-'+cur.k+'">'+ROT[cur.k]+'</span><span class="hr">'+hl(cur.h)+' às '+hl(cur.f)+(toMin(cur.f)>n?' · faltam '+(toMin(cur.f)-n)+' min':'')+'</span><h2>'+esc(cur.t)+'</h2>';
     if(cur.d)h+='<p class="mut" style="margin:0">'+esc(cur.d)+'</p>';
     if(cur.p)h+='<ul class="steps">'+cur.p.map(function(p,i){return '<li><label><input type="checkbox" data-st="'+cur.id+'" data-i="'+i+'"'+(st[i]?' checked':'')+'><span>'+esc(p)+'</span></label></li>'}).join('')+'</ul>';
     if(tm&&tm.id===cur.id)h+='<div class="timer" id="tmv" aria-live="off">--:--</div><p class="sm mut" style="text-align:center;margin:0">Quando tocar, pare onde estiver.</p>';
@@ -169,7 +172,10 @@ function vAgora(){
   if(prox)h+='<div class="card"><span class="sm mut">Depois, às '+hl(prox.h)+'</span><br><b>'+esc(prox.t)+'</b></div>';
   var X=xpDe(D,L),pts=X.filter(function(x){return x[1]}).length;
   h+='<div class="card"><b>'+feitos+' de '+L.length+' blocos</b><span class="mut sm"> · '+pts+' de 5 pontos</span><div class="bar"><i style="width:'+Math.round(feitos/L.length*100)+'%"></i></div><div class="xp">'+X.map(function(x){return '<span class="'+(x[1]?'ok':'')+'">'+x[0]+'</span>'}).join('')+'</div><p class="sm mut" style="margin:10px 0 0">Os pontos mostram o que coube. Sono e medicação ficam fora da pontuação.</p></div>';
-  if(!D.reg.h&&n>=18*60)h+='<div class="card"><b>Como foi o dia?</b><p class="sm mut" style="margin:4px 0 10px">Um registro de 30 segundos ajuda a enxergar o padrão das semanas.</p><button class="btn" data-go="registro" style="width:100%">Fazer o registro</button></div>';
+  if(ult)h+='<div class="row" style="margin:0 0 12px"><button class="btn gh" data-desfazer style="flex:1">Desfazer a última marcação</button></div>';
+  h+='<div class="card"><b><label for="nt">Estacionar um pensamento</label></b><p class="sm mut" style="margin:4px 0 10px">Lembrou de outra coisa no meio do bloco? Anote aqui e volte ao que estava fazendo.</p><div style="display:flex;gap:8px"><input id="nt" type="text" maxlength="140" autocomplete="off" style="flex:1;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:46px"><button class="btn" data-nota-add style="flex:none">Guardar</button></div>'+
+    (S.notas.length?'<ul class="steps">'+S.notas.map(function(x,i){return '<li><label><input type="checkbox" data-nota="'+i+'"><span>'+esc(x)+'</span></label></li>'}).join('')+'</ul><p class="sm mut" style="margin:6px 0 0">Marque para apagar. Resolva no bloco de computador ou no extra.</p>':'')+'</div>';
+  if(D.reg.h===undefined&&n>=18*60)h+='<div class="card"><b>Como foi o dia?</b><p class="sm mut" style="margin:4px 0 10px">Um registro de 30 segundos ajuda a enxergar o padrão das semanas.</p><button class="btn" data-go="registro" style="width:100%">Fazer o registro</button></div>';
   $('#v-agora').innerHTML=h;tick();
 }
 
@@ -212,6 +218,10 @@ function vRegistro(){
   h+='<div class="fld"><b><label for="rs">Horas de sono na última noite</label></b><input id="rs" type="number" inputmode="decimal" min="0" max="16" step="0.5" value="'+(R.s||'')+'" data-regi="s"></div>';
   h+='<label class="chk"><input type="checkbox" data-regc="m"'+(R.m?' checked':'')+'><span>Tomei a medicação de hoje</span></label>';
   h+='<div class="fld" style="margin:12px 0 0"><b><label for="rn">Uma frase sobre o dia (opcional)</label></b><textarea id="rn" data-regi="n" maxlength="300">'+esc(R.n||'')+'</textarea></div></div>';
+  var AN=[['acordar','Acordar no horário'],['almoco','Almoço'],['jantar','Jantar'],['banho','Banho das crianças'],['fechar','Fechar a casa']],U7=ultimos(7);
+  h+='<h2>Âncoras nos últimos 7 dias</h2><div class="card">'+AN.map(function(a){var c=U7.filter(function(x){return ((S.dias[x.k]||{}).ok||{})[a[0]]===1}).length;
+    return '<div style="display:flex;justify-content:space-between;gap:10px"><span>'+a[1]+'</span><b>'+c+' de 7</b></div><div class="bar" style="margin:4px 0 12px"><i style="width:'+Math.round(c/7*100)+'%"></i></div>'}).join('')+
+    '<p class="sm mut" style="margin:0">O que estabiliza é repetir os horários, não fazer tudo. Estas cinco valem mais que o resto.</p></div>';
   var U=ultimos(14);
   h+='<h2>Últimos 14 dias</h2><div class="card" style="padding:8px 12px"><table><tr><th>Dia</th><th>Sono</th><th>Humor</th><th>Energia</th><th>Blocos</th></tr>'+U.map(function(x){
     var Dx=S.dias[x.k],fe=Dx?Object.keys(Dx.ok).filter(function(i){return Dx.ok[i]===1}).length:0;
@@ -223,7 +233,7 @@ function vRegistro(){
 
 function vAjustes(){
   var h='<div class="top"><h1>Ajustes</h1></div>';
-  h+='<h2 style="margin-top:4px">Alertas no celular</h2><div class="card"><p style="margin:0 0 10px">Os lembretes entram pelo Calendário do celular: um aviso no começo de cada bloco importante, todos os dias.</p><div class="row" style="margin-top:0"><button class="btn pri" data-ics>Adicionar alertas ao calendário</button></div><p class="sm mut" style="margin:10px 0 0">Mudou algum horário abaixo? Apague o calendário “Ritmo da Casa” antigo e adicione de novo.</p></div>';
+  h+='<h2 style="margin-top:4px">Alertas no celular</h2><div class="card"><p style="margin:0 0 10px">Os lembretes entram pelo Calendário do celular: um aviso no começo de cada bloco importante, todos os dias.</p><div class="row" style="margin-top:0"><button class="btn pri" data-ics="e">Só os essenciais (7 por dia)</button><button class="btn" data-ics="t">Todos (11 por dia)</button></div><p class="sm mut" style="margin:10px 0 0">Essenciais: acordar, almoço, jantar, banho, carrossel, fechar a casa e desacelerar. Menos avisos costumam ser mais fáceis de obedecer.</p><p class="sm mut" style="margin:10px 0 0">Mudou algum horário abaixo? Apague o calendário “Ritmo da Casa” antigo e adicione de novo.</p></div>';
   h+='<h2>Medicação</h2><div class="card"><p class="sm mut" style="margin:0 0 10px">Informe os horários que sua equipe orientou. Eles viram blocos fixos do dia e entram nos alertas.</p>'+
     S.med.map(function(m,i){return '<div class="ed" style="grid-template-columns:1fr auto"><input type="time" value="'+esc(m)+'" data-med="'+i+'" aria-label="Horário da medicação"><button class="btn gh" data-med-del="'+i+'">Remover</button></div>'}).join('')+
     '<div class="row"><button class="btn" data-med-add>Adicionar horário</button></div></div>';
@@ -245,7 +255,7 @@ function go(v){view=v;document.querySelectorAll('section').forEach(function(s){s
 function tick(){var e=$('#tmv');if(!tm||!e)return;var r=Math.max(0,Math.round((tm.fim-Date.now())/1000));e.textContent=('0'+Math.floor(r/60)).slice(-2)+':'+('0'+r%60).slice(-2)}
 function bip(){try{var A=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(function(t){var o=A.createOscillator(),g=A.createGain();o.frequency.value=660;o.connect(g);g.connect(A.destination);g.gain.setValueAtTime(.001,A.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,A.currentTime+t+.03);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+t+.28);o.start(A.currentTime+t);o.stop(A.currentTime+t+.3)})}catch(e){}
   if(navigator.vibrate)navigator.vibrate([300,150,300])}
-function paraTimer(){tm=null;if(wl){try{wl.release()}catch(e){}wl=null}}
+function paraTimer(){tm=null;delete S.tm;save();if(wl){try{wl.release()}catch(e){}wl=null}}
 setInterval(function(){
   if(tm){if(Date.now()>=tm.fim){paraTimer();bip();toast('Tempo! Pare onde estiver.');if(view==='agora')vAgora()}else tick()}
 },1000);
@@ -253,12 +263,13 @@ setInterval(function(){
 var ultMin=agoraMin(),ultDia=ymd(hoje());
 setInterval(function(){var m=agoraMin(),d=ymd(hoje());if(m!==ultMin||d!==ultDia){ultMin=m;ultDia=d;
   if((view==='agora'||view==='dia')&&!document.activeElement.matches('input,textarea'))render()}},15000);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
+document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.id==='nt'){ev.preventDefault();$('[data-nota-add]').click()}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!document.activeElement.matches('input,textarea'))render()});
 
-function baixaIcs(){
+function baixaIcs(todos){
   var custom=Object.keys(S.ov).length||S.med.length;
-  if(!custom){location.href='rotina.ics';return}
-  var u=URL.createObjectURL(new Blob([ics({ov:S.ov,med:S.med})],{type:'text/calendar'})),a=document.createElement('a');
+  if(!custom){location.href=todos?'rotina-completa.ics':'rotina.ics';return}
+  var u=URL.createObjectURL(new Blob([ics({ov:S.ov,med:S.med,todos:todos})],{type:'text/calendar'})),a=document.createElement('a');
   a.href=u;a.download='rotina.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000);
 }
 function resumo(){
@@ -270,15 +281,18 @@ document.addEventListener('click',function(ev){
   var t=ev.target.closest('button,a');if(!t)return;var d=t.dataset,D=dia();
   if(d.go)return go(d.go);
   if(d.ritmo){D.r=d.ritmo;save();return render()}
-  if(d.ok){D.ok[d.ok]=1;if(tm&&tm.id===d.ok)paraTimer();save();toast('Feito. Um bloco de cada vez.');return render()}
-  if(d.skip){D.ok[d.skip]='s';if(tm&&tm.id===d.skip)paraTimer();save();return render()}
+  if(d.ok){ult={id:d.ok,prev:D.ok[d.ok]};D.ok[d.ok]=1;if(tm&&tm.id===d.ok)paraTimer();save();toast('Feito. Um bloco de cada vez.');return render()}
+  if(d.skip){ult={id:d.skip,prev:D.ok[d.skip]};D.ok[d.skip]='s';if(tm&&tm.id===d.skip)paraTimer();save();return render()}
   if('soltar' in d){var n=agoraMin();lista(hoje(),D.r).forEach(function(b){if(!D.ok[b.id]&&toMin(b.f)<=n)D.ok[b.id]='s'});save();toast('Pronto. O dia recomeça daqui.');return render()}
-  if(d.tm){tm={id:d.tm,fim:Date.now()+d.min*60000};if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){wl=w}).catch(function(){});return render()}
+  if('desfazer' in d){if(ult){if(ult.prev===undefined)delete D.ok[ult.id];else D.ok[ult.id]=ult.prev;ult=null;save()}return render()}
+  if(d.sono){D.reg.s=+d.sono;save();return render()}
+  if('notaAdd' in d){var ni=$('#nt'),nv=ni.value.trim();if(nv){S.notas.push(nv);save();toast('Guardado. Pode voltar ao bloco.');render()}return}
+  if(d.tm){tm=S.tm={id:d.tm,fim:Date.now()+d.min*60000};save();if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){wl=w}).catch(function(){});return render()}
   if('tmStop' in d){paraTimer();return render()}
   if(d.dia!==undefined){diaSel=+d.dia;return render()}
   if(d.reg){D.reg[d.reg]=D.reg[d.reg]===+d.v?undefined:+d.v;save();return render()}
   if('copiar' in d){var tx=resumo();(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){toast('Copiado.')},function(){prompt('Copie o texto:',tx)});return}
-  if('ics' in d)return baixaIcs();
+  if(d.ics)return baixaIcs(d.ics==='t');
   if('medAdd' in d){S.med.push('08:00');save();return render()}
   if(d.medDel!==undefined){S.med.splice(+d.medDel,1);save();return render()}
   if('resetOv' in d){S.ov={};save();toast('Horários originais de volta.');return render()}
@@ -286,7 +300,11 @@ document.addEventListener('click',function(ev){
 });
 document.addEventListener('change',function(ev){
   var t=ev.target,d=t.dataset,D=dia();
-  if(d.st){(D.st[d.st]=D.st[d.st]||{})[d.i]=t.checked?1:0;save();return}
+  if(d.st){(D.st[d.st]=D.st[d.st]||{})[d.i]=t.checked?1:0;
+    var bx=document.querySelectorAll('[data-st="'+d.st+'"]');
+    if(bx.length&&[].every.call(bx,function(x){return x.checked})){ult={id:d.st,prev:D.ok[d.st]};D.ok[d.st]=1;if(tm&&tm.id===d.st)paraTimer();save();toast('Todos os passos feitos. Bloco concluído.');return render()}
+    save();return}
+  if(d.nota!==undefined){S.notas.splice(+d.nota,1);save();return render()}
   if(d.chk){if(t.checked)D.ok[d.chk]=1;else delete D.ok[d.chk];save();return render()}
   if(d.regi){D.reg[d.regi]=d.regi==='s'?(parseFloat(t.value)||undefined):t.value.trim();save();return}
   if(d.regc){D.reg[d.regc]=t.checked?1:0;save();return}

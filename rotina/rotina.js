@@ -104,27 +104,29 @@ function blocos(dt,opt){
   B('lanche2','15:30','15:50','Lanche da tarde: '+C.tarde,{k:'ancora',al:1,lv:{}});
   B('passeio','16:45','17:00','Passeio da tarde com o Black',{k:'cuidado',al:1,xp:'cuidado',
     p:['Antes de sair: deixar toalhas e roupas das crianças à mão','Caminhada curta antes do pôr do sol'],lv:{}});
-  B('jantar','17:10','17:55','Jantar: '+C.j,{k:'ancora',al:1,xp:'jantar',p:['Aquecer ou finalizar','Mesa em família'],d:C.jc,lv:{d:C.jc}});
+  B('jantar','17:10','17:55','Jantar: '+C.j,{k:'ancora',al:1,xp:'jantar',p:(dow===3?['Ligar a air fryer com 900 g de batata-doce (adultos, quinta e sexta)']:[]).concat(['Aquecer ou finalizar','Mesa em família']),d:C.jc,lv:{d:C.jc}});
   B('banho','18:00','18:30','Banho das crianças',{k:'ancora',al:1,xp:'banho',
     p:['Toalhas, roupas e itens à mão','Banho','Pijama'],lv:{}});
   B('dormir-c','18:30','19:00','Crianças na cama',{k:'familia',p:['Higiene','Uma história ou conversa breve','Luz baixa'],lv:{}});
-  var fds=dow===0||dow===6;
+  var fds=dow===0||dow===6,VA=AM.v.filter(function(x){return !/^Assar/.test(x)});
+  B('extra','16:15','16:30','Um extra de 15 min',{k:'cuidado',op:1,en:1,tm:15,p:['Escolher um só: organizar a cômoda, separar um briefing ou adiantar uma porção','Parar quando o timer tocar'],d:'Só em dia com energia. Um extra, não três.'});
   B('carrossel','19:00','20:00',fds?'Postar o carrossel':'Criar e postar o carrossel',{k:'trabalho',al:1,tm:fds?20:50,
     p:fds?['Abrir a arte que ficou pronta na sexta','Conferir os links','Publicar pelo celular','Ativar a DM do post e testar a palavra-chave']
       :['Abrir o calendário editorial e escolher o tema','Passar produtos e pauta ao Claude e gerar o carrossel','Revisar capa, ordem, texto, links e cupons','Publicar pelo celular','Ativar a DM do post e testar a palavra-chave','Marcar como publicado'].concat(dow===5?['Conferir cliques e comissões da semana']:[]),
     d:'Às 20h o computador fecha, mesmo que falte algo. O que faltar entra amanhã.',
     lv:{t:'Postar um carrossel de reserva',tm:20,p:['Pegar um carrossel de reserva já revisado','Conferir os links e publicar','Testar a DM'],d:'Se não couber hoje, fica para amanhã.'}});
   B('fechar','20:00','20:20','Fechar a casa e preparar amanhã',{k:'casa',al:1,tm:20,
-    p:['Freezer para a geladeira: '+AM.v.join(', ')].concat(['Lavar a pia e deixá-la livre','Guardar o que saiu do lugar por 2 min',
+    p:['Freezer para a geladeira: '+VA.join(', ')].concat(['Lavar a pia e deixá-la livre','Guardar o que saiu do lugar por 2 min',
       util&&dow!==5||dow===0?'Separar roupas e a atividade de homeschooling de amanhã':'Separar as roupas de amanhã']),
     d:'Amanhã: almoço '+AM.a+'; jantar '+AM.j+'. Depois deste bloco as tarefas do dia acabam.',
-    lv:{t:'Freezer para a geladeira',tm:5,p:['Freezer para a geladeira: '+AM.v.join(', '),'Pia encaminhada']}});
+    lv:{t:'Freezer para a geladeira',tm:5,p:['Freezer para a geladeira: '+VA.join(', '),'Pia encaminhada']}});
   B('desacelerar','21:30','22:15','Desacelerar',{k:'ancora',al:1,
     p:['Telas e luzes baixas','Sua rotina pessoal','Probiótico','Medicação no horário orientado pela sua equipe'],lv:{}});
   B('sono','22:15','22:30','Estar dormindo',{k:'ancora',d:'Nove horas até as 07h15. O sono é a âncora mais importante da rotina.',lv:{}});
 
   (opt.med||[]).forEach(function(h,i){if(/^\d\d:\d\d$/.test(h))B('med'+i,h,toH(toMin(h)+5),'Medicação',{k:'ancora',al:1,med:1,d:'Conforme a orientação da sua equipe.',lv:{}})});
 
+  var ES={acordar:1,almoco:1,jantar:1,banho:1,carrossel:1,fechar:1,desacelerar:1};L.forEach(function(b){if(ES[b.id]||b.med)b.es=1});
   var ov=opt.ov||{};
   L=L.filter(function(b){var o=ov[b.id];if(!o)return true;if(o.off)return false;
     if(o.h){var dur=toMin(b.f)-toMin(b.h);b.h=o.h;b.f=toH(toMin(o.h)+dur)}return true});
@@ -143,7 +145,7 @@ function ics(opt){
     var dt=new Date(2026,10,29+d);                       // 29/11/2026 é domingo
     var ymd=''+dt.getFullYear()+('0'+(dt.getMonth()+1)).slice(-2)+('0'+dt.getDate()).slice(-2);
     blocos(dt,o).forEach(function(b){
-      if(!b.al)return;
+      if(!(opt.todos?b.al:b.es))return;
       var desc=(b.p||[]).map(function(x){return '• '+x}).join('\n')+(b.d?(b.p?'\n\n':'')+b.d:'');
       out.push('BEGIN:VEVENT','UID:ritmo-'+b.id+'-'+d+'@ritmo-da-casa','DTSTAMP:20261202T000000Z',
         'DTSTART:'+ymd+'T'+b.h.replace(':','')+'00','DTEND:'+ymd+'T'+b.f.replace(':','')+'00','RRULE:FREQ=WEEKLY;BYDAY='+BY[d],

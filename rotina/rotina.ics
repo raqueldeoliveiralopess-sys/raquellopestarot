@@ -19,40 +19,6 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ritmo-casa-0@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261129T083500
-DTEND:20261129T085500
-RRULE:FREQ=WEEKLY;BYDAY=SU
-SUMMARY:Manhã da casa
-DESCRIPTION:• Arrumar a cama\n• Passada rápida na pia e no vaso do b
- anheiro social\n• Colocar uma carga de roupa\, se houver\n• Água e 
- potes dos animais\n\nA casa entra aqui porque é a hora mais fresca. Qua
- ndo o timer tocar\, siga adiante.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Manhã da casa
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-preparo-0@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261129T085500
-DTEND:20261129T113000
-RRULE:FREQ=WEEKLY;BYDAY=SU
-SUMMARY:Preparo da semana na cozinha
-DESCRIPTION:• Abrir o passo a passo no app do freezer\n• Cozinhar\, p
- orcionar e etiquetar\n• Resfriar e congelar\n• Deixar na geladeira o
-  que é de amanhã\n\nCerca de 3 horas\, feito de manhã enquanto está 
- fresco. Ative “manter a tela ligada” no app do freezer.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Preparo da semana na cozinha
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:ritmo-almoco-0@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261129T113000
@@ -65,35 +31,6 @@ DESCRIPTION:• 11h30: aquecer os potes\n• 11h45: mesa em família\n•
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Almoço: Tilápia grelhada
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-lanche2-0@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261129T153000
-DTEND:20261129T155000
-RRULE:FREQ=WEEKLY;BYDAY=SU
-SUMMARY:Lanche da tarde: Bolinho de micro-ondas
-DESCRIPTION:
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Lanche da tarde: Bolinho de micro-ondas
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-passeio-0@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261129T164500
-DTEND:20261129T170000
-RRULE:FREQ=WEEKLY;BYDAY=SU
-SUMMARY:Passeio da tarde com o Black
-DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
- ão\n• Caminhada curta antes do pôr do sol
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Passeio da tarde com o Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -193,38 +130,6 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ritmo-casa-1@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261130T083500
-DTEND:20261130T085500
-RRULE:FREQ=WEEKLY;BYDAY=MO
-SUMMARY:Manhã da casa
-DESCRIPTION:• Arrumar a cama\n• Passada rápida na pia e no vaso do b
- anheiro social\n• Colocar uma carga de roupa\, se houver\n• Água e 
- potes dos animais\n\nA casa entra aqui porque é a hora mais fresca. Qua
- ndo o timer tocar\, siga adiante.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Manhã da casa
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-escola-1@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261130T100000
-DTEND:20261130T110000
-RRULE:FREQ=WEEKLY;BYDAY=MO
-SUMMARY:Homeschooling
-DESCRIPTION:• Começar pela leitura\n• Atividade do dia\n• Pausa no
-  meio\n• Anotar em uma frase o que ela entendeu
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Homeschooling
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:ritmo-almoco-1@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261130T113000
@@ -238,35 +143,6 @@ DESCRIPTION:• 11h30: aquecer os potes\n• 11h45: mesa em família\n•
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Almoço: Frango ao pomodoro
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-lanche2-1@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261130T153000
-DTEND:20261130T155000
-RRULE:FREQ=WEEKLY;BYDAY=MO
-SUMMARY:Lanche da tarde: Smoothie de morango
-DESCRIPTION:
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Lanche da tarde: Smoothie de morango
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-passeio-1@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261130T164500
-DTEND:20261130T170000
-RRULE:FREQ=WEEKLY;BYDAY=MO
-SUMMARY:Passeio da tarde com o Black
-DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
- ão\n• Caminhada curta antes do pôr do sol
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Passeio da tarde com o Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -367,38 +243,6 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ritmo-casa-2@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261201T083500
-DTEND:20261201T085500
-RRULE:FREQ=WEEKLY;BYDAY=TU
-SUMMARY:Manhã da casa
-DESCRIPTION:• Arrumar a cama\n• Passada rápida na pia e no vaso do b
- anheiro social\n• Colocar uma carga de roupa\, se houver\n• Água e 
- potes dos animais\n\nA casa entra aqui porque é a hora mais fresca. Qua
- ndo o timer tocar\, siga adiante.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Manhã da casa
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-escola-2@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261201T091500
-DTEND:20261201T103000
-RRULE:FREQ=WEEKLY;BYDAY=TU
-SUMMARY:Homeschooling
-DESCRIPTION:• Começar pela leitura\n• Atividade do dia\n• Pausa no
-  meio\n• Anotar em uma frase o que ela entendeu
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Homeschooling
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:ritmo-almoco-2@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261201T113000
@@ -412,35 +256,6 @@ DESCRIPTION:• 11h30: aquecer os potes\n• 11h45: mesa em família\n•
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Almoço: Carne moída com tomate e vagem
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-lanche2-2@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261201T153000
-DTEND:20261201T155000
-RRULE:FREQ=WEEKLY;BYDAY=TU
-SUMMARY:Lanche da tarde: Bolinho de micro-ondas
-DESCRIPTION:
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Lanche da tarde: Bolinho de micro-ondas
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-passeio-2@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261201T164500
-DTEND:20261201T170000
-RRULE:FREQ=WEEKLY;BYDAY=TU
-SUMMARY:Passeio da tarde com o Black
-DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
- ão\n• Caminhada curta antes do pôr do sol
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Passeio da tarde com o Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -541,38 +356,6 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ritmo-casa-3@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261202T083500
-DTEND:20261202T085500
-RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:Manhã da casa
-DESCRIPTION:• Arrumar a cama\n• Passada rápida na pia e no vaso do b
- anheiro social\n• Colocar uma carga de roupa\, se houver\n• Água e 
- potes dos animais\n\nA casa entra aqui porque é a hora mais fresca. Qua
- ndo o timer tocar\, siga adiante.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Manhã da casa
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-escola-3@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261202T091500
-DTEND:20261202T103000
-RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:Homeschooling
-DESCRIPTION:• Começar pela leitura\n• Atividade do dia\n• Pausa no
-  meio\n• Anotar em uma frase o que ela entendeu
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Homeschooling
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:ritmo-almoco-3@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261202T113000
@@ -589,43 +372,15 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ritmo-lanche2-3@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261202T153000
-DTEND:20261202T155000
-RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:Lanche da tarde: Wrap de carne moída
-DESCRIPTION:
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Lanche da tarde: Wrap de carne moída
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-passeio-3@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261202T164500
-DTEND:20261202T170000
-RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:Passeio da tarde com o Black
-DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
- ão\n• Caminhada curta antes do pôr do sol
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Passeio da tarde com o Black
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:ritmo-jantar-3@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261202T171000
 DTEND:20261202T175500
 RRULE:FREQ=WEEKLY;BYDAY=WE
 SUMMARY:Jantar: Almôndegas ao pomodoro
-DESCRIPTION:• Aquecer ou finalizar\n• Mesa em família\n\nPurê de ba
- tata com cenoura\, legumes
+DESCRIPTION:• Ligar a air fryer com 900 g de batata-doce (adultos\, qui
+ nta e sexta)\n• Aquecer ou finalizar\n• Mesa em família\n\nPurê de
+  batata com cenoura\, legumes
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Jantar: Almôndegas ao pomodoro
@@ -673,11 +428,11 @@ RRULE:FREQ=WEEKLY;BYDAY=WE
 SUMMARY:Fechar a casa e preparar amanhã
 DESCRIPTION:• Freezer para a geladeira: Pote “Frango pomodoro”\, Sa
  quinho “Arroz”\, Saco “Legumes”\, Pote “Carne moída”\, Pote
-  “Purê”\, Assar 900 g de batata-doce na air fryer (adultos\, quinta
-  e sexta)\n• Lavar a pia e deixá-la livre\n• Guardar o que saiu do 
- lugar por 2 min\n• Separar roupas e a atividade de homeschooling de am
- anhã\n\nAmanhã: almoço Strogonoff saudável de frango\; jantar Carne 
- moída com tomate e vagem. Depois deste bloco as tarefas do dia acabam.
+  “Purê”\n• Lavar a pia e deixá-la livre\n• Guardar o que saiu 
+ do lugar por 2 min\n• Separar roupas e a atividade de homeschooling de
+  amanhã\n\nAmanhã: almoço Strogonoff saudável de frango\; jantar Car
+ ne moída com tomate e vagem. Depois deste bloco as tarefas do dia acaba
+ m.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Fechar a casa e preparar amanhã
@@ -715,38 +470,6 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ritmo-casa-4@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261203T083500
-DTEND:20261203T085500
-RRULE:FREQ=WEEKLY;BYDAY=TH
-SUMMARY:Manhã da casa
-DESCRIPTION:• Arrumar a cama\n• Passada rápida na pia e no vaso do b
- anheiro social\n• Colocar uma carga de roupa\, se houver\n• Água e 
- potes dos animais\n\nA casa entra aqui porque é a hora mais fresca. Qua
- ndo o timer tocar\, siga adiante.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Manhã da casa
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-escola-4@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261203T091500
-DTEND:20261203T103000
-RRULE:FREQ=WEEKLY;BYDAY=TH
-SUMMARY:Homeschooling
-DESCRIPTION:• Começar pela leitura\n• Atividade do dia\n• Pausa no
-  meio\n• Anotar em uma frase o que ela entendeu
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Homeschooling
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:ritmo-almoco-4@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261203T113000
@@ -759,35 +482,6 @@ DESCRIPTION:• 11h30: aquecer os potes\n• 11h45: mesa em família\n•
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Almoço: Strogonoff saudável de frango
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-lanche2-4@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261203T153000
-DTEND:20261203T155000
-RRULE:FREQ=WEEKLY;BYDAY=TH
-SUMMARY:Lanche da tarde: Smoothie de morango
-DESCRIPTION:
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Lanche da tarde: Smoothie de morango
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-passeio-4@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261203T164500
-DTEND:20261203T170000
-RRULE:FREQ=WEEKLY;BYDAY=TH
-SUMMARY:Passeio da tarde com o Black
-DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
- ão\n• Caminhada curta antes do pôr do sol
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Passeio da tarde com o Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -888,38 +582,6 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ritmo-casa-5@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261204T083500
-DTEND:20261204T085500
-RRULE:FREQ=WEEKLY;BYDAY=FR
-SUMMARY:Manhã da casa
-DESCRIPTION:• Arrumar a cama\n• Passada rápida na pia e no vaso do b
- anheiro social\n• Colocar uma carga de roupa\, se houver\n• Água e 
- potes dos animais\n\nA casa entra aqui porque é a hora mais fresca. Qua
- ndo o timer tocar\, siga adiante.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Manhã da casa
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-escola-5@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261204T091500
-DTEND:20261204T103000
-RRULE:FREQ=WEEKLY;BYDAY=FR
-SUMMARY:Homeschooling
-DESCRIPTION:• Começar pela leitura\n• Atividade do dia\n• Pausa no
-  meio\n• Anotar em uma frase o que ela entendeu
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Homeschooling
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:ritmo-almoco-5@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261204T113000
@@ -932,35 +594,6 @@ DESCRIPTION:• 11h30: aquecer os potes\n• 11h45: mesa em família\n•
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Almoço: Iscas de carne à moda oriental
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-lanche2-5@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261204T153000
-DTEND:20261204T155000
-RRULE:FREQ=WEEKLY;BYDAY=FR
-SUMMARY:Lanche da tarde: Brigadeiro de colher
-DESCRIPTION:
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Lanche da tarde: Brigadeiro de colher
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-passeio-5@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261204T164500
-DTEND:20261204T170000
-RRULE:FREQ=WEEKLY;BYDAY=FR
-SUMMARY:Passeio da tarde com o Black
-DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
- ão\n• Caminhada curta antes do pôr do sol
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Passeio da tarde com o Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -1061,40 +694,6 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ritmo-casa-6@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261205T083500
-DTEND:20261205T085500
-RRULE:FREQ=WEEKLY;BYDAY=SA
-SUMMARY:Manhã da casa
-DESCRIPTION:• Arrumar a cama\n• Passada rápida na pia e no vaso do b
- anheiro social\n• Colocar uma carga de roupa\, se houver\n• Água e 
- potes dos animais\n\nA casa entra aqui porque é a hora mais fresca. Qua
- ndo o timer tocar\, siga adiante.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Manhã da casa
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-vespera-6@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261205T090000
-DTEND:20261205T094000
-RRULE:FREQ=WEEKLY;BYDAY=SA
-SUMMARY:Véspera do preparo: tempero e freezer
-DESCRIPTION:• Abrir espaço no freezer\n• Conferir potes\, tampas\, s
- acos e etiquetas\n• Encher as formas de gelo\n• Bater alho com cheir
- o-verde e congelar\n• Carnes e tilápia na geladeira\n\nO passo a pass
- o completo está no app do freezer\, aba Preparo.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Véspera do preparo: tempero e freezer
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:ritmo-almoco-6@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261205T113000
@@ -1107,35 +706,6 @@ DESCRIPTION:• 11h30: aquecer os potes\n• 11h45: mesa em família\n•
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Almoço: Macarrão integral à bolonhesa
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-lanche2-6@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261205T153000
-DTEND:20261205T155000
-RRULE:FREQ=WEEKLY;BYDAY=SA
-SUMMARY:Lanche da tarde: Smoothie de morango
-DESCRIPTION:
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Lanche da tarde: Smoothie de morango
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-passeio-6@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261205T164500
-DTEND:20261205T170000
-RRULE:FREQ=WEEKLY;BYDAY=SA
-SUMMARY:Passeio da tarde com o Black
-DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
- ão\n• Caminhada curta antes do pôr do sol
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Passeio da tarde com o Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT

@@ -5,7 +5,7 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 [[headers]]
-  for = "/rotina.ics"
+  for = "/*.ics"
   [headers.values]
     Content-Type = "text/calendar; charset=utf-8"
 [[headers]]
