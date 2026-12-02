@@ -1,0 +1,1222 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ritmo da Casa//PT
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Ritmo da Casa
+BEGIN:VEVENT
+UID:ritmo-acordar-0@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261129T071500
+DTEND:20261129T074000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Acordar e passear com o Black
+DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
+ ia\n• Primeira caminhada com o Black
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Acordar e passear com o Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-casa-0@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261129T083500
+DTEND:20261129T085500
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Manhã da casa
+DESCRIPTION:• Arrumar a cama\n• Passada rápida na pia e no vaso do b
+ anheiro social\n• Colocar uma carga de roupa\, se houver\n• Água e 
+ potes dos animais\n\nA casa entra aqui porque é a hora mais fresca. Qua
+ ndo o timer tocar\, siga adiante.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Manhã da casa
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-preparo-0@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261129T085500
+DTEND:20261129T113000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Preparo da semana na cozinha
+DESCRIPTION:• Abrir o passo a passo no app do freezer\n• Cozinhar\, p
+ orcionar e etiquetar\n• Resfriar e congelar\n• Deixar na geladeira o
+  que é de amanhã\n\nCerca de 3 horas\, feito de manhã enquanto está 
+ fresco. Ative “manter a tela ligada” no app do freezer.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Preparo da semana na cozinha
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-almoco-0@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261129T113000
+DTEND:20261129T123000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Almoço: Tilápia grelhada
+DESCRIPTION:• 11h30: aquecer os potes\n• 11h45: mesa em família\n•
+  Chá de cavalinha e castanhas depois\n• Conferir se o jantar já est
+ á na geladeira\n\nArroz e feijão ou batata-doce\, salada
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Almoço: Tilápia grelhada
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-lanche2-0@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261129T153000
+DTEND:20261129T155000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Lanche da tarde: Bolinho de micro-ondas
+DESCRIPTION:
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lanche da tarde: Bolinho de micro-ondas
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-passeio-0@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261129T164500
+DTEND:20261129T170000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Passeio da tarde com o Black
+DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
+ ão\n• Caminhada curta antes do pôr do sol
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Passeio da tarde com o Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-jantar-0@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261129T171000
+DTEND:20261129T175500
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Jantar: Crepioca recheada de carne moída
+DESCRIPTION:• Aquecer ou finalizar\n• Mesa em família\n\nFeita na ho
+ ra. Salada à vontade
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Jantar: Crepioca recheada de carne moída
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-banho-0@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261129T180000
+DTEND:20261129T183000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Banho das crianças
+DESCRIPTION:• Toalhas\, roupas e itens à mão\n• Banho\n• Pijama
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Banho das crianças
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-carrossel-0@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261129T190000
+DTEND:20261129T200000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Postar o carrossel
+DESCRIPTION:• Abrir a arte que ficou pronta na sexta\n• Conferir os l
+ inks\n• Publicar pelo celular\n• Ativar a DM do post e testar a pala
+ vra-chave\n\nÀs 20h o computador fecha\, mesmo que falte algo. O que fa
+ ltar entra amanhã.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Postar o carrossel
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-fechar-0@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261129T200000
+DTEND:20261129T202000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Fechar a casa e preparar amanhã
+DESCRIPTION:• Freezer para a geladeira: Pote “Frango pomodoro”\, Po
+ te “Iscas orientais”\, 2 saquinhos “Arroz”\, Saco “Legumes”\
+ n• Lavar a pia e deixá-la livre\n• Guardar o que saiu do lugar por 
+ 2 min\n• Separar roupas e a atividade de homeschooling de amanhã\n\nA
+ manhã: almoço Frango ao pomodoro\; jantar Iscas de carne à moda orien
+ tal. Depois deste bloco as tarefas do dia acabam.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Fechar a casa e preparar amanhã
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-desacelerar-0@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261129T213000
+DTEND:20261129T221500
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Desacelerar
+DESCRIPTION:• Telas e luzes baixas\n• Sua rotina pessoal\n• Probió
+ tico\n• Medicação no horário orientado pela sua equipe
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Desacelerar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-acordar-1@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261130T071500
+DTEND:20261130T074000
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Acordar e passear com o Black
+DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
+ ia\n• Primeira caminhada com o Black
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Acordar e passear com o Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-casa-1@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261130T083500
+DTEND:20261130T085500
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Manhã da casa
+DESCRIPTION:• Arrumar a cama\n• Passada rápida na pia e no vaso do b
+ anheiro social\n• Colocar uma carga de roupa\, se houver\n• Água e 
+ potes dos animais\n\nA casa entra aqui porque é a hora mais fresca. Qua
+ ndo o timer tocar\, siga adiante.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Manhã da casa
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-escola-1@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261130T100000
+DTEND:20261130T110000
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Homeschooling
+DESCRIPTION:• Começar pela leitura\n• Atividade do dia\n• Pausa no
+  meio\n• Anotar em uma frase o que ela entendeu
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Homeschooling
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-almoco-1@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261130T113000
+DTEND:20261130T123000
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Almoço: Frango ao pomodoro
+DESCRIPTION:• 11h30: aquecer os potes\n• 11h45: mesa em família\n•
+  Chá de cavalinha e castanhas depois\n• Conferir se o jantar já est
+ á na geladeira\n\nArroz e feijão para as crianças\, batata-doce para 
+ os adultos\, legumes na manteiga
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Almoço: Frango ao pomodoro
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-lanche2-1@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261130T153000
+DTEND:20261130T155000
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Lanche da tarde: Smoothie de morango
+DESCRIPTION:
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lanche da tarde: Smoothie de morango
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-passeio-1@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261130T164500
+DTEND:20261130T170000
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Passeio da tarde com o Black
+DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
+ ão\n• Caminhada curta antes do pôr do sol
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Passeio da tarde com o Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-jantar-1@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261130T171000
+DTEND:20261130T175500
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Jantar: Iscas de carne à moda oriental
+DESCRIPTION:• Aquecer ou finalizar\n• Mesa em família\n\nArroz ou ba
+ tata-doce\, alface e pepino
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Jantar: Iscas de carne à moda oriental
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-banho-1@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261130T180000
+DTEND:20261130T183000
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Banho das crianças
+DESCRIPTION:• Toalhas\, roupas e itens à mão\n• Banho\n• Pijama
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Banho das crianças
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-carrossel-1@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261130T190000
+DTEND:20261130T200000
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Criar e postar o carrossel
+DESCRIPTION:• Abrir o calendário editorial e escolher o tema\n• Pass
+ ar produtos e pauta ao Claude e gerar o carrossel\n• Revisar capa\, or
+ dem\, texto\, links e cupons\n• Publicar pelo celular\n• Ativar a DM
+  do post e testar a palavra-chave\n• Marcar como publicado\n\nÀs 20h 
+ o computador fecha\, mesmo que falte algo. O que faltar entra amanhã.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Criar e postar o carrossel
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-fechar-1@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261130T200000
+DTEND:20261130T202000
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Fechar a casa e preparar amanhã
+DESCRIPTION:• Freezer para a geladeira: Pote “Carne moída”\, Saqui
+ nho “Arroz”\, Pote “Frango desfiado (crepioca)”\n• Lavar a pia
+  e deixá-la livre\n• Guardar o que saiu do lugar por 2 min\n• Separ
+ ar roupas e a atividade de homeschooling de amanhã\n\nAmanhã: almoço 
+ Carne moída com tomate e vagem\; jantar Crepioca recheada de frango. De
+ pois deste bloco as tarefas do dia acabam.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Fechar a casa e preparar amanhã
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-desacelerar-1@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261130T213000
+DTEND:20261130T221500
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Desacelerar
+DESCRIPTION:• Telas e luzes baixas\n• Sua rotina pessoal\n• Probió
+ tico\n• Medicação no horário orientado pela sua equipe
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Desacelerar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-acordar-2@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261201T071500
+DTEND:20261201T074000
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Acordar e passear com o Black
+DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
+ ia\n• Primeira caminhada com o Black
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Acordar e passear com o Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-casa-2@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261201T083500
+DTEND:20261201T085500
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Manhã da casa
+DESCRIPTION:• Arrumar a cama\n• Passada rápida na pia e no vaso do b
+ anheiro social\n• Colocar uma carga de roupa\, se houver\n• Água e 
+ potes dos animais\n\nA casa entra aqui porque é a hora mais fresca. Qua
+ ndo o timer tocar\, siga adiante.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Manhã da casa
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-escola-2@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261201T091500
+DTEND:20261201T103000
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Homeschooling
+DESCRIPTION:• Começar pela leitura\n• Atividade do dia\n• Pausa no
+  meio\n• Anotar em uma frase o que ela entendeu
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Homeschooling
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-almoco-2@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261201T113000
+DTEND:20261201T123000
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Almoço: Carne moída com tomate e vagem
+DESCRIPTION:• 11h30: aquecer os potes\n• 11h45: mesa em família\n•
+  Chá de cavalinha e castanhas depois\n• Conferir se o jantar já est
+ á na geladeira\n\nArroz e feijão ou batata-doce\, salada de folhas e t
+ omate
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Almoço: Carne moída com tomate e vagem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-lanche2-2@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261201T153000
+DTEND:20261201T155000
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Lanche da tarde: Bolinho de micro-ondas
+DESCRIPTION:
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lanche da tarde: Bolinho de micro-ondas
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-passeio-2@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261201T164500
+DTEND:20261201T170000
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Passeio da tarde com o Black
+DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
+ ão\n• Caminhada curta antes do pôr do sol
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Passeio da tarde com o Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-jantar-2@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261201T171000
+DTEND:20261201T175500
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Jantar: Crepioca recheada de frango
+DESCRIPTION:• Aquecer ou finalizar\n• Mesa em família\n\nFeita na ho
+ ra\, 10 min. Salada à vontade
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Jantar: Crepioca recheada de frango
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-banho-2@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261201T180000
+DTEND:20261201T183000
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Banho das crianças
+DESCRIPTION:• Toalhas\, roupas e itens à mão\n• Banho\n• Pijama
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Banho das crianças
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-carrossel-2@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261201T190000
+DTEND:20261201T200000
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Criar e postar o carrossel
+DESCRIPTION:• Abrir o calendário editorial e escolher o tema\n• Pass
+ ar produtos e pauta ao Claude e gerar o carrossel\n• Revisar capa\, or
+ dem\, texto\, links e cupons\n• Publicar pelo celular\n• Ativar a DM
+  do post e testar a palavra-chave\n• Marcar como publicado\n\nÀs 20h 
+ o computador fecha\, mesmo que falte algo. O que faltar entra amanhã.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Criar e postar o carrossel
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-fechar-2@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261201T200000
+DTEND:20261201T202000
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Fechar a casa e preparar amanhã
+DESCRIPTION:• Freezer para a geladeira: Pote “Molho pomodoro”\, Pot
+ e “Purê”\, Saco “Legumes”\, Pote “Carne moída (wrap)”\n•
+  Lavar a pia e deixá-la livre\n• Guardar o que saiu do lugar por 2 mi
+ n\n• Separar roupas e a atividade de homeschooling de amanhã\n\nAmanh
+ ã: almoço Escondidinho de frango\; jantar Almôndegas ao pomodoro. Dep
+ ois deste bloco as tarefas do dia acabam.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Fechar a casa e preparar amanhã
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-desacelerar-2@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261201T213000
+DTEND:20261201T221500
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Desacelerar
+DESCRIPTION:• Telas e luzes baixas\n• Sua rotina pessoal\n• Probió
+ tico\n• Medicação no horário orientado pela sua equipe
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Desacelerar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-acordar-3@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T071500
+DTEND:20261202T074000
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Acordar e passear com o Black
+DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
+ ia\n• Primeira caminhada com o Black
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Acordar e passear com o Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-casa-3@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T083500
+DTEND:20261202T085500
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Manhã da casa
+DESCRIPTION:• Arrumar a cama\n• Passada rápida na pia e no vaso do b
+ anheiro social\n• Colocar uma carga de roupa\, se houver\n• Água e 
+ potes dos animais\n\nA casa entra aqui porque é a hora mais fresca. Qua
+ ndo o timer tocar\, siga adiante.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Manhã da casa
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-escola-3@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T091500
+DTEND:20261202T103000
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Homeschooling
+DESCRIPTION:• Começar pela leitura\n• Atividade do dia\n• Pausa no
+  meio\n• Anotar em uma frase o que ela entendeu
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Homeschooling
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-almoco-3@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T113000
+DTEND:20261202T123000
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Almoço: Escondidinho de frango
+DESCRIPTION:• 11h30: aquecer os potes\n• 11h45: mesa em família\n•
+  Chá de cavalinha e castanhas depois\n• Conferir se o jantar já est
+ á na geladeira\n\nSalada de folhas\, pepino e tomate
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Almoço: Escondidinho de frango
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-lanche2-3@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T153000
+DTEND:20261202T155000
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Lanche da tarde: Wrap de carne moída
+DESCRIPTION:
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lanche da tarde: Wrap de carne moída
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-passeio-3@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T164500
+DTEND:20261202T170000
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Passeio da tarde com o Black
+DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
+ ão\n• Caminhada curta antes do pôr do sol
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Passeio da tarde com o Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-jantar-3@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T171000
+DTEND:20261202T175500
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Jantar: Almôndegas ao pomodoro
+DESCRIPTION:• Aquecer ou finalizar\n• Mesa em família\n\nPurê de ba
+ tata com cenoura\, legumes
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Jantar: Almôndegas ao pomodoro
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-banho-3@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T180000
+DTEND:20261202T183000
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Banho das crianças
+DESCRIPTION:• Toalhas\, roupas e itens à mão\n• Banho\n• Pijama
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Banho das crianças
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-carrossel-3@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T190000
+DTEND:20261202T200000
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Criar e postar o carrossel
+DESCRIPTION:• Abrir o calendário editorial e escolher o tema\n• Pass
+ ar produtos e pauta ao Claude e gerar o carrossel\n• Revisar capa\, or
+ dem\, texto\, links e cupons\n• Publicar pelo celular\n• Ativar a DM
+  do post e testar a palavra-chave\n• Marcar como publicado\n\nÀs 20h 
+ o computador fecha\, mesmo que falte algo. O que faltar entra amanhã.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Criar e postar o carrossel
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-fechar-3@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T200000
+DTEND:20261202T202000
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Fechar a casa e preparar amanhã
+DESCRIPTION:• Freezer para a geladeira: Pote “Frango pomodoro”\, Sa
+ quinho “Arroz”\, Saco “Legumes”\, Pote “Carne moída”\, Pote
+  “Purê”\, Assar 900 g de batata-doce na air fryer (adultos\, quinta
+  e sexta)\n• Lavar a pia e deixá-la livre\n• Guardar o que saiu do 
+ lugar por 2 min\n• Separar roupas e a atividade de homeschooling de am
+ anhã\n\nAmanhã: almoço Strogonoff saudável de frango\; jantar Carne 
+ moída com tomate e vagem. Depois deste bloco as tarefas do dia acabam.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Fechar a casa e preparar amanhã
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-desacelerar-3@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T213000
+DTEND:20261202T221500
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Desacelerar
+DESCRIPTION:• Telas e luzes baixas\n• Sua rotina pessoal\n• Probió
+ tico\n• Medicação no horário orientado pela sua equipe
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Desacelerar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-acordar-4@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261203T071500
+DTEND:20261203T074000
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Acordar e passear com o Black
+DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
+ ia\n• Primeira caminhada com o Black
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Acordar e passear com o Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-casa-4@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261203T083500
+DTEND:20261203T085500
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Manhã da casa
+DESCRIPTION:• Arrumar a cama\n• Passada rápida na pia e no vaso do b
+ anheiro social\n• Colocar uma carga de roupa\, se houver\n• Água e 
+ potes dos animais\n\nA casa entra aqui porque é a hora mais fresca. Qua
+ ndo o timer tocar\, siga adiante.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Manhã da casa
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-escola-4@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261203T091500
+DTEND:20261203T103000
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Homeschooling
+DESCRIPTION:• Começar pela leitura\n• Atividade do dia\n• Pausa no
+  meio\n• Anotar em uma frase o que ela entendeu
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Homeschooling
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-almoco-4@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261203T113000
+DTEND:20261203T123000
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Almoço: Strogonoff saudável de frango
+DESCRIPTION:• 11h30: aquecer os potes\n• 11h45: mesa em família\n•
+  Chá de cavalinha e castanhas depois\n• Conferir se o jantar já est
+ á na geladeira\n\nArroz e feijão ou batata-doce\, legumes
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Almoço: Strogonoff saudável de frango
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-lanche2-4@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261203T153000
+DTEND:20261203T155000
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Lanche da tarde: Smoothie de morango
+DESCRIPTION:
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lanche da tarde: Smoothie de morango
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-passeio-4@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261203T164500
+DTEND:20261203T170000
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Passeio da tarde com o Black
+DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
+ ão\n• Caminhada curta antes do pôr do sol
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Passeio da tarde com o Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-jantar-4@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261203T171000
+DTEND:20261203T175500
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Jantar: Carne moída com tomate e vagem
+DESCRIPTION:• Aquecer ou finalizar\n• Mesa em família\n\nPurê de ba
+ tata com cenoura\, salada
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Jantar: Carne moída com tomate e vagem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-banho-4@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261203T180000
+DTEND:20261203T183000
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Banho das crianças
+DESCRIPTION:• Toalhas\, roupas e itens à mão\n• Banho\n• Pijama
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Banho das crianças
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-carrossel-4@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261203T190000
+DTEND:20261203T200000
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Criar e postar o carrossel
+DESCRIPTION:• Abrir o calendário editorial e escolher o tema\n• Pass
+ ar produtos e pauta ao Claude e gerar o carrossel\n• Revisar capa\, or
+ dem\, texto\, links e cupons\n• Publicar pelo celular\n• Ativar a DM
+  do post e testar a palavra-chave\n• Marcar como publicado\n\nÀs 20h 
+ o computador fecha\, mesmo que falte algo. O que faltar entra amanhã.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Criar e postar o carrossel
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-fechar-4@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261203T200000
+DTEND:20261203T202000
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Fechar a casa e preparar amanhã
+DESCRIPTION:• Freezer para a geladeira: Pote “Iscas orientais”\, 2 
+ saquinhos “Arroz”\n• Lavar a pia e deixá-la livre\n• Guardar o 
+ que saiu do lugar por 2 min\n• Separar roupas e a atividade de homesch
+ ooling de amanhã\n\nAmanhã: almoço Iscas de carne à moda oriental\; 
+ jantar Almôndegas na air fryer. Depois deste bloco as tarefas do dia ac
+ abam.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Fechar a casa e preparar amanhã
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-desacelerar-4@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261203T213000
+DTEND:20261203T221500
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Desacelerar
+DESCRIPTION:• Telas e luzes baixas\n• Sua rotina pessoal\n• Probió
+ tico\n• Medicação no horário orientado pela sua equipe
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Desacelerar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-acordar-5@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T071500
+DTEND:20261204T074000
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Acordar e passear com o Black
+DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
+ ia\n• Primeira caminhada com o Black
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Acordar e passear com o Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-casa-5@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T083500
+DTEND:20261204T085500
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Manhã da casa
+DESCRIPTION:• Arrumar a cama\n• Passada rápida na pia e no vaso do b
+ anheiro social\n• Colocar uma carga de roupa\, se houver\n• Água e 
+ potes dos animais\n\nA casa entra aqui porque é a hora mais fresca. Qua
+ ndo o timer tocar\, siga adiante.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Manhã da casa
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-escola-5@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T091500
+DTEND:20261204T103000
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Homeschooling
+DESCRIPTION:• Começar pela leitura\n• Atividade do dia\n• Pausa no
+  meio\n• Anotar em uma frase o que ela entendeu
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Homeschooling
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-almoco-5@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T113000
+DTEND:20261204T123000
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Almoço: Iscas de carne à moda oriental
+DESCRIPTION:• 11h30: aquecer os potes\n• 11h45: mesa em família\n•
+  Chá de cavalinha e castanhas depois\n• Conferir se o jantar já est
+ á na geladeira\n\nArroz e feijão ou batata-doce\, salada
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Almoço: Iscas de carne à moda oriental
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-lanche2-5@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T153000
+DTEND:20261204T155000
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Lanche da tarde: Brigadeiro de colher
+DESCRIPTION:
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lanche da tarde: Brigadeiro de colher
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-passeio-5@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T164500
+DTEND:20261204T170000
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Passeio da tarde com o Black
+DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
+ ão\n• Caminhada curta antes do pôr do sol
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Passeio da tarde com o Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-jantar-5@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T171000
+DTEND:20261204T175500
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Jantar: Almôndegas na air fryer
+DESCRIPTION:• Aquecer ou finalizar\n• Mesa em família\n\nArroz ou ba
+ tata-doce\, salada grande
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Jantar: Almôndegas na air fryer
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-banho-5@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T180000
+DTEND:20261204T183000
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Banho das crianças
+DESCRIPTION:• Toalhas\, roupas e itens à mão\n• Banho\n• Pijama
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Banho das crianças
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-carrossel-5@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T190000
+DTEND:20261204T200000
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Criar e postar o carrossel
+DESCRIPTION:• Abrir o calendário editorial e escolher o tema\n• Pass
+ ar produtos e pauta ao Claude e gerar o carrossel\n• Revisar capa\, or
+ dem\, texto\, links e cupons\n• Publicar pelo celular\n• Ativar a DM
+  do post e testar a palavra-chave\n• Marcar como publicado\n• Confer
+ ir cliques e comissões da semana\n\nÀs 20h o computador fecha\, mesmo 
+ que falte algo. O que faltar entra amanhã.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Criar e postar o carrossel
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-fechar-5@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T200000
+DTEND:20261204T202000
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Fechar a casa e preparar amanhã
+DESCRIPTION:• Freezer para a geladeira: Pote “Carne moída”\, Pote 
+ “Frango pomodoro”\n• Lavar a pia e deixá-la livre\n• Guardar o 
+ que saiu do lugar por 2 min\n• Separar as roupas de amanhã\n\nAmanhã
+ : almoço Macarrão integral à bolonhesa\; jantar Frango ao pomodoro co
+ m batata-doce. Depois deste bloco as tarefas do dia acabam.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Fechar a casa e preparar amanhã
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-desacelerar-5@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T213000
+DTEND:20261204T221500
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Desacelerar
+DESCRIPTION:• Telas e luzes baixas\n• Sua rotina pessoal\n• Probió
+ tico\n• Medicação no horário orientado pela sua equipe
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Desacelerar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-acordar-6@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T071500
+DTEND:20261205T074000
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Acordar e passear com o Black
+DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
+ ia\n• Primeira caminhada com o Black
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Acordar e passear com o Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-casa-6@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T083500
+DTEND:20261205T085500
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Manhã da casa
+DESCRIPTION:• Arrumar a cama\n• Passada rápida na pia e no vaso do b
+ anheiro social\n• Colocar uma carga de roupa\, se houver\n• Água e 
+ potes dos animais\n\nA casa entra aqui porque é a hora mais fresca. Qua
+ ndo o timer tocar\, siga adiante.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Manhã da casa
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-vespera-6@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T090000
+DTEND:20261205T094000
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Véspera do preparo: tempero e freezer
+DESCRIPTION:• Abrir espaço no freezer\n• Conferir potes\, tampas\, s
+ acos e etiquetas\n• Encher as formas de gelo\n• Bater alho com cheir
+ o-verde e congelar\n• Carnes e tilápia na geladeira\n\nO passo a pass
+ o completo está no app do freezer\, aba Preparo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Véspera do preparo: tempero e freezer
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-almoco-6@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T113000
+DTEND:20261205T123000
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Almoço: Macarrão integral à bolonhesa
+DESCRIPTION:• 11h30: aquecer os potes\n• 11h45: mesa em família\n•
+  Chá de cavalinha e castanhas depois\n• Conferir se o jantar já est
+ á na geladeira\n\nSalada de folhas e tomate
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Almoço: Macarrão integral à bolonhesa
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-lanche2-6@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T153000
+DTEND:20261205T155000
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Lanche da tarde: Smoothie de morango
+DESCRIPTION:
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lanche da tarde: Smoothie de morango
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-passeio-6@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T164500
+DTEND:20261205T170000
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Passeio da tarde com o Black
+DESCRIPTION:• Antes de sair: deixar toalhas e roupas das crianças à m
+ ão\n• Caminhada curta antes do pôr do sol
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Passeio da tarde com o Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-jantar-6@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T171000
+DTEND:20261205T175500
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Jantar: Frango ao pomodoro com batata-doce
+DESCRIPTION:• Aquecer ou finalizar\n• Mesa em família\n\nBatata-doce
+  na air fryer\, salada
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Jantar: Frango ao pomodoro com batata-doce
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-banho-6@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T180000
+DTEND:20261205T183000
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Banho das crianças
+DESCRIPTION:• Toalhas\, roupas e itens à mão\n• Banho\n• Pijama
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Banho das crianças
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-carrossel-6@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T190000
+DTEND:20261205T200000
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Postar o carrossel
+DESCRIPTION:• Abrir a arte que ficou pronta na sexta\n• Conferir os l
+ inks\n• Publicar pelo celular\n• Ativar a DM do post e testar a pala
+ vra-chave\n\nÀs 20h o computador fecha\, mesmo que falte algo. O que fa
+ ltar entra amanhã.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Postar o carrossel
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-fechar-6@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T200000
+DTEND:20261205T202000
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Fechar a casa e preparar amanhã
+DESCRIPTION:• Freezer para a geladeira: Filé de tilápia\, se estiver 
+ congelado\, Carnes do preparo de domingo\, se estiverem congeladas\n• 
+ Lavar a pia e deixá-la livre\n• Guardar o que saiu do lugar por 2 min
+ \n• Separar as roupas de amanhã\n\nAmanhã: almoço Tilápia grelhada
+ \; jantar Crepioca recheada de carne moída. Depois deste bloco as taref
+ as do dia acabam.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Fechar a casa e preparar amanhã
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-desacelerar-6@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T213000
+DTEND:20261205T221500
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Desacelerar
+DESCRIPTION:• Telas e luzes baixas\n• Sua rotina pessoal\n• Probió
+ tico\n• Medicação no horário orientado pela sua equipe
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Desacelerar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
