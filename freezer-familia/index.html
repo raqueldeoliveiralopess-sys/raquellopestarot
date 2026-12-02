@@ -9,6 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Freezer">
 <title>Freezer da Família</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5c4a'/%3E%3Cpath d='M32 12v40M14.7 22l34.6 20M14.7 42l34.6-20' stroke='%23f4efe6' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +18,7 @@
 <style>
 :root{
   --bg:#f4efe6; --card:#fffdf8; --ink:#1d2420; --mute:#5d675f; --line:#e2dacb;
-  --brand:#1f5c4a; --brand-ink:#fff; --soft:#e3efe8; --warm:#c8572b; --warm-soft:#fbe9df;
+  --brand:#1f5c4a; --brand-ink:#fff; --soft:#e3efe8; --warm:#a8431c; --warm-soft:#fbe9df;
   --kid:#7a4fb0; --kid-soft:#efe7f8; --ok:#1f7a4f;
   --shadow:0 1px 2px rgba(40,30,10,.06),0 6px 18px rgba(40,30,10,.06);
 }
@@ -128,10 +130,18 @@ form[data-m] legend{font-size:.82rem;font-weight:700;color:var(--mute);padding:0
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end}
 .btn.wide{display:block;width:100%;margin:12px 0}
 .btn.perigo{color:var(--warm);border-color:var(--warm);margin-left:auto}
-@media print{nav.tabs,.btn,.seg{display:none!important} section.view,.pane{display:block!important} body{padding:0;background:#fff} .card{box-shadow:none;break-inside:avoid}}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--warm);outline-offset:2px;border-radius:10px}
+.ref.agora{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.chip.now{background:var(--brand);color:var(--brand-ink)}
+.off{position:sticky;top:0;z-index:6;background:var(--warm);color:#fff;text-align:center;font-size:.85rem;font-weight:600;padding:6px 12px}
+.off[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{nav.tabs,.btn,.seg,.off,.dias{display:none!important} body{padding:0;background:#fff} .card{box-shadow:none;break-inside:avoid}
+ body.psem section.view{display:none!important} body.psem #v-hoje{display:block!important} body.psem #v-hoje>*:not(.card:has(table)){display:none} body.psem details>*{display:block}}
 </style>
 </head>
 <body>
+<div class="off" id="off" hidden>Sem internet. O app continua funcionando com o que já está salvo.</div>
 <div class="wrap">
 <header class="top">
   <div class="eyebrow">Lucas · Raquel · Sigrid · Francisco · José</div>
@@ -162,6 +172,9 @@ const KEY='freezer-familia-v2',FKEY='freezer-familia-pessoas-v1';
 let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+function semanaId(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function viraSemana(){const s=semanaId();if(st._sem===s)return false;Object.keys(st).forEach(k=>{if(k.startsWith('n-'))delete st[k]});st._sem=s;save();return true}
+viraSemana();
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2400)}
@@ -214,6 +227,7 @@ function escalaIng(q,f){
   else if(u==='g'){if(v>=1000){v=Math.round(v/100)/10;u='kg'}else v=Math.max(5,v<50?Math.round(v/5)*5:r10(v))}
   else if(u==='L')v=Math.round(v*10)/10; else if(u==='ml')v=r10(v); else v=Math.max(.5,Math.round(v*2)/2);
   return m[1]+num(v)+(u?' '+u:'')+(m[4]&&!/^[\s,.)]/.test(m[4])?' ':'')+m[4]}
+const medidas=(t,F)=>t.replace(/\{([a-z]+):([^}]*)\}/g,(_,k,q)=>escalaIng(q,F[k]));
 function nomes(g){
   const sel={ad:adulto,k:m=>!adulto(m)&&(+m.idade||0)>=4,b:m=>(+m.idade||0)<4,kb:m=>!adulto(m)}[g];
   if(!sel)return g;
@@ -224,8 +238,8 @@ function nomes(g){
 const hojeIdx=()=>(new Date().getDay()+6)%7;      // 0 = segunda
 let dia=hojeIdx();
 const quem=q=>`<dl class="quem">${q.map(x=>[nomes(x[0]),x[1]]).filter(x=>x[0]).map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`;
-function bloco(hora,rot,o,cls){
-  return `<div class="card ref"><div class="row"><span class="chip ${cls||''}">${rot}</span><span class="small">${hora}</span></div>
+function bloco(hora,rot,o,cls,agora){
+  return `<div class="card ref${agora?' agora':''}"><div class="row"><span class="chip ${cls||''}">${rot}</span><span class="small">${hora}</span>${agora?'<span class="chip now">agora</span>':''}</div>
    <h3>${esc(o.t)}</h3>${o.ac?`<div class="small">${esc(o.ac)}</div>`:''}
    ${o.fz?`<div class="small fz">Do freezer: ${esc(o.fz)}</div>`:''}
    <details><summary>${o.p||o.fin?'Quanto para cada um e como fazer':'Quanto para cada um'}</summary>${quem(o.q)}${o.p?`<p>${esc(o.p)}</p>`:''}${o.fin?`<p>${esc(o.fin)}</p>`:''}</details></div>`}
@@ -244,19 +258,23 @@ function vHoje(){
     <a class="btn" href="alertas.ics">Receber alerta toda noite às 20h30</a>
     <p class="small">Abre o calendário do celular com 7 lembretes semanais. Toque em “Adicionar todos”. Faça isso uma vez em cada aparelho.</p></div>`;
   const cafe=CAFES[d.cafe],tarde=TARDES[d.tarde];
+  const hm=new Date().getHours()*60+new Date().getMinutes(),ag=eHoje?[570,690,795,900,1080,1260].filter(x=>hm>=x).length:-1;
   $('#v-hoje').innerHTML=`
   <div class="dias" role="group" aria-label="Dia da semana">${DIAS.map((x,i)=>`<button data-dia="${i}" aria-pressed="${i===dia}" class="${i===hojeIdx()?'hj':''}">${x.d.slice(0,3)}</button>`).join('')}</div>
   <div class="row spread" style="margin:14px 2px 2px"><h2>${d.d}</h2>${eHoje?'<span class="chip">hoje</span>':`<button class="btn ghost sm" data-dia="${hojeIdx()}">Voltar para hoje</button>`}</div>
   <p class="sub">${esc(cafe.t)} → ${esc(d.a.t)} → ${esc(tarde.t)} → ${esc(d.j.t)}</p>
   ${noite?vesp:''}
-  ${bloco('ao acordar','Café da manhã',cafe)}
-  ${bloco('meio da manhã','Lanche da manhã',LANCHE_MANHA)}
-  ${bloco('meio-dia','Almoço',prato(d.a,/feijão/i.test(d.a.ac),carbDe(d.a)),'warm')}
-  ${bloco('13:30','Pós-almoço',POS_ALMOCO)}
-  ${bloco('meio da tarde','Lanche da tarde',tarde)}
-  ${bloco('noite','Jantar',prato(d.j,false,carbDe(d.j)),'warm')}
-  ${bloco('antes de dormir','À noite',NOITE)}
+  ${bloco('ao acordar','Café da manhã',cafe,'',ag===0)}
+  ${bloco('meio da manhã','Lanche da manhã',LANCHE_MANHA,'',ag===1)}
+  ${bloco('meio-dia','Almoço',prato(d.a,/feijão/i.test(d.a.ac),carbDe(d.a)),'warm',ag===2)}
+  ${bloco('13:30','Pós-almoço',POS_ALMOCO,'',ag===3)}
+  ${bloco('meio da tarde','Lanche da tarde',tarde,'',ag===4)}
+  ${bloco('noite','Jantar',prato(d.j,false,carbDe(d.j)),'warm',ag===5)}
+  ${bloco('antes de dormir','À noite',NOITE,'',ag===6)}
   ${noite?'':vesp}
+  <div class="card"><details><summary>Ver a semana inteira</summary><div class="scroll"><table><tr><th>Dia</th><th>Almoço</th><th>Jantar</th></tr>
+    ${DIAS.map((x,i)=>`<tr><td><b>${x.d.slice(0,3)}</b></td><td>${esc(x.a.t)}</td><td>${esc(x.j.t)}</td></tr>`).join('')}</table></div>
+    <button class="btn ghost wide" id="imprimir">Imprimir a semana</button></details></div>
   <p class="small" style="text-align:center">${esc(CAFE_RESERVA)}</p>`;
 }
 
@@ -272,7 +290,7 @@ function vCompras(){
     <p class="sub">Tudo somado: preparo do freezer, cafés, lanches e fim de semana.</p>
     ${prog('c-')}
     ${aviso(F,['p','a','f','b','n','ad','k'],'As quantidades abaixo já estão ajustadas:')}
-    <div class="row" style="margin-top:12px"><button class="btn" id="share">Enviar o que falta</button><button class="btn ghost" data-reset="c-">Desmarcar tudo</button></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="share">Enviar o que falta</button><button class="btn ghost" data-reset="c-,v-,d-,n-" data-msg="Começar uma nova semana? Compras, véspera, preparo e avisos da noite serão desmarcados.">Nova semana</button></div>
   </div>
   ${COMPRAS.map((s,a)=>`<div class="card"><h3>${s.s}</h3>${s.i.map((x,b)=>{const f=x[3]?F[x[3]]:null,mud=f!=null&&!igual(f);
     return chk(`c-${a}-${b}`,x[0],mud&&/\d/.test(x[2])?'':x[2],escalaQtd(x[1],f))}).join('')}</div>`).join('')}
@@ -285,13 +303,13 @@ function vPreparo(){
   <div class="seg" role="group" aria-label="Preparo">
     <button data-p="passo" aria-pressed="true">Passo a passo</button><button data-p="receitas" aria-pressed="false">Receitas</button><button data-p="regras" aria-pressed="false">Regras do freezer</button></div>
   <div class="pane on" id="p-passo">
-    ${aviso(F,['p','a','b'],'Os passos abaixo trazem as medidas da família original; use as quantidades da aba Receitas, que já estão ajustadas, ou multiplique:')}
+    ${aviso(F,['p','a','b'],'Pesos e medidas dos passos abaixo já estão ajustados. Tempos de fogo, número de potes e legumes contados por unidade continuam os originais:')}
     <div class="card"><div class="row spread"><h2>Sábado: véspera</h2><span class="chip">≈40 min</span></div>${prog('v-')}
       ${VESPERA.map((x,i)=>chk('v-'+i,x[0],x[1])).join('')}</div>
     <div class="card"><div class="row spread"><h2>Domingo: preparo</h2><span class="chip warm">≈3h</span></div>
       <p class="sub">Comece de manhã: o arroz do almoço das crianças sai daqui. A ordem importa: o que demora vai ao fogo primeiro. Em dupla fica bem mais rápido.</p>${prog('d-')}
-      <div class="row" style="margin-top:10px"><button class="btn ghost" data-reset="v-,d-">Recomeçar checklist</button></div></div>
-    ${DIAD.map((b,a)=>`<div class="card"><div class="row"><span class="time">${b.h}</span><h3>${b.t}</h3></div>${b.s.map((x,i)=>chk(`d-${a}-${i}`,x[0],x[1])).join('')}</div>`).join('')}
+      <div class="row" style="margin-top:10px">${'wakeLock' in navigator?`<button class="btn" id="tela" aria-pressed="${!!trava}">${trava?'Tela ligada ✓':'Manter a tela ligada'}</button>`:''}<button class="btn ghost" data-reset="v-,d-">Recomeçar checklist</button></div></div>
+    ${DIAD.map((b,a)=>`<div class="card"><div class="row"><span class="time">${b.h}</span><h3>${b.t}</h3></div>${b.s.map((x,i)=>chk(`d-${a}-${i}`,medidas(x[0],F),medidas(x[1],F))).join('')}</div>`).join('')}
   </div>
   <div class="pane" id="p-receitas"><div class="card"><h2>Receitas na medida da família</h2>
     <p class="sub">Quantidades calculadas para quem está cadastrado na aba Família. O modo de preparo completo está nos seus materiais, na página indicada.</p>
@@ -347,12 +365,15 @@ function vFamilia(){
     <p class="small">Mesa toda, por refeição: ${Math.round(F.t.prot)} g de proteína · ${Math.round(F.t.arroz)} g de arroz · ${Math.round(F.t.fei)} g de feijão · ${Math.round(F.t.bd)} g de batata-doce.</p></div>
   ${FAM.map(ficha).join('')}
   ${editando==='novo'?ficha({id:'novo',n:'',idade:'',alt:'',peso:'',tipo:'arroz',auto:true}):`<button class="btn wide" data-edit="novo">Adicionar integrante</button>`}
+  <div class="card"><h3>Mesma família em outro celular</h3>
+    <p class="small">Os dados ficam só neste aparelho. Para copiar para outro, envie o código (por WhatsApp, por exemplo) e, no outro celular, toque em “Receber” e cole.</p>
+    <div class="row"><button class="btn" id="famenvia">Enviar código</button><button class="btn ghost" id="famrecebe">Receber código</button></div></div>
   ${famEditada?'<button class="btn ghost wide" id="famreset">Restaurar a família original</button>':''}
   <div class="card"><h3>Como as porções são calculadas</h3>
     <p><b>Automática:</b> até 17 anos, só pela faixa de idade (o peso não entra na conta de criança). Adultos: cerca de 1,5 g de carne cozida por quilo de peso em cada refeição, entre 100 e 180 g; sem peso informado, 130 g.</p>
     <p><b>À mão:</b> desmarque o cálculo automático e digite os números, como os do plano da Raquel.</p>
     <p>São pontos de partida para dimensionar as compras, não prescrição. Para adultos, vale o número do profissional que acompanha; para as crianças, quem regula é a fome delas e o pediatra.</p>
-    <p class="small">Idade, altura e peso ficam guardados só neste aparelho. Não vão para a internet e não aparecem no celular de outra pessoa.</p></div>
+    <p class="small">Idade, altura e peso ficam guardados só neste aparelho e não vão para a internet.</p></div>
   <div class="card"><h3>Quem come com a mão</h3>
     <p><b>Formato:</b> palitos ou tiras do tamanho de um dedo. Nada redondo e firme: uva e tomate-cereja cortados em quatro no comprimento; castanha só triturada.</p>
     <p><b>Textura:</b> legumes que amassam entre dois dedos; as tiras de carne das iscas, picadas pequeno.</p>
@@ -367,6 +388,15 @@ function vFamilia(){
     <tr><td>Refeições Saudáveis para Congelar</td><td>Arroz, almôndegas, carne moída, regras de congelar e descongelar</td></tr>
     <tr><td>Guias de utensílios e embalagens</td><td>Aba Itens</td></tr></table></div></div>`;
 }
+let trava=null;
+async function ligaTela(on){try{if(on){trava=await navigator.wakeLock.request('screen');trava.addEventListener('release',()=>{if(document.hidden)return;trava=null;botaoTela()})}else if(trava){const t=trava;trava=null;await t.release()}}catch(e){trava=null;toast('Não consegui manter a tela ligada')}botaoTela()}
+function botaoTela(){const b=$('#tela');if(b){b.setAttribute('aria-pressed',!!trava);b.textContent=trava?'Tela ligada ✓':'Manter a tela ligada'}}
+function limpaPessoa(x,i){const n=String(x&&x.n||'').trim().slice(0,24);if(!n)return null;const nn=v=>{v=parseFloat(v);return isFinite(v)&&v>=0&&v<1000?v:''};
+  const m={id:'m'+Date.now()+i,n,idade:nn(x.idade),alt:nn(x.alt),peso:nn(x.peso),tipo:x.tipo==='bd'?'bd':'arroz',auto:!!x.auto};
+  ['prot','carb','fei','bd'].forEach(k=>{const v=nn(x[k]);if(v!=='')m[k]=Math.round(v)});return m}
+const codigoFam=()=>'FREEZER1:'+btoa(unescape(encodeURIComponent(JSON.stringify(FAM))));
+function lerCodigo(t){const m=String(t||'').match(/FREEZER1:([A-Za-z0-9+/=]+)/);if(!m)return null;
+  try{const a=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(!Array.isArray(a))return null;const l=a.slice(0,20).map(limpaPessoa).filter(Boolean);return l.length?l:null}catch(e){return null}}
 function tudo(){vHoje();vCompras();vPreparo();vItens();vFamilia();refreshProg()}
 
 /* ================= EVENTOS ================= */
@@ -377,7 +407,12 @@ function go(v){document.querySelectorAll('section.view').forEach(s=>s.classList.
   window.scrollTo(0,0);try{history.replaceState(null,'','#'+v)}catch(e){}}
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.v==='hoje'){dia=hojeIdx();vHoje()}go(b.dataset.v)}});
 const h=location.hash.slice(1);if(VIEWS.includes(h))go(h);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#v-hoje').classList.contains('on')){dia=hojeIdx();vHoje()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;
+  if(viraSemana())tudo();
+  if($('#v-hoje').classList.contains('on')){dia=hojeIdx();vHoje();refreshProg()}
+  if(trava&&trava.released)ligaTela(true)});
+const rede=()=>{$('#off').hidden=navigator.onLine!==false};addEventListener('online',rede);addEventListener('offline',rede);rede();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.addEventListener('change',e=>{const i=e.target;
   if(i.matches('input[data-id]')){if(i.checked)st[i.dataset.id]=1;else delete st[i.dataset.id];save();refreshProg();return}
   if(i.matches('form[data-m] [name=auto]')){$('fieldset',i.form).disabled=i.checked}});
@@ -402,12 +437,20 @@ document.addEventListener('click',e=>{
     FAM=FAM.filter(x=>x!==m);editando=null;saveFam();tudo();toast(`${m.n} removido. Quantidades recalculadas`);return}
   if(e.target.closest('#famreset')){if(!confirm('Voltar para a família original? Idade, altura, peso e porções editados neste aparelho serão apagados.'))return;
     FAM=clone(PESSOAS);famEditada=false;editando=null;try{localStorage.removeItem(FKEY)}catch(x){}tudo();toast('Família original restaurada');return}
+  if(e.target.closest('#tela')){ligaTela(!trava);return}
+  if(e.target.closest('#imprimir')){document.body.classList.add('psem');window.print();setTimeout(()=>document.body.classList.remove('psem'),500);return}
+  if(e.target.closest('#famenvia')){const c=codigoFam(),txt='Família do app Freezer. No outro celular: aba Família → Receber código → colar esta mensagem.\n\n'+c;
+    if(navigator.share){navigator.share({text:txt}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast('Código copiado'),()=>toast('Não consegui copiar'))}else prompt('Copie o código:',c);return}
+  if(e.target.closest('#famrecebe')){const t=prompt('Cole aqui a mensagem com o código:');if(t==null)return;const l=lerCodigo(t);
+    if(!l){toast('Código inválido');return}
+    if(!confirm(`Substituir a família deste aparelho por: ${l.map(x=>x.n).join(', ')}?`))return;
+    FAM=l;editando=null;saveFam();tudo();toast('Família recebida. Quantidades recalculadas');return}
   const dd=e.target.closest('[data-dia]');
   if(dd){dia=+dd.dataset.dia;vHoje();window.scrollTo(0,0);return}
   const p=e.target.closest('[data-p]');
   if(p){abaPreparo(p.dataset.p);return}
   const r=e.target.closest('[data-reset]');
-  if(r){if(!confirm('Desmarcar todos os itens desta lista?'))return;
+  if(r){if(!confirm(r.dataset.msg||'Desmarcar todos os itens desta lista?'))return;
     const pre=r.dataset.reset.split(',');Object.keys(st).forEach(k=>{if(pre.some(x=>k.startsWith(x)))delete st[k]});save();
     document.querySelectorAll('input[data-id]').forEach(i=>{if(pre.some(x=>i.dataset.id.startsWith(x)))i.checked=false});refreshProg();return}
   if(e.target.closest('#share')){
