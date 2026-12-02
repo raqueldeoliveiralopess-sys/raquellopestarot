@@ -46,10 +46,13 @@ function blocos(dt,opt){
 
   var rep=!!opt.repouso;   // Black em repouso pós-cirurgia: sem passeio, só cuidados
   if(rep){
-    B('acordar','07:15','07:40','Acordar e cuidar do Black',{k:'ancora',al:1,
+    B('acordar','07:15','07:30','Acordar e cuidar do Black',{k:'ancora',al:1,
       p:['Levantar e beber água','Abrir a casa e pegar luz do dia','Black: saída curta na guia, só para as necessidades','Black: remédio da manhã e olhar a cirurgia, como o veterinário orientou','Black de volta ao cantinho de repouso'],
       lv:{t:'Acordar no horário',p:['Levantar e beber água','Abrir a janela e pegar luz do dia','Black: saída curta na guia e remédio da manhã']}});
-    B('bike','07:40','07:55','Bicicleta ou caminhada sua, 15 min',{k:'cuidado',xp:'cuidado',tm:15,op:1,d:'Sem o passeio com o Black, este é o seu movimento do dia. Pular não desmonta o dia.'});
+    B('bike','07:30','07:55','Treino e bicicleta',{k:'cuidado',al:1,xp:'cuidado',tm:25,
+      p:['Roupa de treino e garrafa de água','Treino, 10 min','Bicicleta, 15 min'],
+      d:'Entra no lugar do passeio com o Black enquanto ele está de repouso.',
+      lv:{t:'Bicicleta leve, 10 min',tm:10,p:['Pedalar devagar por 10 minutos, ou só alongar']}});
   }else{
   B('acordar','07:15','07:40','Acordar e passear com o Black',{k:'ancora',al:1,xp:'cuidado',
     p:['Levantar e beber água','Abrir a casa e pegar luz do dia','Primeira caminhada com o Black'],

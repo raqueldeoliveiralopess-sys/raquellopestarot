@@ -7,7 +7,7 @@ BEGIN:VEVENT
 UID:ritmo-acordar-0@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261129T071500
-DTEND:20261129T074000
+DTEND:20261129T073000
 RRULE:FREQ=WEEKLY;BYDAY=SU
 SUMMARY:Acordar e cuidar do Black
 DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
@@ -17,6 +17,22 @@ DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Acordar e cuidar do Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-bike-0@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261129T073000
+DTEND:20261129T075500
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Treino e bicicleta
+DESCRIPTION:• Roupa de treino e garrafa de água\n• Treino\, 10 min\n
+ • Bicicleta\, 15 min\n\nEntra no lugar do passeio com o Black enquanto
+  ele está de repouso.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Treino e bicicleta
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -187,7 +203,7 @@ BEGIN:VEVENT
 UID:ritmo-acordar-1@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261130T071500
-DTEND:20261130T074000
+DTEND:20261130T073000
 RRULE:FREQ=WEEKLY;BYDAY=MO
 SUMMARY:Acordar e cuidar do Black
 DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
@@ -197,6 +213,22 @@ DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Acordar e cuidar do Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-bike-1@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261130T073000
+DTEND:20261130T075500
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Treino e bicicleta
+DESCRIPTION:• Roupa de treino e garrafa de água\n• Treino\, 10 min\n
+ • Bicicleta\, 15 min\n\nEntra no lugar do passeio com o Black enquanto
+  ele está de repouso.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Treino e bicicleta
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -352,7 +384,7 @@ BEGIN:VEVENT
 UID:ritmo-acordar-2@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261201T071500
-DTEND:20261201T074000
+DTEND:20261201T073000
 RRULE:FREQ=WEEKLY;BYDAY=TU
 SUMMARY:Acordar e cuidar do Black
 DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
@@ -362,6 +394,22 @@ DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Acordar e cuidar do Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-bike-2@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261201T073000
+DTEND:20261201T075500
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Treino e bicicleta
+DESCRIPTION:• Roupa de treino e garrafa de água\n• Treino\, 10 min\n
+ • Bicicleta\, 15 min\n\nEntra no lugar do passeio com o Black enquanto
+  ele está de repouso.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Treino e bicicleta
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -517,7 +565,7 @@ BEGIN:VEVENT
 UID:ritmo-acordar-3@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261202T071500
-DTEND:20261202T074000
+DTEND:20261202T073000
 RRULE:FREQ=WEEKLY;BYDAY=WE
 SUMMARY:Acordar e cuidar do Black
 DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
@@ -527,6 +575,22 @@ DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Acordar e cuidar do Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-bike-3@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261202T073000
+DTEND:20261202T075500
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Treino e bicicleta
+DESCRIPTION:• Roupa de treino e garrafa de água\n• Treino\, 10 min\n
+ • Bicicleta\, 15 min\n\nEntra no lugar do passeio com o Black enquanto
+  ele está de repouso.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Treino e bicicleta
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -682,7 +746,7 @@ BEGIN:VEVENT
 UID:ritmo-acordar-4@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261203T071500
-DTEND:20261203T074000
+DTEND:20261203T073000
 RRULE:FREQ=WEEKLY;BYDAY=TH
 SUMMARY:Acordar e cuidar do Black
 DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
@@ -692,6 +756,22 @@ DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Acordar e cuidar do Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-bike-4@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261203T073000
+DTEND:20261203T075500
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Treino e bicicleta
+DESCRIPTION:• Roupa de treino e garrafa de água\n• Treino\, 10 min\n
+ • Bicicleta\, 15 min\n\nEntra no lugar do passeio com o Black enquanto
+  ele está de repouso.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Treino e bicicleta
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -861,7 +941,7 @@ BEGIN:VEVENT
 UID:ritmo-acordar-5@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261204T071500
-DTEND:20261204T074000
+DTEND:20261204T073000
 RRULE:FREQ=WEEKLY;BYDAY=FR
 SUMMARY:Acordar e cuidar do Black
 DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
@@ -871,6 +951,22 @@ DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Acordar e cuidar do Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-bike-5@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261204T073000
+DTEND:20261204T075500
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Treino e bicicleta
+DESCRIPTION:• Roupa de treino e garrafa de água\n• Treino\, 10 min\n
+ • Bicicleta\, 15 min\n\nEntra no lugar do passeio com o Black enquanto
+  ele está de repouso.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Treino e bicicleta
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -1025,7 +1121,7 @@ BEGIN:VEVENT
 UID:ritmo-acordar-6@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261205T071500
-DTEND:20261205T074000
+DTEND:20261205T073000
 RRULE:FREQ=WEEKLY;BYDAY=SA
 SUMMARY:Acordar e cuidar do Black
 DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
@@ -1035,6 +1131,22 @@ DESCRIPTION:• Levantar e beber água\n• Abrir a casa e pegar luz do d
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Acordar e cuidar do Black
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ritmo-bike-6@ritmo-da-casa
+DTSTAMP:20261202T000000Z
+DTSTART:20261205T073000
+DTEND:20261205T075500
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Treino e bicicleta
+DESCRIPTION:• Roupa de treino e garrafa de água\n• Treino\, 10 min\n
+ • Bicicleta\, 15 min\n\nEntra no lugar do passeio com o Black enquanto
+  ele está de repouso.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Treino e bicicleta
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
