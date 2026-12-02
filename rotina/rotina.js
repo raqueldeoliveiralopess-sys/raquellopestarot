@@ -28,7 +28,6 @@ var ZONAS=[
  {n:'Suíte',m:['Cômoda','Cabideiro','Roupas acumuladas','Um ponto perto da cama','Voltar objetos e preparar o espaço de descanso']},
  {n:'Sala',m:['Sofá e cesto de retorno','TV e controles','Uma superfície','Brinquedos e itens sem lugar','Um trecho do piso']}
 ];
-var ESCOLA=['Leitura e escrita curta','Matemática com objetos ou exemplos do dia','Ciências e observação na chácara','Leitura, escrita ou registro de uma experiência','Revisão por brincadeira, ilustração ou conversa'];
 var DIAS_SEM=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 
 // Zonas FlyLady: semana começa no domingo; zona 1 vai do dia 1 até o primeiro sábado.
@@ -58,8 +57,8 @@ function blocos(dt,opt){
     d:'A casa entra aqui porque é a hora mais fresca. Quando o timer tocar, siga adiante.',
     lv:{t:'Casa em 5 minutos',tm:5,p:['Escolher um só: a pia ou o banheiro social','Água dos animais']}});
 
+  var au=!!opt.aulas&&util;
   if(util){
-    var e0=seg?'10:00':'09:15',e1=seg?'11:00':'10:30',l0=e1,r0=toH(toMin(e1)+15);
     if(seg)B('bencao','08:55','09:55','Bênção semanal da casa',{k:'casa',tm:60,
       p:['Recolher os lixos','Trocar roupas de cama e berços, conforme a necessidade','Tirar o pó','Limpar marcas em espelhos e portas','Separar papéis que podem sair','Varrer ou aspirar o meio dos pisos','Pano rápido na cozinha e no banheiro social'],
       d:'Até uma hora, com timer. O que não couber pode ser dividido pelos outros dias. A missão da zona fica para quando couber.'});
@@ -68,16 +67,36 @@ function blocos(dt,opt){
       B('zona','08:55','09:10',opt.gen?'Missão da zona, 15 min':'Zona '+z+': '+Z.m[dow-1].toLowerCase(),{k:'casa',tm:15,
         d:opt.gen?'':'Esta semana: '+Z.n+'. Destralhe um ponto pequeno primeiro; se sobrar tempo, limpe.'});
     }
-    B('escola',e0,e1,opt.gen?'Homeschooling':'Homeschooling: '+ESCOLA[dow-1].toLowerCase(),{k:'familia',al:1,xp:'estudo',
-      p:['Começar pela leitura','Atividade do dia','Pausa no meio','Anotar em uma frase o que ela entendeu'],
-      lv:{t:'Leitura breve com sua filha',tm:15,p:['Uma página, uma história ou uma conversa sobre o tema']}});
-    B('lanche1',l0,r0,'Lanche da manhã: iogurte com kiwi e fibras',{k:'ancora',
-      d:'Adultos: iogurte, kiwi, psyllium, chia e aveia. Crianças: iogurte, fruta picada e aveia.',lv:{}});
-    var rp=['Passar a roupa para secar, dobrar ou guardar','Um ponto de bagunça em 2 min: cômoda, bancada ou sala'],rt='Roupa e um ponto de bagunça',rd='';
-    if(dow===3){rt='Roupa, uma pendência e a lista de compras';rp.push('Resolver uma pendência em 10 min','Olhar geladeira e freezer e anotar o que falta')}
-    if(dow===4){rt='Compras da semana e recados';rp=['Abrir a lista do app do freezer','Resolver tudo numa saída só, ou pedir entrega','Avançar a roupa na volta'];rd='Se sair de casa, vá cedo por causa do calor e volte para o almoço.'}
+    var rp=['Passar a roupa para secar, dobrar ou guardar','Um ponto de bagunça em 2 min: cômoda, bancada ou sala'],rt='Roupa e um ponto de bagunça';
     if(dow===5){rt='Roupa, contas e carro';rp.push('Conferir as contas e as comissões','Dar uma olhada no carro, se for o caso')}
-    B('roupa',r0,toH(toMin(r0)+(dow===4?40:15)),rt,{k:'casa',tm:dow===4?0:15,p:rp,d:rd,lnk:dow===4?'c':''});
+    var COMPRAS={k:'casa',al:1,lnk:'c',p:['Abrir a lista do app do freezer','Resolver tudo numa saída só, ou pedir entrega','Guardar as compras na volta'],d:'Cedo por causa do calor.'};
+    if(!au){
+      // Férias: o horário que era do estudo vira uma tarefa maior da casa, ainda no fresco, e um tempo com as crianças.
+      var T={2:['Roupas acumuladas: dobrar e guardar',['Juntar tudo num lugar só','Dobrar por pessoa','Guardar antes de o timer tocar']],
+             3:['Geladeira, freezer e lista de compras',['Tirar o que venceu','Olhar o que falta para o preparo de domingo','Anotar a lista','Resolver uma pendência de 10 min']],
+             5:['Quarto das crianças e brinquedos',['Brinquedos de volta ao cesto','Roupas que não servem mais numa sacola','Um trecho do piso']]}[dow],c0=seg?'09:55':'09:15';
+      if(dow===4){B('tarefa','09:15','10:15','Compras da semana e recados',COMPRAS);c0='10:15'}
+      else if(T){B('tarefa','09:15','09:55','Tarefa da manhã: '+T[0].toLowerCase(),{k:'casa',tm:40,p:T[1],d:'Uma tarefa maior por dia, enquanto está fresco. Quando o timer tocar, pare.'});c0='09:55'}
+      if(dow!==4)B('criancas',c0,'10:30','Tempo com as crianças',{k:'familia',xp:'estudo',
+        p:['Uma atividade só: leitura, desenho, massinha, quintal ou água','Celular longe por esse tempo'],d:'Elas estão de férias. Meia hora de atenção inteira rende uma tarde mais calma.',
+        lv:{t:'Uma história ou brincadeira curta',tm:15,p:['Dez a quinze minutos de atenção inteira']}});
+      B('lanche1','10:30','10:45','Lanche da manhã: iogurte com kiwi e fibras',{k:'ancora',
+        d:'Adultos: iogurte, kiwi, psyllium, chia e aveia. Crianças: iogurte, fruta picada e aveia.',lv:{}});
+      B('roupa','10:45','11:00',rt,{k:'casa',tm:15,p:rp});
+    }else{
+      // Aulas à tarde: a manhã resolve casa, comida e mochilas; almoço mais cedo; saída às 12h15.
+      var r0=seg?'09:55':'09:15';
+      B('roupa',r0,toH(toMin(r0)+15),rt,{k:'casa',tm:15,p:rp});
+      if(dow===4)B('tarefa','09:30','10:15','Compras da semana e recados',COMPRAS);
+      else if(!seg)B('pc','09:30','10:10',dow===5?'Computador: artes do fim de semana':'Computador: adiantar o carrossel',{k:'trabalho',op:1,tm:40,
+        p:dow===5?['Deixar prontas as artes de sábado e domingo','Conferir cliques, pedidos e comissões']:['Separar tema, produtos e links do carrossel de hoje','Se der, já gerar a arte'],
+        d:'Opcional. O que adiantar aqui encurta o bloco da noite.'});
+      B('lanche1','10:15','10:30','Lanche da manhã: iogurte com kiwi e fibras',{k:'ancora',
+        d:'Adultos: iogurte, kiwi, psyllium, chia e aveia. Crianças: iogurte, fruta picada e aveia.',lv:{}});
+      B('mochila','10:30','10:50','Mochilas, uniforme e lanche da tarde',{k:'familia',al:1,tm:20,
+        p:['Uniforme e mochila da escola','Sua bolsa: livro, caderno, carregador e água','Lanche da tarde das duas para levar','Deixar o jantar na geladeira, pronto para aquecer'],
+        lv:{p:['Mochila da escola e a sua bolsa','Lanche para levar']}});
+    }
   }else if(dow===6){
     B('vespera','09:00','09:40','Véspera do preparo: tempero e freezer',{k:'casa',al:1,tm:40,
       p:['Abrir espaço no freezer','Conferir potes, tampas, sacos e etiquetas','Encher as formas de gelo','Bater alho com cheiro-verde e congelar','Carnes e tilápia na geladeira'],
@@ -92,6 +111,17 @@ function blocos(dt,opt){
     B('lanche1','10:00','10:15','Lanche da manhã: iogurte com kiwi e fibras',{k:'ancora',lv:{}});
   }
 
+  if(au){
+    B('almoco','11:00','12:00','Almoço: '+C.a,{k:'ancora',al:1,xp:'almoco',
+      p:['11h00: aquecer os potes','11h15: mesa em família','Chá de cavalinha e castanhas depois'],d:C.ac,lv:{d:C.ac}});
+    B('sair','12:00','12:15','Arrumar-se e sair de casa',{k:'ancora',al:1,p:['Escovar os dentes, uniforme e calçado','Conferir mochila, bolsa, lanche e chaves','Sair às 12h15'],
+      d:'Trinta minutos até a faculdade e mais dez até a escola, que abre às 13h.',lv:{}});
+    B('estudo','12:45','13:50','Leitura e estudo na faculdade',{k:'cuidado',al:1,xp:'estudo',tm:60,
+      p:['Escolher um lugar fixo: biblioteca ou sala vazia','Ler a matéria da aula de hoje','Últimos dez minutos: anotar dúvidas e ir para a sala'],
+      d:'Pouco mais de uma hora livre antes da aula das 14h. Estudar aqui tira o estudo da noite.',
+      lv:{t:'Leitura leve na faculdade',tm:30,p:['Ler um trecho da matéria de hoje','Descansar o resto do tempo']}});
+    B('aula','14:00',toH(toMin(opt.chegada||'18:00')-30),'Aula na faculdade',{k:'trabalho',d:'Lanche da tarde no intervalo: o que veio de casa.',lv:{}});
+  }else{
   B('almoco','11:30','12:30','Almoço: '+C.a,{k:'ancora',al:1,xp:'almoco',
     p:['11h30: aquecer os potes','11h45: mesa em família','Chá de cavalinha e castanhas depois','Conferir se o jantar já está na geladeira'],d:C.ac,lv:{d:C.ac+'. Em dia leve vale a porção reserva.'}});
   B('pc','13:00','13:45',dow===5?'Computador: artes do fim de semana':'Computador, se couber',{k:'trabalho',op:1,tm:45,
@@ -102,22 +132,26 @@ function blocos(dt,opt){
   B('descanso','13:45','15:30','Descanso e tarde em família',{k:'cuidado',xp:'cuidado',
     d:'Hora mais quente do dia: nada de limpeza. Descansar de propósito conta como cuidado.',lv:{}});
   B('lanche2','15:30','15:50','Lanche da tarde: '+C.tarde,{k:'ancora',al:1,lv:{}});
+  B('extra','16:15','16:30','Um extra de 15 min',{k:'cuidado',op:1,en:1,tm:15,p:['Escolher um só: organizar a cômoda, separar um briefing ou adiantar uma porção','Parar quando o timer tocar'],d:'Só em dia com energia. Um extra, não três.'});
   B('passeio','16:45','17:00','Passeio da tarde com o Black',{k:'cuidado',al:1,xp:'cuidado',
     p:['Antes de sair: deixar toalhas e roupas das crianças à mão','Caminhada curta antes do pôr do sol'],lv:{}});
-  B('jantar','17:10','17:55','Jantar: '+C.j,{k:'ancora',al:1,xp:'jantar',p:(dow===3?['Ligar a air fryer com 900 g de batata-doce (adultos, quinta e sexta)']:[]).concat(['Aquecer ou finalizar','Mesa em família']),d:C.jc,lv:{d:C.jc}});
-  B('banho','18:00','18:30','Banho das crianças',{k:'ancora',al:1,xp:'banho',
+  }
+  // Noite: com aula, tudo parte da hora em que você chega em casa.
+  var A=au?toMin(opt.chegada||'18:00'):0,tarde=au&&A>17*60;
+  var jh=tarde?A+10:17*60+10,bh=tarde?jh+45:18*60,ch=bh+30,kh=tarde?ch+30:19*60,kd=tarde?45:60,fh=kh+kd;
+  B('jantar',toH(jh),toH(jh+45),'Jantar: '+C.j,{k:'ancora',al:1,xp:'jantar',p:(dow===3?['Ligar a air fryer com 900 g de batata-doce (adultos, quinta e sexta)']:[]).concat(['Aquecer ou finalizar','Mesa em família']),d:C.jc,lv:{d:C.jc}});
+  B('banho',toH(bh),toH(bh+30),'Banho das crianças',{k:'ancora',al:1,xp:'banho',
     p:['Toalhas, roupas e itens à mão','Banho','Pijama'],lv:{}});
-  B('dormir-c','18:30','19:00','Crianças na cama',{k:'familia',p:['Higiene','Uma história ou conversa breve','Luz baixa'],lv:{}});
+  B('dormir-c',toH(ch),toH(ch+30),'Crianças na cama',{k:'familia',p:['Higiene','Uma história ou conversa breve','Luz baixa'],lv:{}});
   var fds=dow===0||dow===6,VA=AM.v.filter(function(x){return !/^Assar/.test(x)});
-  B('extra','16:15','16:30','Um extra de 15 min',{k:'cuidado',op:1,en:1,tm:15,p:['Escolher um só: organizar a cômoda, separar um briefing ou adiantar uma porção','Parar quando o timer tocar'],d:'Só em dia com energia. Um extra, não três.'});
-  B('carrossel','19:00','20:00',fds?'Postar o carrossel':'Criar e postar o carrossel',{k:'trabalho',al:1,tm:fds?20:50,
+  B('carrossel',toH(kh),toH(fh),fds?'Postar o carrossel':'Criar e postar o carrossel',{k:'trabalho',al:1,tm:fds?20:kd-10,
     p:fds?['Abrir a arte que ficou pronta na sexta','Conferir os links','Publicar pelo celular','Ativar a DM do post e testar a palavra-chave']
       :['Abrir o calendário editorial e escolher o tema','Passar produtos e pauta ao Claude e gerar o carrossel','Revisar capa, ordem, texto, links e cupons','Publicar pelo celular','Ativar a DM do post e testar a palavra-chave','Marcar como publicado'].concat(dow===5?['Conferir cliques e comissões da semana']:[]),
-    d:'Às 20h o computador fecha, mesmo que falte algo. O que faltar entra amanhã.',
+    d:'Às '+toH(fh).replace(':','h')+' o computador fecha, mesmo que falte algo. O que faltar entra amanhã.',
     lv:{t:'Postar um carrossel de reserva',tm:20,p:['Pegar um carrossel de reserva já revisado','Conferir os links e publicar','Testar a DM'],d:'Se não couber hoje, fica para amanhã.'}});
-  B('fechar','20:00','20:20','Fechar a casa e preparar amanhã',{k:'casa',al:1,tm:20,
+  B('fechar',toH(fh),toH(fh+20),'Fechar a casa e preparar amanhã',{k:'casa',al:1,tm:20,
     p:['Freezer para a geladeira: '+VA.join(', ')].concat(['Lavar a pia e deixá-la livre','Guardar o que saiu do lugar por 2 min',
-      util&&dow!==5||dow===0?'Separar roupas e a atividade de homeschooling de amanhã':'Separar as roupas de amanhã']),
+      opt.aulas&&(dow<5)?'Separar roupas, uniforme e material de amanhã':'Separar as roupas de amanhã']),
     d:'Amanhã: almoço '+AM.a+'; jantar '+AM.j+'. Depois deste bloco as tarefas do dia acabam.',
     lv:{t:'Freezer para a geladeira',tm:5,p:['Freezer para a geladeira: '+VA.join(', '),'Pia encaminhada']}});
   B('desacelerar','21:30','22:15','Desacelerar',{k:'ancora',al:1,
@@ -136,7 +170,7 @@ function blocos(dt,opt){
 
 // Calendário com um lembrete semanal por bloco importante.
 function ics(opt){
-  opt=opt||{};var o={ov:opt.ov,med:opt.med,gen:true},BY=['SU','MO','TU','WE','TH','FR','SA'];
+  opt=opt||{};var o={ov:opt.ov,med:opt.med,gen:true,aulas:opt.aulas,chegada:opt.chegada},BY=['SU','MO','TU','WE','TH','FR','SA'];
   function esc(s){return s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
   function len(s){return unescape(encodeURIComponent(s)).length}
   function fold(l){var out=[];while(len(l)>73){var n=73;while(len(l.slice(0,n))>73)n--;out.push(l.slice(0,n));l=' '+l.slice(n)}out.push(l);return out.join('\r\n')}

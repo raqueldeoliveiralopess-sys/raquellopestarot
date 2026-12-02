@@ -72,8 +72,8 @@ RRULE:FREQ=WEEKLY;BYDAY=SU
 SUMMARY:Postar o carrossel
 DESCRIPTION:• Abrir a arte que ficou pronta na sexta\n• Conferir os l
  inks\n• Publicar pelo celular\n• Ativar a DM do post e testar a pala
- vra-chave\n\nÀs 20h o computador fecha\, mesmo que falte algo. O que fa
- ltar entra amanhã.
+ vra-chave\n\nÀs 20h00 o computador fecha\, mesmo que falte algo. O que 
+ faltar entra amanhã.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Postar o carrossel
@@ -90,9 +90,9 @@ SUMMARY:Fechar a casa e preparar amanhã
 DESCRIPTION:• Freezer para a geladeira: Pote “Frango pomodoro”\, Po
  te “Iscas orientais”\, 2 saquinhos “Arroz”\, Saco “Legumes”\
  n• Lavar a pia e deixá-la livre\n• Guardar o que saiu do lugar por 
- 2 min\n• Separar roupas e a atividade de homeschooling de amanhã\n\nA
- manhã: almoço Frango ao pomodoro\; jantar Iscas de carne à moda orien
- tal. Depois deste bloco as tarefas do dia acabam.
+ 2 min\n• Separar as roupas de amanhã\n\nAmanhã: almoço Frango ao po
+ modoro\; jantar Iscas de carne à moda oriental. Depois deste bloco as t
+ arefas do dia acabam.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Fechar a casa e preparar amanhã
@@ -185,8 +185,8 @@ SUMMARY:Criar e postar o carrossel
 DESCRIPTION:• Abrir o calendário editorial e escolher o tema\n• Pass
  ar produtos e pauta ao Claude e gerar o carrossel\n• Revisar capa\, or
  dem\, texto\, links e cupons\n• Publicar pelo celular\n• Ativar a DM
-  do post e testar a palavra-chave\n• Marcar como publicado\n\nÀs 20h 
- o computador fecha\, mesmo que falte algo. O que faltar entra amanhã.
+  do post e testar a palavra-chave\n• Marcar como publicado\n\nÀs 20h0
+ 0 o computador fecha\, mesmo que falte algo. O que faltar entra amanhã.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Criar e postar o carrossel
@@ -203,9 +203,9 @@ SUMMARY:Fechar a casa e preparar amanhã
 DESCRIPTION:• Freezer para a geladeira: Pote “Carne moída”\, Saqui
  nho “Arroz”\, Pote “Frango desfiado (crepioca)”\n• Lavar a pia
   e deixá-la livre\n• Guardar o que saiu do lugar por 2 min\n• Separ
- ar roupas e a atividade de homeschooling de amanhã\n\nAmanhã: almoço 
- Carne moída com tomate e vagem\; jantar Crepioca recheada de frango. De
- pois deste bloco as tarefas do dia acabam.
+ ar as roupas de amanhã\n\nAmanhã: almoço Carne moída com tomate e va
+ gem\; jantar Crepioca recheada de frango. Depois deste bloco as tarefas 
+ do dia acabam.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Fechar a casa e preparar amanhã
@@ -298,8 +298,8 @@ SUMMARY:Criar e postar o carrossel
 DESCRIPTION:• Abrir o calendário editorial e escolher o tema\n• Pass
  ar produtos e pauta ao Claude e gerar o carrossel\n• Revisar capa\, or
  dem\, texto\, links e cupons\n• Publicar pelo celular\n• Ativar a DM
-  do post e testar a palavra-chave\n• Marcar como publicado\n\nÀs 20h 
- o computador fecha\, mesmo que falte algo. O que faltar entra amanhã.
+  do post e testar a palavra-chave\n• Marcar como publicado\n\nÀs 20h0
+ 0 o computador fecha\, mesmo que falte algo. O que faltar entra amanhã.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Criar e postar o carrossel
@@ -316,9 +316,9 @@ SUMMARY:Fechar a casa e preparar amanhã
 DESCRIPTION:• Freezer para a geladeira: Pote “Molho pomodoro”\, Pot
  e “Purê”\, Saco “Legumes”\, Pote “Carne moída (wrap)”\n•
   Lavar a pia e deixá-la livre\n• Guardar o que saiu do lugar por 2 mi
- n\n• Separar roupas e a atividade de homeschooling de amanhã\n\nAmanh
- ã: almoço Escondidinho de frango\; jantar Almôndegas ao pomodoro. Dep
- ois deste bloco as tarefas do dia acabam.
+ n\n• Separar as roupas de amanhã\n\nAmanhã: almoço Escondidinho de 
+ frango\; jantar Almôndegas ao pomodoro. Depois deste bloco as tarefas d
+ o dia acabam.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Fechar a casa e preparar amanhã
@@ -411,8 +411,8 @@ SUMMARY:Criar e postar o carrossel
 DESCRIPTION:• Abrir o calendário editorial e escolher o tema\n• Pass
  ar produtos e pauta ao Claude e gerar o carrossel\n• Revisar capa\, or
  dem\, texto\, links e cupons\n• Publicar pelo celular\n• Ativar a DM
-  do post e testar a palavra-chave\n• Marcar como publicado\n\nÀs 20h 
- o computador fecha\, mesmo que falte algo. O que faltar entra amanhã.
+  do post e testar a palavra-chave\n• Marcar como publicado\n\nÀs 20h0
+ 0 o computador fecha\, mesmo que falte algo. O que faltar entra amanhã.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Criar e postar o carrossel
@@ -429,10 +429,9 @@ SUMMARY:Fechar a casa e preparar amanhã
 DESCRIPTION:• Freezer para a geladeira: Pote “Frango pomodoro”\, Sa
  quinho “Arroz”\, Saco “Legumes”\, Pote “Carne moída”\, Pote
   “Purê”\n• Lavar a pia e deixá-la livre\n• Guardar o que saiu 
- do lugar por 2 min\n• Separar roupas e a atividade de homeschooling de
-  amanhã\n\nAmanhã: almoço Strogonoff saudável de frango\; jantar Car
- ne moída com tomate e vagem. Depois deste bloco as tarefas do dia acaba
- m.
+ do lugar por 2 min\n• Separar as roupas de amanhã\n\nAmanhã: almoço
+  Strogonoff saudável de frango\; jantar Carne moída com tomate e vagem
+ . Depois deste bloco as tarefas do dia acabam.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Fechar a casa e preparar amanhã
@@ -524,8 +523,8 @@ SUMMARY:Criar e postar o carrossel
 DESCRIPTION:• Abrir o calendário editorial e escolher o tema\n• Pass
  ar produtos e pauta ao Claude e gerar o carrossel\n• Revisar capa\, or
  dem\, texto\, links e cupons\n• Publicar pelo celular\n• Ativar a DM
-  do post e testar a palavra-chave\n• Marcar como publicado\n\nÀs 20h 
- o computador fecha\, mesmo que falte algo. O que faltar entra amanhã.
+  do post e testar a palavra-chave\n• Marcar como publicado\n\nÀs 20h0
+ 0 o computador fecha\, mesmo que falte algo. O que faltar entra amanhã.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Criar e postar o carrossel
@@ -541,10 +540,9 @@ RRULE:FREQ=WEEKLY;BYDAY=TH
 SUMMARY:Fechar a casa e preparar amanhã
 DESCRIPTION:• Freezer para a geladeira: Pote “Iscas orientais”\, 2 
  saquinhos “Arroz”\n• Lavar a pia e deixá-la livre\n• Guardar o 
- que saiu do lugar por 2 min\n• Separar roupas e a atividade de homesch
- ooling de amanhã\n\nAmanhã: almoço Iscas de carne à moda oriental\; 
- jantar Almôndegas na air fryer. Depois deste bloco as tarefas do dia ac
- abam.
+ que saiu do lugar por 2 min\n• Separar as roupas de amanhã\n\nAmanhã
+ : almoço Iscas de carne à moda oriental\; jantar Almôndegas na air fr
+ yer. Depois deste bloco as tarefas do dia acabam.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Fechar a casa e preparar amanhã
@@ -637,8 +635,8 @@ DESCRIPTION:• Abrir o calendário editorial e escolher o tema\n• Pass
  ar produtos e pauta ao Claude e gerar o carrossel\n• Revisar capa\, or
  dem\, texto\, links e cupons\n• Publicar pelo celular\n• Ativar a DM
   do post e testar a palavra-chave\n• Marcar como publicado\n• Confer
- ir cliques e comissões da semana\n\nÀs 20h o computador fecha\, mesmo 
- que falte algo. O que faltar entra amanhã.
+ ir cliques e comissões da semana\n\nÀs 20h00 o computador fecha\, mesm
+ o que falte algo. O que faltar entra amanhã.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Criar e postar o carrossel
@@ -747,8 +745,8 @@ RRULE:FREQ=WEEKLY;BYDAY=SA
 SUMMARY:Postar o carrossel
 DESCRIPTION:• Abrir a arte que ficou pronta na sexta\n• Conferir os l
  inks\n• Publicar pelo celular\n• Ativar a DM do post e testar a pala
- vra-chave\n\nÀs 20h o computador fecha\, mesmo que falte algo. O que fa
- ltar entra amanhã.
+ vra-chave\n\nÀs 20h00 o computador fecha\, mesmo que falte algo. O que 
+ faltar entra amanhã.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Postar o carrossel
