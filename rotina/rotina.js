@@ -59,8 +59,8 @@ function blocos(dt,opt){
     lv:{t:'Acordar no horário',p:['Levantar e beber água','Abrir a janela e pegar luz do dia']}});
   B('bike','07:40','07:55','Bicicleta por 15 min',{k:'cuidado',xp:'cuidado',tm:15,op:1,d:'Só quando couber. Pular não desmonta o dia.'});
   }
-  B('cafe','07:55','08:35','Banho, roupa e café: '+C.cafe,{k:'ancora',
-    p:['Separar a roupa e tomar banho','Vestir roupa e calçado','Café da manhã em família: '+C.cafe],
+  B('cafe','07:55','08:35','Banho, me arrumar e café: '+C.cafe,{k:'ancora',xp:'cuidado',
+    p:['Separar a roupa e tomar banho','Vestir roupa e calçado','Maquiagem','Arrumar o cabelo','Café da manhã em família: '+C.cafe],
     d:'Sem fome? 200 ml de leite ou iogurte com 1 dose de whey.',
     lv:{t:'Café da manhã: '+C.cafe,p:['Comer alguma coisa, nem que seja o leite com whey','Banho quando der']}});
   B('casa','08:35','08:55','Manhã da casa',{k:'casa',al:1,xp:'casa',tm:20,
@@ -145,10 +145,7 @@ function blocos(dt,opt){
     d:'Hora mais quente do dia: nada de limpeza. Descansar de propósito conta como cuidado.',lv:{}});
   B('lanche2','15:30','15:50','Lanche da tarde: '+C.tarde,{k:'ancora',al:1,lv:{}});
   B('extra','16:15','16:30','Um extra de 15 min',{k:'cuidado',op:1,en:1,tm:15,p:['Escolher um só: organizar a cômoda, separar um briefing ou adiantar uma porção','Parar quando o timer tocar'],d:'Só em dia com energia. Um extra, não três.'});
-  if(rep)B('passeio','16:45','17:00','Cuidados da tarde do Black',{k:'cuidado',al:1,
-    p:['Saída curta na guia, só para as necessidades','Remédio da tarde, se houver','Olhar a cirurgia: inchaço, secreção ou lambedura','Deixar toalhas e roupas das crianças à mão'],
-    d:'Repouso é o tratamento: sem correr, pular ou subir em móveis. Qualquer mudança na cirurgia, avise o veterinário.',lv:{}});
-  else B('passeio','16:45','17:00','Passeio da tarde com o Black',{k:'cuidado',al:1,xp:'cuidado',
+  if(!rep)B('passeio','16:45','17:00','Passeio da tarde com o Black',{k:'cuidado',al:1,xp:'cuidado',
     p:['Antes de sair: deixar toalhas e roupas das crianças à mão','Caminhada curta antes do pôr do sol'],lv:{}});
   }
   // Noite: com aula, tudo parte da hora em que você chega em casa.

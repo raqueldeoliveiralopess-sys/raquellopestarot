@@ -101,24 +101,6 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ritmo-passeio-0@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261129T164500
-DTEND:20261129T170000
-RRULE:FREQ=WEEKLY;BYDAY=SU
-SUMMARY:Cuidados da tarde do Black
-DESCRIPTION:• Saída curta na guia\, só para as necessidades\n• Rem
- édio da tarde\, se houver\n• Olhar a cirurgia: inchaço\, secreção 
- ou lambedura\n• Deixar toalhas e roupas das crianças à mão\n\nRepou
- so é o tratamento: sem correr\, pular ou subir em móveis. Qualquer mud
- ança na cirurgia\, avise o veterinário.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Cuidados da tarde do Black
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:ritmo-jantar-0@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261129T171000
@@ -277,24 +259,6 @@ DESCRIPTION:
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Lanche da tarde: Smoothie de morango
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-passeio-1@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261130T164500
-DTEND:20261130T170000
-RRULE:FREQ=WEEKLY;BYDAY=MO
-SUMMARY:Cuidados da tarde do Black
-DESCRIPTION:• Saída curta na guia\, só para as necessidades\n• Rem
- édio da tarde\, se houver\n• Olhar a cirurgia: inchaço\, secreção 
- ou lambedura\n• Deixar toalhas e roupas das crianças à mão\n\nRepou
- so é o tratamento: sem correr\, pular ou subir em móveis. Qualquer mud
- ança na cirurgia\, avise o veterinário.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Cuidados da tarde do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -462,24 +426,6 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ritmo-passeio-2@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261201T164500
-DTEND:20261201T170000
-RRULE:FREQ=WEEKLY;BYDAY=TU
-SUMMARY:Cuidados da tarde do Black
-DESCRIPTION:• Saída curta na guia\, só para as necessidades\n• Rem
- édio da tarde\, se houver\n• Olhar a cirurgia: inchaço\, secreção 
- ou lambedura\n• Deixar toalhas e roupas das crianças à mão\n\nRepou
- so é o tratamento: sem correr\, pular ou subir em móveis. Qualquer mud
- ança na cirurgia\, avise o veterinário.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Cuidados da tarde do Black
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:ritmo-jantar-2@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261201T171000
@@ -638,24 +584,6 @@ DESCRIPTION:
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Lanche da tarde: Wrap de carne moída
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-passeio-3@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261202T164500
-DTEND:20261202T170000
-RRULE:FREQ=WEEKLY;BYDAY=WE
-SUMMARY:Cuidados da tarde do Black
-DESCRIPTION:• Saída curta na guia\, só para as necessidades\n• Rem
- édio da tarde\, se houver\n• Olhar a cirurgia: inchaço\, secreção 
- ou lambedura\n• Deixar toalhas e roupas das crianças à mão\n\nRepou
- so é o tratamento: sem correr\, pular ou subir em móveis. Qualquer mud
- ança na cirurgia\, avise o veterinário.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Cuidados da tarde do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -839,24 +767,6 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ritmo-passeio-4@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261203T164500
-DTEND:20261203T170000
-RRULE:FREQ=WEEKLY;BYDAY=TH
-SUMMARY:Cuidados da tarde do Black
-DESCRIPTION:• Saída curta na guia\, só para as necessidades\n• Rem
- édio da tarde\, se houver\n• Olhar a cirurgia: inchaço\, secreção 
- ou lambedura\n• Deixar toalhas e roupas das crianças à mão\n\nRepou
- so é o tratamento: sem correr\, pular ou subir em móveis. Qualquer mud
- ança na cirurgia\, avise o veterinário.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Cuidados da tarde do Black
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:ritmo-jantar-4@ritmo-da-casa
 DTSTAMP:20261202T000000Z
 DTSTART:20261203T171000
@@ -1014,24 +924,6 @@ DESCRIPTION:
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Lanche da tarde: Brigadeiro de colher
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-passeio-5@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261204T164500
-DTEND:20261204T170000
-RRULE:FREQ=WEEKLY;BYDAY=FR
-SUMMARY:Cuidados da tarde do Black
-DESCRIPTION:• Saída curta na guia\, só para as necessidades\n• Rem
- édio da tarde\, se houver\n• Olhar a cirurgia: inchaço\, secreção 
- ou lambedura\n• Deixar toalhas e roupas das crianças à mão\n\nRepou
- so é o tratamento: sem correr\, pular ou subir em móveis. Qualquer mud
- ança na cirurgia\, avise o veterinário.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Cuidados da tarde do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -1211,24 +1103,6 @@ DESCRIPTION:
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Lanche da tarde: Smoothie de morango
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:ritmo-passeio-6@ritmo-da-casa
-DTSTAMP:20261202T000000Z
-DTSTART:20261205T164500
-DTEND:20261205T170000
-RRULE:FREQ=WEEKLY;BYDAY=SA
-SUMMARY:Cuidados da tarde do Black
-DESCRIPTION:• Saída curta na guia\, só para as necessidades\n• Rem
- édio da tarde\, se houver\n• Olhar a cirurgia: inchaço\, secreção 
- ou lambedura\n• Deixar toalhas e roupas das crianças à mão\n\nRepou
- so é o tratamento: sem correr\, pular ou subir em móveis. Qualquer mud
- ança na cirurgia\, avise o veterinário.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Cuidados da tarde do Black
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
