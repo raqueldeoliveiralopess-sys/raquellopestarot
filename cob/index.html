@@ -500,6 +500,21 @@ main.cheia{padding:0;gap:0}
 .tr-livro .tr-acoes .btn{padding:0 13px;font-size:13.5px}
 .tr-acoes .btn.ghost.on{background:var(--sand);border-color:var(--caramel)}
 .tr-falta{font-size:13px;color:var(--muted)}
+.rt-topo{flex-direction:column;align-items:flex-start;gap:8px;padding:22px 20px}
+.rt-topo .h1{font-size:32px;line-height:1.1}.rt-topo .rt-ep{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.rt-topo .rt-qd{font-size:15px;font-weight:600;color:#F4ECE1}
+.rt-topo .tag{background:rgba(244,177,200,.18);color:#F8D9E4}
+.rt-datas{display:flex;flex-direction:column;gap:8px}
+.rt-data{display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 10px;align-items:start;text-align:left;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;min-height:52px}
+.rt-data .rt-cx{grid-row:1/3;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--caramel);display:flex;align-items:center;justify-content:center;color:#FFFDF9;margin-top:2px}
+.rt-data .rt-cx svg{width:15px;height:15px}
+.rt-data .rt-q{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.rt-data .rt-o{font-size:14.5px;line-height:1.45;color:var(--ink2)}
+.rt-data.ok{background:var(--sand)}.rt-data.ok .rt-cx{background:var(--plum);border-color:var(--plum)}.rt-data.ok .rt-o{opacity:.75}
+.rt-link{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.rt-link svg{width:18px;height:18px}
+.rt-fim{text-align:center;font-size:22px;color:var(--plum);padding:6px 0}
+.rt-sigilo{background:var(--night);color:#F4ECE1;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5}
+.rt-sigilo b{color:var(--pink)}
 .tr-pratica{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:var(--sand);border-left:3px solid var(--caramel)}
 .tr-pratica.feita{border-left-color:var(--plum)}
 .tr-pratica p{font-size:14.5px;line-height:1.55}
@@ -550,6 +565,7 @@ const I={
   gloss:ic('<path d="M4 6h16M4 12h10M4 18h7"/>'),
   ler:ic('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
   cadeado:ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>'),
+  chave:ic('<circle cx="12" cy="6.5" r="3.5"/><path d="M12 10v11M12 16.5h3.5M12 20.5h2.5"/>'),
   menos:ic('<path d="M5 12h14"/>'),
   sacola:ic('<path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 016 0"/>'),
   mais:ic('<path d="M12 5v14M5 12h14"/>')
@@ -596,7 +612,7 @@ function ir(h,trocar){if(trocar)location.replace('#/'+h);else location.hash='#/'
 window.addEventListener('hashchange',render);
 
 function render(manter){
-  const r=rota(), tab=r[0]==='beneficios'||r[0]==='planner'?'hoje':r[0]==='aula'||r[0]==='clube'?'aulas':r[0]==='item'?'biblioteca':r[0]==='trilha'||r[0]==='livro'?'estante':r[0]==='ler'?(/^(clube|aula)/.test(leitor.volta||'')?'aulas':'estante'):r[0];
+  const r=rota(), tab=r[0]==='beneficios'||r[0]==='planner'?'hoje':r[0]==='aula'||r[0]==='clube'?'aulas':r[0]==='item'?'biblioteca':r[0]==='trilha'||r[0]==='livro'?'estante':r[0]==='ler'?(/^(clube|aula)/.test(leitor.volta||'')?'aulas':/^(item|biblioteca)/.test(leitor.volta||'')?'biblioteca':'estante'):r[0];
   if(leitor.ativo&&r[0]!=='ler')fecharLeitor();
   $('#nav').innerHTML=TABS.map(([id,nome,svg])=>`<button data-go="${id}" class="${tab===id?'on':''}" aria-label="${nome}" ${tab===id?'aria-current="page"':''}>${svg}<span>${nome}</span></button>`).join('');
   const telas={beneficios:telaBeneficios,planner:telaPlanner,hoje:telaHoje,aulas:telaAulas,aula:telaAula,clube:telaClube,estante:telaEstante,trilha:telaTrilha,ler:telaLer,livro:telaLivro,biblioteca:telaBiblioteca,item:telaItem,lua:telaLua,termos:telaTermos,membros:telaMembros};
@@ -628,6 +644,7 @@ document.addEventListener('click',e=>{
   if(a.startsWith('bn-'))return beneficioAcao(a.slice(3),v,act);
   if(a.startsWith('pl-'))return plannerAcao(a.slice(3),v,act);
   if(a.startsWith('tr-'))return trilhaAcao(a.slice(3),v);
+  if(a.startsWith('rt-'))return ritualAcao(a.slice(3),v);
   if(a==='voltar'){if(v==='ext:lenormand'){location.href='../lenormand/';return;}ir(v||'hoje');}
   if(a==='pod-pula'||a==='pod-vel'){const el=$('#pod-audio');if(!el)return;
     if(a==='pod-pula'){try{el.currentTime=Math.max(0,el.currentTime+(+v));}catch(e){}}
@@ -828,7 +845,7 @@ async function contaAcao(a,v){
     return;
   }
   if(a==='conferir'){location.reload();return;}
-  if(a==='sair'){try{const sb=await carregarSupabase();await sb.auth.signOut();}catch(e){}G.sessao=null;G.perfil=null;G.admin=E.admin=false;E.sessao=null;G.aba='entrar';G.etapa='form';G.msg='';G.membros=null;G.leituras=null;ir('hoje');render();return;}
+  if(a==='sair'){try{const sb=await carregarSupabase();await sb.auth.signOut();}catch(e){}G.sessao=null;G.perfil=null;G.admin=E.admin=false;E.sessao=null;G.aba='entrar';G.etapa='form';G.msg='';G.membros=null;G.leituras=null;RT.lista=null;RT.erro='';try{localStorage.removeItem(RT_GUARDA);}catch(e){}ir('hoje');render();return;}
   if(a==='csv')return baixarCsv();
   if(a==='csvl')return baixarCsvLeituras();
   if(a==='maba'){G.maba=v;render(true);return;}
@@ -1094,6 +1111,7 @@ function telaHoje(){
       ${px?`<p style="font-size:13px;opacity:.8">${esc(B.lua[px.fase].nome)} ${quando(diasAte(px.data))}, ${dataLonga(px.data)} às ${hora(px.data)}</p>`:''}
     </div>
   </button>
+  ${cartaoRitual()}
   <div class="card">
     <div class="eyebrow">Próximo sabá</div>
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2 class="h2">${esc(sb.nome)}</h2><span class="tag">${quando(diasAte(saba.data))} · ${dataLonga(saba.data)}</span></div>
@@ -2095,7 +2113,7 @@ async function clubeAcao(a,v,el){
 }
 
 // ---------- Biblioteca ----------
-const SECOES=[['ervas','Ervas',I.erva],['cristais','Cristais',I.cristal],['lua','Fases da Lua',I.lua],['sabas','Roda do Ano',I.roda],['ferramentas','Altar',I.altar],['glossario','Glossário',I.gloss],['dias','Dias da semana',I.sol],['elementos','Elementos',I.elem],['cores','Cores',I.cor]];
+const SECOES=[['ervas','Ervas',I.erva],['cristais','Cristais',I.cristal],['lua','Fases da Lua',I.lua],['sabas','Roda do Ano',I.roda],['rituais','Rituais da Roda',I.chave],['ferramentas','Altar',I.altar],['glossario','Glossário',I.gloss],['dias','Dias da semana',I.sol],['elementos','Elementos',I.elem],['cores','Cores',I.cor]];
 const NOME_SECAO=Object.fromEntries(SECOES.map(s=>[s[0],s[1]]));
 // as plantas da Biblioteca em grupos (campo grupo de cada ficha) e as 39 do Jardim de Hekate (campo hekate)
 const GRUPOS_ERVA=[['','Todas'],['ervas','Ervas e temperos','Erva'],['flores','Flores','Flor'],['arvores','Árvores','Árvore'],['resinas','Resinas e incensos','Resina'],['frutos','Frutos e grãos','Fruto ou grão'],['hekate','Jardim de Hekate'],['venenosas','Venenosas','Planta venenosa']];
@@ -2105,12 +2123,102 @@ function itensDe(sec,grupo){
   if(sec==='ervas')return ervasDo(grupo).map(itemErva);
   if(sec==='lua')return Object.entries(B.lua).map(([id,v])=>({id,nome:v.nome,sub:v.temas.join(' · '),busca:v.nome+' '+v.temas.join(' ')}));
   if(sec==='sabas')return Object.entries(B.sabas).map(([id,v])=>({id,nome:v.nome,sub:v.subtitulo,busca:v.nome+' '+v.subtitulo+' '+v.temas.join(' ')}));
+  if(sec==='rituais')return rituais().map(x=>({id:x.id,nome:x.titulo,sub:[x.selo,rtQuando(x)].filter(Boolean).join(' · '),busca:[x.titulo,x.selo,x.epitetos,x.resumo,'ritual coletivo roda do ano',x.saba&&B.sabas[x.saba]?B.sabas[x.saba].nome:''].join(' ')}));
   if(sec==='dias')return B.dias.map(v=>({id:String(v.dia),nome:v.nome,sub:v.planeta+' · '+v.temas.join(', '),busca:v.nome+' '+v.planeta+' '+v.temas.join(' ')}));
   if(sec==='cores')return B.cores.map((v,i)=>({id:String(i),nome:v.nome,sub:v.temas.join(' · '),hex:v.hex,busca:v.nome+' '+v.temas.join(' ')}));
   if(sec==='ferramentas')return B.ferramentas.map(v=>({id:v.id,nome:v.nome,sub:v.elemento,busca:v.nome+' '+v.elemento+' '+v.uso}));
   if(sec==='glossario')return B.glossario.map((v,i)=>({id:String(i),nome:v.termo,sub:v.def.slice(0,70)+'…',busca:v.termo+' '+v.def}));
   return B[sec].map(v=>({id:v.id,nome:v.nome,sub:(v.temas||[]).join(' · '),busca:[v.nome,v.cientifico,v.elemento,v.planeta,v.cor,(v.temas||[]).join(' ')].join(' ')}));
 }
+// ---------- Rituais da Roda do Ano (trabalhos fechados do Coven) ----------
+// O conteúdo de cada ritual NÃO fica neste arquivo nem no repositório, porque o site publica tudo o que está aqui.
+// Ele mora no bucket privado da Estante, em rituais/indice.json ({rituais:[…]}), e só chega a quem está logado como membro.
+// A apostila é um livro comum da Estante (categoria "rituais"); o ritual aponta para ela pelo caminho do arquivo.
+// Campos de cada ritual: id, saba, selo, titulo, epitetos, inicio (ISO com fuso), resumo, como, apostila{arquivo,texto},
+// datas[{quando,oque}], playlist{titulo,texto,url}, avisos[], sigilo, duvidas, saudacao. Nos textos, *assim* vira negrito.
+const RT={lista:null,erro:'',indo:false}, RT_GUARDA='cob-rituais';
+async function carregarRituais(){
+  if(RT.indo)return;RT.indo=true;
+  try{
+    await carregarSupabase();
+    const r=await fetch(urlAuth('rituais/indice.json')+'?t='+Date.now(),{headers:await cabecalhoAuth(),cache:'no-store'});
+    if(r.ok){const d=await r.json();RT.lista=(Array.isArray(d)?d:(d&&d.rituais)||[]).filter(x=>x&&x.id&&x.titulo);RT.erro='';try{localStorage.setItem(RT_GUARDA,JSON.stringify(RT.lista));}catch(e){}}
+    else if(r.status===400||r.status===404){RT.lista=[];RT.erro='';}   // ainda não há índice: nenhum ritual marcado
+    else throw new Error('http '+r.status);
+  }catch(e){
+    // sem rede, vale a última cópia vista neste aparelho
+    let g=null;try{g=JSON.parse(localStorage.getItem(RT_GUARDA)||'null');}catch(x){}
+    if(Array.isArray(g)){RT.lista=g;RT.erro='';}
+    else RT.erro=navigator.onLine?'Não consegui carregar os rituais agora. Tente de novo em instantes.':'Você está sem internet. Os rituais voltam assim que a conexão chegar.';
+  }
+  RT.indo=false;
+  const rt=rota(), digitando=document.activeElement&&document.activeElement.id==='busca';
+  if(!digitando&&(rt[0]==='hoje'||(rt[0]==='biblioteca'&&rt[1]==='rituais')||(rt[0]==='item'&&(rt[1]==='rituais'||rt[1]==='sabas'))))render(true);
+}
+const rituais=()=>{if(RT.lista===null&&!RT.erro&&!RT.indo)carregarRituais();return RT.lista||[];};
+const rtData=x=>{const d=x&&x.inicio?new Date(x.inicio):null;return d&&!isNaN(d)?d:null;};
+const rtPassou=x=>{const d=rtData(x);return !!d&&Date.now()>d.getTime()+6*3600e3;};   // seis horas depois do início já conta como realizado
+const rtHora=d=>d.toLocaleTimeString('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}).replace(':','h');
+const rtDiaN=t=>{const [dd,mm,aa]=new Date(t).toLocaleDateString('pt-BR',{timeZone:TZ}).split('/');return Date.UTC(+aa,mm-1,+dd)/86400000;};
+const rtDia=d=>d.toLocaleDateString('pt-BR',{timeZone:TZ,day:'numeric',month:'long'});
+function rtQuando(x){
+  const d=rtData(x);if(!d)return '';
+  if(rtPassou(x))return `Realizado em ${rtDia(d)} de ${d.toLocaleDateString('pt-BR',{timeZone:TZ,year:'numeric'})}`;
+  const n=rtDiaN(d)-rtDiaN(Date.now());   // dias contados no calendário de Brasília, onde quer que a pessoa esteja
+  return Date.now()>=d.getTime()?`Em andamento desde as ${rtHora(d)}`:n<=0?`Hoje, às ${rtHora(d)}`:`${n===1?'Amanhã':'Em '+n+' dias'} · ${rtDia(d)}, às ${rtHora(d)}`;
+}
+const rtTxt=t=>esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>');
+const rtOrdem=l=>l.slice().sort((a,b)=>(rtData(a)||0)-(rtData(b)||0));
+function linhaRitual(x){
+  return `<button class="row tr-atalho" data-go="item/rituais/${esc(x.id)}"><span class="ic">${I.chave}</span><span class="t"><span class="s tr-selo">${esc((x.selo||'Ritual coletivo').split(' · ')[0])}</span><span class="n">${esc(x.titulo)}</span><span class="s">${esc(rtQuando(x))}</span></span><span class="chev">${I.chev}</span></button>`;
+}
+// na tela Hoje: o próximo ritual marcado (some seis horas depois de começar)
+function cartaoRitual(){const p=rtOrdem(rituais().filter(x=>rtData(x)&&!rtPassou(x)))[0];return p?linhaRitual(p):'';}
+function listaRituais(){
+  const l=rituais(), intro=`<p class="warn">Os rituais coletivos do Coven acompanham a Roda do Ano. São trabalhos fechados: o que está aqui é só para quem caminha no Coven.</p>`;
+  if(RT.lista===null)return intro+(RT.erro?`<p class="msg erro">${esc(RT.erro)} <button class="link" data-act="rt-recarregar">Tentar de novo</button></p>`:`<div class="card"><p style="color:var(--muted)">Carregando os rituais…</p></div>`);
+  if(!l.length)return intro+`<div class="card"><p>Ainda não há ritual marcado. Quando houver, ele aparece aqui e na tela Hoje.</p></div>`;
+  const prox=rtOrdem(l.filter(x=>!rtPassou(x))), ant=rtOrdem(l.filter(rtPassou)).reverse();
+  return intro+(prox.length?`<div class="eyebrow" style="margin-top:4px">${prox.length>1?'Próximos':'Próximo'}</div><div class="list">${prox.map(linhaRitual).join('')}</div>`:'')
+    +(ant.length?`<div class="eyebrow" style="margin-top:4px">Já realizados</div><div class="list">${ant.map(linhaRitual).join('')}</div>`:'');
+}
+function telaRitual(id,voltar){
+  const l=rituais(), x=l.find(r=>r.id===id);
+  if(!x){
+    if(RT.lista===null)return `${voltar}${RT.erro?`<p class="msg erro">${esc(RT.erro)} <button class="link" data-act="rt-recarregar">Tentar de novo</button></p>`:`<div class="card"><p style="color:var(--muted)">Abrindo o ritual…</p></div>`}`;
+    return telaBiblioteca(['biblioteca','rituais']);
+  }
+  const d=rtData(x), feitos=(S.rituais||{})[x.id]||{}, ap=x.apostila||null;
+  if(ap&&E.livros===null&&!E.erro)carregarLivros();
+  const livro=ap&&ap.arquivo?(E.livros||[]).find(b=>b.arquivo===ap.arquivo):null;
+  return `${voltar}
+  <div class="night rt-topo">
+    <div class="eyebrow">${esc(x.selo||'Ritual coletivo')}</div>
+    <h1 class="h1 serif">${esc(x.titulo)}</h1>
+    ${x.epitetos?`<div class="rt-ep">${esc(x.epitetos)}</div>`:''}
+    ${d?`<div class="rt-qd">${rtDia(d)} de ${d.toLocaleDateString('pt-BR',{timeZone:TZ,year:'numeric'})}, às ${rtHora(d)} (horário de Brasília)</div><span class="tag">${esc(rtPassou(x)?'Ritual realizado':rtQuando(x).split(' · ')[0])}</span>`:''}
+  </div>
+  ${x.resumo?`<p style="font-size:15.5px;color:var(--ink2);line-height:1.55">${rtTxt(x.resumo)}</p>`:''}
+  ${x.como?`<div class="card"><div class="eyebrow">Como vai funcionar</div><p>${rtTxt(x.como)}</p></div>`:''}
+  ${ap?`<div class="card"><div class="eyebrow">Apostila de preparo</div>${ap.texto?`<p>${rtTxt(ap.texto)}</p>`:''}
+    ${livro?`<button class="btn rt-link" data-go="ler/${livro.id}">${I.ler}Ler a apostila</button>`:`<p class="tr-falta">${E.livros===null&&!E.erro?'Buscando a apostila…':'A apostila chega em breve por aqui.'}</p>`}</div>`:''}
+  ${(x.datas||[]).length?`<div class="card"><div class="eyebrow">Datas para anotar</div><div class="rt-datas">${x.datas.map((t,i)=>`<button class="rt-data${feitos[i]?' ok':''}" data-act="rt-feito" data-v="${esc(x.id)}|${i}" aria-pressed="${!!feitos[i]}"><span class="rt-cx">${feitos[i]?I.check:''}</span><span class="rt-q">${esc(t.quando)}</span><span class="rt-o">${rtTxt(t.oque)}</span></button>`).join('')}</div><p class="tr-falta">Toque para marcar o que já está feito.</p></div>`:''}
+  ${x.playlist&&/^https:\/\//.test(x.playlist.url||'')?`<div class="card"><div class="eyebrow">${esc(x.playlist.titulo||'Playlist de preparo')}</div>${x.playlist.texto?`<p>${rtTxt(x.playlist.texto)}</p>`:''}<a class="btn ghost rt-link" href="${esc(x.playlist.url)}" target="_blank" rel="noopener">${I.play}Abrir a playlist</a></div>`:''}
+  ${(x.avisos||[]).map(t=>`<p class="warn perigo">${rtTxt(t)}</p>`).join('')}
+  ${x.sigilo?`<div class="rt-sigilo"><b>Sigilo.</b> ${rtTxt(x.sigilo)}</div>`:''}
+  ${x.duvidas?`<p style="font-size:14.5px;color:var(--ink2)">${rtTxt(x.duvidas)}</p>`:''}
+  ${x.saudacao?`<p class="rt-fim serif">${esc(x.saudacao)}</p>`:''}
+  <footer class="note">O que você marca aqui fica guardado neste aparelho.</footer>`;
+}
+function ritualAcao(a,v){
+  if(a==='recarregar'){RT.erro='';RT.lista=null;carregarRituais();render(true);return;}
+  if(a!=='feito')return;
+  const [id,i]=String(v||'').split('|');if(!id||i===undefined||!(RT.lista||[]).some(x=>x.id===id))return;
+  S.rituais=S.rituais||{};const f=S.rituais[id]=S.rituais[id]||{};
+  if(f[i])delete f[i];else f[i]=new Date().toISOString().slice(0,10);
+  salvar();render(true);
+}
+
 function telaBiblioteca(r){
   const sec=r[1]&&SECOES.some(s=>s[0]===r[1])?r[1]:'ervas';
   const icone=SECOES.find(s=>s[0]===sec)[2];
@@ -2121,7 +2229,7 @@ function telaBiblioteca(r){
   <input id="busca" class="search" type="search" placeholder="Buscar em toda a biblioteca (ex.: proteção)" autocomplete="off" aria-label="Buscar na biblioteca">
   ${sec==='ervas'?`<div class="pills sub" aria-label="Grupos de plantas">${GRUPOS_ERVA.map(([id,nome])=>`<button class="pill ${id===grupo?'on':''}" data-go="biblioteca/ervas${id?'/'+id:''}" data-troca>${nome} <span class="pn">${ervasDo(id).length}</span></button>`).join('')}</div>${grupo==='hekate'?`<p class="warn">As 39 plantas que Cyndi Brannen reúne em <i>Entering Hekate's Garden</i>, cada uma ligada a um epíteto da Deusa. O epíteto aparece na ficha de cada planta.</p>`:grupo==='venenosas'?`<p class="warn"><b>Só para estudo.</b> Estas plantas fazem parte da história da bruxaria, mas são venenosas e algumas matam. Não entram em banho, chá, defumação nem unguento.</p>`:''}`+(grupo?'':cartaoGrimorio()+cartaoLenormand()):''}
   ${sec==='elementos'?`<p class="warn">${esc(B.notaElementos)}</p>`:''}
-  <div id="itens">${sec==='glossario'?`<div class="gl">${B.glossario.map(v=>`<details><summary>${esc(v.termo)}${I.chev}</summary><p>${esc(v.def)}</p></details>`).join('')}</div>`:`<div class="list">${itensDe(sec,grupo).map(it=>linhaItem(sec,it,icone)).join('')}</div>`}</div>
+  <div id="itens">${sec==='rituais'?listaRituais():sec==='glossario'?`<div class="gl">${B.glossario.map(v=>`<details><summary>${esc(v.termo)}${I.chev}</summary><p>${esc(v.def)}</p></details>`).join('')}</div>`:`<div class="list">${itensDe(sec,grupo).map(it=>linhaItem(sec,it,icone)).join('')}</div>`}</div>
   <div id="achados" style="display:none"></div>
   ${sec==='ervas'?`<div class="card"><div class="eyebrow">Antes de colher</div><ul class="ul"><li>Só use a planta que você reconhece com certeza. Na dúvida, não colha.</li><li>Nunca leve tudo: um quarto do que há ali é o limite, e só se a planta estiver crescendo com fartura.</li><li>Colha longe de ruas, de esgoto e de áreas com veneno, e nunca em terreno alheio ou em área protegida.</li></ul></div><div class="card"><div class="eyebrow">Para ir mais fundo</div><p style="font-size:14.5px;color:var(--ink2)">Os livros que serviram de consulta estão na Estante.</p><button class="row" data-go="livro/enciclopedia+ervas/ervas"><span class="ic">${I.erva}</span><span class="t"><span class="n">Enciclopédia de Ervas Mágicas</span><span class="s">Scott Cunningham</span></span><span class="chev">${I.chev}</span></button><button class="row" data-go="livro/bruxa+natural+guia/ervas"><span class="ic">${I.erva}</span><span class="t"><span class="n">Bruxa Natural</span><span class="s">Arin Murphy-Hiscock</span></span><span class="chev">${I.chev}</span></button><button class="row" data-go="livro/hekates+garden/ervas"><span class="ic">${I.erva}</span><span class="t"><span class="n">Entering Hekate's Garden</span><span class="s">Cyndi Brannen, em inglês</span></span><span class="chev">${I.chev}</span></button></div>`:''}
   <footer class="note">${sec==='ervas'?'As correspondências são tradicionais e variam entre tradições e autoras(es). Antes de usar uma erva em banho, chá ou defumação, leia com carinho o cuidado indicado na ficha dela. Se você está grávida, amamentando, toma remédio de uso contínuo ou tem alguma alergia, converse antes com um profissional de saúde. E não use em crianças nem em animais. As correspondências foram conferidas na Enciclopédia de Ervas Mágicas, de Scott Cunningham, em Bruxa Natural, de Arin Murphy-Hiscock, e em Entering Hekate\'s Garden, de Cyndi Brannen; o texto das fichas e os cuidados são do COB.':sec==='cristais'?'Os cristais são um apoio simbólico: caminham junto com o cuidado de saúde, nunca no lugar dele. Prefira comprar de quem informa a origem da pedra.':'As correspondências são tradicionais e variam entre tradições e autoras(es). Use o que fizer sentido na sua prática.'}</footer>`;
@@ -2170,11 +2278,12 @@ function telaItem(r){
     const ilum={nova:0,crescente:.25,'quarto-crescente':.5,'crescente-gibosa':.78,cheia:1,'minguante-gibosa':.78,'quarto-minguante':.5,minguante:.25}[id];
     return `${voltar}<div style="display:flex;gap:18px;align-items:center">${luaSvg(ilum,CRESCE.has(id),80)}<div><div class="eyebrow">Fase da Lua</div><h1 class="h1" style="margin-top:6px">${esc(v.nome)}</h1></div></div>${tags(v.temas)}<div class="card"><p>${esc(v.texto)}</p></div>${praticas(v)}`;
   }
+  if(sec==='rituais')return telaRitual(id,voltar);
   if(sec==='sabas'){
     const v=B.sabas[id];if(!v)return telaBiblioteca(['biblioteca',sec]);
     const ano=new Date().getFullYear();
     const datas=['sul','norte'].map(h=>{const x=L.sabas(ano,h).find(s=>s.id===id);return `<dt>Hemisfério ${h}</dt><dd>${dataLonga(x.data)}${x.astronomico?` às ${hora(x.data)}`:''}</dd>`;}).join('');
-    return `${voltar}<div><div class="eyebrow">Roda do Ano</div><h1 class="h1" style="margin-top:6px">${esc(v.nome)}</h1><p style="color:var(--muted);margin-top:4px">${esc(v.subtitulo)}</p></div>${tags(v.temas)}<div class="card"><p>${esc(v.texto)}</p></div>${praticas(v)}<div class="card"><div class="eyebrow">Em ${ano}</div><dl class="kv">${datas}</dl></div>
+    return `${voltar}<div><div class="eyebrow">Roda do Ano</div><h1 class="h1" style="margin-top:6px">${esc(v.nome)}</h1><p style="color:var(--muted);margin-top:4px">${esc(v.subtitulo)}</p></div>${tags(v.temas)}<div class="card"><p>${esc(v.texto)}</p></div>${praticas(v)}${rituais().filter(x=>x.saba===id&&!rtPassou(x)).map(linhaRitual).join('')}<div class="card"><div class="eyebrow">Em ${ano}</div><dl class="kv">${datas}</dl></div>
     <footer class="note">No hemisfério sul a roda gira ao contrário da europeia, para acompanhar as estações daqui. Os sabás de equinócio e solstício seguem o momento astronômico exato; os outros quatro têm data tradicional.</footer>`;
   }
   if(sec==='dias'){
@@ -2204,6 +2313,7 @@ const LIMITE_MB=CFG.limiteMB||500;
 const linkOk=u=>/^https?:\/\/[^\s]+\.[^\s]+/i.test(u||'');
 // categorias da estante: a admin escolhe (coluna categoria); sem escolha, o app deduz pelo título
 const CATS=[
+  ['rituais','Rituais','Rituais da Roda do Ano',/ritual coletivo|apostila de preparo/],
   ['tarot','Tarot','Tarot',/\btaro|arcano|tiragen|thoth|rider|waite|marselha|sibila|78 graus|setenta e oito graus/],
   ['oraculos','Oráculos','Oráculos e adivinhação',/lenormand|cigan|oracul|baralho|cartomancia|cartas|adivinh|mancia\b|leitura das maos|pendulo|buzios|i ?ching|\brunas?\b|ogham/],
   ['astrologia','Astrologia','Astrologia e numerologia',/astrolog|mapa astral|signos?\b|planeta|numerolog|zodiac/],
@@ -2256,7 +2366,7 @@ async function carregarLivros(){
     if(ses&&ses.session){E.sessao=ses.session;const r=await sb.rpc('e_admin');E.admin=!!r.data;}
   }catch(e){E.erro=navigator.onLine?'Não consegui carregar a estante agora. Tente de novo em instantes.':'Você está sem internet. A estante volta assim que a conexão chegar.';}
   // o leitor aberto direto pelo endereço (ou por uma aula) também espera a lista; o Clube usa capas e PDFs da Estante
-  const rt=rota()[0];if(rt==='estante'||rt==='trilha'||rt==='ler'||rt==='livro'||rt==='aulas'||(rt==='clube'&&!/^editar/.test(rota()[1]||'')))renderSuave();
+  const rt=rota()[0];if(rt==='estante'||rt==='trilha'||rt==='ler'||rt==='livro'||rt==='aulas'||(rt==='item'&&rota()[1]==='rituais')||(rt==='clube'&&!/^editar/.test(rota()[1]||'')))renderSuave();
   else if(rt==='clube')atualizarOpcoesPdf();  // formulário aberto: só a lista de PDFs muda, sem apagar o que está sendo digitado
 }
 // os arquivos da Estante são privados (só membros): capas e downloads usam links assinados de 6 h,
@@ -2711,7 +2821,7 @@ function telaLer(r){
   if(!l){if(E.livros===null&&!E.erro)carregarLivros();return `<div class="leitor"><div class="lbar"><button data-act="voltar" data-v="estante" aria-label="Voltar">${I.back}</button><span class="lt">Estante</span></div><p class="lmsg">${E.erro?esc(E.erro):'Abrindo a estante…'}</p></div>`;}
   return `<div class="leitor">
     <div class="lbar">
-      <button data-act="voltar" data-v="${esc(leitor.volta||'estante')}" aria-label="${leitor.volta==='ext:lenormand'?'Voltar para o Grimório Lenormand':/^biblioteca/.test(leitor.volta||'')?'Voltar para a Biblioteca':/^clube/.test(leitor.volta||'')?'Voltar para a aula':/^trilha/.test(leitor.volta||'')?'Voltar para a trilha':'Voltar para a estante'}">${I.back}</button>
+      <button data-act="voltar" data-v="${esc(leitor.volta||'estante')}" aria-label="${leitor.volta==='ext:lenormand'?'Voltar para o Grimório Lenormand':/^item\/rituais/.test(leitor.volta||'')?'Voltar para o ritual':/^(biblioteca|item)/.test(leitor.volta||'')?'Voltar para a Biblioteca':/^clube/.test(leitor.volta||'')?'Voltar para a aula':/^trilha/.test(leitor.volta||'')?'Voltar para a trilha':'Voltar para a estante'}">${I.back}</button>
       <span class="lt" title="${esc(l.titulo)}">${esc(l.titulo)}</span>
       <span class="lpag" id="lpag">…</span>
       <button data-act="zoom" data-v="-" aria-label="Diminuir">${I.menos}</button>
