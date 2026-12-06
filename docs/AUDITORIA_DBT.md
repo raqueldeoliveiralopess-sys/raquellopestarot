@@ -22,7 +22,7 @@ terapeuta e manual para o paciente (fichas e fichas de tarefas).
 
 | | Antes | Depois |
 |---|---|---|
-| Ferramentas | 10 | 42 |
+| Ferramentas | 10 | 50 |
 | Módulos com ferramentas | parcial, sem organização por módulo | os 4 módulos + habilidades gerais |
 | Missões que praticam uma habilidade | 51 | 63 |
 | Ordem de estudo | não havia | trilha de 24 semanas na ordem do manual |
@@ -54,7 +54,7 @@ terapeuta e manual para o paciente (fichas e fichas de tarefas).
 ## Matriz de cobertura (manual do paciente)
 
 Legenda: **Sim** = há ferramenta; **Parcial** = coberto dentro de outra ferramenta ou em versão curta;
-**Fora** = decisão de não incluir, com o motivo.
+**Sob demanda** = há ferramenta, mas só aparece quando a usuária procura; **Fora** = decisão de não incluir, com o motivo.
 
 ### Habilidades gerais
 
@@ -62,7 +62,7 @@ Legenda: **Sim** = há ferramenta; **Parcial** = coberto dentro de outra ferrame
 |---|---|---|---|
 | Geral 1, 2, 3, 4 | Metas, diretrizes e pressupostos | Parcial | Tela Sobre e guia; as diretrizes são regras de grupo |
 | Geral 1A | Opções para solucionar qualquer problema | Sim | Quatro caminhos diante de um problema; guia por situação |
-| Geral 5 | Teoria biossocial | Fora | Explica origens; o produto não busca causas nem rotula |
+| Geral 5 | Teoria biossocial | Sim, sob demanda | Por que as emoções pesam tanto: explicação geral, sem supor a história da usuária |
 | Geral 6, 7, 7A | Análise em cadeia | Sim | Análise em cadeia (curta), opcional |
 | Geral 8 | Análise de missing links | Sim | O que faltou? (elos perdidos) |
 
@@ -96,7 +96,7 @@ Legenda: **Sim** = há ferramenta; **Parcial** = coberto dentro de outra ferrame
 | 9 | Fatores que interferem | Parcial | O que faltou? serve ao mesmo fim |
 | 10, 11, 11A | Encontrar pessoas e fazer amizades | Fora | Habilidade complementar; pode entrar depois |
 | 12, 12A | Mindfulness direcionada aos outros | Parcial | GIVE e a missão “Ouvir até o fim” |
-| 13, 13A | Terminar relacionamentos | Fora | O produto não orienta decisões sobre relações |
+| 13, 13A | Terminar relacionamentos | Sim, sob demanda | Pensar em encerrar uma relação: ajuda a pensar, não recomenda; aviso de segurança (180 e 190) |
 | 14, 15, 16, 16A–C | Dialética | Sim | Os dois lados |
 | 17, 18, 18A | Validação | Sim | Validar alguém |
 | 19, 19A | Recuperar-se de invalidação | Sim | Autovalidação |
@@ -115,7 +115,7 @@ Legenda: **Sim** = há ferramenta; **Parcial** = coberto dentro de outra ferrame
 | 17, 18 | Emoções positivas (longo prazo), valores | Sim | Ação coerente com valores; mapa Minha identidade |
 | 19 | Maestria e antecipação | Sim | Construir maestria; Plano para obstáculos |
 | 20 | Cuidar do corpo (SABER) | Sim | Cuidar do corpo (SABER) |
-| 20A | Protocolo para pesadelos | Fora | Protocolo clínico; precisa de acompanhamento |
+| 20A | Protocolo para pesadelos | Sim, sob demanda | Pesadelos que se repetem, com o cuidado do manual sobre pesadelos de conteúdo muito doloroso |
 | 20B | Higiene do sono | Sim | Preparar o sono |
 | 21, 22 | Mindfulness das emoções atuais | Sim | Deixar a emoção passar |
 | 23 | Manejar emoções extremas | Sim | Guia: “A emoção está alta demais para pensar” |
@@ -139,7 +139,12 @@ Legenda: **Sim** = há ferramenta; **Parcial** = coberto dentro de outra ferrame
 | 13 | Estar disposto | Sim | Disposição |
 | 14, 14A | Meio sorriso e mãos dispostas | Sim | Meio sorriso e mãos abertas |
 | 15, 15A | Mindfulness de pensamentos atuais | Sim | Observar os pensamentos |
-| 16 a 21 | Quando a crise é adição | Fora | Fora do escopo; exige acompanhamento específico |
+| 16, 17, 17A | Abstinência dialética | Sim, sob demanda | Parar e ter um plano para o tropeço, com aviso sobre parar álcool e substâncias de uma vez |
+| 18, 18A | Mente límpida | Sim, sob demanda | Mente límpida |
+| 19 | Reforço da comunidade | Sim, sob demanda | Uma vida que compense |
+| 20 | Queimar pontes e construir novas | Sim, sob demanda | Fechar caminhos e abrir outros |
+| 21 | Rebelião alternativa e negação adaptativa | Sim, sob demanda | Rebeldia que não me prejudica |
+| 16A | Lista de adições comuns | Parcial | Citada no guia como exemplos |
 
 ### Fichas de tarefas
 
@@ -148,6 +153,20 @@ campos opcionais de cada ferramenta (guardados em “Usos de ferramentas”), a 
 semana da trilha, o cartão de habilidades do dia e a revisão semanal. Nenhum campo é obrigatório, por
 regra do produto — é a principal diferença em relação ao manual, que trata a tarefa como parte do
 treinamento.
+
+## Ferramentas sob demanda
+
+Quatro temas tinham ficado de fora na primeira versão desta auditoria e foram incluídos a pedido da dona
+do projeto: teoria biossocial, protocolo de pesadelos, terminar relacionamentos e as habilidades para
+comportamentos aditivos. Por serem temas delicados, as oito ferramentas:
+
+- ficam fora da trilha e nunca aparecem como habilidade do dia — só quando a usuária procura, na tela
+  Ferramentas ou no guia por situação;
+- mostram antes do primeiro passo o cuidado correspondente (segurança em relações com violência;
+  pesadelos de conteúdo muito doloroso; risco de parar álcool e substâncias de uma vez);
+- não recomendam ficar ou sair de uma relação e não fazem leitura da história da usuária.
+
+Para esses temas, o acompanhamento profissional pesa ainda mais do que para o resto do aplicativo.
 
 ## O que o manual do terapeuta pede e um aplicativo não entrega
 

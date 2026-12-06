@@ -59,7 +59,7 @@ A publicação não é automática; cada nova versão precisa ser enviada de nov
 - **Minha identidade**: mapa de valores, interesses, necessidades e limites com status editável, evidências
   ligadas a itens e virtudes, histórico datado e reversível, sugestões de padrão sempre como pergunta,
   variações de gosto e períodos sem dados mostrados sem julgamento.
-- **Ferramentas**: 42 cartões organizados pelos quatro módulos do manual de habilidades em DBT (mindfulness,
+- **Ferramentas**: 50 cartões organizados pelos quatro módulos do manual de habilidades em DBT (mindfulness,
   tolerância ao mal-estar, regulação emocional, efetividade interpessoal) e pelas habilidades gerais; modo
   rápido; "Sair sem salvar" sempre visível; registro só se a usuária quiser. Ver `docs/AUDITORIA_DBT.md`.
 - **Guia de habilidades**: "Qual habilidade usar agora?" por situação, trilha de 24 semanas na ordem do

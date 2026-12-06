@@ -18,6 +18,8 @@ export interface Skill {
   quick: boolean;
   /** Módulo do treinamento de habilidades a que a ferramenta pertence. */
   module: SkillModule;
+  /** Só aparece quando a usuária procura: fica fora da trilha e nunca é sugerida como habilidade do dia. */
+  onDemand?: boolean;
   /** Cuidado de segurança mostrado antes dos passos. */
   caution?: string;
   steps: SkillStep[];
@@ -466,6 +468,96 @@ export const SKILLS: Skill[] = [
       { label: 'O outro lado', text: 'O que pode ser verdade do outro ponto de vista — o de outra pessoa ou o de outra parte de mim?', field: 'lado-b' },
       { label: 'As duas coisas', text: 'Junte com “e”, não com “mas”.', field: 'sintese', example: EX + '“estou fazendo o melhor que posso e quero aprender a fazer diferente”.' },
       { label: 'Sem absolutos', text: 'Repare em “sempre”, “nunca”, “tudo”, “nada”. Quase sempre existe um meio.' },
+    ],
+  },
+  // ───────── Sob demanda: só aparecem quando a usuária procura (fora da trilha e da habilidade do dia) ─────────
+  {
+    id: 'teoria-biossocial', title: 'Por que as emoções pesam tanto', summary: 'A explicação da DBT: sensibilidade e ambiente, sem culpa.', origin: 'original', quick: false, module: 'geral', onDemand: true,
+    originNote: 'Resumo próprio da teoria biossocial apresentada na orientação do treinamento de habilidades (Linehan, 2015). É uma explicação geral do manual, não uma leitura sobre a sua história: o aplicativo não sabe e não supõe o que você viveu.',
+    steps: [
+      { label: 'A parte do corpo', text: 'Segundo o manual, algumas pessoas nascem mais sensíveis: percebem mais, sentem mais forte e demoram mais para voltar à calma. Isso é um jeito de funcionar, não um defeito de caráter.' },
+      { label: 'A parte do ambiente', text: 'Emoções ficam mais difíceis de regular quando, ao longo da vida, elas foram ignoradas, corrigidas ou tratadas como exagero — muitas vezes por pessoas que faziam o melhor que sabiam.' },
+      { label: 'As duas juntas', text: 'O que pesa é a combinação: a pessoa influencia o ambiente, o ambiente influencia a pessoa, e assim por diante. Ninguém escolheu esse ponto de partida.' },
+      { label: 'O que dá para fazer', text: 'Ninguém aprende a regular emoções só por ouvir “se controle”. São habilidades, e habilidades se treinam. É para isso que servem as ferramentas daqui.' },
+      { label: 'Se quiser anotar', text: 'Alguma parte fez sentido para você? Pode ser que nenhuma faça, e tudo bem.', field: 'anotacao' },
+    ],
+  },
+  {
+    id: 'pesadelos', title: 'Pesadelos que se repetem', summary: 'Reescrever o sonho acordada e ensaiar o novo final.', origin: 'original', quick: false, module: 'regulacao', onDemand: true,
+    originNote: 'Baseado no protocolo para lidar com pesadelos incluído na regulação emocional da DBT (Linehan, 2015). Resumo próprio.',
+    caution: 'Comece por um pesadelo que você consegue olhar agora. Se ele repete algo muito doloroso que aconteceu de verdade, o próprio manual orienta deixar para quando houver preparo — de preferência com quem acompanha você. Dá para parar a qualquer passo.',
+    steps: [
+      { label: 'Primeiro, acalmar', text: 'Antes de mexer no sonho, pratique algo que acalma: respiração compassada, relaxar os músculos, uma imagem agradável. Só siga se estiver bem.' },
+      { label: 'Escolher um', text: 'Um pesadelo que se repete e que você consegue encarar hoje. Não precisa ser o pior.' },
+      { label: 'Escrever como ele é (opcional)', text: 'O que você vê, ouve e sente, e o que pensa de si no sonho. Se o pesadelo for sobre algo muito doloroso, pule este passo.', field: 'pesadelo' },
+      { label: 'Mudar antes da parte ruim', text: 'Invente uma mudança que aconteça antes de o pior ocorrer e que leve a um final de paz. Vale qualquer coisa, inclusive o impossível: asas, uma porta nova, alguém que chega.', field: 'mudanca' },
+      { label: 'Escrever a nova versão', text: 'O sonho inteiro, já com a mudança e o novo final.', field: 'nova-versao' },
+      { label: 'Ensaiar toda noite', text: 'Antes de dormir, imagine a nova versão do começo ao fim e depois faça o relaxamento. Durante o dia, também vale repassar e relaxar em seguida.' },
+    ],
+  },
+  {
+    id: 'encerrar-relacao', title: 'Pensar em encerrar uma relação', summary: 'Organizar o pensamento com calma. A decisão é sua.', origin: 'original', quick: false, module: 'interpessoal', onDemand: true,
+    originNote: 'Baseado nas orientações sobre terminar relacionamentos, da efetividade interpessoal da DBT (Linehan, 2015). Texto próprio. Vale para qualquer relação — amizade, família, trabalho, namoro. O aplicativo não sugere ficar nem sair: ajuda a pensar.',
+    caution: 'Se existe violência, ameaça ou medo, a segurança vem antes de qualquer conversa. Não avise sobre a saída sem apoio. Central de Atendimento à Mulher: 180 (gratuito, 24 horas). Perigo imediato: 190.',
+    steps: [
+      { label: 'Em que estado estou?', text: 'O manual é direto: esta decisão se toma em mente sábia, nunca no auge da emoção. Se a emoção está alta agora, a decisão pode esperar um dia.' },
+      { label: 'O que a relação faz comigo', text: 'Ela fere algo importante — segurança, respeito por mim, paz? Ou atrapalha o que eu quero viver e as minhas outras relações? Só fatos.', field: 'efeitos' },
+      { label: 'Dá para melhorar?', text: 'Se a relação é importante, não fere e há motivo para esperar mudança, o caminho pode ser tentar resolver antes. Veja “Solução de problemas” e “DEAR MAN”.', field: 'melhorar' },
+      { label: 'Se for sair: preparar', text: 'Pense no que pode atrapalhar e ensaie antes o que vai dizer. Veja “Plano para obstáculos”.', field: 'preparo' },
+      { label: 'Falar com clareza', text: 'Direta, gentil e sem abrir mão do respeito por você: DEAR MAN, GIVE e FAST juntas.' },
+      { label: 'Se o afeto continuar', text: 'Gostar de alguém e precisar se afastar podem existir ao mesmo tempo. A ação oposta ajuda: não procurar, não reler mensagens, ocupar o tempo com a sua vida.' },
+    ],
+  },
+  {
+    id: 'abstinencia-dialetica', title: 'Parar e ter um plano para o tropeço', summary: 'Para um hábito que eu quero largar.', origin: 'original', quick: false, module: 'tolerancia', onDemand: true,
+    originNote: 'Baseado na abstinência dialética, das habilidades da DBT para quando a crise é um comportamento aditivo (Linehan, 2015). Texto próprio. Serve para qualquer hábito difícil de largar: substâncias, compras, jogos, telas, comida, uma pessoa.',
+    caution: 'Parar de uma vez o álcool ou certas substâncias e remédios pode fazer mal ao corpo. Nesses casos, procure antes um serviço de saúde. Esta ferramenta não substitui tratamento.',
+    steps: [
+      { label: 'O hábito', text: 'Qual comportamento eu quero largar?', field: 'habito' },
+      { label: 'O alvo: parar por inteiro', text: 'Quem se compromete a parar de vez costuma ficar mais tempo longe. Então o alvo é esse, sem “só um pouquinho”.' },
+      { label: 'E um plano para o tropeço', text: 'Se acontecer, não é “perdi tudo”: é diminuir o estrago e voltar o quanto antes. As duas ideias valem juntas.' },
+      { label: 'Para me manter longe', text: 'Pessoas e atividades que ajudam, o que eu preciso tirar de perto, a quem vou contar.', field: 'plano-manter' },
+      { label: 'Se eu tropeçar', text: 'Quem eu procuro, o que tiro de perto na hora, qual ferramenta abro. A culpa costuma puxar de volta para o hábito; voltar ao plano funciona melhor.', field: 'plano-tropeco' },
+    ],
+  },
+  {
+    id: 'mente-limpida', title: 'Mente límpida', summary: 'Longe do hábito e atenta aos riscos.', origin: 'original', quick: false, module: 'tolerancia', onDemand: true,
+    originNote: 'Baseado em “mente límpida”, das habilidades da DBT para comportamentos aditivos (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Um extremo', text: 'Quando o hábito manda: o impulso decide os pensamentos e as ações, e qualquer motivo serve.' },
+      { label: 'O outro extremo', text: 'Quando já parei e acho que estou imune: “agora eu consigo chegar perto, comigo não acontece mais”.' },
+      { label: 'O meio', text: 'Mente límpida é estar longe do hábito sabendo que a vontade pode voltar — e por isso manter os cuidados.' },
+      { label: 'Onde estou hoje?', text: 'E qual cuidado pequeno combina com isso?', field: 'cuidado' },
+    ],
+  },
+  {
+    id: 'reforco-comunidade', title: 'Uma vida que compense', summary: 'Trocar o que o hábito dava por coisas que valem mais.', origin: 'original', quick: false, module: 'tolerancia', onDemand: true,
+    originNote: 'Baseado no reforço da comunidade, das habilidades da DBT para comportamentos aditivos (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Força de vontade não basta', text: 'O manual diz isso com todas as letras. O que sustenta é a vida sem o hábito ficar mais gostosa do que a vida com ele.' },
+      { label: 'O que o hábito me dava', text: 'Alívio, companhia, descanso, emoção, pertencimento? Saber isso mostra o que precisa ser substituído.', field: 'o-que-dava' },
+      { label: 'Pessoas e atividades', text: 'Com quem, e fazendo o quê, eu fico bem sem ele? Se não souber, vale experimentar grupos e atividades diferentes. A aba Descobrir pode ajudar.', field: 'substitutos' },
+      { label: 'Reparar a diferença', text: 'Por alguns dias, note o que acontece de bom quando o hábito não está. Isso também se treina.' },
+    ],
+  },
+  {
+    id: 'queimar-pontes', title: 'Fechar caminhos e abrir outros', summary: 'Dificultar o hábito e ter uma imagem para a hora da vontade.', origin: 'original', quick: false, module: 'tolerancia', onDemand: true,
+    originNote: 'Baseado em “queimando pontes e construindo novas”, das habilidades da DBT para comportamentos aditivos (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'O que facilita', text: 'Liste o que torna o hábito possível: lugares, horários, aplicativos, contatos, dinheiro à mão.', field: 'facilita' },
+      { label: 'Fechar o caminho', text: 'Tire de perto o que der: apagar, bloquear, devolver, jogar fora, mudar o trajeto.', field: 'fechar' },
+      { label: 'Contar para alguém', text: 'Dizer a uma pessoa de confiança que você parou torna a volta mais difícil — e o apoio mais fácil.' },
+      { label: 'Uma imagem no lugar', text: 'A vontade vem com imagens e cheiros. Prepare outra cena bem viva — uma praia, um cheiro de que gosta — para chamar quando ela aparecer.', field: 'imagem' },
+      { label: 'Surfar a vontade', text: 'Ela sobe, chega ao topo e desce, como onda. Dá para observar sem obedecer.' },
+    ],
+  },
+  {
+    id: 'rebeliao-alternativa', title: 'Rebeldia que não me prejudica', summary: 'Quando o hábito é também um jeito de dizer “ninguém manda em mim”.', origin: 'original', quick: false, module: 'tolerancia', onDemand: true,
+    originNote: 'Baseado em rebelião alternativa e negação adaptativa, das habilidades da DBT para comportamentos aditivos (Linehan, 2015). Exemplos próprios.',
+    steps: [
+      { label: 'A parte rebelde', text: 'Às vezes o hábito é a forma de escapar de regras, do tédio ou de expectativas. Essa vontade é legítima; dá para atendê-la de outro jeito.' },
+      { label: 'Outra rebeldia', text: 'Algo fora do esperado que não custe caro depois: uma cor no cabelo, uma roupa diferente, dizer uma opinião impopular, uma gentileza anônima, uma carta dizendo exatamente o que você pensa.', field: 'rebeldia' },
+      { label: 'Trocar o pedido', text: 'Na hora da vontade, sem discutir com você mesma, diga que o que quer é outra coisa — um chá, um doce, uma volta no quarteirão — e vá atrás dela.', field: 'troca' },
     ],
   },
 ];

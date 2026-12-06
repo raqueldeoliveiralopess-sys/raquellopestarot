@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-const PATHS = ['/', '/#/descobrir', '/#/identidade', '/#/ferramentas', '/#/ferramentas/stop', '/#/ferramentas/tip', '/#/guia', '/#/rotina', '/#/diario', '/#/diario/semana', '/#/config', '/#/sobre', '/#/apoio'];
+const PATHS = ['/', '/#/descobrir', '/#/identidade', '/#/ferramentas', '/#/ferramentas/stop', '/#/ferramentas/tip', '/#/ferramentas/encerrar-relacao', '/#/guia', '/#/rotina', '/#/diario', '/#/diario/semana', '/#/config', '/#/sobre', '/#/apoio'];
 // O axe declara o tipo Page de outra cópia do playwright-core; em execução é o mesmo objeto.
 const scan = async (page: Page) =>
   (await new AxeBuilder({ page: page as never }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()).violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`);

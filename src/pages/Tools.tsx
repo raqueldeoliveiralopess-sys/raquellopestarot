@@ -26,6 +26,7 @@ export function Tools() {
                 <Link to={`/ferramentas/${s.id}`} className="tool-link"><strong>{s.title}</strong></Link>
                 <p className="muted">{s.summary}</p>
                 <span className="tag">{s.origin === 'original' ? 'Habilidade DBT' : 'Adaptação autoral'}</span>
+                {s.onDemand && <span className="tag">Só quando você procurar</span>}
               </li>
             ))}
           </ul>

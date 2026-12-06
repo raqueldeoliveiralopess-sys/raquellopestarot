@@ -17,7 +17,9 @@ export const SITUATIONS: Situation[] = [
   { id: 'conversa', title: 'Preciso pedir algo, dizer não ou ter uma conversa difícil', hint: 'Saber o que importa mais e preparar as palavras.', skills: ['prioridades-conversa', 'dear-man', 'give', 'fast', 'intensidade-pedido'] },
   { id: 'nao-muda', title: 'É algo que eu não posso mudar agora', hint: 'Parar de brigar com a realidade para sofrer menos.', skills: ['aceitacao-radical', 'redirecionar-mente', 'disposicao', 'meio-sorriso'] },
   { id: 'pensamentos', title: 'Os pensamentos não param', hint: 'Notar o pensamento sem ir atrás dele.', skills: ['pensamentos-atuais', 'observar', 'uma-coisa', 'mente-sabia'] },
-  { id: 'critica', title: 'Estou me criticando ou me senti desconsiderada', hint: 'Reconhecer o que sinto sem me atacar.', skills: ['autovalidacao', 'sem-julgar', 'dialetica', 'bondade-amorosa'] },
-  { id: 'base', title: 'Quero cuidar da base: corpo, sono, coisas boas', hint: 'O que deixa os dias menos à flor da pele.', skills: ['saber', 'sono', 'pequenos-prazeres', 'maestria', 'acao-valores'] },
+  { id: 'critica', title: 'Estou me criticando ou me senti desconsiderada', hint: 'Reconhecer o que sinto sem me atacar.', skills: ['autovalidacao', 'sem-julgar', 'dialetica', 'bondade-amorosa', 'teoria-biossocial'] },
+  { id: 'base', title: 'Quero cuidar da base: corpo, sono, coisas boas', hint: 'O que deixa os dias menos à flor da pele.', skills: ['saber', 'sono', 'pesadelos', 'pequenos-prazeres', 'maestria', 'acao-valores'] },
+  { id: 'habito', title: 'Tenho um hábito que quero largar', hint: 'Substâncias, compras, jogos, telas, comida ou outro comportamento difícil de parar.', skills: ['abstinencia-dialetica', 'mente-limpida', 'reforco-comunidade', 'queimar-pontes', 'rebeliao-alternativa', 'pros-contras'] },
+  { id: 'relacao', title: 'Estou pensando em me afastar de alguém', hint: 'Organizar o pensamento com calma. O aplicativo não sugere ficar nem sair.', skills: ['mente-sabia', 'prioridades-conversa', 'encerrar-relacao'] },
   { id: 'depois', title: 'Quero entender algo que já aconteceu', hint: 'Com calma, e só se fizer sentido hoje.', skills: ['analise-cadeia', 'elos-perdidos'] },
 ];

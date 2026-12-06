@@ -68,7 +68,18 @@ describe('trilha de 24 semanas', () => {
   it('só aponta para ferramentas que existem, e toda ferramenta aparece na trilha', () => {
     const inTrail = new Set(TRAIL.flatMap((w) => w.skills));
     for (const id of inTrail) expect(SKILL_BY_ID.has(id), id).toBe(true);
-    for (const s of SKILLS) expect(inTrail.has(s.id), s.id).toBe(true);
+    for (const s of SKILLS) expect(inTrail.has(s.id), s.id).toBe(!s.onDemand);
+  });
+
+  it('temas delicados ficam sob demanda: nunca viram habilidade do dia e trazem os cuidados do manual', () => {
+    const onDemand = SKILLS.filter((s) => s.onDemand).map((s) => s.id).sort();
+    expect(onDemand).toEqual(['abstinencia-dialetica', 'encerrar-relacao', 'mente-limpida', 'pesadelos', 'queimar-pontes', 'rebeliao-alternativa', 'reforco-comunidade', 'teoria-biossocial']);
+    for (const s of SKILLS.filter((x) => x.onDemand)) expect(s.quick).toBe(false);
+    expect(SKILL_BY_ID.get('encerrar-relacao')?.caution).toMatch(/180/);
+    expect(SKILL_BY_ID.get('pesadelos')?.caution).toMatch(/parar a qualquer passo/);
+    expect(SKILL_BY_ID.get('abstinencia-dialetica')?.caution).toMatch(/serviço de saúde/);
+    const start = '2026-01-05';
+    for (let d = 0; d < 24 * 7; d++) expect(SKILL_BY_ID.get(skillOfDay(start, addDays(start, d)).skillId)?.onDemand).toBeFalsy();
   });
 
   it('semana e habilidade do dia são determinísticas e recomeçam depois da semana 24', () => {

@@ -23,6 +23,10 @@ Comandos: `npm run check` (lint, typecheck, unitários, build) e `npm run build 
 - Nada de questionário obrigatório nem perguntas em cascata. Todo registro é opcional.
 - É um guia diário de habilidades DBT, não uma terapeuta: sem IA, sem conversa, sem interpretar o que ela
   escreve. Novas ferramentas seguem `docs/AUDITORIA_DBT.md` e trazem aviso de saúde quando o manual traz.
+- Ferramentas `onDemand` (hábitos difíceis de largar, pesadelos, encerrar uma relação, teoria biossocial) foram
+  incluídas a pedido da dona do projeto. Ficam fora da trilha e da habilidade do dia, nunca são sugeridas
+  sozinhas, mantêm os avisos de segurança e não recomendam ficar ou sair de uma relação nem explicam a
+  história dela.
 - O planner pessoal é privado: nunca colocar o endereço, o código ou o conteúdo dele no repositório. A ligação
   é por arquivo trazido pela usuária (`docs/INTEGRACAO_PLANNER.md`).
 - Sem streaks, pontos, medalhas, rankings, confete ou porcentagem de identidade.
