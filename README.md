@@ -36,17 +36,16 @@ Os testes e2e usam o Chromium já instalado na máquina; `@playwright/test` est�
 
 ## Instalar no iPhone
 
-Um PWA só é instalável quando servido por **HTTPS**. Este repositório não faz deploy: publique a pasta
-`dist/` em uma hospedagem estática de sua confiança (o build usa caminhos relativos e rotas com `#`, então
-funciona em qualquer subpasta, sem configuração de servidor). Depois:
+O app está publicado em **https://ancora-meu-cotidiano.netlify.app** (Netlify, configuração em
+`netlify.toml`).
 
 1. Abra o endereço no **Safari**.
 2. Toque em **Compartilhar** → **Adicionar à Tela de Início**.
 3. Abra sempre pelo ícone. No iPhone, o app instalado guarda dados separados do Safari.
 
-O site publicado contém apenas o código e o conteúdo genérico do app — nenhum dado pessoal. Mesmo assim,
-quem tiver o endereço consegue abrir o app (vazio). Para testar na rede local sem publicar, o iPhone exige
-HTTPS, então `npm run preview` via IP local não instala nem ativa o modo offline.
+O site publicado contém apenas o código e o conteúdo genérico do app — nenhum dado pessoal sai do aparelho.
+O endereço é público: quem o tiver abre o app (vazio). Os buscadores são instruídos a não indexar a página.
+A publicação não é automática; cada nova versão precisa ser enviada de novo.
 
 ## O que está implementado
 

@@ -11,7 +11,8 @@ Comandos: `npm run check` (lint, typecheck, unitários, build) e `npm run build 
 - Nunca renderizar entrada da usuária como HTML. Validar com Zod tudo o que entra por importação.
 - Nunca afirmar que o IndexedDB é criptografado nem tratar PIN visual como proteção.
 - Não guardar senha de backup. Não enfraquecer os parâmetros de `src/lib/backup.ts`.
-- Não fazer deploy público, não usar credenciais.
+- Publicado na Netlify por decisão da dona do projeto (https://ancora-meu-cotidiano.netlify.app). Só publicar
+  de novo quando ela pedir; nunca publicar dados, nunca colocar credenciais no repositório.
 - Manter a CSP de `vite.config.ts` sem `unsafe-*`.
 
 ## Limites do produto
