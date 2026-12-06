@@ -19,7 +19,7 @@ test('primeira sessão: sem login nem questionário, missão em uma ação', asy
   await expect(mission(page)).toContainText('LIVE: Localizar');
   await expect(mission(page)).toContainText('Habilidade DBT: Mindfulness');
   await expect(mission(page)).toContainText('Primeiro passo:');
-  await expect(page.getByText(/Raquel|sequência|pontos/i)).toHaveCount(0);
+  await expect(page.getByText(/sequência|pontos|medalha/i)).toHaveCount(0);
 });
 
 test('onboarding opcional guarda sugestões como itens "explorando"', async ({ page }) => {
