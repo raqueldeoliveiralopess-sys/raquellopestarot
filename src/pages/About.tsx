@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Card, PageTitle } from '../components/ui';
 import { LIVE_LABEL, MISSIONS, VIRTUE_LABEL } from '../content/missions';
 import { REFERENCES } from '../content/references';
-import { SKILLS } from '../content/skills';
+import { MODULE_LABEL, MODULE_ORDER, SKILLS } from '../content/skills';
 import type { LiveLetter, Settings, Virtue } from '../domain/schemas';
 
 export function About({ settings }: { settings: Settings }) {
@@ -18,9 +18,15 @@ export function About({ settings }: { settings: Settings }) {
       <Card label="DBT">
         <h2>DBT — habilidades</h2>
         <p>As ferramentas se baseiam em habilidades da Terapia Comportamental Dialética, de Marsha Linehan: mindfulness, regulação emocional, tolerância ao mal-estar e efetividade interpessoal. Os textos são próprios deste aplicativo; nenhuma ficha dos manuais foi transcrita.</p>
-        <ul>
-          {SKILLS.map((s) => <li key={s.id}><strong>{s.title}</strong> — {s.origin === 'original' ? 'técnica original, texto próprio' : 'adaptação autoral'}. <span className="muted">{s.originNote}</span></li>)}
-        </ul>
+        <p><strong>Um guia diário de habilidades, não uma terapeuta.</strong> O guia e a trilha de 24 semanas organizam o estudo e a prática na ordem dos módulos do manual. O aplicativo não conversa, não interpreta o que você escreve, não acompanha o seu caso e não faz o papel da terapia individual nem do grupo de habilidades. As escolhas são sempre suas, e tudo funciona com regras fixas, sem inteligência artificial.</p>
+        {MODULE_ORDER.map((m) => (
+          <details key={m}>
+            <summary>{MODULE_LABEL[m].name} ({SKILLS.filter((s) => s.module === m).length})</summary>
+            <ul>
+              {SKILLS.filter((s) => s.module === m).map((s) => <li key={s.id}><strong>{s.title}</strong> — {s.origin === 'original' ? 'técnica original, texto próprio' : 'adaptação autoral'}. <span className="muted">{s.originNote}</span></li>)}
+            </ul>
+          </details>
+        ))}
       </Card>
 
       <Card label="LIVE">

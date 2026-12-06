@@ -12,8 +12,16 @@ export async function exportAll(db: AncoraDb = defaultDb): Promise<ExportFile> {
   return { format: 'ancora-export', schemaVersion: SCHEMA_VERSION, exportedAt: nowIso(), data: data as ExportData };
 }
 
-/** Ponto único para migrar arquivos de versões antigas. Hoje só existe a versão 1. */
+/**
+ * Ponto único para migrar arquivos de versões antigas.
+ * v1 → v2: surgiram as tabelas `skillUses` e `routineBlocks`; um arquivo antigo passa a tê-las vazias.
+ */
 export function migrateExport(raw: unknown): unknown {
+  if (!raw || typeof raw !== 'object') return raw;
+  const file = raw as { schemaVersion?: unknown; data?: unknown };
+  if (file.schemaVersion === 1 && file.data && typeof file.data === 'object') {
+    return { ...file, schemaVersion: 2, data: { skillUses: [], routineBlocks: [], ...(file.data as object) } };
+  }
   return raw;
 }
 
@@ -59,6 +67,8 @@ export const TABLE_LABEL: Record<TableName, string> = {
   copingPlans: 'Planos para obstáculos',
   weeklyReviews: 'Revisões semanais',
   activityStates: 'Marcações do catálogo',
+  skillUses: 'Habilidades marcadas no cartão',
+  routineBlocks: 'Blocos da rotina',
 };
 
 export async function previewImport(file: ExportFile, db: AncoraDb = defaultDb): Promise<ImportPreview> {

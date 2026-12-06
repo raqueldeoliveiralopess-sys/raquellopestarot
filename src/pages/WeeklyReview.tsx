@@ -17,6 +17,7 @@ export function WeeklyReviewPage({ today }: { today: string }) {
     checkIns: await db.checkIns.where('date').between(start, end, true, true).toArray(),
     skillSessions: await db.skillSessions.where('date').between(start, end, true, true).toArray(),
     diaryEntries: await db.diaryEntries.where('date').between(start, end, true, true).toArray(),
+    skillUses: await db.skillUses.where('date').between(start, end, true, true).toArray(),
     missionInstances: await db.missionInstances.toArray(),
   }), [start, end]);
   const reviews = useLiveQuery(() => db.weeklyReviews.orderBy('periodStart').reverse().toArray(), []);

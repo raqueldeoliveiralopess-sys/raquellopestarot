@@ -1,4 +1,4 @@
-// Cartões de uso imediato. Textos autorais que descrevem como praticar cada habilidade;
+// Cartões de uso imediato, organizados pelos módulos do treinamento de habilidades em DBT. Textos autorais que descrevem como praticar cada habilidade;
 // não reproduzem fichas dos manuais. `origin` distingue técnica descrita na fonte de adaptação deste app.
 
 export interface SkillStep {
@@ -16,14 +16,29 @@ export interface Skill {
   origin: 'original' | 'adaptacao';
   originNote: string;
   quick: boolean;
+  /** Módulo do treinamento de habilidades a que a ferramenta pertence. */
+  module: SkillModule;
+  /** Cuidado de segurança mostrado antes dos passos. */
+  caution?: string;
   steps: SkillStep[];
 }
+
+export type SkillModule = 'mindfulness' | 'tolerancia' | 'regulacao' | 'interpessoal' | 'geral';
+
+export const MODULE_LABEL: Record<SkillModule, { name: string; about: string }> = {
+  mindfulness: { name: 'Mindfulness', about: 'Estar presente, de propósito e sem julgar.' },
+  tolerancia: { name: 'Tolerância ao mal-estar', about: 'Atravessar um momento difícil sem piorar a situação, e aceitar o que não dá para mudar agora.' },
+  regulacao: { name: 'Regulação emocional', about: 'Entender as emoções, mudar as que não ajudam e cuidar da base.' },
+  interpessoal: { name: 'Efetividade interpessoal', about: 'Pedir, recusar e cuidar das relações mantendo o autorrespeito.' },
+  geral: { name: 'Habilidades gerais', about: 'Olhar um episódio com calma e escolher um caminho.' },
+};
+export const MODULE_ORDER: SkillModule[] = ['mindfulness', 'tolerancia', 'regulacao', 'interpessoal', 'geral'];
 
 const EX = 'Exemplo genérico — não é um fato sobre você: ';
 
 export const SKILLS: Skill[] = [
   {
-    id: 'stop', title: 'STOP', summary: 'Uma pausa entre o impulso e a ação.', origin: 'original', quick: true,
+    id: 'stop', title: 'STOP', summary: 'Uma pausa entre o impulso e a ação.', origin: 'original', quick: true, module: 'tolerancia',
     originNote: 'Habilidade de tolerância ao mal-estar da DBT (Linehan, 2015). Texto próprio.',
     steps: [
       { label: 'Pare', text: 'Não faça nada por um instante. Não envie, não responda, não decida.' },
@@ -33,7 +48,7 @@ export const SKILLS: Skill[] = [
     ],
   },
   {
-    id: 'autovalidacao', title: 'Autovalidação', summary: 'Reconhecer o que sente, sem se julgar.', origin: 'original', quick: true,
+    id: 'autovalidacao', title: 'Autovalidação', summary: 'Reconhecer o que sente, sem se julgar.', origin: 'original', quick: true, module: 'interpessoal',
     originNote: 'Validação é um princípio central da DBT (Linehan, 2015). Frases próprias deste app.',
     steps: [
       { label: 'Nomear', text: '“Estou sentindo…” — uma palavra basta.', field: 'sinto' },
@@ -42,7 +57,7 @@ export const SKILLS: Skill[] = [
     ],
   },
   {
-    id: 'mente-sabia', title: 'Mente Sábia', summary: 'Juntar o que sinto e o que sei.', origin: 'original', quick: true,
+    id: 'mente-sabia', title: 'Mente Sábia', summary: 'Juntar o que sinto e o que sei.', origin: 'original', quick: true, module: 'mindfulness',
     originNote: 'Conceito de mindfulness da DBT (Linehan, 2015). Texto próprio.',
     steps: [
       { label: 'Emoção', text: 'O que a emoção está dizendo agora?', field: 'emocao' },
@@ -51,7 +66,7 @@ export const SKILLS: Skill[] = [
     ],
   },
   {
-    id: 'verificar-fatos', title: 'Verificar os fatos', summary: 'Separar o que aconteceu do que eu concluí.', origin: 'original', quick: true,
+    id: 'verificar-fatos', title: 'Verificar os fatos', summary: 'Separar o que aconteceu do que eu concluí.', origin: 'original', quick: true, module: 'regulacao',
     originNote: 'Habilidade de regulação emocional da DBT (Linehan, 2015). Texto próprio.',
     steps: [
       { label: 'O que aconteceu?', text: 'Só o que uma câmera registraria.', field: 'fato', example: EX + '“a mensagem ainda não foi respondida”.' },
@@ -61,7 +76,7 @@ export const SKILLS: Skill[] = [
     ],
   },
   {
-    id: 'fast', title: 'FAST', summary: 'Manter o autorrespeito numa conversa.', origin: 'original', quick: false,
+    id: 'fast', title: 'FAST', summary: 'Manter o autorrespeito numa conversa.', origin: 'original', quick: false, module: 'interpessoal',
     originNote: 'Habilidade de efetividade interpessoal da DBT (Linehan, 2015). Texto próprio.',
     steps: [
       { label: 'Justa', text: 'Ser justa com a outra pessoa e com você.' },
@@ -71,7 +86,7 @@ export const SKILLS: Skill[] = [
     ],
   },
   {
-    id: 'acao-valores', title: 'Ação coerente com valores', summary: 'Um passo pequeno na direção do que importa.', origin: 'adaptacao', quick: false,
+    id: 'acao-valores', title: 'Ação coerente com valores', summary: 'Um passo pequeno na direção do que importa.', origin: 'adaptacao', quick: false, module: 'regulacao',
     originNote: 'Adaptação autoral inspirada no trabalho com valores da DBT e na etapa I do LIVE.',
     steps: [
       { label: 'Um valor', text: 'Escolha um valor seu que importa hoje.', field: 'valor' },
@@ -80,7 +95,7 @@ export const SKILLS: Skill[] = [
     ],
   },
   {
-    id: 'cope-ahead', title: 'Plano para obstáculos', summary: 'Combinar antes o que fazer se algo atrapalhar.', origin: 'original', quick: false,
+    id: 'cope-ahead', title: 'Plano para obstáculos', summary: 'Combinar antes o que fazer se algo atrapalhar.', origin: 'original', quick: false, module: 'regulacao',
     originNote: 'Habilidade “Cope Ahead” da DBT (Linehan, 2015); corresponde à etapa E do LIVE. Texto próprio.',
     steps: [
       { label: 'Se acontecer…', text: 'Qual situação costuma atrapalhar?', field: 'trigger', example: EX + '“se eu estiver cansada”.' },
@@ -89,7 +104,7 @@ export const SKILLS: Skill[] = [
     ],
   },
   {
-    id: 'autoconforto', title: 'Autoconforto sensorial', summary: 'Acalmar-se pelos cinco sentidos.', origin: 'original', quick: true,
+    id: 'autoconforto', title: 'Autoconforto sensorial', summary: 'Acalmar-se pelos cinco sentidos.', origin: 'original', quick: true, module: 'tolerancia',
     originNote: 'Habilidade de tolerância ao mal-estar da DBT (Linehan, 2015). Sugestões próprias.',
     steps: [
       { label: 'Escolha um sentido', text: 'Visão: uma imagem bonita ou a luz mais baixa. Audição: um som calmo. Olfato: um cheiro bom. Paladar: algo gostoso, devagar. Tato: uma coberta, água morna.' },
@@ -97,7 +112,7 @@ export const SKILLS: Skill[] = [
     ],
   },
   {
-    id: 'pequenos-prazeres', title: 'Pequenos prazeres', summary: 'Uma coisa agradável e curta, agora.', origin: 'adaptacao', quick: true,
+    id: 'pequenos-prazeres', title: 'Pequenos prazeres', summary: 'Uma coisa agradável e curta, agora.', origin: 'adaptacao', quick: true, module: 'regulacao',
     originNote: 'Adaptação autoral de “acumular experiências positivas” (DBT) e da etapa L do LIVE.',
     steps: [
       { label: 'Escolha uma', text: 'Uma música. Um gole de algo gostoso. Olhar pela janela. Um cheiro bom. Esticar o corpo.' },
@@ -105,7 +120,7 @@ export const SKILLS: Skill[] = [
     ],
   },
   {
-    id: 'analise-cadeia', title: 'Análise em cadeia (curta)', summary: 'Olhar um episódio elo por elo. Opcional.', origin: 'original', quick: false,
+    id: 'analise-cadeia', title: 'Análise em cadeia (curta)', summary: 'Olhar um episódio elo por elo. Opcional.', origin: 'original', quick: false, module: 'geral',
     originNote: 'Versão curta e opcional da análise em cadeia da DBT (Linehan, 2015). Todos os campos podem ficar em branco.',
     steps: [
       { label: 'Vulnerabilidades (opcional)', text: 'Algo deixava você mais sensível? Sono, fome, cansaço, dor.', field: 'vulnerabilidades' },
@@ -117,6 +132,340 @@ export const SKILLS: Skill[] = [
       { label: 'Consequência', text: 'O que aconteceu depois, ou o que poderia acontecer.', field: 'consequencia' },
       { label: 'Alternativa', text: 'Em que elo caberia outra resposta? Qual?', field: 'alternativa' },
       { label: 'Reparação (opcional)', text: 'Há algo a reparar — com você ou com alguém — sem humilhação?', field: 'reparacao' },
+    ],
+  },
+  // ───────── Habilidades gerais ─────────
+  {
+    id: 'opcoes-problema', title: 'Quatro caminhos diante de um problema', summary: 'Resolver, mudar o que sinto, tolerar — ou ficar como está.', origin: 'original', quick: false, module: 'geral',
+    originNote: 'Baseado nas opções para lidar com qualquer problema, das habilidades gerais da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'O problema, em uma linha', text: 'O que está incomodando, do jeito mais simples possível.', field: 'problema' },
+      { label: 'Dá para resolver?', text: 'Se a situação pode mudar, o caminho é agir sobre ela: uma conversa, um pedido, um passo prático. Veja “Solução de problemas” e “DEAR MAN”.' },
+      { label: 'Dá para sentir de outro jeito?', text: 'Se a situação fica, às vezes a resposta emocional pode mudar. Veja “Verificar os fatos” e “Ação oposta”.' },
+      { label: 'Dá para tolerar?', text: 'Se nem a situação nem a emoção mudam agora, resta atravessar sem piorar. Veja “Aceitação radical” e as ferramentas de crise.' },
+      { label: 'Qual caminho hoje?', text: 'Não escolher também é um caminho — só que costuma manter tudo igual. Qual deles cabe hoje?', field: 'caminho' },
+    ],
+  },
+  {
+    id: 'elos-perdidos', title: 'O que faltou? (elos perdidos)', summary: 'Quando eu queria ter feito algo e não fiz.', origin: 'original', quick: false, module: 'geral',
+    originNote: 'Versão curta da análise de elos perdidos (missing links) da DBT (Linehan, 2015). Texto próprio. Serve para entender, não para se cobrar.',
+    steps: [
+      { label: 'Eu sabia?', text: 'Eu sabia o que era esperado ou o que eu queria fazer? Se não, o que atrapalhou saber?', field: 'sabia' },
+      { label: 'Eu queria?', text: 'Na hora, eu estava disposta a fazer? Se não, o que pesou contra?', field: 'queria' },
+      { label: 'Eu lembrei?', text: 'A ideia me veio à cabeça no momento certo? Se não, o que ajudaria a lembrar?', field: 'lembrei' },
+      { label: 'O que entrou no meio?', text: 'Se eu sabia, queria e lembrei: o que atrapalhou na prática?', field: 'obstaculo' },
+      { label: 'Um ajuste', text: 'Um ajuste pequeno para a próxima vez. Só um.', field: 'ajuste', example: EX + '“deixar o material separado na véspera”.' },
+    ],
+  },
+
+  // ───────── Mindfulness ─────────
+  {
+    id: 'observar', title: 'Observar', summary: 'Só notar, sem colocar palavras.', origin: 'original', quick: true, module: 'mindfulness',
+    originNote: 'Habilidade “o que fazer” de mindfulness da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Escolha um ponto', text: 'A respiração, um som do ambiente, a sensação dos pés no chão ou um objeto à sua frente.' },
+      { label: 'Só note', text: 'Por um minuto, perceba o que chega pelos sentidos. Sem descrever, sem avaliar, sem tentar mudar.' },
+      { label: 'A mente saiu? Volte', text: 'Distrair-se faz parte. Notar que saiu e voltar já é a prática.' },
+    ],
+  },
+  {
+    id: 'descrever', title: 'Descrever', summary: 'Colocar em palavras só o que foi observado.', origin: 'original', quick: false, module: 'mindfulness',
+    originNote: 'Habilidade “o que fazer” de mindfulness da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'O quê', text: 'Escolha algo que você está percebendo agora: uma sensação, um pensamento ou algo do ambiente.' },
+      { label: 'Em palavras', text: 'Descreva como quem faz uma legenda: quem, o quê, onde, quando. “Notei que…”, “Veio o pensamento de que…”.', field: 'descricao', example: EX + '“notei um aperto no peito”, e não “estou péssima”.' },
+      { label: 'Fato não é opinião', text: 'Um pensamento é um pensamento; uma sensação é uma sensação. Nenhum dos dois é, por si só, um fato sobre o mundo.' },
+    ],
+  },
+  {
+    id: 'participar', title: 'Participar', summary: 'Entrar por inteiro no que estou fazendo.', origin: 'original', quick: false, module: 'mindfulness',
+    originNote: 'Habilidade “o que fazer” de mindfulness da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Uma atividade', text: 'Escolha algo simples que você já ia fazer: lavar a louça, cantar, caminhar, brincar, dançar.' },
+      { label: 'Por inteiro', text: 'Faça só isso, com o corpo todo, sem se assistir de fora e sem narrar.' },
+      { label: 'Volte quando sair', text: 'Quando a cabeça for para outro lugar, volte para a atividade. Quantas vezes for preciso.' },
+    ],
+  },
+  {
+    id: 'sem-julgar', title: 'Sem julgar', summary: 'Trocar a avaliação pela descrição.', origin: 'original', quick: false, module: 'mindfulness',
+    originNote: 'Habilidade “como fazer” de mindfulness da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Notar o julgamento', text: 'Perceba uma avaliação que apareceu: “bom”, “ruim”, “ridícula”, “tinha que”. Só notar que é um julgamento já conta.', field: 'julgamento' },
+      { label: 'Trocar por fatos', text: 'O que aconteceu, o que eu senti, que consequência teve — sem os adjetivos.', field: 'fatos', example: EX + 'em vez de “fui horrível”, “falei alto e depois me senti mal”.' },
+      { label: 'Sem julgar o julgar', text: 'Julgar é hábito de todo mundo. Não precisa se criticar por ter julgado.' },
+    ],
+  },
+  {
+    id: 'uma-coisa', title: 'Uma coisa de cada vez', summary: 'A atenção inteira em uma tarefa só.', origin: 'original', quick: true, module: 'mindfulness',
+    originNote: 'Habilidade “como fazer” de mindfulness da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Escolha a coisa', text: 'O que você está fazendo agora? Só isso, pelos próximos dois minutos.' },
+      { label: 'O resto espera', text: 'Se vier outra tarefa à cabeça, anote ou deixe passar. Ela continua existindo daqui a dois minutos.' },
+      { label: 'Voltar', text: 'Distraiu? Volte. Sem bronca.' },
+    ],
+  },
+  {
+    id: 'ser-efetiva', title: 'Fazer o que funciona', summary: 'Focar no objetivo, não em ter razão.', origin: 'original', quick: false, module: 'mindfulness',
+    originNote: 'Habilidade “como fazer” de mindfulness da DBT (ser efetivo; Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'O objetivo', text: 'O que eu quero que aconteça nesta situação?', field: 'objetivo' },
+      { label: 'O que funciona aqui', text: 'Pensando na situação como ela é — e não como eu queria que fosse —, o que me aproxima do objetivo?', field: 'o-que-funciona' },
+      { label: 'Soltar a disputa', text: 'Às vezes ter razão e conseguir o que importa são caminhos diferentes. Qual deles eu escolho agora?' },
+    ],
+  },
+  {
+    id: 'bondade-amorosa', title: 'Bondade amorosa', summary: 'Desejar o bem — a mim e a alguém.', origin: 'original', quick: false, module: 'mindfulness',
+    originNote: 'Prática de bondade amorosa descrita entre as habilidades de mindfulness da DBT (Linehan, 2015). Frases próprias; adapte as palavras ao seu jeito.',
+    steps: [
+      { label: 'Para mim', text: 'Respire devagar e diga por dentro: “Que eu fique bem. Que eu fique em paz. Que eu esteja segura.”' },
+      { label: 'Para alguém querido', text: 'Pense em uma pessoa ou animal de quem você gosta e deseje o mesmo.' },
+      { label: 'Se não vier nada', text: 'Não precisa sentir algo especial. Repetir as frases com atenção já é a prática.' },
+    ],
+  },
+  {
+    id: 'fazer-e-ser', title: 'Fazer e estar', summary: 'Equilibrar a lista de tarefas com o momento presente.', origin: 'original', quick: false, module: 'mindfulness',
+    originNote: 'Baseado no equilíbrio entre “mente do fazer” e “mente do ser”, das habilidades de mindfulness da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Onde estou agora?', text: 'Mais no modo de resolver e produzir, ou mais no modo de só estar? Nenhum dos dois é errado.' },
+      { label: 'O que está faltando', text: 'Se o dia foi só de tarefas, um minuto parada. Se o dia ficou parado, um passo pequeno e concreto.', field: 'falta' },
+      { label: 'As duas coisas', text: 'Dá para fazer o que precisa ser feito prestando atenção em como é fazê-lo.' },
+    ],
+  },
+
+  // ───────── Tolerância ao mal-estar ─────────
+  {
+    id: 'tip', title: 'TIP: acalmar pelo corpo', summary: 'Quando a emoção está alta demais para pensar.', origin: 'original', quick: true, module: 'tolerancia',
+    originNote: 'Habilidades TIP de tolerância ao mal-estar da DBT (Linehan, 2015). Texto próprio.',
+    caution: 'Água muito fria e exercício intenso mexem com os batimentos do coração. Se você tem algum problema cardíaco ou de saúde, usa remédio que controla os batimentos ou tem dúvida, converse antes com quem cuida da sua saúde e fique só com a respiração e o relaxamento.',
+    steps: [
+      { label: 'Temperatura', text: 'Água fria no rosto ou uma compressa fria sobre os olhos e as bochechas, por uns 30 segundos, prendendo a respiração por um instante.' },
+      { label: 'Movimento intenso', text: 'Gaste a energia do corpo por pouco tempo: subir escadas, polichinelos, caminhar rápido.' },
+      { label: 'Respiração compassada', text: 'Respire pela barriga, devagar, soltando o ar por mais tempo do que puxa. Por exemplo: 4 segundos para dentro, 6 para fora.' },
+      { label: 'Relaxar os músculos', text: 'Ao puxar o ar, contraia um grupo de músculos sem exagerar. Ao soltar, diga por dentro “relaxa” e solte. Note a diferença.' },
+    ],
+  },
+  {
+    id: 'pros-contras', title: 'Prós e contras', summary: 'Antes de agir no impulso, olhar os dois lados.', origin: 'original', quick: false, module: 'tolerancia',
+    originNote: 'Habilidade de sobrevivência a crises da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'O impulso', text: 'O que está dando vontade de fazer?', field: 'impulso' },
+      { label: 'Se eu agir no impulso', text: 'O que isso me traz de bom agora? E o que me custa depois?', field: 'agir' },
+      { label: 'Se eu resistir', text: 'O que resistir me custa agora? E o que me traz depois?', field: 'resistir' },
+      { label: 'Olhando tudo', text: 'Considerando o agora e o depois, o que combina com a vida que eu quero?', field: 'escolha' },
+      { label: 'Guardar para depois', text: 'Vale fazer esta lista num dia calmo e reler na hora do aperto.' },
+    ],
+  },
+  {
+    id: 'distrair', title: 'Distrair-se de propósito', summary: 'Tirar a atenção da crise por um tempo.', origin: 'original', quick: true, module: 'tolerancia',
+    originNote: 'Baseado nas habilidades de distração (ACCEPTS) da DBT (Linehan, 2015). Sugestões próprias. É uma pausa, não uma solução: depois dela, dá para voltar ao assunto com mais calma.',
+    steps: [
+      { label: 'Uma atividade', text: 'Algo que ocupe as mãos ou a cabeça: arrumar uma gaveta, um jogo rápido, caminhar, uma série.' },
+      { label: 'Ou algo por alguém', text: 'Uma gentileza pequena: uma mensagem carinhosa, ajudar em uma tarefa.' },
+      { label: 'Ou outra emoção', text: 'Uma música animada, um vídeo engraçado, algo que puxe um sentimento diferente.' },
+      { label: 'Ou uma sensação forte', text: 'Segurar gelo, um banho, um sabor marcante, apertar uma bolinha.' },
+      { label: 'Ou ocupar a mente', text: 'Contar de trás para frente, listar cores do ambiente, fazer uma palavra-cruzada.' },
+    ],
+  },
+  {
+    id: 'improve', title: 'Melhorar o momento', summary: 'Tornar um momento difícil um pouco mais suportável.', origin: 'original', quick: false, module: 'tolerancia',
+    originNote: 'Baseado nas habilidades IMPROVE de tolerância ao mal-estar da DBT (Linehan, 2015). Sugestões próprias; escolha só o que fizer sentido para você.',
+    steps: [
+      { label: 'Imaginar', text: 'Um lugar calmo e seguro, com detalhes: a luz, os sons, a temperatura.' },
+      { label: 'Sentido', text: 'Existe algo que importa para você e que ajuda a atravessar isto?', field: 'sentido' },
+      { label: 'Fé ou mente sábia', text: 'Se fizer parte da sua vida, uma oração. Se não, uma conversa silenciosa com a sua parte mais sensata.' },
+      { label: 'Relaxar', text: 'Soltar os ombros, alongar o pescoço, respirar fundo, um banho morno.' },
+      { label: 'Só este momento', text: 'Toda a atenção no que está acontecendo agora. O resto do dia fica para depois.' },
+      { label: 'Uma pausa curta', text: 'Um intervalo de verdade, pequeno e com hora para acabar: dez minutos deitada, um café na janela.' },
+      { label: 'Uma frase de apoio', text: 'Fale com você como falaria com alguém querido: “Isto é difícil e vai passar.” “Estou fazendo o que dá.”', field: 'frase' },
+    ],
+  },
+  {
+    id: 'aceitacao-radical', title: 'Aceitação radical', summary: 'Parar de brigar com o que já aconteceu.', origin: 'original', quick: false, module: 'tolerancia',
+    originNote: 'Habilidade de aceitação da realidade da DBT (Linehan, 2015). Texto próprio. Aceitar não é aprovar, gostar, desistir nem deixar de se proteger.',
+    steps: [
+      { label: 'O que eu estou combatendo', text: 'Qual fato eu queria que não fosse verdade? “Não era para ser assim” costuma ser a pista.', field: 'fato' },
+      { label: 'É assim', text: 'Lembre: isto aconteceu, e teve causas — mesmo que eu não conheça todas, e mesmo que tenha sido injusto.' },
+      { label: 'Com o corpo também', text: 'Solte os ombros e as mãos, respire. Deixe o corpo acompanhar a ideia de que é assim.' },
+      { label: 'Deixar vir', text: 'Tristeza ou decepção podem aparecer. Fazem parte, e passam mais fácil quando não são empurradas.' },
+      { label: 'E agora?', text: 'Aceitar o fato abre espaço para escolher o próximo passo. Qual seria, se eu já tivesse aceitado?', field: 'proximo-passo' },
+    ],
+  },
+  {
+    id: 'redirecionar-mente', title: 'Redirecionar a mente', summary: 'Escolher aceitar de novo, quantas vezes for preciso.', origin: 'original', quick: false, module: 'tolerancia',
+    originNote: 'Habilidade de aceitação da realidade da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Notar a bifurcação', text: 'Percebi que voltei a brigar com a realidade: raiva, “por que comigo?”, vontade de largar tudo.' },
+      { label: 'Escolher o caminho', text: 'Por dentro, decidir de novo pelo caminho de aceitar. É uma escolha, não um sentimento.' },
+      { label: 'De novo', text: 'A mente volta para a recusa muitas vezes. Redirecionar outra vez não é falha: é exatamente a prática.' },
+    ],
+  },
+  {
+    id: 'disposicao', title: 'Disposição', summary: 'Fazer o que a situação pede, mesmo sem vontade.', origin: 'original', quick: false, module: 'tolerancia',
+    originNote: 'Baseado em “estar disposto”, das habilidades de aceitação da realidade da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Notar a teimosia', text: 'Estou recusando, cruzando os braços por dentro, querendo controlar tudo ou não fazer nada?' },
+      { label: 'Sem briga', text: 'Dá para reconhecer isso sem se criticar. A recusa geralmente está protegendo de alguma coisa.', field: 'do-que-protege' },
+      { label: 'O que a situação pede', text: 'Qual seria o passo de quem aceita participar — só o necessário, nem mais nem menos?', field: 'passo' },
+    ],
+  },
+  {
+    id: 'meio-sorriso', title: 'Meio sorriso e mãos abertas', summary: 'Aceitar com o corpo.', origin: 'original', quick: true, module: 'tolerancia',
+    originNote: 'Habilidades de aceitação da realidade da DBT (meio sorriso e mãos dispostas; Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'O rosto', text: 'Relaxe a testa, os olhos e o queixo. Deixe os cantos da boca subirem só um pouquinho — é para você sentir, não para os outros verem.' },
+      { label: 'As mãos', text: 'Abra as mãos e vire as palmas para cima, apoiadas no colo ou ao lado do corpo.' },
+      { label: 'Ficar um pouco', text: 'Três respirações assim. O corpo manda para a cabeça o recado de que dá para soltar.' },
+    ],
+  },
+  {
+    id: 'pensamentos-atuais', title: 'Observar os pensamentos', summary: 'Deixar o pensamento passar sem segui-lo.', origin: 'original', quick: false, module: 'tolerancia',
+    originNote: 'Baseado em mindfulness dos pensamentos atuais, da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Notar', text: '“Está passando pela minha cabeça o pensamento de que…”. Notar é diferente de concordar.', field: 'pensamento' },
+      { label: 'Não empurrar', text: 'Não precisa expulsar nem analisar. Deixe vir e ir, como onda na praia ou nuvem no céu.' },
+      { label: 'Pensamento não é fato', text: 'Eu não sou o que penso, e não preciso agir por causa de um pensamento.' },
+      { label: 'Voltar ao agora', text: 'Traga a atenção para algo concreto: os pés no chão, um som, a respiração.' },
+    ],
+  },
+
+  // ───────── Regulação emocional ─────────
+  {
+    id: 'nomear-emocao', title: 'Nomear a emoção', summary: 'Dar nome ao que estou sentindo.', origin: 'original', quick: false, module: 'regulacao',
+    originNote: 'Baseado em observar e descrever emoções, da regulação emocional da DBT (Linehan, 2015). Versão curta e própria; todos os campos são opcionais.',
+    steps: [
+      { label: 'O que aconteceu', text: 'O que veio logo antes da emoção? Só o fato.', field: 'evento' },
+      { label: 'No corpo', text: 'Onde aparece? Aperto, calor, peso, tremor, vontade de chorar, energia.', field: 'corpo' },
+      { label: 'A vontade', text: 'O que dá vontade de fazer: fugir, atacar, esconder, chegar perto, parar tudo?', field: 'impulso' },
+      { label: 'O nome', text: 'Qual palavra chega mais perto: medo, raiva, tristeza, vergonha, culpa, inveja, ciúme, nojo, alegria, amor? Pode ser mais de uma.', field: 'nome' },
+    ],
+  },
+  {
+    id: 'acao-oposta', title: 'Ação oposta', summary: 'Quando a emoção não ajuda, fazer o contrário do impulso.', origin: 'original', quick: false, module: 'regulacao',
+    originNote: 'Habilidade de regulação emocional da DBT (Linehan, 2015). Texto próprio. Use quando a emoção não combina com os fatos ou quando seguir o impulso não ajuda — não para ignorar um perigo real.',
+    steps: [
+      { label: 'Emoção e impulso', text: 'Qual é a emoção, e o que ela está pedindo que eu faça?', field: 'impulso' },
+      { label: 'Combina com os fatos?', text: 'A emoção, e o tamanho dela, correspondem ao que de fato aconteceu? Seguir o impulso me ajuda? Se sim, o caminho é outro: resolver o problema.' },
+      { label: 'O contrário', text: 'Medo sem perigo real: aproximar-se aos poucos. Tristeza que isola: mexer o corpo e fazer algo. Raiva que não ajuda: afastar-se com gentileza. Vergonha sem ter ferido ninguém: não se esconder.', field: 'acao-oposta' },
+      { label: 'Por inteiro', text: 'Postura, rosto, voz e pensamento também na direção oposta. Repita até a emoção mudar um pouco.' },
+    ],
+  },
+  {
+    id: 'solucao-problemas', title: 'Solução de problemas', summary: 'Quando a emoção combina com os fatos e a situação pode mudar.', origin: 'original', quick: false, module: 'regulacao',
+    originNote: 'Habilidade de regulação emocional da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Descrever', text: 'Qual é a situação, só com fatos?', field: 'situacao' },
+      { label: 'O objetivo', text: 'O que precisaria acontecer para eu achar que melhorou? Algo simples e possível.', field: 'objetivo' },
+      { label: 'Ideias', text: 'Liste várias saídas sem avaliar ainda — inclusive as que parecem bobas.', field: 'ideias' },
+      { label: 'Escolher uma', text: 'Qual tem mais chance de funcionar e cabe na minha vida de hoje?', field: 'escolhida' },
+      { label: 'Primeiro passo', text: 'Qual é o primeiro passo, bem pequeno? Depois de tentar, vale olhar o que aconteceu e ajustar.', field: 'primeiro-passo' },
+    ],
+  },
+  {
+    id: 'maestria', title: 'Construir maestria', summary: 'Uma coisa um pouco difícil, mas possível.', origin: 'original', quick: false, module: 'regulacao',
+    originNote: 'Habilidade de regulação emocional da DBT (construir maestria; Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Escolher', text: 'Algo que dê sensação de capacidade: uma tarefa adiada, um trecho de estudo, uma receita, organizar um canto.', field: 'atividade' },
+      { label: 'No tamanho certo', text: 'Difícil o bastante para ter algum desafio, pequeno o bastante para caber hoje. Se ficou grande, corte pela metade.' },
+      { label: 'Depois', text: 'Feito? Note como é ter feito. Não deu? A medida estava grande — isso é informação, não é sobre o seu valor.' },
+    ],
+  },
+  {
+    id: 'saber', title: 'Cuidar do corpo (SABER)', summary: 'A base que deixa as emoções menos à flor da pele.', origin: 'original', quick: false, module: 'regulacao',
+    originNote: 'Baseado nas habilidades de cuidado com o corpo (SABER) da regulação emocional da DBT (Linehan, 2015). Texto próprio. Não substitui orientação de profissionais de saúde.',
+    steps: [
+      { label: 'Saúde', text: 'Há alguma dor ou doença pedindo cuidado? Seguir o que foi combinado com quem acompanha a sua saúde entra aqui.' },
+      { label: 'Alimentação', text: 'Comi hoje em horários razoáveis, nem de menos nem demais?' },
+      { label: 'Sono', text: 'Tenho dormido o bastante para me sentir bem, em horários parecidos?' },
+      { label: 'Movimento', text: 'O corpo se mexeu um pouco hoje? Uma caminhada curta já conta.' },
+      { label: 'O que altera o humor', text: 'Álcool e outras substâncias costumam deixar as emoções mais instáveis.' },
+      { label: 'Um cuidado para hoje', text: 'Escolha só um destes pontos e um passo pequeno.', field: 'cuidado' },
+    ],
+  },
+  {
+    id: 'sono', title: 'Preparar o sono', summary: 'Pequenos ajustes para a noite.', origin: 'original', quick: false, module: 'regulacao',
+    originNote: 'Baseado nas orientações de higiene do sono incluídas na regulação emocional da DBT (Linehan, 2015). Texto próprio. Se dormir mal for frequente, vale conversar com um profissional de saúde.',
+    steps: [
+      { label: 'Horário', text: 'Deitar e levantar em horários parecidos, inclusive no fim de semana, ajuda o corpo a se organizar.' },
+      { label: 'Antes de deitar', text: 'Luz baixa, tela longe, nada de café à noite. Um ritual curto: banho, chá, leitura leve.' },
+      { label: 'Se a cabeça não parar', text: 'Anote a preocupação num papel para olhar amanhã. Respire devagar ou relaxe os músculos, um grupo de cada vez.' },
+      { label: 'Se o sono não vier', text: 'Levante por uns minutos e faça algo calmo com pouca luz. Brigar com a insônia costuma acordar mais.' },
+    ],
+  },
+  {
+    id: 'emocao-atual', title: 'Deixar a emoção passar', summary: 'Sentir a onda sem aumentar nem empurrar.', origin: 'original', quick: false, module: 'regulacao',
+    originNote: 'Baseado em mindfulness das emoções atuais, da regulação emocional da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Dar um passo atrás', text: 'Só perceba que a emoção está aí. Não precisa bloquear, segurar nem aumentar.' },
+      { label: 'Como uma onda', text: 'Ela sobe, chega a um ponto e desce. Acompanhe onde aparece no corpo e como muda.' },
+      { label: 'Eu não sou a emoção', text: 'Não preciso agir por causa dela. Já senti de outro jeito antes e vou sentir de outro jeito depois.' },
+      { label: 'Sem julgar', text: 'Não é uma emoção errada. É só a emoção de agora.' },
+    ],
+  },
+
+  // ───────── Efetividade interpessoal ─────────
+  {
+    id: 'prioridades-conversa', title: 'O que mais importa nesta conversa', summary: 'Objetivo, relação ou autorrespeito?', origin: 'original', quick: false, module: 'interpessoal',
+    originNote: 'Baseado em esclarecer prioridades em situações interpessoais, da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'O objetivo', text: 'Que resultado concreto eu quero ao final?', field: 'objetivo' },
+      { label: 'A relação', text: 'Como eu quero que a outra pessoa se sinta em relação a mim depois?', field: 'relacao' },
+      { label: 'O autorrespeito', text: 'Como eu quero me sentir comigo depois?', field: 'autorrespeito' },
+      { label: 'A ordem de hoje', text: 'Se não der para ter os três, qual vem primeiro nesta situação? Objetivo: DEAR MAN. Relação: GIVE. Autorrespeito: FAST.' },
+    ],
+  },
+  {
+    id: 'dear-man', title: 'DEAR MAN', summary: 'Pedir algo ou dizer não com clareza.', origin: 'original', quick: false, module: 'interpessoal',
+    originNote: 'Habilidade de efetividade interpessoal da DBT (Linehan, 2015). Texto próprio. Serve para preparar a conversa; a decisão sobre tê-la é sua.',
+    steps: [
+      { label: 'Descrever', text: 'A situação, só com fatos, sem acusação.', field: 'descrever', example: EX + '“nas últimas três noites a louça ficou na pia”.' },
+      { label: 'Expressar', text: 'Como eu me sinto ou o que penso sobre isso, começando por “eu”.', field: 'expressar' },
+      { label: 'Afirmar o pedido', text: 'Pedir com todas as letras, ou dizer não com todas as letras. A outra pessoa não adivinha.', field: 'pedido' },
+      { label: 'Reforçar', text: 'O que fica melhor para os dois se o pedido for atendido?', field: 'reforcar' },
+      { label: 'Manter o foco', text: 'Se a conversa desviar, voltar ao pedido com calma — como um disco que repete.' },
+      { label: 'Aparentar segurança', text: 'Voz firme, olhar presente, postura aberta. Não precisa sentir segurança para aparentar.' },
+      { label: 'Negociar', text: 'O que eu aceito ceder? Vale também perguntar: “como você acha que dá para resolver?”', field: 'negociar' },
+    ],
+  },
+  {
+    id: 'give', title: 'GIVE', summary: 'Cuidar da relação durante a conversa.', origin: 'original', quick: false, module: 'interpessoal',
+    originNote: 'Habilidade de efetividade interpessoal da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Gentil', text: 'Sem ataque, ameaça ou julgamento. Dá para ser firme e gentil ao mesmo tempo.' },
+      { label: 'Interessada', text: 'Ouvir até o fim, sem interromper e sem preparar a resposta enquanto a pessoa fala.' },
+      { label: 'Validar', text: 'Mostrar que entendeu o lado da outra pessoa, mesmo discordando.', field: 'validacao', example: EX + '“faz sentido você ter ficado chateada com isso”.' },
+      { label: 'Com leveza', text: 'Um tom tranquilo, um sorriso quando couber. Leveza não é fingir que está tudo bem.' },
+    ],
+  },
+  {
+    id: 'intensidade-pedido', title: 'Com que firmeza pedir ou recusar', summary: 'Calibrar antes de falar.', origin: 'original', quick: false, module: 'interpessoal',
+    originNote: 'Baseado nos fatores para avaliar a intensidade de um pedido ou de uma recusa, da DBT (Linehan, 2015). Perguntas resumidas e próprias.',
+    steps: [
+      { label: 'Capacidade', text: 'A pessoa tem como dar o que eu vou pedir? Eu tenho o que ela está me pedindo?' },
+      { label: 'Momento', text: 'É uma boa hora para ela ouvir? E para mim?' },
+      { label: 'Clareza', text: 'Eu sei os fatos e sei exatamente o que quero?' },
+      { label: 'Equilíbrio', text: 'Como anda o dar e receber entre nós? O pedido cabe nessa relação?' },
+      { label: 'Respeito por mim', text: 'Pedir — ou dizer não — combina com meus valores e com o respeito que tenho por mim?' },
+      { label: 'Decisão', text: 'Quanto mais respostas “sim”, mais firme dá para ser. Como eu vou falar?', field: 'como-falar' },
+    ],
+  },
+  {
+    id: 'validar-outro', title: 'Validar alguém', summary: 'Mostrar que o que a pessoa sente faz sentido.', origin: 'original', quick: false, module: 'interpessoal',
+    originNote: 'Baseado nas orientações de validação da DBT (Linehan, 2015). Texto próprio. Validar não é concordar nem ceder.',
+    steps: [
+      { label: 'Prestar atenção', text: 'Parar o que estou fazendo e ouvir de verdade.' },
+      { label: 'Devolver', text: 'Repetir com as minhas palavras o que entendi, sem julgar: “então você ficou…”.' },
+      { label: 'Achar o que faz sentido', text: 'Pela história da pessoa ou pela situação, o que ela sente é compreensível em quê?', field: 'faz-sentido' },
+      { label: 'De igual para igual', text: 'Sem tratar a pessoa como frágil nem como incapaz.' },
+    ],
+  },
+  {
+    id: 'dialetica', title: 'Os dois lados', summary: 'Trocar “ou” por “e”.', origin: 'original', quick: false, module: 'interpessoal',
+    originNote: 'Baseado em pensar e agir dialeticamente (“caminho do meio”), da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Um lado', text: 'O que parece verdade para mim agora?', field: 'lado-a' },
+      { label: 'O outro lado', text: 'O que pode ser verdade do outro ponto de vista — o de outra pessoa ou o de outra parte de mim?', field: 'lado-b' },
+      { label: 'As duas coisas', text: 'Junte com “e”, não com “mas”.', field: 'sintese', example: EX + '“estou fazendo o melhor que posso e quero aprender a fazer diferente”.' },
+      { label: 'Sem absolutos', text: 'Repare em “sempre”, “nunca”, “tudo”, “nada”. Quase sempre existe um meio.' },
     ],
   },
 ];

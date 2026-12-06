@@ -4,8 +4,10 @@ import { useApplyAppearance, useReminders, useSettings, useToday } from './hooks
 import { About } from './pages/About';
 import { Diary } from './pages/Diary';
 import { Discover } from './pages/Discover';
+import { Guide } from './pages/Guide';
 import { Identity } from './pages/Identity';
 import { Onboarding } from './pages/Onboarding';
+import { Routine } from './pages/Routine';
 import { SettingsPage } from './pages/Settings';
 import { Support } from './pages/Support';
 import { Today } from './pages/Today';
@@ -74,6 +76,8 @@ function Shell() {
           <Route path="/identidade" element={<Identity settings={settings} />} />
           <Route path="/ferramentas" element={<Tools />} />
           <Route path="/ferramentas/:id" element={<ToolRunner />} />
+          <Route path="/guia" element={<Guide settings={settings} today={today} />} />
+          <Route path="/rotina" element={<Routine settings={settings} />} />
           <Route path="/diario" element={<Diary today={today} />} />
           <Route path="/diario/semana" element={<WeeklyReviewPage today={today} />} />
           <Route path="/config" element={<SettingsPage settings={settings} />} />

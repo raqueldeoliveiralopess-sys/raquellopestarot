@@ -2,8 +2,9 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Card, Confirm, Empty, PageTitle, TextField } from '../components/ui';
-import { QUICK_SKILLS, SKILLS, SKILL_BY_ID } from '../content/skills';
+import { MODULE_LABEL, MODULE_ORDER, QUICK_SKILLS, SKILLS, SKILL_BY_ID } from '../content/skills';
 import { db } from '../db/db';
+import { toggleSkillUse } from '../db/repo';
 import { nowIso, toLocalDate } from '../lib/dates';
 import { newId } from '../lib/ids';
 
@@ -14,17 +15,22 @@ export function Tools() {
     <>
       <PageTitle sub="Cartões de uso imediato. Funcionam sem internet, e dá para sair a qualquer momento.">Ferramentas</PageTitle>
       <Link className="btn btn-primary btn-block" to="/ferramentas/rapido">Modo rápido: uma ferramenta agora</Link>
-      <Card label="Todas as ferramentas">
-        <ul className="list">
-          {SKILLS.map((s) => (
-            <li key={s.id}>
-              <Link to={`/ferramentas/${s.id}`} className="tool-link"><strong>{s.title}</strong></Link>
-              <p className="muted">{s.summary}</p>
-              <span className="tag">{s.origin === 'original' ? 'Habilidade DBT' : 'Adaptação autoral'}</span>
-            </li>
-          ))}
-        </ul>
-      </Card>
+      <Link className="btn btn-block" to="/guia">Não sei qual usar: abrir o guia</Link>
+      {MODULE_ORDER.map((m) => (
+        <Card key={m} label={MODULE_LABEL[m].name}>
+          <h2>{MODULE_LABEL[m].name}</h2>
+          <p className="muted">{MODULE_LABEL[m].about}</p>
+          <ul className="list">
+            {SKILLS.filter((s) => s.module === m).map((s) => (
+              <li key={s.id}>
+                <Link to={`/ferramentas/${s.id}`} className="tool-link"><strong>{s.title}</strong></Link>
+                <p className="muted">{s.summary}</p>
+                <span className="tag">{s.origin === 'original' ? 'Habilidade DBT' : 'Adaptação autoral'}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      ))}
       <Card label="Meus planos para obstáculos">
         <h2>Meus planos para obstáculos</h2>
         {plans && plans.length === 0 && <Empty title="Nenhum plano ainda.">Use “Plano para obstáculos” para combinar antes o que fazer se algo atrapalhar.</Empty>}
@@ -50,6 +56,8 @@ export function ToolRunner() {
   const skill = quick ? QUICK_SKILLS[quickIndex % QUICK_SKILLS.length] : SKILL_BY_ID.get(id);
   const [stepIndex, setStepIndex] = useState(0);
   const [fields, setFields] = useState<Record<string, string>>({});
+  const today = toLocalDate();
+  const marked = useLiveQuery(async () => !!(skill && await db.skillUses.get(`${today}:${skill.id}`)), [today, skill?.id]);
 
   if (!skill) return <Empty title="Ferramenta não encontrada."><Link to="/ferramentas">Voltar às ferramentas</Link></Empty>;
   const step = skill.steps[Math.min(stepIndex, skill.steps.length - 1)]!;
@@ -78,6 +86,7 @@ export function ToolRunner() {
       <Card tone="rosa" label={skill.title}>
         <h1>{skill.title}</h1>
         <p className="muted">{skill.summary}</p>
+        {skill.caution && stepIndex === 0 && <p className="caution" role="note"><strong>Antes de começar: </strong>{skill.caution}</p>}
         <p className="progress" aria-live="polite">Passo {stepIndex + 1} de {skill.steps.length}</p>
         <h2>{step.label}</h2>
         <p className="step">{step.text}</p>
@@ -92,8 +101,14 @@ export function ToolRunner() {
           {last && <button type="button" className="btn btn-primary" onClick={exit}>Concluir sem salvar</button>}
           {last && <button type="button" className="btn" disabled={!canSave} onClick={save}>{isPlan ? 'Salvar plano' : 'Salvar registro'}</button>}
         </div>
+        {last && (
+          <button type="button" className="btn btn-quiet" aria-pressed={!!marked} onClick={() => toggleSkillUse(today, skill.id)}>
+            {marked ? 'Marcada no cartão de hoje (tocar desfaz)' : 'Marcar no cartão de hoje'}
+          </button>
+        )}
         {last && !canSave && <p className="muted small">{isPlan ? 'Para salvar o plano, preencha “Se acontecer…” e “…então eu…”.' : 'Só há o que salvar se você tiver escrito algo. Usar a ferramenta sem registrar vale igual.'}</p>}
       </Card>
+      <p className="small"><span className="tag">{MODULE_LABEL[skill.module].name}</span></p>
       {quick && (
         <button type="button" className="btn btn-quiet" onClick={() => { setQuickIndex(quickIndex + 1); setStepIndex(0); setFields({}); }}>Tentar outra ferramenta</button>
       )}

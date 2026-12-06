@@ -21,6 +21,10 @@ Comandos: `npm run check` (lint, typecheck, unitários, build) e `npm run build 
   medicamento, de decisão clínica ou de decisão sobre relações.
 - Não buscar causas, não inferir traumas, não rotular personalidade. Padrões = contagens em forma de pergunta.
 - Nada de questionário obrigatório nem perguntas em cascata. Todo registro é opcional.
+- É um guia diário de habilidades DBT, não uma terapeuta: sem IA, sem conversa, sem interpretar o que ela
+  escreve. Novas ferramentas seguem `docs/AUDITORIA_DBT.md` e trazem aviso de saúde quando o manual traz.
+- O planner pessoal é privado: nunca colocar o endereço, o código ou o conteúdo dele no repositório. A ligação
+  é por arquivo trazido pela usuária (`docs/INTEGRACAO_PLANNER.md`).
 - Sem streaks, pontos, medalhas, rankings, confete ou porcentagem de identidade.
 - Nunca prometer monitoramento, detecção de crise, atendimento ou aviso a terceiros.
 - Emergência: SAMU 192. CVV 188 é apoio emocional, não emergência.
@@ -38,11 +42,13 @@ Comandos: `npm run check` (lint, typecheck, unitários, build) e `npm run build 
 
 ## Arquitetura
 
-- `src/content/` — missões, catálogo, ferramentas, referências (conteúdo autoral; ids estáveis, nunca renomear).
-- `src/engine/` — motor de missões, padrões LIVE, revisão semanal. Funções puras e determinísticas, com testes.
+- `src/content/` — missões, catálogo, ferramentas por módulo, trilha de 24 semanas, guia por situação,
+  referências (conteúdo autoral; ids estáveis, nunca renomear).
+- `src/engine/` — motor de missões, padrões LIVE, revisão semanal, trilha e rotina. Funções puras e
+  determinísticas, com testes.
 - `src/domain/schemas.ts` — schemas Zod, tipos e `SCHEMA_VERSION`.
 - `src/db/` — Dexie (`db.ts`), escritas e cascatas (`repo.ts`), exportação/importação (`transfer.ts`).
-- `src/lib/` — datas, ids, backup criptografado, formatos de exportação.
+- `src/lib/` — datas, ids, backup criptografado, formatos de exportação, leitura da rotina do planner.
 - `src/pages/`, `src/components/` — telas e componentes.
 - Dia = data local `YYYY-MM-DD` (`toLocalDate`); eventos = timestamp ISO. Nunca usar data UTC para "hoje".
 - Mudança de estrutura de dados: nova `version(n)` no Dexie com `upgrade`, subir `SCHEMA_VERSION`, tratar em

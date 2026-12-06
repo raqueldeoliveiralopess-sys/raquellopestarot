@@ -1,4 +1,4 @@
-import type { CheckIn, DiaryEntry, Experience, SkillSession } from '../domain/schemas';
+import type { CheckIn, DiaryEntry, Experience, SkillSession, SkillUse } from '../domain/schemas';
 import type { LocalDate } from '../lib/dates';
 
 export interface WeekData {
@@ -6,6 +6,7 @@ export interface WeekData {
   checkIns: CheckIn[];
   skillSessions: SkillSession[];
   diaryEntries: DiaryEntry[];
+  skillUses?: SkillUse[];
 }
 
 const inRange = (d: string, start: LocalDate, end: LocalDate) => d >= start && d <= end;
@@ -31,6 +32,11 @@ export function weeklyObservations(data: WeekData, start: LocalDate, end: LocalD
   if (sessions.length > 0) {
     const names = [...new Set(sessions.map((s) => skillTitle(s.skillId)))].slice(0, 3).join(', ');
     out.push(`Você usou ferramentas ${plural(sessions.length, 'vez', 'vezes')}: ${names}.`);
+  }
+  const uses = (data.skillUses ?? []).filter((u) => inRange(u.date, start, end));
+  if (uses.length > 0) {
+    const names = [...new Set(uses.map((u) => skillTitle(u.skillId)))].slice(0, 3).join(', ');
+    out.push(`Você marcou habilidades no cartão em ${plural(new Set(uses.map((u) => u.date)).size, 'dia', 'dias')}: ${names}.`);
   }
   if (entries.length > 0) out.push(`Você escreveu ${plural(entries.length, 'entrada', 'entradas')} no diário.`);
   if (checks.length > 0) out.push(`Você fez check-in em ${plural(new Set(checks.map((c) => c.date)).size, 'dia', 'dias')}.`);

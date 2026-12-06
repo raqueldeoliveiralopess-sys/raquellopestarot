@@ -167,3 +167,10 @@ details[open] > summary::before { content: '–'; }
 button.tile { font: inherit; text-align: left; width: 100%; cursor: pointer; }
 .tool-link { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--serif); font-size: 1.1rem; color: var(--accent-strong); }
 h4 { margin: 12px 0 4px; font-size: 0.95rem; color: var(--text); }
+
+/* Guia, cartão do dia e rotina */
+.caution { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gold, #b48a51); border-radius: 12px; padding: 10px 12px; font-size: 0.92rem; }
+.now-line { margin: 0 0 6px; }
+input[type='time'] { min-height: 44px; }
+.kind-select { width: auto; max-width: 11rem; padding: 6px 10px; }
+input[type='file'] { padding: 8px; }

@@ -1,14 +1,18 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Card, Chips, TextField } from '../components/ui';
 import { DBT_LABEL, LIVE_LABEL, MISSION_BY_ID, VIRTUE_LABEL } from '../content/missions';
+import { MODULE_LABEL, SKILL_BY_ID } from '../content/skills';
 import { db } from '../db/db';
-import { addExperience, addMissionInstance, setHardDay, updateSettings } from '../db/repo';
+import { addExperience, addMissionInstance, setHardDay, toggleSkillUse, updateSettings } from '../db/repo';
 import type { BasicAction, CheckIn, Level, MissionInstance, MissionTemplate, MissionVariant, Pleasure, Settings } from '../domain/schemas';
 import { selectMissions } from '../engine/missions';
+import { routineMinutes, routineNow } from '../engine/routine';
+import { skillOfDay } from '../engine/trail';
 import { addDays, formatLong, greeting, isEvening, nowIso } from '../lib/dates';
 import { newId } from '../lib/ids';
+import { KIND_LABEL } from './Routine';
 
 const LEVELS: { value: Level; label: string }[] = [{ value: 'baixa', label: 'Baixa' }, { value: 'media', label: 'Média' }, { value: 'alta', label: 'Alta' }];
 const MINUTES = [2, 5, 10, 20].map((m) => ({ value: m as 2 | 5 | 10 | 20, label: `${m} min` }));
@@ -103,6 +107,75 @@ function Record({ instance, mission }: { instance: MissionInstance; mission: Mis
   );
 }
 
+/** Minutos desde a meia-noite e dia da semana, atualizados a cada minuto. */
+function useClock(): { minutes: number; dow: number } {
+  const read = () => { const d = new Date(); return { minutes: d.getHours() * 60 + d.getMinutes(), dow: d.getDay() }; };
+  const [clock, setClock] = useState(read);
+  useEffect(() => {
+    const tick = () => setClock(read());
+    const id = setInterval(tick, 60_000);
+    document.addEventListener('visibilitychange', tick);
+    return () => { clearInterval(id); document.removeEventListener('visibilitychange', tick); };
+  }, []);
+  return clock;
+}
+
+function SkillOfDay({ settings, today }: { settings: Settings; today: string }) {
+  const { week, skillId } = skillOfDay(settings.trailStart ?? settings.firstUseDate, today);
+  const skill = SKILL_BY_ID.get(skillId);
+  if (!skill) return null;
+  return (
+    <Card label="Habilidade do dia">
+      <p className="eyebrow">Habilidade do dia · {MODULE_LABEL[skill.module].name} · semana {week.week} da trilha</p>
+      <h2>{skill.title}</h2>
+      <p>{skill.summary}</p>
+      <div className="row">
+        <Link className="btn" to={`/ferramentas/${skill.id}`}>Praticar: {skill.title}</Link>
+        <Link className="btn btn-quiet" to="/guia">Qual habilidade usar agora?</Link>
+      </div>
+      <p className="muted small">É só uma sugestão de estudo. Pular não deixa nada pendente.</p>
+    </Card>
+  );
+}
+
+function RoutineCard({ now, plannerUrl }: { now: ReturnType<typeof routineNow>; plannerUrl?: string }) {
+  if (!now.current && !now.next && !now.care) return null;
+  const line = (b: NonNullable<typeof now.current>) => `${b.start}${b.end ? `–${b.end}` : ''} · ${b.title}`;
+  return (
+    <Card label="Minha rotina">
+      <p className="eyebrow">Minha rotina</p>
+      {now.current && <p className="now-line"><strong>Agora: </strong>{line(now.current)} <span className="tag">{KIND_LABEL[now.current.kind]}</span></p>}
+      {now.next && <p className="now-line"><strong>Depois: </strong>{line(now.next)}</p>}
+      {now.care && now.care !== now.current && <p className="now-line muted">Um bom momento para a prática de hoje: {line(now.care)}.</p>}
+      {now.care && now.care === now.current && <p className="now-line muted">Este é um momento de cuidado: a prática de hoje cabe aqui, se você quiser.</p>}
+      <div className="row">
+        <Link className="btn btn-quiet" to="/rotina">Ver a rotina</Link>
+        {plannerUrl && <a className="btn btn-quiet" href={plannerUrl} target="_blank" rel="noreferrer noopener">Abrir o planner (outro site)</a>}
+      </div>
+    </Card>
+  );
+}
+
+function SkillCard({ settings, today }: { settings: Settings; today: string }) {
+  const uses = useLiveQuery(() => db.skillUses.where('date').equals(today).toArray(), [today]);
+  const sessions = useLiveQuery(() => db.skillSessions.where('date').equals(today).toArray(), [today]);
+  const { week } = skillOfDay(settings.trailStart ?? settings.firstUseDate, today);
+  const marked = new Set((uses ?? []).map((u) => u.skillId));
+  const ids = [...new Set([...week.skills, ...(sessions ?? []).map((s) => s.skillId), ...marked])].filter((id) => SKILL_BY_ID.has(id));
+  return (
+    <details>
+      <summary>Cartão de habilidades de hoje (opcional){marked.size > 0 ? ` · ${marked.size}` : ''}</summary>
+      <p className="muted small">Marque o que você praticou hoje, mesmo que só um pouco. Serve para você lembrar depois o que usou; não é nota nem meta.</p>
+      <div className="chips" role="group" aria-label="Habilidades praticadas hoje">
+        {ids.map((id) => (
+          <button key={id} type="button" className="chip" aria-pressed={marked.has(id)} onClick={() => toggleSkillUse(today, id)}>{SKILL_BY_ID.get(id)!.title}</button>
+        ))}
+      </div>
+      <p className="muted small">Outras habilidades podem ser marcadas ao final de cada ferramenta.</p>
+    </details>
+  );
+}
+
 function HardDay({ settings, today }: { settings: Settings; today: string }) {
   const action = BASIC.find((b) => b.value === settings.hardDayAction);
   const recent = settings.hardDays.filter((d) => d > addDays(today, -7)).length;
@@ -123,6 +196,8 @@ function HardDay({ settings, today }: { settings: Settings; today: string }) {
       <div className="grid-2">
         <Link className="tile" to="/ferramentas/stop"><strong>STOP</strong><span>Uma pausa antes de agir</span></Link>
         <Link className="tile" to="/ferramentas/autoconforto"><strong>Autoconforto</strong><span>Acalmar pelos sentidos</span></Link>
+        <Link className="tile" to="/ferramentas/tip"><strong>TIP</strong><span>Acalmar pelo corpo</span></Link>
+        <Link className="tile" to="/ferramentas/distrair"><strong>Distrair-se</strong><span>Uma pausa de propósito</span></Link>
       </div>
       <Card label="Apoio humano">
         <h2>Apoio humano</h2>
@@ -144,6 +219,11 @@ export function Today({ settings, today }: { settings: Settings; today: string }
   const history = useLiveQuery(() => db.missionInstances.where('localDate').between(addDays(today, -8), today, true, true).toArray(), [today]);
   const anyHistory = useLiveQuery(() => db.missionInstances.count(), []);
   const [variant, setVariant] = useState<MissionVariant>('completa');
+  const blocks = useLiveQuery(() => db.routineBlocks.toArray(), []);
+  const clock = useClock();
+  const now = useMemo(() => routineNow(blocks ?? [], clock.dow, clock.minutes), [blocks, clock.dow, clock.minutes]);
+  // Sem tempo informado no check-in, a rotina indica quanto cabe agora; sem rotina, vale a preferência.
+  const fromRoutine = routineMinutes(now, clock.minutes);
 
   const todays = useMemo(() => (history ?? []).filter((h) => h.localDate === today).sort((a, b) => a.createdAt.localeCompare(b.createdAt)), [history, today]);
   const active = [...todays].reverse().find((i) => ACTIVE.has(i.status));
@@ -154,7 +234,7 @@ export function Today({ settings, today }: { settings: Settings; today: string }
       date: today,
       energy: checkIn?.energy,
       emotionIntensity: checkIn?.emotionIntensity,
-      availableMinutes: checkIn?.availableMinutes ?? settings.availableMinutes,
+      availableMinutes: checkIn?.availableMinutes ?? fromRoutine ?? settings.availableMinutes,
       interests: settings.interests,
       excludedMissionIds: settings.excludedMissionIds,
       excludedTags: settings.excludedTags,
@@ -162,7 +242,7 @@ export function Today({ settings, today }: { settings: Settings; today: string }
       history: anyHistory === 0 ? [] : history.length > 0 ? history : [{ localDate: addDays(today, -30), templateId: '-', status: 'concluida' as const }],
       firstUseDate: settings.firstUseDate,
     });
-  }, [history, anyHistory, today, checkIn, settings]);
+  }, [history, anyHistory, today, checkIn, settings, fromRoutine]);
 
   if (settings.hardDayDate === today) return <HardDay settings={settings} today={today} />;
 
@@ -180,6 +260,7 @@ export function Today({ settings, today }: { settings: Settings; today: string }
       </header>
 
       <CheckInForm today={today} checkIn={checkIn} settings={settings} />
+      <RoutineCard now={now} plannerUrl={settings.plannerUrl} />
 
       {active && activeMission && (active.status === 'iniciada' || active.status === 'concluida') && (
         <Card tone="rosa" label="Missão de hoje">
@@ -260,6 +341,9 @@ export function Today({ settings, today }: { settings: Settings; today: string }
           </ul>
         </details>
       )}
+
+      <SkillOfDay settings={settings} today={today} />
+      <SkillCard settings={settings} today={today} />
 
       <div className="grid-2">
         <Link className="tile" to="/ferramentas"><strong>Regular minhas emoções</strong><span>Ferramentas DBT</span></Link>

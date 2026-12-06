@@ -134,6 +134,31 @@ const rows: Row[] = [
     { company: 'acompanhada', minimal: 'Só escrever o pedido, sem enviar.', tags: ['social'] }],
   ['e-retomar-sem-compensar', 'Retomar sem compensar', 'Retome algo que ficou parado fazendo só o pedaço de hoje, sem compensar os dias anteriores.', 'Escolha o pedaço.', 5, 'E', 'fortaleza', 'competencia', ['tolerancia', 'identidade'], MID,
     { minimal: 'Só abrir ou separar o material.', source: 'original' }],
+  // ───────── Práticas diretas do treinamento de habilidades (acrescentadas na auditoria com os manuais) ─────────
+  ['l-observar-sons', 'Um minuto de sons', 'Por um minuto, só note os sons do ambiente, sem dar nome e sem avaliar.', 'Pare onde está e escute o som mais distante.', 2, 'L', 'temperanca', 'mindfulness', ['descoberta', 'autonomia-emocional'], ALL,
+    { minimal: 'Notar três sons e seguir o dia.', source: 'original' }],
+  ['l-participar-inteira', 'Por inteiro', 'Escolha uma atividade que já ia fazer e entre nela por inteiro, sem se assistir de fora.', 'Escolha a atividade: louça, banho, música, brincadeira.', 5, 'L', 'fortaleza', 'mindfulness', ['prazer', 'identidade'], ALL,
+    { minimal: 'Um minuto só dessa atividade.', source: 'original', question: 'Como foi estar por inteiro?' }],
+  ['l-respiracao-compassada', 'Soltar o ar devagar', 'Respire pela barriga soltando o ar por mais tempo do que puxa, por dois minutos.', 'Conte 4 para dentro e 6 para fora.', 2, 'L', 'temperanca', 'tip', ['tolerancia', 'autonomia-emocional'], ALL,
+    { minimal: 'Três respirações assim.', source: 'original' }],
+  ['l-meio-sorriso', 'Meio sorriso', 'Relaxe o rosto, deixe os cantos da boca subirem um pouquinho e abra as mãos por três respirações.', 'Solte a testa e o queixo.', 2, 'L', 'temperanca', 'aceitacao', ['tolerancia', 'autonomia-emocional'], ALL,
+    { minimal: 'Só abrir as mãos.', source: 'original' }],
+  ['i-descrever-sem-adjetivo', 'Legenda sem adjetivo', 'Descreva um momento do dia como legenda de foto: o que aconteceu, sem “bom” nem “ruim”.', 'Escolha o momento.', 5, 'I', 'prudencia', 'mindfulness', ['identidade', 'autonomia-emocional'], MID,
+    { demand: 'leve', minimal: 'Uma frase só.', source: 'original' }],
+  ['i-um-cuidado-corpo', 'Um cuidado com o corpo', 'Escolha um cuidado simples para hoje: uma refeição em horário razoável, água, uma caminhada curta ou deitar mais cedo.', 'Escolha um dos quatro.', 5, 'I', 'temperanca', 'saber', ['autonomia-emocional', 'autoestima'], ALL,
+    { minimal: 'Beber um copo de água.', source: 'original' }],
+  ['v-as-duas-coisas', 'As duas coisas', 'Escreva uma frase sobre o seu dia juntando dois lados com “e”, em vez de “mas”.', 'Comece por: “Hoje eu… e também…”.', 5, 'V', 'justica', 'dialetica', ['identidade', 'autoestima'], MID,
+    { demand: 'leve', minimal: 'Só pensar na frase.', source: 'original' }],
+  ['v-coisa-um-pouco-dificil', 'Um pouco difícil, mas possível', 'Faça uma coisa pequena que dê sensação de capacidade: uma tarefa adiada, um trecho de estudo, um canto organizado.', 'Escolha a coisa e corte pela metade.', 10, 'V', 'fortaleza', 'competencia', ['autoestima', 'identidade'], MID,
+    { minimal: 'Só o primeiro passo dela.', source: 'original' }],
+  ['v-ouvir-ate-o-fim', 'Ouvir até o fim', 'Em uma conversa de hoje, ouça até o fim e diga com as suas palavras o que entendeu.', 'Escolha a conversa.', 5, 'V', 'justica', 'give', ['limites', 'autonomia-afetiva'], MID,
+    { company: 'acompanhada', minimal: 'Só ouvir sem interromper uma vez.', tags: ['social'], source: 'original' }],
+  ['e-pedido-por-escrito', 'Um pedido preparado', 'Escreva um pedido pequeno em três linhas: o fato, como você se sente e o que quer. Enviar é opcional.', 'Abra Ferramentas › DEAR MAN.', 10, 'E', 'justica', 'dear-man', ['limites', 'autoestima'], MID,
+    { demand: 'leve', minimal: 'Escrever só a linha do pedido.', source: 'original' }],
+  ['e-pros-contras-calma', 'Prós e contras num dia calmo', 'Com calma, liste o que você ganha e o que perde ao agir num impulso que costuma aparecer.', 'Abra Ferramentas › Prós e contras.', 10, 'E', 'prudencia', 'pros-contras', ['tolerancia', 'autonomia-emocional'], MID,
+    { demand: 'leve', minimal: 'Um pró e um contra.', source: 'original' }],
+  ['e-contrario-leve', 'Um pouco ao contrário', 'Se uma emoção leve pedir algo que não ajuda — adiar, se esconder, responder atravessado —, faça um pouco do contrário.', 'Note o que a emoção está pedindo.', 5, 'E', 'fortaleza', 'acao-oposta', ['autonomia-emocional', 'tolerancia'], MID,
+    { demand: 'leve', minimal: 'Só notar o impulso e esperar um minuto.', source: 'original' }],
 ];
 
 export const MISSIONS: MissionTemplate[] = rows.map(
@@ -194,6 +219,12 @@ export const DBT_LABEL: Record<DbtSkill, string> = {
   'mente-sabia': 'Mente Sábia',
   'cope-ahead': 'Antecipar-se (Cope Ahead)',
   autovalidacao: 'Autovalidação',
+  'acao-oposta': 'Ação oposta',
+  saber: 'Cuidar do corpo (SABER)',
+  'dear-man': 'DEAR MAN',
+  tip: 'TIP (acalmar pelo corpo)',
+  'pros-contras': 'Prós e contras',
+  dialetica: 'Dialética (caminho do meio)',
 };
 
 export const PILLAR_LABEL: Record<Pillar, string> = {

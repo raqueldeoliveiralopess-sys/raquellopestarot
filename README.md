@@ -53,18 +53,22 @@ A publicação não é automática; cada nova versão precisa ser enviada de nov
   uma missão principal com motivo (virtude + LIVE + habilidade DBT + fonte), duração e primeiro passo; ações
   começar, adaptar (versão mínima), trocar, descansar, não hoje; até duas sugestões secundárias recolhidas;
   registro de um toque (gostei / neutro / não gostei / não consegui perceber) com comentário opcional.
-- **Motor de missões** determinístico e local (`src/engine/missions.ts`) com 51 missões autorais.
+- **Motor de missões** determinístico e local (`src/engine/missions.ts`) com 63 missões autorais.
 - **Descobrir**: catálogo de 31 experimentos com filtros por tempo, energia, interesse, lugar e companhia;
   favoritar, salvar para depois, experimentar/repetir, arquivar; antes/depois opcional.
 - **Minha identidade**: mapa de valores, interesses, necessidades e limites com status editável, evidências
   ligadas a itens e virtudes, histórico datado e reversível, sugestões de padrão sempre como pergunta,
   variações de gosto e períodos sem dados mostrados sem julgamento.
-- **Ferramentas**: STOP, autovalidação, Mente Sábia, verificar os fatos, FAST, ação coerente com valores,
-  plano para obstáculos (Cope Ahead), autoconforto sensorial, pequenos prazeres e análise em cadeia curta;
-  modo rápido; "Sair sem salvar" sempre visível; registro só se a usuária quiser.
+- **Ferramentas**: 42 cartões organizados pelos quatro módulos do manual de habilidades em DBT (mindfulness,
+  tolerância ao mal-estar, regulação emocional, efetividade interpessoal) e pelas habilidades gerais; modo
+  rápido; "Sair sem salvar" sempre visível; registro só se a usuária quiser. Ver `docs/AUDITORIA_DBT.md`.
+- **Guia de habilidades**: "Qual habilidade usar agora?" por situação, trilha de 24 semanas na ordem do
+  manual, habilidade do dia e cartão de habilidades praticadas. Regras fixas, sem IA; não é terapia.
+- **Minha rotina**: recebe o calendário (.ics) do planner pessoal ou momentos digitados; a tela Hoje mostra
+  o bloco atual e onde a prática cabe. Ver `docs/INTEGRACAO_PLANNER.md`.
 - **Diário**: entradas livres com marcadores, linha do tempo com filtros, calendário neutro, revisão
   semanal (até três observações factuais + próximo passo opcional).
-- **Dia difícil**: uma ação básica, STOP/autoconforto e apoio humano; esconde o resto; sem lembretes.
+- **Dia difícil**: uma ação básica, STOP, TIP, autoconforto, distração e apoio humano; esconde o resto; sem lembretes.
 - **Preciso de apoio** em todas as telas, com SAMU 192 e CVV 188 (apoio emocional, não emergência).
 - **Configurações**: aparência (tamanho, fonte, movimento, contraste), preferências de missão, lembretes,
   exportação JSON/CSV/relatório, backup criptografado, importação com prévia, apagar tudo, instalação, ajuda.
@@ -88,4 +92,4 @@ A publicação não é automática; cada nova versão precisa ser enviada de nov
 - A especificação foi lida a partir de capturas de tela; o arquivo `prompt_claude_code_identidade.md` não
   estava no repositório. O fim da seção 6 e o começo da seção 7 não apareciam por inteiro nas capturas.
 
-Decisões e backlog: `docs/PRODUTO.md`. Fundamentos: `docs/FUNDAMENTOS.md`. Privacidade: `docs/PRIVACIDADE.md`.
+Decisões e backlog: `docs/PRODUTO.md`. Auditoria DBT: `docs/AUDITORIA_DBT.md`. Planner: `docs/INTEGRACAO_PLANNER.md`. Fundamentos: `docs/FUNDAMENTOS.md`. Privacidade: `docs/PRIVACIDADE.md`.

@@ -227,7 +227,7 @@ test('exportar, apagar tudo e importar (texto e backup criptografado)', async ({
   const plainPath = await (await dl).path();
   const plain = JSON.parse(readFileSync(plainPath, 'utf8'));
   expect(plain.format).toBe('ancora-export');
-  expect(plain.schemaVersion).toBe(1);
+  expect(plain.schemaVersion).toBe(2);
   expect(plain.data.identityItems[0].label).toBe('Dignidade');
   await expect(page.getByText(/Qualquer pessoa com acesso a ele consegue ler/)).toBeVisible();
 

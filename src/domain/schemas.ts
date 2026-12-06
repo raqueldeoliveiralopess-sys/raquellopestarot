@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { isLocalDate } from '../lib/dates';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 const id = z.string().min(1).max(80);
 const localDate = z.string().refine(isLocalDate, 'Data local inválida (esperado YYYY-MM-DD)');
@@ -39,6 +39,10 @@ export const settingsSchema = z.object({
   reminderMorning: z.string().regex(/^\d{2}:\d{2}$/).optional(),
   reminderEvening: z.string().regex(/^\d{2}:\d{2}$/).optional(),
   lastBackupAt: timestamp.optional(),
+  /** Data em que a semana 1 da trilha de habilidades começa. Sem valor, vale a data do primeiro uso. */
+  trailStart: localDate.optional(),
+  /** Endereço do planner pessoal, informado pela usuária. Só é usado como link; o app nunca o acessa sozinho. */
+  plannerUrl: z.string().max(300).regex(/^https:\/\/[^\s<>"']+$/).optional(),
 });
 
 export const checkInSchema = z.object({
@@ -141,6 +145,29 @@ export const weeklyReviewSchema = z.object({
   createdAt: timestamp,
 });
 
+const clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+export const routineKind = z.enum(['ancora', 'cuidado', 'casa', 'familia', 'trabalho', 'outro']);
+
+/** Habilidade marcada no cartão de um dia. O id é `data:habilidade`, então marcar duas vezes não duplica. */
+export const skillUseSchema = z.object({
+  id,
+  date: localDate,
+  skillId: id,
+  createdAt: timestamp,
+});
+
+/** Bloco da rotina: digitado aqui ou recebido do planner. `days` vazio = todos os dias (0 = domingo). */
+export const routineBlockSchema = z.object({
+  id,
+  start: clock,
+  end: clock.optional(),
+  title: z.string().min(1).max(120),
+  kind: routineKind,
+  days: z.array(z.number().int().min(0).max(6)).max(7),
+  source: z.enum(['manual', 'planner']),
+  createdAt: timestamp,
+});
+
 export const activityStateSchema = z.object({
   activityId: id,
   favorite: z.boolean().optional(),
@@ -166,6 +193,8 @@ export const exportSchema = z.object({
     copingPlans: z.array(copingPlanSchema),
     weeklyReviews: z.array(weeklyReviewSchema),
     activityStates: z.array(activityStateSchema),
+    skillUses: z.array(skillUseSchema),
+    routineBlocks: z.array(routineBlockSchema).max(1000),
   }),
 });
 
@@ -190,6 +219,9 @@ export type DiaryEntry = z.infer<typeof diaryEntrySchema>;
 export type CopingPlan = z.infer<typeof copingPlanSchema>;
 export type WeeklyReview = z.infer<typeof weeklyReviewSchema>;
 export type ActivityState = z.infer<typeof activityStateSchema>;
+export type SkillUse = z.infer<typeof skillUseSchema>;
+export type RoutineBlock = z.infer<typeof routineBlockSchema>;
+export type RoutineKind = z.infer<typeof routineKind>;
 export type ExportFile = z.infer<typeof exportSchema>;
 export type ExportData = ExportFile['data'];
 
@@ -231,7 +263,13 @@ export type DbtSkill =
   | 'give'
   | 'mente-sabia'
   | 'cope-ahead'
-  | 'autovalidacao';
+  | 'autovalidacao'
+  | 'acao-oposta'
+  | 'saber'
+  | 'dear-man'
+  | 'tip'
+  | 'pros-contras'
+  | 'dialetica';
 
 export interface MissionTemplate {
   id: string;

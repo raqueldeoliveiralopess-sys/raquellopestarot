@@ -1,6 +1,6 @@
 import {
   DEFAULT_SETTINGS, type Evidence, type Experience, type IdentityItem, type ItemStatus, type ItemType,
-  type MissionInstance, type Settings,
+  type MissionInstance, type RoutineBlock, type Settings,
 } from '../domain/schemas';
 import { nowIso, orderedNowIso, toLocalDate } from '../lib/dates';
 import { newId } from '../lib/ids';
@@ -133,4 +133,31 @@ export async function deleteEverything(db: AncoraDb = defaultDb): Promise<void> 
   await db.transaction('rw', db.tables, async () => {
     await Promise.all(db.tables.map((t) => t.clear()));
   });
+}
+
+// ───────── Cartão de habilidades do dia ─────────
+
+/** Marca ou desmarca uma habilidade no cartão de um dia. O id fixo impede duplicatas. */
+export async function toggleSkillUse(date: string, skillId: string, db: AncoraDb = defaultDb): Promise<void> {
+  const id = `${date}:${skillId}`;
+  await db.transaction('rw', db.skillUses, async () => {
+    if (await db.skillUses.get(id)) await db.skillUses.delete(id);
+    else await db.skillUses.add({ id, date, skillId, createdAt: nowIso() });
+  });
+}
+
+// ───────── Rotina ─────────
+
+export async function addRoutineBlock(block: Pick<RoutineBlock, 'start' | 'end' | 'title' | 'kind' | 'days'>, db: AncoraDb = defaultDb): Promise<void> {
+  await db.routineBlocks.add({ ...block, id: newId(), source: 'manual', createdAt: nowIso() });
+}
+
+/** Troca os blocos vindos do planner pelos recebidos agora. Os digitados à mão ficam como estão. */
+export async function replacePlannerBlocks(blocks: Omit<RoutineBlock, 'createdAt'>[], db: AncoraDb = defaultDb): Promise<number> {
+  const createdAt = nowIso();
+  await db.transaction('rw', db.routineBlocks, async () => {
+    await db.routineBlocks.where('source').equals('planner').delete();
+    await db.routineBlocks.bulkPut(blocks.map((b) => ({ ...b, createdAt })));
+  });
+  return blocks.length;
 }

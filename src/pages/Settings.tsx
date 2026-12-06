@@ -239,6 +239,14 @@ export function SettingsPage({ settings }: { settings: Settings }) {
       <PageTitle>Configurações</PageTitle>
       <Appearance s={settings} />
       <Missions s={settings} />
+      <Card label="Rotina e guia">
+        <h2>Rotina e guia de habilidades</h2>
+        <p className="muted">A rotina mostra, na tela Hoje, onde uma prática cabe no seu dia. O guia organiza as habilidades em uma trilha de 24 semanas.</p>
+        <div className="row">
+          <Link className="btn" to="/rotina">Minha rotina e planner</Link>
+          <Link className="btn" to="/guia">Guia de habilidades</Link>
+        </div>
+      </Card>
       <Reminders s={settings} />
       <Data s={settings} />
       <Card label="Instalar e usar offline">

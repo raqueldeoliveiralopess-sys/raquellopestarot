@@ -1,7 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import type {
   ActivityState, CheckIn, CopingPlan, DiaryEntry, Evidence, Experience, IdentityChange, IdentityItem,
-  MissionInstance, Settings, SkillSession, WeeklyReview,
+  MissionInstance, RoutineBlock, Settings, SkillSession, SkillUse, WeeklyReview,
 } from '../domain/schemas';
 
 // IndexedDB local via Dexie. ATENÇÃO: o IndexedDB NÃO é criptografado; a proteção em repouso
@@ -24,6 +24,8 @@ export class AncoraDb extends Dexie {
   copingPlans!: Table<CopingPlan, string>;
   weeklyReviews!: Table<WeeklyReview, string>;
   activityStates!: Table<ActivityState, string>;
+  skillUses!: Table<SkillUse, string>;
+  routineBlocks!: Table<RoutineBlock, string>;
 
   constructor(name = 'ancora') {
     super(name);
@@ -41,12 +43,18 @@ export class AncoraDb extends Dexie {
       weeklyReviews: 'id, periodStart',
       activityStates: 'activityId',
     });
+    // v2: cartão de habilidades do dia e blocos de rotina. Só tabelas novas; nenhum registro antigo muda.
+    this.version(2).stores({
+      skillUses: 'id, date, skillId',
+      routineBlocks: 'id, start, source',
+    }).upgrade(() => undefined);
   }
 }
 
 export const TABLES = [
   'settings', 'checkIns', 'missionInstances', 'experiences', 'identityItems', 'identityChanges',
   'evidence', 'skillSessions', 'diaryEntries', 'copingPlans', 'weeklyReviews', 'activityStates',
+  'skillUses', 'routineBlocks',
 ] as const;
 export type TableName = (typeof TABLES)[number];
 
