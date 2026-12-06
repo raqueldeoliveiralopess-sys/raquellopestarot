@@ -39,7 +39,7 @@ export const TRAIL: TrailWeek[] = [
   W(21, 'tolerancia', 'Distrair, acalmar, melhorar o momento', ['distrair', 'autoconforto', 'improve', 'escaneamento-corporal', 'consciencia-sensorial'], 'Montar uma lista curta do que ajuda você, para ter à mão.'),
   W(22, 'tolerancia', 'Aceitação radical', ['aceitacao-radical', 'redirecionar-mente'], 'Praticar com algo pequeno: o trânsito, a chuva, um atraso.'),
   W(23, 'tolerancia', 'Disposição com o corpo e com a mente', ['disposicao', 'meio-sorriso', 'pensamentos-atuais'], 'Meio sorriso e mãos abertas por três respirações, uma vez por dia.'),
-  W(24, 'geral', 'Olhar para trás com calma', ['analise-cadeia', 'elos-perdidos', 'opcoes-problema'], 'Escolher uma habilidade que serviu e uma que você quer rever na próxima volta.'),
+  W(24, 'geral', 'Olhar para trás com calma', ['analise-cadeia', 'elos-perdidos', 'opcoes-problema', 'plano-de-pratica'], 'Escolher uma habilidade que serviu e uma que você quer rever na próxima volta.'),
 ];
 
 export const TRAIL_WEEKS = TRAIL.length;

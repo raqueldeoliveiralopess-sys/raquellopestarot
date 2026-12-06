@@ -22,7 +22,8 @@ terapeuta e manual para o paciente (fichas e fichas de tarefas).
 
 | | Antes | Depois |
 |---|---|---|
-| Ferramentas | 10 | 50 |
+| Ferramentas | 10 | 59 |
+| Exercícios de prática | 0 | 779 |
 | Módulos com ferramentas | parcial, sem organização por módulo | os 4 módulos + habilidades gerais |
 | Missões que praticam uma habilidade | 51 | 63 |
 | Ordem de estudo | não havia | trilha de 24 semanas na ordem do manual |
@@ -183,9 +184,36 @@ Por isso o aplicativo se apresenta como **guia diário de habilidades**, e não 
 regras fixas, sem inteligência artificial: não conversa, não interpreta o que a usuária escreve e não
 toma decisões por ela.
 
-## Pendências sugeridas
+## Leitura integral do manual do terapeuta e exercícios
 
-1. Roteiros longos de prática (relaxamento muscular, escaneamento corporal), talvez em áudio local.
-2. Lista de mitos sobre emoções e sobre relações, como leitura opcional.
-3. Habilidades para encontrar pessoas e fazer amizades.
-4. Mostrar o aplicativo à profissional que acompanha a usuária e ajustar a trilha ao que ela indicar.
+O manual de treinamento de habilidades foi lido do começo ao fim, em dez partes (Parte I, capítulos 6 a 10
+e apêndices de cronograma). De cada parte saíram os exercícios, as ideias de prática e as tarefas, sempre
+reescritos com palavras próprias e adaptados para fazer sozinha ou com alguém de confiança. Nenhuma ficha
+foi transcrita.
+
+- 790 itens levantados; 779 ficaram em `src/content/exercises.json`, cada um ligado a uma ferramenta.
+- Aparecem em **Exercícios** (por módulo), dentro de cada ferramenta e como "Exercício de hoje" junto da
+  habilidade do dia (escolha fixa por data, sem sorteio e sem rede).
+- Exercícios das ferramentas `onDemand` só aparecem dentro delas.
+- Itens de orientação, compromisso, cartão diário e revisão de tarefas ficaram no cartão novo
+  "Planejar e rever a prática".
+- Avisos de saúde do manual foram mantidos no campo de cuidado (água fria, exercício intenso, pesadelos,
+  raiva, relações com risco). Onde o tema é crise, o aviso aponta SAMU 192 e apoio profissional.
+
+Ficaram de fora, de propósito:
+
+- o que depende de terapeuta, líder ou grupo e não tem versão para fazer sozinha;
+- perguntas que pedem para revisitar a história pessoal ou marcar traços em si mesma (teoria biossocial),
+  porque o aplicativo não busca causas nem rotula;
+- recompensas por contagem de dias, estrelas ou privação temporária, porque o aplicativo não conta dias;
+- falas sobre risco à própria vida, que pedem apoio humano e não um exercício;
+- poemas, citações e testes de múltipla escolha, que dependem do texto protegido das fichas.
+
+## Pendências
+
+1. Resolvidas: roteiros de relaxamento muscular, escaneamento corporal e consciência sensorial; mitos sobre
+   emoções e relações; fazer amizades; atenção aos outros; mudar comportamentos.
+2. Áudio local para os roteiros longos (hoje são texto).
+3. Mostrar o aplicativo à profissional que acompanha a usuária e ajustar a trilha ao que ela indicar.
+4. A leitura dos exercícios foi feita por partes e revisada por amostragem e por busca de termos sensíveis,
+   não item a item por uma profissional. Vale a revisão dela.

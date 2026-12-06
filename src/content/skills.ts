@@ -160,6 +160,17 @@ export const SKILLS: Skill[] = [
     ],
   },
 
+  {
+    id: 'plano-de-pratica', title: 'Planejar e rever a prática', summary: 'Escolher o que treinar na semana e olhar depois como foi.', origin: 'adaptacao', quick: false, module: 'geral',
+    originNote: 'Adaptação autoral da orientação, revisão de tarefas e compromisso com a prática descritos no treinamento de habilidades em DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Uma ou duas habilidades', text: 'Escolha uma ou duas habilidades para a semana. Poucas, para dar tempo de treinar de verdade.', field: 'habilidades' },
+      { label: 'Onde e quando', text: 'Em que momento do dia e em que lugar a prática cabe? Quanto mais específico, mais fácil lembrar.', field: 'quando', example: EX + '“depois do café, dois minutos, na varanda”.' },
+      { label: 'O que pode atrapalhar', text: 'Pense em um obstáculo provável e em um jeito simples de contornar.', field: 'obstaculo' },
+      { label: 'Olhar depois', text: 'No fim da semana, veja o que funcionou e o que você quer ajustar. Não praticar também é uma informação, não uma falha.', field: 'revisao' },
+    ],
+  },
+
   // ───────── Mindfulness ─────────
   {
     id: 'observar', title: 'Observar', summary: 'Só notar, sem colocar palavras.', origin: 'original', quick: true, module: 'mindfulness',

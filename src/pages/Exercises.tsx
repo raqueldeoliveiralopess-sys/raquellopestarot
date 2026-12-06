@@ -18,10 +18,10 @@ const MODULES = MODULE_ORDER.map((m) => ({ value: m, label: MODULE_LABEL[m].name
 
 export function Exercises() {
   const [module, setModule] = useState<SkillModule>('mindfulness');
-  const skills = SKILLS.filter((s) => s.module === module && EXERCISES.some((e) => e.skill === s.id));
+  const skills = SKILLS.filter((s) => !s.onDemand && s.module === module && EXERCISES.some((e) => e.skill === s.id));
   return (
     <>
-      <PageTitle sub={`${EXERCISES.length} exercícios de prática, reunidos na leitura do manual de treinamento de habilidades e reescritos para fazer sozinha. Escolha um; nenhum é obrigatório.`}>Exercícios</PageTitle>
+      <PageTitle sub={`${EXERCISES.length} exercícios de prática, reunidos na leitura do manual de treinamento de habilidades e reescritos para fazer sozinha. Escolha um; nenhum é obrigatório. Os exercícios das ferramentas que só aparecem quando você procura ficam dentro delas.`}>Exercícios</PageTitle>
       <Chips label="Módulo" options={MODULES} value={module} allowClear={false} onChange={(v) => v && setModule(v)} />
       {skills.map((s) => {
         const list = EXERCISES.filter((e) => e.skill === s.id);

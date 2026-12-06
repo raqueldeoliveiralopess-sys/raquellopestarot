@@ -269,3 +269,35 @@ describe('dados da versão 2', () => {
     expect(out).toEqual(['Você marcou habilidades no cartão em 2 dias: STOP.']);
   });
 });
+
+describe('exercícios de prática', () => {
+  it('têm id único, ferramenta existente, texto e duração válidos', async () => {
+    const { EXERCISES } = await import('../../src/content/exercises');
+    const { SKILL_BY_ID, SKILLS } = await import('../../src/content/skills');
+    expect(EXERCISES.length).toBeGreaterThan(500);
+    expect(new Set(EXERCISES.map((e) => e.id)).size).toBe(EXERCISES.length);
+    for (const e of EXERCISES) {
+      expect(SKILL_BY_ID.has(e.skill), e.id).toBe(true);
+      expect(e.title.length, e.id).toBeGreaterThan(3);
+      expect(e.how.length, e.id).toBeGreaterThan(20);
+      expect(e.minutes, e.id).toBeGreaterThanOrEqual(1);
+      expect(e.minutes, e.id).toBeLessThanOrEqual(60);
+    }
+    for (const s of SKILLS) expect(EXERCISES.some((e) => e.skill === s.id), s.id).toBe(true);
+  });
+
+  it('seguem as regras de linguagem e não contam dias', async () => {
+    const { EXERCISES } = await import('../../src/content/exercises');
+    const banned = /\b(parabéns|sequência|streak|medalha|você falhou|deveria|não desista|diagnóstico|transtorno|sintoma|cura|garant\w+|dias seguidos)\b/i;
+    for (const e of EXERCISES) expect(`${e.title} ${e.how} ${e.caution ?? ''}`, e.id).not.toMatch(banned);
+  });
+
+  it('o exercício do dia é determinístico e fica na ferramenta pedida', async () => {
+    const { exerciseOfDay, exercisesFor } = await import('../../src/content/exercises');
+    const a = exerciseOfDay('observar', 10);
+    expect(a).toEqual(exerciseOfDay('observar', 10));
+    expect(a?.skill).toBe('observar');
+    expect(exerciseOfDay('observar', 10 + exercisesFor('observar').length)).toEqual(a);
+    expect(exerciseOfDay('nao-existe', 3)).toBeUndefined();
+  });
+});
