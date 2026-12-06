@@ -470,6 +470,98 @@ export const SKILLS: Skill[] = [
       { label: 'Sem absolutos', text: 'Repare em “sempre”, “nunca”, “tudo”, “nada”. Quase sempre existe um meio.' },
     ],
   },
+  // ───────── Pendências da auditoria: roteiros longos, mitos, amizades, atenção aos outros, mudança de comportamento ─────────
+  {
+    id: 'relaxamento-muscular', title: 'Relaxamento muscular, passo a passo', summary: 'Contrair e soltar o corpo por partes.', origin: 'original', quick: false, module: 'tolerancia',
+    originNote: 'Baseado no relaxamento muscular progressivo das habilidades TIP da DBT (Linehan, 2015). Roteiro resumido e próprio.',
+    caution: 'Contraia sem exagero, para não dar cãibra, e pule qualquer parte do corpo que esteja machucada ou dolorida.',
+    steps: [
+      { label: 'Preparar', text: 'Sente ou deite de um jeito confortável, com as roupas folgadas e sem cruzar pernas ou braços. Respire pela barriga.' },
+      { label: 'Como fazer em cada parte', text: 'Contraia enquanto puxa o ar por uns cinco segundos, reparando na tensão. Solte ao expirar, dizendo por dentro “relaxa”. Fique uns dez segundos notando a diferença.' },
+      { label: 'Mãos e braços', text: 'Feche os punhos; depois dobre os braços; depois encolha os ombros até as orelhas. Um de cada vez, contraindo e soltando.' },
+      { label: 'Rosto e pescoço', text: 'Franza a testa; aperte os olhos; aperte os lábios e os dentes; leve o queixo em direção ao peito. Contraia e solte cada um.' },
+      { label: 'Tronco', text: 'Estufe o peito segurando o ar; contraia a barriga; arqueie levemente as costas. Contraia e solte.' },
+      { label: 'Pernas e pés', text: 'Aperte as coxas e o bumbum; estique as pernas apontando os pés para você; depois curve os dedos dos pés. Contraia e solte.' },
+      { label: 'O corpo todo', text: 'Com a prática, dá para juntar partes e, por fim, contrair tudo de uma vez — dura como um robô — e soltar tudo — mole como boneca de pano.' },
+      { label: 'Se a ansiedade subir', text: 'Pare e volte à respiração compassada até acalmar. Treinar em dias tranquilos facilita usar quando for preciso.' },
+    ],
+  },
+  {
+    id: 'escaneamento-corporal', title: 'Escaneamento corporal', summary: 'Passear a atenção pelo corpo, dos pés à cabeça.', origin: 'original', quick: false, module: 'tolerancia',
+    originNote: 'Baseado na meditação de escaneamento corporal das habilidades de autoacalmar-se da DBT (Linehan, 2015). Roteiro resumido e próprio.',
+    steps: [
+      { label: 'Posição', text: 'Sentada, ou deitada de costas com os braços soltos. Olhos semiabertos, para não cochilar. Algumas respirações fundas.' },
+      { label: 'Pés', text: 'Leve a atenção aos dedos de um pé. O que há ali: calor, frio, peso, formigamento, nada? Imagine o ar chegando até eles. Depois a sola, o calcanhar, o tornozelo.' },
+      { label: 'Pernas', text: 'Suba devagar: panturrilha, joelho, coxa. Depois faça o mesmo caminho na outra perna. Curiosidade, sem tentar mudar o que sente.' },
+      { label: 'Tronco', text: 'Quadril, barriga, peito, costas de baixo para cima. Note a respiração movendo cada região.' },
+      { label: 'Braços', text: 'Dedos das mãos, palmas, punhos, antebraços, cotovelos, ombros — um lado e depois o outro.' },
+      { label: 'Pescoço e cabeça', text: 'Pescoço, queixo, boca, nariz, olhos, testa, alto da cabeça.' },
+      { label: 'O corpo inteiro', text: 'Por um minuto, sinta o corpo todo respirando. A mente foi embora no meio? Volte para a parte em que estava. Isso é o exercício.' },
+    ],
+  },
+  {
+    id: 'consciencia-sensorial', title: 'Consciência dos sentidos', summary: 'Perguntas rápidas para voltar ao corpo e ao agora.', origin: 'original', quick: true, module: 'tolerancia',
+    originNote: 'Baseado no exercício de consciência sensorial ligado a “uma coisa no momento”, das habilidades IMPROVE da DBT (Linehan, 2015). Perguntas próprias.',
+    steps: [
+      { label: 'Como funciona', text: 'Faça cada pergunta a você mesma, espere uns segundos pela resposta e passe para a próxima. Não há resposta certa.' },
+      { label: 'Contato', text: 'Consigo sentir meus pés no chão? As costas no encosto? O tecido da roupa na pele? O ar entrando pelo nariz?' },
+      { label: 'Detalhes', text: 'Consigo sentir a língua dentro da boca? O espaço entre os dedos? O peso das mãos? A temperatura do rosto?' },
+      { label: 'Em volta', text: 'Qual é o som mais distante? E o mais próximo? Que cores estão à minha frente? Há algum cheiro?' },
+    ],
+  },
+  {
+    id: 'mitos-emocoes', title: 'Ideias sobre emoções que atrapalham', summary: 'Trocar uma crença dura por uma frase mais justa.', origin: 'original', quick: false, module: 'regulacao',
+    originNote: 'Baseado na contestação de mitos sobre emoções, da regulação emocional da DBT (Linehan, 2015). Exemplos e respostas próprios.',
+    steps: [
+      { label: 'Reconhecer uma', text: 'Alguma destas já pareceu verdade? “Existe um jeito certo de sentir.” “Mostrar que estou mal é fraqueza.” “Emoção forte é perder o controle.” “Se não aprovam o que sinto, estou errada em sentir.” “Tentar mudar uma emoção é ser falsa.”', field: 'ideia' },
+      { label: 'De onde vem', text: 'Essas frases costumam ser aprendidas, não descobertas. Não precisa lembrar onde; basta notar que é uma ideia, não um fato.' },
+      { label: 'Uma resposta mais justa', text: 'Escreva a sua, com as suas palavras.', field: 'resposta', example: EX + '“cada pessoa sente de um jeito, e o meu jeito também conta”.' },
+      { label: 'Guardar por perto', text: 'Quando a ideia antiga voltar — ela volta —, releia a resposta. Repetir faz parte.' },
+    ],
+  },
+  {
+    id: 'mitos-interpessoais', title: 'Ideias que travam pedir ou recusar', summary: 'O que me impede de falar — e o que dá para responder.', origin: 'original', quick: false, module: 'interpessoal',
+    originNote: 'Baseado nos mitos que interferem na efetividade interpessoal, da DBT (Linehan, 2015). Exemplos e respostas próprios.',
+    steps: [
+      { label: 'Reconhecer uma', text: 'Alguma destas costuma aparecer? “Não mereço conseguir o que quero.” “Pedir é ser fraca.” “Preciso ter certeza do sim antes de pedir.” “Se eu disser não, vão deixar de gostar de mim.” “Quem gosta de mim adivinha do que eu preciso.”', field: 'ideia' },
+      { label: 'O que ela me custa', text: 'O que deixo de pedir ou de recusar por causa dela?', field: 'custo' },
+      { label: 'Uma resposta mais justa', text: 'Escreva a sua.', field: 'resposta', example: EX + '“posso pedir mesmo sem saber a resposta; ouvir um não é suportável”.' },
+      { label: 'Um teste pequeno', text: 'Se quiser, experimente com um pedido de pouco risco e veja o que acontece de fato.' },
+    ],
+  },
+  {
+    id: 'fazer-amizades', title: 'Conhecer pessoas e fazer amizades', summary: 'Passos pequenos para chegar perto.', origin: 'original', quick: false, module: 'interpessoal',
+    originNote: 'Baseado nas habilidades para encontrar pessoas e construir amizades, da efetividade interpessoal da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Onde há gente parecida', text: 'Amizade costuma nascer de proximidade e de algo em comum: um curso, um grupo, um lugar aonde você volta sempre.', field: 'onde' },
+      { label: 'Puxar conversa', text: 'Um comentário sobre o que as duas estão vendo, uma pergunta simples, um elogio sincero. Conversa miúda é a porta, não perda de tempo.' },
+      { label: 'Abrir aos poucos', text: 'Conte algo de você no mesmo tamanho do que a pessoa contou. Nem tudo de uma vez, nem nada.' },
+      { label: 'Entrar numa conversa', text: 'Em grupo, espere uma pausa e pergunte algo sobre o assunto. Rodas abertas, com espaço entre as pessoas, costumam aceitar mais gente.' },
+      { label: 'Um passo para esta semana', text: 'Qual é o menor passo possível?', field: 'passo' },
+    ],
+  },
+  {
+    id: 'atencao-aos-outros', title: 'Atenção inteira a alguém', summary: 'Observar, descrever e participar numa conversa.', origin: 'original', quick: false, module: 'interpessoal',
+    originNote: 'Baseado em mindfulness direcionada aos outros, da efetividade interpessoal da DBT (Linehan, 2015). Texto próprio.',
+    steps: [
+      { label: 'Observar', text: 'Largue o celular e as outras tarefas. Preste atenção na pessoa com curiosidade, sem ensaiar a sua resposta enquanto ela fala.' },
+      { label: 'Descrever', text: 'Fique no que foi dito e feito. Ninguém vê o pensamento ou a intenção de outra pessoa; na dúvida, pergunte em vez de supor.' },
+      { label: 'Participar', text: 'Entre na conversa ou na atividade por inteiro, seguindo o ritmo do encontro em vez de tentar conduzi-lo.' },
+      { label: 'Depois', text: 'Se quiser, anote o que você percebeu de novo sobre a pessoa.', field: 'percebi' },
+    ],
+  },
+  {
+    id: 'mudar-comportamento', title: 'Incentivar um comportamento', summary: 'Recompensar passos pequenos — em mim ou numa relação.', origin: 'original', quick: false, module: 'interpessoal',
+    originNote: 'Baseado nas estratégias de modificação de comportamento do “caminho do meio”, da DBT (Linehan, 2015). Texto próprio. Serve para hábitos seus e para o dia a dia das relações; não é um jeito de controlar ninguém.',
+    steps: [
+      { label: 'O que eu quero ver mais', text: 'Descreva o comportamento de forma concreta: o que, quando, quanto.', field: 'comportamento' },
+      { label: 'Recompensar logo', text: 'O que vem logo depois de um comportamento faz ele voltar. Escolha algo de que a pessoa — ou você — realmente goste: um agradecimento, uma pausa, algo gostoso.', field: 'recompensa' },
+      { label: 'Passos pequenos', text: 'Reconheça cada aproximação, não só o resultado final. Conforme firmar, peça um pouco mais.' },
+      { label: 'O que eu quero ver menos', text: 'Às vezes o que mantém um comportamento é a atenção que ele recebe. Parar de responder a ele costuma piorar um pouco antes de melhorar; firmeza e calma ajudam.' },
+      { label: 'Consequência, se for preciso', text: 'Específica, curta, proporcional e sem tom de castigo. E sempre junto com o incentivo ao comportamento que você quer no lugar.' },
+    ],
+  },
+
   // ───────── Sob demanda: só aparecem quando a usuária procura (fora da trilha e da habilidade do dia) ─────────
   {
     id: 'teoria-biossocial', title: 'Por que as emoções pesam tanto', summary: 'A explicação da DBT: sensibilidade e ambiente, sem culpa.', origin: 'original', quick: false, module: 'geral', onDemand: true,

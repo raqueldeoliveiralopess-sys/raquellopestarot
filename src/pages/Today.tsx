@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Card, Chips, TextField } from '../components/ui';
 import { DBT_LABEL, LIVE_LABEL, MISSION_BY_ID, VIRTUE_LABEL } from '../content/missions';
+import { exerciseOfDay } from '../content/exercises';
 import { MODULE_LABEL, SKILL_BY_ID } from '../content/skills';
 import { db } from '../db/db';
 import { addExperience, addMissionInstance, setHardDay, toggleSkillUse, updateSettings } from '../db/repo';
@@ -10,7 +11,7 @@ import type { BasicAction, CheckIn, Level, MissionInstance, MissionTemplate, Mis
 import { selectMissions } from '../engine/missions';
 import { routineMinutes, routineNow } from '../engine/routine';
 import { skillOfDay } from '../engine/trail';
-import { addDays, formatLong, greeting, isEvening, nowIso } from '../lib/dates';
+import { addDays, diffDays, formatLong, greeting, isEvening, nowIso } from '../lib/dates';
 import { newId } from '../lib/ids';
 import { KIND_LABEL } from './Routine';
 
@@ -124,11 +125,16 @@ function SkillOfDay({ settings, today }: { settings: Settings; today: string }) 
   const { week, skillId } = skillOfDay(settings.trailStart ?? settings.firstUseDate, today);
   const skill = SKILL_BY_ID.get(skillId);
   if (!skill) return null;
+  const exercise = exerciseOfDay(skill.id, diffDays('2026-01-01', today));
   return (
     <Card label="Habilidade do dia">
       <p className="eyebrow">Habilidade do dia · {MODULE_LABEL[skill.module].name} · semana {week.week} da trilha</p>
       <h2>{skill.title}</h2>
       <p>{skill.summary}</p>
+      {exercise && (
+        <p className="step"><span className="muted small">Exercício de hoje · {exercise.minutes} min: </span><strong>{exercise.title}.</strong> {exercise.how}</p>
+      )}
+      {exercise?.caution && <p className="caution" role="note"><strong>Cuidado: </strong>{exercise.caution}</p>}
       <div className="row">
         <Link className="btn" to={`/ferramentas/${skill.id}`}>Praticar: {skill.title}</Link>
         <Link className="btn btn-quiet" to="/guia">Qual habilidade usar agora?</Link>

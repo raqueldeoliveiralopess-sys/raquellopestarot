@@ -2,11 +2,13 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Card, Confirm, Empty, PageTitle, TextField } from '../components/ui';
+import { exercisesFor } from '../content/exercises';
 import { MODULE_LABEL, MODULE_ORDER, QUICK_SKILLS, SKILLS, SKILL_BY_ID } from '../content/skills';
 import { db } from '../db/db';
 import { toggleSkillUse } from '../db/repo';
 import { nowIso, toLocalDate } from '../lib/dates';
 import { newId } from '../lib/ids';
+import { ExerciseItem } from './Exercises';
 
 export function Tools() {
   const plans = useLiveQuery(() => db.copingPlans.toArray(), []);
@@ -16,6 +18,7 @@ export function Tools() {
       <PageTitle sub="Cartões de uso imediato. Funcionam sem internet, e dá para sair a qualquer momento.">Ferramentas</PageTitle>
       <Link className="btn btn-primary btn-block" to="/ferramentas/rapido">Modo rápido: uma ferramenta agora</Link>
       <Link className="btn btn-block" to="/guia">Não sei qual usar: abrir o guia</Link>
+      <Link className="btn btn-block" to="/exercicios">Exercícios de prática</Link>
       {MODULE_ORDER.map((m) => (
         <Card key={m} label={MODULE_LABEL[m].name}>
           <h2>{MODULE_LABEL[m].name}</h2>
@@ -109,6 +112,12 @@ export function ToolRunner() {
         )}
         {last && !canSave && <p className="muted small">{isPlan ? 'Para salvar o plano, preencha “Se acontecer…” e “…então eu…”.' : 'Só há o que salvar se você tiver escrito algo. Usar a ferramenta sem registrar vale igual.'}</p>}
       </Card>
+      {exercisesFor(skill.id).length > 0 && (
+        <details>
+          <summary>Exercícios para praticar ({exercisesFor(skill.id).length})</summary>
+          <ul className="list">{exercisesFor(skill.id).map((e) => <ExerciseItem key={e.id} e={e} />)}</ul>
+        </details>
+      )}
       <p className="small"><span className="tag">{MODULE_LABEL[skill.module].name}</span></p>
       {quick && (
         <button type="button" className="btn btn-quiet" onClick={() => { setQuickIndex(quickIndex + 1); setStepIndex(0); setFields({}); }}>Tentar outra ferramenta</button>
