@@ -1,0 +1,50 @@
+# Âncora — regras para quem mexe neste código
+
+PWA pessoal em pt-BR (React + TypeScript + Vite, Dexie/IndexedDB, vite-plugin-pwa, Zod).
+Comandos: `npm run check` (lint, typecheck, unitários, build) e `npm run build && npm run test:e2e`.
+
+## Segurança e privacidade (inegociável)
+
+- Nenhuma requisição de rede para fora da própria origem. Sem analytics, pixels, fontes externas, IA ou API.
+- Nunca colocar dados pessoais reais no repositório: nem em código, seed, fixtures, testes, logs ou docs.
+  O PDF privado de contexto nunca entra no repositório nem é copiado.
+- Nunca renderizar entrada da usuária como HTML. Validar com Zod tudo o que entra por importação.
+- Nunca afirmar que o IndexedDB é criptografado nem tratar PIN visual como proteção.
+- Não guardar senha de backup. Não enfraquecer os parâmetros de `src/lib/backup.ts`.
+- Não fazer deploy público, não usar credenciais.
+- Manter a CSP de `vite.config.ts` sem `unsafe-*`.
+
+## Limites do produto
+
+- Complemento ao cuidado profissional: sem diagnóstico, triagem, promessa de cura, recomendação de
+  medicamento, de decisão clínica ou de decisão sobre relações.
+- Não buscar causas, não inferir traumas, não rotular personalidade. Padrões = contagens em forma de pergunta.
+- Nada de questionário obrigatório nem perguntas em cascata. Todo registro é opcional.
+- Sem streaks, pontos, medalhas, rankings, confete ou porcentagem de identidade.
+- Nunca prometer monitoramento, detecção de crise, atendimento ou aviso a terceiros.
+- Emergência: SAMU 192. CVV 188 é apoio emocional, não emergência.
+- "Preciso de apoio" visível em todas as telas; o modo dia difícil precisa funcionar offline.
+
+## Linguagem
+
+- pt-BR, direta e acolhedora, sem moralizar e sem pedir explicação.
+- Bons exemplos: "Você pode adaptar ou deixar para outro dia." / "Descansar também é uma escolha." /
+  "Hoje você registrou uma preferência."
+- Evitar: "parabéns", "você deveria", "não desista", "sequência", qualquer termo clínico aplicado à usuária.
+- Exemplos em ferramentas são sempre marcados como exemplo genérico, nunca como fato sobre a usuária.
+- LIVE é proposta complementar (Bonavitacola e Buerger, 2022), não módulo de Linehan. Virtudes são prática
+  filosófica, não conceito de DBT. Não alegar endosso de autores. Não transcrever fichas protegidas.
+
+## Arquitetura
+
+- `src/content/` — missões, catálogo, ferramentas, referências (conteúdo autoral; ids estáveis, nunca renomear).
+- `src/engine/` — motor de missões, padrões LIVE, revisão semanal. Funções puras e determinísticas, com testes.
+- `src/domain/schemas.ts` — schemas Zod, tipos e `SCHEMA_VERSION`.
+- `src/db/` — Dexie (`db.ts`), escritas e cascatas (`repo.ts`), exportação/importação (`transfer.ts`).
+- `src/lib/` — datas, ids, backup criptografado, formatos de exportação.
+- `src/pages/`, `src/components/` — telas e componentes.
+- Dia = data local `YYYY-MM-DD` (`toLocalDate`); eventos = timestamp ISO. Nunca usar data UTC para "hoje".
+- Mudança de estrutura de dados: nova `version(n)` no Dexie com `upgrade`, subir `SCHEMA_VERSION`, tratar em
+  `migrateExport`, e cobrir com teste. Nunca editar uma versão já publicada.
+- Acessibilidade: alvos de 44 px, foco visível, rótulos, contraste AA; os testes `a11y` e `layout` conferem.
+- Toda regra nova do motor ou de dados vem com teste unitário.

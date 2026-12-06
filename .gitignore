@@ -1,0 +1,12 @@
+node_modules
+dist
+dev-dist
+test-results
+playwright-report
+*.local
+.DS_Store
+# Documentação privada e exportações nunca entram no repositório
+*.pdf
+ancora-backup-*
+ancora-export-*
+ancora-relatorio-*
