@@ -5,6 +5,10 @@
 -- 12) Planner 2027: as anotações de cada membro, sincronizadas entre os aparelhos.
 --     Uma linha por campo do planner. Chaves: 'ano-2027' (2027 em uma página), '2027-03' (intenções do mês),
 --     '2027-03-nova' | '-crescente' | '-cheia' | '-minguante' (pergunta de cada fase da Lua) e '2027-03-14' (anotação do dia).
+--     Desde dez/2026 o app usa também (sem mudar a tabela): 'meta-2027-1' e 'meta-2027-1-passo' (metas do ano), '2027-03-metas' (metas do mês, JSON),
+--     '2027-03-pr' (práticas marcadas, JSON), '2027-03-livro' (leitura do mês), '2027-08-nova-2' (segunda Lua nova do mês),
+--     '2027-03-14-ri' | '-ru' | '-rs' | '-rd' (registro de ritual do dia), 'saba-2027-mabon-1' (perguntas do sabá),
+--     'rev-2027-mabon-a' | '-t' | '-p' (revisão das metas nos portais) e 'retro-2027' (fechamento do ano).
 --     Cada pessoa lê e escreve só as próprias linhas, e só com o acesso liberado (ou sendo admin). Nem a admin lê as anotações dos outros.
 create table if not exists public.cob_planner (
   user_id        uuid not null default auth.uid() references auth.users(id) on delete cascade,

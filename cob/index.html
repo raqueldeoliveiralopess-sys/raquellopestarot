@@ -391,6 +391,54 @@ main.cheia{padding:0;gap:0}
 .pl-dia-nav button:disabled{opacity:.35}
 .pl-dia-nav>div{text-align:center;min-width:0}
 .pl-lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:14.5px;color:var(--ink2)}
+.pl-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pl-chip{min-height:38px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink2);font-size:13px;font-weight:500}
+.pl-chip.on{background:var(--plum);border-color:var(--plum);color:#FFFDF9;font-weight:600}
+.pl-chips.sm .pl-chip{min-height:34px;padding:4px 10px;font-size:12.5px}
+.pl-sd{gap:10px;padding:12px 14px}
+.pl-sd.hoje{border-color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum)}
+.pl-sd .cab{display:flex;align-items:center;gap:12px;border:none;background:none;padding:0;text-align:left;width:100%;min-height:44px;color:inherit}
+.pl-sd .d{width:42px;flex-shrink:0;text-align:center;font-family:'Garet','Jost',system-ui,sans-serif;font-weight:800;font-size:21px;color:var(--plum);line-height:1}
+.pl-sd .d small{display:block;font-family:'Jost',system-ui,sans-serif;font-weight:500;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.pl-sd .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.pl-sd .t b{font-size:14.5px;font-weight:600}.pl-sd .t small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.pl-sd .chev{display:flex;flex-shrink:0}.pl-sd .chev svg{width:16px;height:16px;color:var(--muted)}
+.pl-sd .nt{border:none;background:var(--sand);border-radius:10px;padding:8px 10px;text-align:left;font-size:13.5px;color:var(--ink2);line-height:1.4;width:100%;overflow-wrap:anywhere}.pl-sd .nt i{color:var(--muted)}
+.pl-quadro{display:flex;flex-direction:column;gap:10px}
+.pl-quadro .lin{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:baseline}
+.pl-quadro .nm{font-size:14px;font-weight:600}.pl-quadro .qt{font-size:12.5px;color:var(--muted)}
+.pl-quadro .pts{grid-column:1/-1;display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px}
+.pl-quadro .pts i{height:9px;border-radius:3px;background:var(--sand)}.pl-quadro .pts i.on{background:var(--plum)}
+.pl-metas{display:flex;flex-direction:column}
+.pl-meta{display:grid;grid-template-columns:28px minmax(0,1fr) 36px;gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}.pl-meta:first-child{border-top:none}
+.pl-meta .cx{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--caramel);background:transparent;display:flex;align-items:center;justify-content:center;color:#FFFDF9;padding:0;margin-top:1px}
+.pl-meta .cx svg{width:16px;height:16px}
+.pl-meta.ok .cx{background:var(--plum);border-color:var(--plum)}
+.pl-meta .t{font-size:15px;line-height:1.4;overflow-wrap:anywhere}.pl-meta.ok .t{text-decoration:line-through;color:var(--muted)}
+.pl-meta .t small{display:inline-block;width:100%;font-size:12px;color:var(--muted);text-decoration:none;margin-top:2px}
+.pl-meta .x{width:36px;height:36px;border:none;background:none;font-size:22px;line-height:1;color:var(--muted)}
+.pl-nova{display:flex;flex-direction:column;gap:8px}
+.pl-nova input,.pl-nova select{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;padding:0 12px;width:100%;min-width:0}
+.pl-nova .btn{min-height:46px}
+.pl-fio{margin:0;padding:10px 12px;border-left:3px solid var(--caramel);background:var(--sand);border-radius:0 12px 12px 0;font-size:14px;line-height:1.45;color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere}
+.pl-fio span{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pl-livro{display:flex;flex-direction:column;gap:2px}.pl-livro b{font-size:16px;overflow-wrap:anywhere}.pl-livro small{font-size:13px;color:var(--muted)}
+.pl-m.ritual{background:#B0455E}.pl-m.eclipse{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}.pl-m.escura{background:var(--ink)}
+.pl-cal button.pr::before{content:'';position:absolute;left:26%;right:26%;bottom:2px;height:2px;border-radius:2px;background:var(--plum);opacity:.75}
+.pl-ev.on{background:var(--sand);border-radius:10px;padding-left:8px;padding-right:8px}
+.pl-ev .i svg{width:18px;height:18px;color:var(--plum)}
+.pl-rit summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;cursor:pointer;list-style:none;min-height:36px}.pl-rit summary::-webkit-details-marker{display:none}
+.pl-rit summary small{font-size:12.5px;color:var(--muted)}
+.pl-rit .field textarea{background:var(--card);font-size:16px}
+@media (prefers-color-scheme:dark){.pl-chip.on,.pl-meta .cx{color:#2A1619}}
+.pp-metas{display:flex;flex-direction:column;gap:2.2mm;flex:1;min-height:0}
+.pp-metas .m{display:grid;grid-template-columns:6mm 1fr;gap:1mm 2mm;align-items:start;flex:1;min-height:0}
+.pp-metas .m b{font-family:'Garet','Jost',sans-serif;font-weight:800;font-size:14pt;color:#B58F3A;line-height:1}
+.pp-metas .m .ln i{min-height:5.2mm}
+.pp-metas .m .txt{font-size:10.5pt}
+.pp-prat{display:grid;grid-template-columns:30mm 1fr;gap:1mm 2mm;align-items:center;font-size:7.5pt;color:#4A2545}
+.pp-prat .dz{display:grid;grid-template-columns:repeat(31,1fr);gap:.5mm}
+.pp-prat .dz i{height:3.6mm;border:.2mm solid #CDB9C6;border-radius:.8mm;display:block}.pp-prat .dz i.on{background:#4A2545;border-color:#4A2545}.pp-prat .dz i.fora{border-color:transparent}
+.pp-prat .dz b{font-weight:500;font-size:5.4pt;color:#9A8494;text-align:center;line-height:1}
 @media (prefers-color-scheme:dark){.pl-cal button.fer .n,.pl-mini .g .f,.pl-leg .f{color:#F5B8C9}}
 @media (min-width:640px){
   .pl-cal{gap:6px}
@@ -612,7 +660,7 @@ function ir(h,trocar){if(trocar)location.replace('#/'+h);else location.hash='#/'
 window.addEventListener('hashchange',render);
 
 function render(manter){
-  const r=rota(), tab=r[0]==='beneficios'||r[0]==='planner'?'hoje':r[0]==='aula'||r[0]==='clube'?'aulas':r[0]==='item'?'biblioteca':r[0]==='trilha'||r[0]==='livro'?'estante':r[0]==='ler'?(/^(clube|aula)/.test(leitor.volta||'')?'aulas':/^(item|biblioteca)/.test(leitor.volta||'')?'biblioteca':'estante'):r[0];
+  const r=rota(), tab=r[0]==='beneficios'||r[0]==='planner'?'hoje':r[0]==='aula'||r[0]==='clube'?'aulas':r[0]==='item'?'biblioteca':r[0]==='trilha'||r[0]==='livro'?'estante':r[0]==='ler'?(/^(clube|aula)/.test(leitor.volta||'')?'aulas':/^(item|biblioteca)/.test(leitor.volta||'')?'biblioteca':/^planner/.test(leitor.volta||'')?'hoje':'estante'):r[0];
   if(leitor.ativo&&r[0]!=='ler')fecharLeitor();
   $('#nav').innerHTML=TABS.map(([id,nome,svg])=>`<button data-go="${id}" class="${tab===id?'on':''}" aria-label="${nome}" ${tab===id?'aria-current="page"':''}>${svg}<span>${nome}</span></button>`).join('');
   const telas={beneficios:telaBeneficios,planner:telaPlanner,hoje:telaHoje,aulas:telaAulas,aula:telaAula,clube:telaClube,estante:telaEstante,trilha:telaTrilha,ler:telaLer,livro:telaLivro,biblioteca:telaBiblioteca,item:telaItem,lua:telaLua,termos:telaTermos,membros:telaMembros};
@@ -626,7 +674,7 @@ function render(manter){
   if(r[0]==='ler')iniciarLeitor(r[1],+r[2]||0);
   ligarPlayers();ligarAudio();
   // o grupo de plantas escolhido fica à vista na fileira que rola para o lado
-  {const ps=$('.pills.sub'),on=ps&&ps.querySelector('.pill.on');if(on)ps.scrollLeft=on.offsetLeft-ps.offsetLeft-(ps.clientWidth-on.offsetWidth)/2;}
+  ['.pills.sub','.pl-abas'].forEach(q=>{const ps=$(q),on=ps&&ps.querySelector('.pill.on');if(on)ps.scrollLeft=on.offsetLeft-ps.offsetLeft-(ps.clientWidth-on.offsetWidth)/2;});
   if(!manter)window.scrollTo(0,0);
 }
 
@@ -2153,7 +2201,8 @@ async function carregarRituais(){
   }
   RT.indo=false;
   const rt=rota(), digitando=document.activeElement&&document.activeElement.id==='busca';
-  if(!digitando&&(rt[0]==='hoje'||(rt[0]==='biblioteca'&&rt[1]==='rituais')||(rt[0]==='item'&&(rt[1]==='rituais'||rt[1]==='sabas'))))render(true);
+  if(rt[0]==='planner')plRefrescar();
+  else if(!digitando&&(rt[0]==='hoje'||(rt[0]==='biblioteca'&&rt[1]==='rituais')||(rt[0]==='item'&&(rt[1]==='rituais'||rt[1]==='sabas'))))render(true);
 }
 const rituais=()=>{if(RT.lista===null&&!RT.erro&&!RT.indo)carregarRituais();return RT.lista||[];};
 const rtData=x=>{const d=x&&x.inicio?new Date(x.inicio):null;return d&&!isNaN(d)?d:null;};
@@ -2367,6 +2416,7 @@ async function carregarLivros(){
   }catch(e){E.erro=navigator.onLine?'Não consegui carregar a estante agora. Tente de novo em instantes.':'Você está sem internet. A estante volta assim que a conexão chegar.';}
   // o leitor aberto direto pelo endereço (ou por uma aula) também espera a lista; o Clube usa capas e PDFs da Estante
   const rt=rota()[0];if(rt==='estante'||rt==='trilha'||rt==='ler'||rt==='livro'||rt==='aulas'||(rt==='item'&&rota()[1]==='rituais')||(rt==='clube'&&!/^editar/.test(rota()[1]||'')))renderSuave();
+  else if(rt==='planner')plRefrescar();
   else if(rt==='clube')atualizarOpcoesPdf();  // formulário aberto: só a lista de PDFs muda, sem apagar o que está sendo digitado
 }
 // os arquivos da Estante são privados (só membros): capas e downloads usam links assinados de 6 h,
@@ -2821,7 +2871,7 @@ function telaLer(r){
   if(!l){if(E.livros===null&&!E.erro)carregarLivros();return `<div class="leitor"><div class="lbar"><button data-act="voltar" data-v="estante" aria-label="Voltar">${I.back}</button><span class="lt">Estante</span></div><p class="lmsg">${E.erro?esc(E.erro):'Abrindo a estante…'}</p></div>`;}
   return `<div class="leitor">
     <div class="lbar">
-      <button data-act="voltar" data-v="${esc(leitor.volta||'estante')}" aria-label="${leitor.volta==='ext:lenormand'?'Voltar para o Grimório Lenormand':/^item\/rituais/.test(leitor.volta||'')?'Voltar para o ritual':/^(biblioteca|item)/.test(leitor.volta||'')?'Voltar para a Biblioteca':/^clube/.test(leitor.volta||'')?'Voltar para a aula':/^trilha/.test(leitor.volta||'')?'Voltar para a trilha':'Voltar para a estante'}">${I.back}</button>
+      <button data-act="voltar" data-v="${esc(leitor.volta||'estante')}" aria-label="${leitor.volta==='ext:lenormand'?'Voltar para o Grimório Lenormand':/^item\/rituais/.test(leitor.volta||'')?'Voltar para o ritual':/^planner/.test(leitor.volta||'')?'Voltar para o Planner':/^(biblioteca|item)/.test(leitor.volta||'')?'Voltar para a Biblioteca':/^clube/.test(leitor.volta||'')?'Voltar para a aula':/^trilha/.test(leitor.volta||'')?'Voltar para a trilha':'Voltar para a estante'}">${I.back}</button>
       <span class="lt" title="${esc(l.titulo)}">${esc(l.titulo)}</span>
       <span class="lpag" id="lpag">…</span>
       <button data-act="zoom" data-v="-" aria-label="Diminuir">${I.menos}</button>
@@ -2958,6 +3008,9 @@ const PL_ANO=2027;
 const PL={dono:null,carregado:false,falta:false,semRede:false,erro:false,carregando:null,tentou:0,t:null,enviando:false,denovo:false,comNotas:false,cal:null};
 const PL_FASES=[['nova','nova','O que eu quero começar?'],['quarto-crescente','crescente','Qual é o meu próximo passo?'],['cheia','cheia','O que floresceu? O que eu celebro?'],['quarto-minguante','minguante','O que eu solto?']];
 const PL_ILUM={nova:0,'quarto-crescente':.5,cheia:1,'quarto-minguante':.5};
+// eclipses de 2027 (catálogo da NASA): cada um cai na Lua nova ou cheia mais próxima da data
+const PL_ECLIPSES=[['2027-02-06','nova','Eclipse solar anular','Parcial em parte do Brasil; nunca olhe para o Sol sem filtro próprio'],['2027-02-20','cheia','Eclipse lunar penumbral','Sombra leve, quase não se nota a olho nu'],
+  ['2027-08-02','nova','Eclipse solar total','Não é visível do Brasil'],['2027-08-17','cheia','Eclipse lunar penumbral','Sombra leve, quase não se nota a olho nu']];
 const PL_SEM=['dom','seg','ter','qua','qui','sex','sáb'];
 const PL_CHAVE=/^[a-z0-9-]{1,40}$/;
 const isoSP=d=>d.toLocaleDateString('en-CA',{timeZone:TZ});
@@ -2987,6 +3040,10 @@ function plCal(){
   // sabás de data fixa vêm como meio-dia do aparelho: vale o dia do calendário; os astronômicos, o instante convertido para Brasília
   L.sabas(PL_ANO,hemi).forEach(s=>por(s.astronomico?isoSP(s.data):plIso(s.data.getMonth()+1,s.data.getDate()),{tipo:'saba',id:s.id,data:s.data,astro:!!s.astronomico}));
   feriados(PL_ANO).forEach(([iso,nome,fac])=>por(iso,{tipo:'fer',nome,fac:!!fac}));
+  // véspera de cada Lua nova: a Lua escura (a noite do Deipnon, para quem observa)
+  fases.filter(f=>f.fase==='nova').forEach(f=>por(plSoma(isoSP(f.data),-1),{tipo:'escura',data:f.data}));
+  PL_ECLIPSES.forEach(([dia,fase,nome,sub])=>{const alvo=Date.parse(dia+'T12:00:00Z'), f=fases.filter(x=>x.fase===fase).sort((a,b)=>Math.abs(a.data-alvo)-Math.abs(b.data-alvo))[0];
+    if(f&&Math.abs(f.data-alvo)<2*864e5)por(isoSP(f.data),{tipo:'eclipse',nome,sub,data:f.data});});
   return PL.cal={hemi,dias,fases};
 }
 // aulas do Clube do Livro que a pessoa já enxerga, pelo dia (em Brasília) em que foram ao ar
@@ -2995,9 +3052,10 @@ function plAulas(){
   (C.aulas||[]).filter(a=>liberada(a)&&a.publicar_em).forEach(a=>{const iso=dataSP(a.publicar_em);if(iso.startsWith(PL_ANO+'-'))(m[iso]=m[iso]||[]).push(a);});
   return m;
 }
-const plEventos=(iso,aulas)=>(plCal().dias[iso]||[]).concat(((aulas||{})[iso]||[]).map(a=>({tipo:'aula',aula:a})));
-const plNomeEv=e=>e.tipo==='lua'?B.lua[e.fase].nome:e.tipo==='saba'?B.sabas[e.id].nome:e.tipo==='fer'?e.nome:`Aula ${n2(e.aula.numero)} · ${e.aula.titulo}`;
-const plSubEv=e=>e.tipo==='lua'?`às ${plHora(e.data)}, horário de Brasília`:e.tipo==='saba'?B.sabas[e.id].subtitulo+(e.astro?` · às ${plHora(e.data)}`:''):e.tipo==='fer'?(e.fac?'ponto facultativo':'feriado nacional'):'Clube do Livro';
+const plEventos=(iso,aulas)=>(plCal().dias[iso]||[]).concat(plRituaisDia(iso),((aulas||{})[iso]||[]).map(a=>({tipo:'aula',aula:a})));
+const plNomeEv=e=>e.tipo==='lua'?B.lua[e.fase].nome:e.tipo==='saba'?B.sabas[e.id].nome:e.tipo==='fer'?e.nome:e.tipo==='escura'?'Lua escura':e.tipo==='eclipse'?e.nome:e.tipo==='ritual'?e.rit.titulo:`Aula ${n2(e.aula.numero)} · ${e.aula.titulo}`;
+const plSubEv=e=>e.tipo==='lua'?`às ${plHora(e.data)}, horário de Brasília`:e.tipo==='saba'?B.sabas[e.id].subtitulo+(e.astro?` · às ${plHora(e.data)}`:''):e.tipo==='fer'?(e.fac?'ponto facultativo':'feriado nacional')
+  :e.tipo==='escura'?'Véspera da Lua nova · Deipnon de Hekate, para quem observa':e.tipo==='eclipse'?`${e.sub} · às ${plHora(e.data)}`:e.tipo==='ritual'?`Ritual coletivo do Coven · às ${rtHora(rtData(e.rit))}`:'Clube do Livro'+(e.aula.paginas?' · '+e.aula.paginas:'');
 const plLua=(fase,tam)=>luaSvg(PL_ILUM[fase],CRESCE.has(fase),tam);
 // fase do dia: a exata, se cair nele; senão a intermediária, contada da última fase exata antes do meio-dia de Brasília
 function plFaseDoDia(iso){
@@ -3030,7 +3088,7 @@ function plEstado(){
 function plRefrescar(){
   if(rota()[0]!=='planner')return;
   const a=document.activeElement;
-  if(a&&a.dataset&&a.dataset.pl){
+  if(a&&((a.dataset&&a.dataset.pl)||/^pl-(meta-nova|meta-liga|livro-sel)-/.test(a.id||''))){
     const loc=plLocal();
     document.querySelectorAll('textarea[data-pl]').forEach(t=>{const k=t.dataset.pl;if((t!==a||!(loc[k]&&loc[k].p))&&t.value!==plTexto(k))t.value=plTexto(k);});
     plEstado();
@@ -3096,10 +3154,35 @@ function plPreparar(){
   if(PL.dono!==plId()){PL.dono=plId();PL.carregado=false;PL.falta=false;PL.semRede=false;PL.erro=false;PL.tentou=0;}
   if(meuId()&&!G.off&&!PL.carregando&&(!PL.carregado||PL.falta||PL.semRede)&&Date.now()-PL.tentou>30000)carregarPlanner();
   if(C.livros===null&&!C.carregando&&!C.erro&&!G.off)carregarClube();
+  if(!G.off)rituais();   // os rituais do Coven entram no calendário
 }
 addEventListener('online',()=>{if(rota()[0]==='planner'||plPendentes().length){PL.semRede=false;if(PL.carregado)plEnviar();else{PL.tentou=0;if(rota()[0]==='planner')plPreparar();}}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&PL.t)plEnviar();});
-function plannerAcao(a){
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&/^pl-meta-nova-/.test(e.target.id||'')){e.preventDefault();plannerAcao('meta-add',e.target.id.split('-').pop());}});
+document.addEventListener('focusout',e=>{
+  const k=e.target&&e.target.dataset?e.target.dataset.pl:'';if(!k||!/-nova(-\d)?$/.test(k)||rota()[0]!=='planner')return;
+  setTimeout(()=>{const a=document.activeElement;if(rota()[0]==='planner'&&!(a&&((a.dataset&&a.dataset.pl)||/^pl-/.test(a.id||''))))render(true);},350);
+});
+document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='pl-rit')PL.ritAberto=e.target.open?e.target.dataset.v:'';},true);
+function plannerAcao(a,v,act){
+  if(a==='pr'){const [iso,c]=String(v||'').split('|'), on=plPrAlternar(iso,c);if(act){act.classList.toggle('on',on);act.setAttribute('aria-pressed',on);}plRefrescar();return;}
+  if(a==='meta-add'){
+    const mes=+v, el=$('#pl-meta-nova-'+mes), t=el?el.value.trim().slice(0,160):'';if(!t){if(el)el.focus();return;}
+    const lg=$('#pl-meta-liga-'+mes), lista=plMetasMes(mes);if(lista.length>=12)return;
+    lista.push(Object.assign({t},lg&&lg.value?{m:+lg.value}:{}));plGravaMetas(mes,lista);el.value='';el.blur();render(true);return;
+  }
+  if(a==='meta-ok'||a==='meta-del'){
+    const [mes,i]=String(v||'').split('|').map(Number), lista=plMetasMes(mes);if(!lista[i])return;
+    if(a==='meta-del')lista.splice(i,1);else if(lista[i].ok)delete lista[i].ok;else lista[i].ok=1;
+    plGravaMetas(mes,lista);render(true);return;
+  }
+  if(a==='livro'||a==='livro-sel'){
+    let [mes,id]=String(v||'').split('|');mes=+mes;
+    if(a==='livro-sel'){const sel=$('#pl-livro-sel-'+mes);id=sel?sel.value:'';if(!id){if(sel)sel.focus();return;}}
+    if(!(mes>=1&&mes<=12)||!/^\d*$/.test(id||''))return;
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    plEditar(plIso(mes)+'-livro',id||'');render(true);return;
+  }
   if(a==='imprimir'){
     if(typeof window.print!=='function'){const m=$('#pl-imp-msg');if(m){m.hidden=false;m.textContent='Este navegador não abre a impressão por aqui. Abra o COB no navegador do celular ou do computador e tente de novo.';}return;}
     const vai=()=>window.print();
@@ -3109,20 +3192,264 @@ function plannerAcao(a){
 
 // --- telas ---
 function cartaoPlanner(){
-  return `<button class="row pl-atalho" data-go="planner"><span class="ic">☾</span><span class="t"><span class="n">Planner ${PL_ANO}</span><span class="s">Luas, sabás e as suas intenções, mês a mês</span></span><span class="chev">${I.chev}</span></button>`;
+  const hoje=isoSP(new Date());let sub='Luas, sabás e as suas intenções, mês a mês', go='planner';
+  if(hoje<PL_ANO+'-01-01'){sub='Abre em janeiro. Comece pelas suas metas do ano';go='planner/ano';}
+  else if(plNoAno(hoje)){
+    const ev=plEventos(hoje,null), lua=ev.find(e=>e.tipo==='lua'), marco=ev.find(e=>e.tipo==='ritual'||e.tipo==='saba'||e.tipo==='eclipse'), n=plPrDia(hoje).length;
+    sub=lua?`${B.lua[lua.fase].nome}: ${PL_FASES.find(x=>x[0]===lua.fase)[2]}`:marco?`Hoje: ${plNomeEv(marco)}`:n?`Hoje: ${n} ${n===1?'prática marcada':'práticas marcadas'}`:'Toque para marcar as práticas de hoje';
+  }
+  return `<button class="row pl-atalho" data-go="${go}"><span class="ic">☾</span><span class="t"><span class="n">Planner ${PL_ANO}</span><span class="s">${esc(sub)}</span></span><span class="chev">${I.chev}</span></button>`;
 }
 const plTopo=(volta,nome)=>`<div class="pl-top"><button class="back" data-act="voltar" data-v="${volta}">${I.back}${nome}</button><span id="pl-st" class="pl-st" role="status" aria-live="polite"></span></div>`;
-const plAbas=sel=>`<div class="pills" style="margin:0;padding:0"><button class="pill ${sel==='mes'?'on':''}" data-go="planner" data-troca>Mês a mês</button><button class="pill ${sel==='ano'?'on':''}" data-go="planner/ano" data-troca>O ano inteiro</button><button class="pill" data-go="planner/imprimir">Imprimir</button></div>`;
+const plAbas=sel=>`<div class="pills pl-abas">${[['semana','Semana','planner/semana'],['mes','Mês','planner/mes'],['lua','Lunação','planner/lua'],['roda','Roda do Ano','planner/roda'],['ano','Ano e metas','planner/ano'],['balanco','Balanço','planner/balanco'],['imprimir','Imprimir','planner/imprimir']].map(([id,n,go])=>`<button class="pill ${sel===id?'on':''}" data-go="${go}" ${id==='imprimir'?'':'data-troca'}>${n}</button>`).join('')}</div>`;
 const plAvisoSql=()=>eAdmin()&&PL.falta?`<p class="msg erro">Para o planner sincronizar entre os aparelhos, rode o SQL do planner (seção 12 do supabase/cob.sql, ou supabase/planner.sql) no Supabase. Até lá, as anotações ficam só neste aparelho.</p>`:'';
 const plCampo=(ch,rotulo,dica,extra)=>`<textarea data-pl="${ch}" maxlength="5000" aria-label="${esc(rotulo)}" placeholder="${esc(dica)}" ${extra||''}>${esc(plTexto(ch))}</textarea>`;
 const plBotaoImprimir=()=>`<button class="btn ghost" data-go="planner/imprimir">Imprimir ou salvar em PDF</button>`;
 const plRodape=()=>`<footer class="note">Luas e sabás no horário de Brasília${S.hemisferio==='norte'?' (Roda do Ano do hemisfério norte, como você escolheu na aba Lua)':''}, calculados com os algoritmos astronômicos de Jean Meeus. As suas anotações são só suas: ninguém mais lê.</footer>`;
+// --- Planner: peças novas (semana, práticas, metas, lunações, Roda do Ano, rituais, leituras, balanço) ---
+// Tudo cabe na mesma tabela cob_planner (uma linha por chave). Chaves novas:
+//   meta-2027-1..3 e meta-2027-N-passo (metas do ano e o próximo passo) · 2027-03-metas (metas do mês, JSON [{t,ok,m}])
+//   2027-03-pr (práticas marcadas no mês, JSON {dia:"letras"}) · 2027-03-livro (id do livro do mês)
+//   2027-08-nova-2 (segunda vez que a fase cai no mesmo mês) · 2027-03-14-ri/-ru/-rs/-rd (registro de ritual do dia)
+//   saba-2027-mabon-1..3 (perguntas do sabá) · rev-2027-mabon-a/-t/-p (revisão das metas nos portais) · retro-2027 (fechamento)
+const PL_PRAT=[['m','Meditação'],['o','Oferenda'],['e','Estudo'],['s','Diário de sonhos'],['c','Carta do dia'],['l','Prática da Lua']];
+const PL_EST={litha:'Verão',mabon:'Outono',yule:'Inverno',ostara:'Primavera'};   // a estação que cada portal abre
+const PL_SABA_Q={
+  samhain:['O que termina neste ciclo e merece despedida?','Quem veio antes de mim e eu quero honrar?'],
+  yule:['O que descansa em mim neste inverno?','Que luz pequena eu quero proteger até ela crescer?'],
+  imbolc:['O que começa a despertar?','O que eu preciso limpar para abrir espaço?'],
+  ostara:['O que eu quero plantar agora?','Onde a minha vida pede equilíbrio?'],
+  beltane:['O que me dá prazer e vontade de viver?','Com o que eu quero me comprometer?'],
+  litha:['O que chegou ao auge neste ano?','Que força minha eu quero celebrar?'],
+  lammas:['Qual é a primeira colheita deste ano?','O que eu posso repartir?'],
+  mabon:['O que eu colhi e agradeço?','O que eu guardo e o que eu deixo ir?']
+};
+const PL_RIT=[['ri','Intenção','O que eu quis mover com este ritual…'],['ru','O que usei','Velas, ervas, palavras, gestos…'],['rs','O que senti','Durante e logo depois…'],['rd','O que observei depois','Volte aqui nos dias seguintes…']];
+const plSoma=(iso,n)=>new Date(Date.parse(iso+'T12:00:00Z')+n*864e5).toISOString().slice(0,10);
+const plNoAno=iso=>typeof iso==='string'&&iso.startsWith(PL_ANO+'-');
+const plDataOk=iso=>new RegExp(`^${PL_ANO}-\\d\\d-\\d\\d$`).test(iso||'')&&plSoma(iso,0)===iso;
+const plDiaMes=iso=>`${+iso.slice(8)} de ${MESES[+iso.slice(5,7)-1]}`;
+const plTem=ch=>plTexto(ch).trim();
+const plIntervalo=(a,b)=>a===b?plDiaMes(a):a.slice(5,7)===b.slice(5,7)?`${+a.slice(8)} a ${plDiaMes(b)}`:`${plDiaMes(a)} a ${plDiaMes(b)}`;
+const plCurto=(t,n)=>t.length>n?t.slice(0,n).trimEnd()+'…':t;
+const plQuando=iso=>{const n=Math.round((Date.parse(iso+'T12:00:00Z')-Date.parse(isoSP(new Date())+'T12:00:00Z'))/864e5);return n===0?'hoje':n===1?'amanhã':n>1?`em ${n} dias`:n===-1?'ontem':`há ${-n} dias`;};
+
+// práticas: no mês, um objeto {dia:"letras das práticas feitas"}
+function plPrMes(mes){try{const o=JSON.parse(plTexto(plIso(mes)+'-pr')||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{};}catch(e){return {};}}
+const plPrDia=iso=>String(plPrMes(+iso.slice(5,7))[+iso.slice(8)]||'');
+function plPrAlternar(iso,c){
+  if(!plDataOk(iso)||!PL_PRAT.some(p=>p[0]===c))return false;
+  const mes=+iso.slice(5,7), d=+iso.slice(8), o=plPrMes(mes);let s=String(o[d]||'');
+  const on=!s.includes(c);s=on?s+c:s.split(c).join('');
+  if(s)o[d]=s;else delete o[d];
+  plEditar(plIso(mes)+'-pr',Object.keys(o).length?JSON.stringify(o):'');
+  return on;
+}
+const plChips=(iso,cls)=>{const s=plPrDia(iso);return `<div class="pl-chips${cls?' '+cls:''}" role="group" aria-label="Práticas de ${plDiaMes(iso)}">${PL_PRAT.map(([c,n])=>`<button class="pl-chip${s.includes(c)?' on':''}" data-act="pl-pr" data-v="${iso}|${c}" aria-pressed="${s.includes(c)}">${esc(n)}</button>`).join('')}</div>`;};
+function plQuadro(mes){
+  const o=plPrMes(mes), n=plDiasNoMes(mes);
+  return `<section class="card"><div class="eyebrow">Práticas de ${MESES[mes-1]}</div>
+  ${Object.keys(o).length?'':`<p class="dica">Marque as práticas na semana ou no dia. Aqui aparece o desenho do mês, sem pontuação nem cobrança.</p>`}
+  <div class="pl-quadro">${PL_PRAT.map(([c,nome])=>{const dias=[];for(let d=1;d<=n;d++)dias.push(String(o[d]||'').includes(c));const q=dias.filter(Boolean).length;
+    return `<div class="lin"><span class="nm">${esc(nome)}</span><span class="qt">${q?q+(q===1?' dia':' dias'):''}</span><span class="pts" aria-hidden="true">${dias.map(v=>`<i class="${v?'on':''}"></i>`).join('')}</span></div>`;}).join('')}</div></section>`;
+}
+
+// metas: três do ano (texto + próximo passo) e uma lista marcável por mês
+const plMetaAno=i=>plTem(`meta-${PL_ANO}-${i}`);
+function plMetasMes(mes){try{const a=JSON.parse(plTexto(plIso(mes)+'-metas')||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.t==='string'&&x.t.trim()).slice(0,12):[];}catch(e){return [];}}
+const plGravaMetas=(mes,a)=>plEditar(plIso(mes)+'-metas',a.length?JSON.stringify(a):'');
+function plBlocoMetasMes(mes){
+  const a=plMetasMes(mes), comAno=[1,2,3].filter(plMetaAno);
+  return `<section class="card pl-campo"><h2 class="h2">Metas de ${MESES[mes-1]}</h2><p class="dica">Passos pequenos, que cabem no mês. Toque no quadrado para riscar o que já foi.</p>
+    ${a.length?`<div class="pl-metas">${a.map((x,i)=>`<div class="pl-meta${x.ok?' ok':''}"><button class="cx" data-act="pl-meta-ok" data-v="${mes}|${i}" aria-pressed="${!!x.ok}" aria-label="${x.ok?'Desmarcar':'Marcar como feita'}: ${esc(x.t)}">${x.ok?I.check:''}</button><span class="t">${esc(x.t)}${x.m&&plMetaAno(x.m)?`<small>Meta ${+x.m} do ano: ${esc(plCurto(plMetaAno(x.m),60))}</small>`:''}</span><button class="x" data-act="pl-meta-del" data-v="${mes}|${i}" aria-label="Remover: ${esc(x.t)}">×</button></div>`).join('')}</div>`:''}
+    ${a.length<12?`<div class="pl-nova"><input type="text" id="pl-meta-nova-${mes}" maxlength="160" placeholder="Nova meta do mês…" aria-label="Nova meta de ${MESES[mes-1]}" autocomplete="off">${comAno.length?`<select id="pl-meta-liga-${mes}" aria-label="Ligar a uma meta do ano"><option value="">Sem ligação com as metas do ano</option>${comAno.map(i=>`<option value="${i}">Meta ${i}: ${esc(plCurto(plMetaAno(i),40))}</option>`).join('')}</select>`:''}<button class="btn" data-act="pl-meta-add" data-v="${mes}">Adicionar</button></div>`:`<p class="dica">Doze metas já é bastante para um mês.</p>`}
+  </section>`;
+}
+
+// Roda do Ano: os oito sabás em ordem de data, e em que trecho da roda um dia está
+function plSabas(){return Object.keys(plCal().dias).sort().flatMap(k=>plCal().dias[k].filter(e=>e.tipo==='saba').map(e=>({iso:k,id:e.id,e})));}
+function plEstacao(iso){
+  const sb=plSabas();if(!sb.length)return null;
+  const ate=sb.filter(s=>s.iso<=iso), ant=ate.length?ate[ate.length-1]:sb[sb.length-1], prox=sb.find(s=>s.iso>iso)||sb[0];
+  const portais=sb.filter(s=>PL_EST[s.id]), pa=portais.filter(s=>s.iso<=iso), port=pa.length?pa[pa.length-1]:portais[portais.length-1];
+  return {ant,prox,estacao:port?PL_EST[port.id]:''};
+}
+const plLinhaEstacao=iso=>{const x=plEstacao(iso);return x?`${x.estacao?x.estacao+' · ':''}entre ${B.sabas[x.ant.id].nome} e ${B.sabas[x.prox.id].nome}`:'';};
+
+// lunações: de uma Lua nova à véspera da seguinte. Entram as que têm alguma fase dentro do ano.
+function plLunacoes(){
+  const cal=plCal();if(cal.lun)return cal.lun;
+  const novas=cal.fases.filter(f=>f.fase==='nova'), l=[];
+  novas.forEach((nv,i)=>{const prox=novas[i+1], evs=cal.fases.filter(f=>f.data>=nv.data&&(!prox||f.data<prox.data));if(evs.some(f=>plNoAno(isoSP(f.data))))l.push({ini:nv,fim:prox?prox.data:null,evs});});
+  return cal.lun=l.map((x,i)=>Object.assign(x,{n:i+1}));
+}
+// chave da resposta de uma fase: mês + fase; se a mesma fase cair de novo no mês (agosto de 2027 tem duas Luas novas), ganha "-2"
+function plChaveFase(f){
+  const pre=isoSP(f.data).slice(0,7), ch=PL_FASES.find(x=>x[0]===f.fase)[1];
+  const antes=plCal().fases.filter(x=>x.fase===f.fase&&x.data<f.data&&isoSP(x.data).startsWith(pre)).length;
+  return pre+'-'+ch+(antes?'-'+(antes+1):'');
+}
+// o fio da lunação: o que foi escrito na Lua nova que abriu o ciclo desta fase
+function plSemente(f){
+  if(f.fase==='nova')return '';
+  const l=plLunacoes().find(x=>x.evs.includes(f));
+  return l&&plNoAno(isoSP(l.ini.data))?plTem(plChaveFase(l.ini)):'';
+}
+function plCartaoFase(f){
+  const iso=isoSP(f.data), def=PL_FASES.find(x=>x[0]===f.fase), sem=plSemente(f), ecl=(plCal().dias[iso]||[]).find(e=>e.tipo==='eclipse');
+  return `<div class="card pl-fase"><div class="cab">${plLua(f.fase,34)}<div><b>${esc(B.lua[f.fase].nome)}</b><small>${plDiaMes(iso)}, ${plHora(f.data)}${ecl?' · '+esc(ecl.nome):''}</small></div></div>
+    ${sem?`<p class="pl-fio"><span>Na Lua nova você escreveu</span>${esc(plCurto(sem,240))}</p>`:''}
+    <p class="q">${def[2]}</p>${plCampo(plChaveFase(f),B.lua[f.fase].nome+': '+def[2],'Escreva aqui…')}</div>`;
+}
+const plFasesNoMes=mes=>plCal().fases.filter(f=>isoSP(f.data).startsWith(plIso(mes)));
+
+// rituais do Coven que caem no dia (vêm da área privada, como na seção Rituais da Roda)
+const plRituaisDia=iso=>(RT.lista||[]).filter(x=>{const d=rtData(x);return d&&isoSP(d)===iso;}).map(x=>({tipo:'ritual',rit:x}));
+const plTemRegistro=iso=>PL_RIT.some(([s])=>plTem(iso+'-'+s));
+
+// leitura do mês: um livro da Estante; a sugestão é o próximo livro ainda não lido da trilha em andamento
+function plSugestaoLeitura(){
+  const t=TRL.length?trAtual():null;if(!t||trFechada(t)||trCompleta(t))return null;
+  const f=trFeitos(t);
+  for(const lv of trLivros(t)){if(f[lv.id])continue;const l=livroDaEstante(lv);if(l)return {t,lv,l};}
+  return null;
+}
+function plBlocoLeitura(mes){
+  if(E.livros===null&&!E.erro&&!G.off)carregarLivros();
+  const id=plTem(plIso(mes)+'-livro'), lv=id?(E.livros||[]).find(l=>String(l.id)===id):null;
+  const abertos=Object.entries(S.leitura||{}).filter(([k,v])=>v&&v.em&&isoSP(new Date(v.em)).startsWith(plIso(mes))&&k!==id).map(([k,v])=>[(E.livros||[]).find(l=>String(l.id)===k),v]).filter(x=>x[0]);
+  let corpo;
+  if(lv){const p=(S.leitura||{})[lv.id];
+    corpo=`<div class="pl-livro"><b>${esc(lv.titulo)}</b>${lv.autor?`<small>${esc(lv.autor)}</small>`:''}<small>${p&&p.pagina>1?`Você parou na página ${p.pagina}.`:'Ainda não aberto neste aparelho.'}</small></div>
+      <div class="tr-acoes"><button class="btn" data-go="ler/${lv.id}">${I.ler}Ler</button><button class="btn ghost" data-act="pl-livro" data-v="${mes}|">Trocar de livro</button></div>`;
+  }else{
+    const sug=E.livros?plSugestaoLeitura():null, lista=(E.livros||[]).filter(l=>catDe(l)!=='rituais').slice().sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt-BR'));
+    corpo=`<p class="dica">${id&&E.livros?'O livro que você tinha escolhido saiu da Estante. Escolha outro.':'Um livro para acompanhar você neste mês.'}</p>`
+      +(sug?`<button class="row tr-atalho" data-act="pl-livro" data-v="${mes}|${sug.l.id}"><span class="ic">${I.livro}</span><span class="t"><span class="s tr-selo">Sugestão da sua trilha</span><span class="n">${esc(sug.lv.titulo)}</span><span class="s">${esc(sug.t.titulo)}</span></span><span class="chev">${I.chev}</span></button>`:'')
+      +(E.livros?`<div class="pl-nova"><select id="pl-livro-sel-${mes}" aria-label="Escolher um livro da Estante"><option value="">Escolher na Estante…</option>${lista.map(l=>`<option value="${l.id}">${esc(plCurto(l.titulo,70))}</option>`).join('')}</select><button class="btn" data-act="pl-livro-sel" data-v="${mes}">Escolher</button></div>`:`<p class="dica">${E.erro?esc(E.erro):'Abrindo a Estante…'}</p>`);
+  }
+  return `<section class="card pl-campo"><h2 class="h2">Leitura de ${MESES[mes-1]}</h2>${corpo}
+    ${abertos.length?`<div class="eyebrow" style="margin-top:6px">Também abertos neste mês, neste aparelho</div><div class="pl-evs">${abertos.map(([l,v])=>`<button class="pl-ev" data-go="ler/${l.id}"><span class="i">${I.livro}</span><span class="t">${esc(plCurto(l.titulo,60))}<small>página ${v.pagina||1}</small></span></button>`).join('')}</div>`:''}</section>`;
+}
+
+// --- telas novas ---
+function plTelaSemana(ref,hoje){
+  const dom=plSoma(ref,-plSemana(ref)), dias=[0,1,2,3,4,5,6].map(i=>plSoma(dom,i)).filter(plNoAno), aulas=plAulas();
+  const pri=dias[0], ult=dias[dias.length-1], ant=plSoma(dom,-1), prox=plSoma(dom,7), mes=+pri.slice(5,7);
+  const titulo=plIntervalo(pri,ult);
+  const fases=plCal().fases.filter(f=>dias.includes(isoSP(f.data))), loc=plLocal();
+  const bloco=iso=>{
+    const ev=plEventos(iso,aulas), lua=ev.find(e=>e.tipo==='lua'), outros=ev.filter(e=>e.tipo!=='lua'), nota=plTem(iso), reg=plTemRegistro(iso);
+    return `<div class="card pl-sd${iso===hoje?' hoje':''}">
+      <button class="cab" data-go="planner/${iso}" aria-label="Abrir ${plDiaMes(iso)}"><span class="d">${n2(+iso.slice(8))}<small>${PL_SEM[plSemana(iso)]}</small></span>
+        <span class="t"><b>${lua?esc(B.lua[lua.fase].nome)+', '+plHora(lua.data):esc(B.lua[plFaseDoDia(iso).fase].nome)}${iso===hoje?' · hoje':''}</b>${outros.length?`<small>${outros.map(e=>esc(plNomeEv(e))).join(' · ')}</small>`:''}</span>
+        ${lua?plLua(lua.fase,26):''}<span class="chev">${I.chev}</span></button>
+      ${plChips(iso,'sm')}
+      ${nota||reg?`<button class="nt" data-go="planner/${iso}">${nota?esc(plCurto(nota.replace(/\s+/g,' '),110)):''}${reg?`<i>${nota?' · ':''}com registro de ritual</i>`:''}</button>`:''}
+    </div>`;
+  };
+  return `
+  ${plTopo('hoje','Hoje')}
+  <section class="cl-hero pl-hero">${ornamento()}<div class="eyebrow">Planner ${PL_ANO} · semana</div><h2 class="gt" style="text-transform:none">${titulo}</h2><p class="cl-sub" style="font-size:17px">${esc(plLinhaEstacao(ult))}</p></section>
+  ${plAbas('semana')}
+  ${plAvisoSql()}
+  ${hoje<PL_ANO+'-01-01'?`<p class="dica" id="pl-antes">${PL_ANO} ainda não começou: o planner já está aberto para você se organizar. Quando o ano chegar, ele abre na semana de hoje.</p>`:''}
+  <div class="calhead"><button ${plNoAno(ant)?`data-go="planner/semana/${ant}" data-troca`:'disabled style="opacity:.35"'} aria-label="Semana anterior">${I.back}</button><span class="eyebrow">${dias.includes(hoje)?'Esta semana':'Semana de '+titulo}</span><button ${plNoAno(prox)?`data-go="planner/semana/${prox}" data-troca`:'disabled style="opacity:.35"'} aria-label="Próxima semana">${I.chev}</button></div>
+  <div class="list">${dias.map(bloco).join('')}</div>
+  ${fases.length?`<section class="cl-sec"><div><h2 class="h2">${fases.length>1?'As Luas desta semana':'A Lua desta semana'}</h2></div><div class="pl-fases">${fases.map(plCartaoFase).join('')}</div></section>`:''}
+  ${plBlocoMetasMes(mes)}
+  <button class="btn ghost" data-go="planner/${plIso(mes)}">Ver ${MESES[mes-1]} inteiro</button>
+  ${plRodape()}`;
+}
+function plTelaLunacao(n,hoje){
+  const ls=plLunacoes(), l=ls[n-1]||ls.find(x=>isoSP(x.ini.data)<=hoje&&(!x.fim||hoje<isoSP(x.fim)))||ls[0];
+  const ini=isoSP(l.ini.data), fimReal=l.fim?plSoma(isoSP(l.fim),-1):PL_ANO+'-12-31', fim=plNoAno(fimReal)?fimReal:PL_ANO+'-12-31';
+  const evs=l.evs.filter(f=>plNoAno(isoSP(f.data))), noCiclo=k=>k>=ini&&k<=fim;
+  const marcos=Object.keys(plCal().dias).filter(noCiclo).sort().flatMap(k=>plCal().dias[k].filter(e=>e.tipo==='saba'||e.tipo==='eclipse'||e.tipo==='escura').map(e=>[k,e])).concat((RT.lista||[]).map(x=>[rtData(x)?isoSP(rtData(x)):'',{tipo:'ritual',rit:x}]).filter(x=>noCiclo(x[0]))).sort((a,b)=>a[0]<b[0]?-1:1);
+  const nome=x=>plIntervalo(isoSP(x.ini.data),x.fim&&plNoAno(plSoma(isoSP(x.fim),-1))?plSoma(isoSP(x.fim),-1):PL_ANO+'-12-31');
+  return `
+  ${plTopo('hoje','Hoje')}
+  <section class="cl-hero pl-hero">${ornamento()}<div class="eyebrow">Planner ${PL_ANO} · lunação ${l.n} de ${ls.length}</div><h2 class="gt" style="text-transform:none">${nome(l)}</h2><p class="cl-sub" style="font-size:17px">Da Lua nova à véspera da próxima.</p></section>
+  ${plAbas('lua')}
+  ${plAvisoSql()}
+  <div class="calhead"><button ${l.n>1?`data-go="planner/lua/${l.n-1}" data-troca`:'disabled style="opacity:.35"'} aria-label="Lunação anterior">${I.back}</button><span class="eyebrow">Lunação ${l.n}</span><button ${l.n<ls.length?`data-go="planner/lua/${l.n+1}" data-troca`:'disabled style="opacity:.35"'} aria-label="Próxima lunação">${I.chev}</button></div>
+  <p class="dica">O que você escreve na Lua nova volta a aparecer nas outras fases do mesmo ciclo, para você acompanhar o que plantou.${fimReal!==fim?' Esta lunação continua em '+(PL_ANO+1)+'.':''}</p>
+  <div class="pl-fases">${evs.map(plCartaoFase).join('')}</div>
+  ${marcos.length?`<div class="card"><div class="eyebrow">Nesta lunação</div><div class="pl-evs">${marcos.map(([k,e])=>`<button class="pl-ev" data-go="${e.tipo==='saba'?'planner/roda/'+e.id:e.tipo==='ritual'?'item/rituais/'+esc(e.rit.id):'planner/'+k}"><span class="d">${n2(+k.slice(8))}<small>${MESES[+k.slice(5,7)-1].slice(0,3)}</small></span><span class="i"><i class="pl-m ${e.tipo}"></i></span><span class="t">${esc(plNomeEv(e))}<small>${esc(plSubEv(e))}</small></span></button>`).join('')}</div></div>`:''}
+  <div class="card"><div class="eyebrow">As ${ls.length} lunações de ${PL_ANO}</div><div class="pl-evs">${ls.map(x=>`<button class="pl-ev${x===l?' on':''}" data-go="planner/lua/${x.n}" data-troca><span class="d">${x.n}</span><span class="t">${nome(x)}<small>${x.evs.some(f=>plNoAno(isoSP(f.data))&&plTem(plChaveFase(f)))?'✎ com anotações':'Lua nova às '+plHora(x.ini.data)}</small></span></button>`).join('')}</div></div>
+  ${plRodape()}`;
+}
+function plTelaRoda(id,hoje){
+  const sb=plSabas(), s=sb.find(x=>x.id===id);
+  if(!s){
+    const prox=sb.find(x=>x.iso>=hoje);
+    return `
+    ${plTopo('hoje','Hoje')}
+    <section class="cl-hero pl-hero">${ornamento()}<div class="eyebrow">Planner ${PL_ANO}</div><h2 class="gt" style="text-transform:none">A Roda de ${PL_ANO}</h2><p class="cl-sub" style="font-size:17px">Os oito sabás, cada um com as suas perguntas.</p></section>
+    ${plAbas('roda')}
+    ${plAvisoSql()}
+    ${plNoAno(hoje)?`<p class="dica">Hoje: ${esc(plLinhaEstacao(hoje))}.</p>`:''}
+    <div class="card"><div class="pl-evs">${sb.map(x=>`<button class="pl-ev${x===prox?' on':''}" data-go="planner/roda/${x.id}"><span class="d">${n2(+x.iso.slice(8))}<small>${MESES[+x.iso.slice(5,7)-1].slice(0,3)}</small></span><span class="i"><i class="pl-m saba"></i></span><span class="t">${esc(B.sabas[x.id].nome)}<small>${esc(B.sabas[x.id].subtitulo)}${PL_EST[x.id]?' · revisão das metas':''}${[1,2,3].some(i=>plTem(`saba-${PL_ANO}-${x.id}-${i}`))?' · ✎':''}</small></span></button>`).join('')}</div></div>
+    <footer class="note">Nos dois equinócios e nos dois solstícios, a página do sabá traz também a revisão das suas metas do ano.${S.hemisferio==='norte'?' A roda segue o hemisfério norte, como você escolheu na aba Lua.':''}</footer>`;
+  }
+  const v=B.sabas[s.id], i=sb.indexOf(s), q=(PL_SABA_Q[s.id]||[]).concat(['Como eu quero viver este dia?']), portal=!!PL_EST[s.id];
+  const rit=(RT.lista||[]).filter(x=>x.saba===s.id&&rtData(x)&&plNoAno(isoSP(rtData(x))));
+  return `
+  ${plTopo('planner/roda','Roda de '+PL_ANO)}
+  <div class="pl-dia-nav"><button ${i>0?`data-go="planner/roda/${sb[i-1].id}" data-troca`:'disabled'} aria-label="Sabá anterior">${I.back}</button>
+    <div><div class="eyebrow">${esc(v.subtitulo)}${plNoAno(hoje)?' · '+plQuando(s.iso):''}</div><h1 class="h1" style="margin-top:6px">${esc(v.nome)}</h1></div>
+    <button ${i<sb.length-1?`data-go="planner/roda/${sb[i+1].id}" data-troca`:'disabled'} aria-label="Próximo sabá">${I.chev}</button></div>
+  ${plAvisoSql()}
+  <div class="night"><div style="display:flex;flex-direction:column;gap:6px;min-width:0"><div class="eyebrow">${esc(B.dias[plSemana(s.iso)].nome)}</div><div class="serif" style="font-size:24px">${plDiaMes(s.iso)}${s.e.astro?`, às ${plHora(s.e.data)}`:''}</div><p style="font-size:13.5px">${esc(v.temas.join(' · '))}${portal?'. Aqui começa o '+PL_EST[s.id].toLowerCase()+'.':''}</p></div></div>
+  <div class="card"><p>${esc(v.texto)}</p></div>
+  ${rit.map(linhaRitual).join('')}
+  <section class="cl-sec"><div><h2 class="h2">Perguntas para ${esc(v.nome)}</h2><p class="dica" style="margin-top:2px">Responda perto da data, do seu jeito.</p></div>
+    <div class="pl-fases">${q.map((t,k)=>`<div class="card pl-fase"><p class="q">${t}</p>${plCampo(`saba-${PL_ANO}-${s.id}-${k+1}`,v.nome+': '+t,'Escreva aqui…')}</div>`).join('')}</div></section>
+  ${portal?`<section class="cl-sec"><div><h2 class="h2">Revisão das metas</h2><p class="dica" style="margin-top:2px">Os equinócios e os solstícios são os quatro portais do ano: bom momento para olhar para as metas com honestidade e sem culpa.</p></div>
+    ${[1,2,3].some(plMetaAno)?`<div class="card"><ol class="pl-lista">${[1,2,3].filter(plMetaAno).map(k=>`<li>${esc(plMetaAno(k))}</li>`).join('')}</ol></div>`:`<button class="btn ghost" data-go="planner/ano">Escrever as metas do ano</button>`}
+    <div class="pl-fases">${[['a','O que andou?'],['t','O que travou?'],['p','Qual é o próximo passo?']].map(([k,t])=>`<div class="card pl-fase"><p class="q">${t}</p>${plCampo(`rev-${PL_ANO}-${s.id}-${k}`,'Revisão em '+v.nome+': '+t,'Escreva aqui…')}</div>`).join('')}</div></section>`:''}
+  <button class="btn ghost" data-go="planner/${s.iso}">Abrir o dia ${plDiaMes(s.iso)}</button>
+  <button class="link" data-go="item/sabas/${s.id}">Ler a ficha de ${esc(v.nome)} na Biblioteca</button>`;
+}
+function plTelaBalanco(hoje){
+  if(E.livros===null&&!E.erro&&!G.off)carregarLivros();
+  const loc=plLocal(), metas=[1,2,3].map(i=>({i,t:plMetaAno(i),p:plTem(`meta-${PL_ANO}-${i}-passo`)})).filter(x=>x.t);
+  const prat=PL_PRAT.map(([c,n])=>[n,MESES.reduce((s,_,m)=>s+Object.values(plPrMes(m+1)).filter(v=>String(v).includes(c)).length,0)]);
+  const diasPr=MESES.reduce((s,_,m)=>s+Object.keys(plPrMes(m+1)).length,0);
+  const mm=MESES.flatMap((_,m)=>plMetasMes(m+1)), feitas=mm.filter(x=>x.ok).length;
+  const luas=plLunacoes().filter(l=>plNoAno(isoSP(l.ini.data))).map(l=>({n:l.n,t:plTem(plChaveFase(l.ini))})).filter(x=>x.t);
+  const rit=Object.keys(loc).filter(k=>/^\d{4}-\d\d-\d\d-r[iusd]$/.test(k)&&plNoAno(k)&&plTem(k)).map(k=>k.slice(0,10)).filter((v,i,a)=>a.indexOf(v)===i).sort();
+  const sab=plSabas().filter(s=>[1,2,3].some(i=>plTem(`saba-${PL_ANO}-${s.id}-${i}`))), rev=plSabas().filter(s=>PL_EST[s.id]&&['a','t','p'].some(k=>plTem(`rev-${PL_ANO}-${s.id}-${k}`)));
+  const liv=MESES.map((_,m)=>{const id=plTem(plIso(m+1)+'-livro'), l=id&&(E.livros||[]).find(x=>String(x.id)===id);return l?[m+1,l]:null;}).filter(Boolean);
+  const vazio=!metas.length&&!diasPr&&!mm.length&&!luas.length&&!rit.length&&!sab.length&&!liv.length;
+  const lista=itens=>`<div class="pl-evs">${itens.join('')}</div>`;
+  return `
+  ${plTopo('hoje','Hoje')}
+  <section class="cl-hero pl-hero">${ornamento()}<div class="eyebrow">Planner ${PL_ANO}</div><h2 class="gt" style="text-transform:none">${hoje>PL_ANO+'-12-31'?'Retrospectiva de '+PL_ANO:'O ano até aqui'}</h2><p class="cl-sub" style="font-size:17px">O que você escreveu e marcou, reunido em um lugar só.</p></section>
+  ${plAbas('balanco')}
+  ${plAvisoSql()}
+  ${vazio?`<div class="card"><p>Ainda não há nada para reunir. Conforme você escreve as metas, marca as práticas e responde às Luas, esta página vai se formando sozinha.</p><button class="btn ghost" data-go="planner/ano">Começar pelas metas do ano</button></div>`:''}
+  ${metas.length?`<div class="card"><div class="eyebrow">Metas do ano</div><ol class="pl-lista">${metas.map(x=>`<li>${esc(x.t)}${x.p?`<br><small style="color:var(--muted)">Próximo passo: ${esc(x.p)}</small>`:''}</li>`).join('')}</ol>${rev.length?`<p class="dica">Revisões feitas em: ${rev.map(s=>esc(B.sabas[s.id].nome)).join(', ')}.</p>`:''}</div>`:''}
+  ${mm.length?`<div class="card"><div class="eyebrow">Metas dos meses</div><p>${feitas} de ${mm.length} ${mm.length===1?'meta riscada':'metas riscadas'}.</p></div>`:''}
+  ${diasPr?`<div class="card"><div class="eyebrow">Práticas</div><p>${diasPr} ${diasPr===1?'dia com prática marcada':'dias com alguma prática marcada'}.</p><dl class="kv">${prat.filter(x=>x[1]).map(([n,q])=>`<dt>${esc(n)}</dt><dd>${q} ${q===1?'dia':'dias'}</dd>`).join('')}</dl></div>`:''}
+  ${luas.length?`<div class="card"><div class="eyebrow">O que você plantou em cada Lua nova</div>${lista(luas.map(x=>`<button class="pl-ev" data-go="planner/lua/${x.n}"><span class="d">${x.n}</span><span class="t" style="font-weight:400;font-size:14.5px">${esc(plCurto(x.t.replace(/\s+/g,' '),150))}</span></button>`))}</div>`:''}
+  ${sab.length?`<div class="card"><div class="eyebrow">Sabás com anotações</div>${lista(sab.map(s=>`<button class="pl-ev" data-go="planner/roda/${s.id}"><span class="d">${n2(+s.iso.slice(8))}<small>${MESES[+s.iso.slice(5,7)-1].slice(0,3)}</small></span><span class="t">${esc(B.sabas[s.id].nome)}</span></button>`))}</div>`:''}
+  ${rit.length?`<div class="card"><div class="eyebrow">Rituais registrados</div>${lista(rit.map(k=>`<button class="pl-ev" data-go="planner/${k}"><span class="d">${n2(+k.slice(8))}<small>${MESES[+k.slice(5,7)-1].slice(0,3)}</small></span><span class="t" style="font-weight:400;font-size:14.5px">${esc(plCurto(plTem(k+'-ri')||'Registro de ritual',110))}</span></button>`))}</div>`:''}
+  ${liv.length?`<div class="card"><div class="eyebrow">Leituras escolhidas</div>${lista(liv.map(([m,l])=>`<button class="pl-ev" data-go="ler/${l.id}"><span class="d" style="font-size:13px">${MESES[m-1].slice(0,3)}</span><span class="t">${esc(plCurto(l.titulo,60))}</span></button>`))}</div>`:''}
+  <section class="card pl-campo"><h2 class="h2">Fechamento de ${PL_ANO}</h2><p class="dica">Para escrever quando o ano for chegando ao fim: o que ele ensinou, o que fica, o que você leva adiante.</p>${plCampo('retro-'+PL_ANO,'Fechamento de '+PL_ANO,'Este ano me ensinou…','style="min-height:170px"')}</section>
+  ${plRodape()}`;
+}
+
 function telaPlanner(r){
   plPreparar();
   const hoje=isoSP(new Date()), v=r[1]||'';
   let html;
   if(v==='imprimir')html=plTelaImprimir();
   else if(v==='ano')html=plTelaAno(hoje);
+  else if(v==='semana'||(!v&&plNoAno(hoje)))html=plTelaSemana(plDataOk(r[2])?r[2]:plNoAno(hoje)?hoje:PL_ANO+'-01-01',hoje);
+  else if(v==='lua')html=plTelaLunacao(+r[2]||0,hoje);
+  else if(v==='roda')html=plTelaRoda(r[2]||'',hoje);
+  else if(v==='balanco')html=plTelaBalanco(hoje);
   else{
     const m=new RegExp(`^${PL_ANO}-(\\d\\d)(?:-(\\d\\d))?$`).exec(v);
     let mes=m?+m[1]:0, dia=m&&m[2]?+m[2]:0;
@@ -3141,25 +3468,27 @@ function plTelaMes(mes,hoje){
   for(let d=1;d<=n;d++){
     const iso=plIso(mes,d), ev=plEventos(iso,aulas), lua=ev.find(e=>e.tipo==='lua'), outros=ev.filter(e=>e.tipo!=='lua');
     ev.forEach(e=>evs.push([iso,d,e]));
-    const nota=!!(loc[iso]&&loc[iso].t&&loc[iso].t.trim());
-    cel.push(`<button data-go="planner/${iso}" class="${iso===hoje?'hoje ':''}${ev.some(e=>e.tipo==='fer')?'fer ':''}${nota?'nota':''}" aria-label="${d} de ${MESES[mes-1]}${ev.map(e=>', '+esc(plNomeEv(e))).join('')}${nota?', com anotação':''}"><span class="tp"><span class="n">${d}</span>${lua?plLua(lua.fase,17):''}</span>${outros.length?`<span class="pl-mk">${outros.map(e=>`<i class="pl-m ${e.tipo}"><b>${esc(e.tipo==='aula'?'Aula '+n2(e.aula.numero):plNomeEv(e))}</b></i>`).join('')}</span>`:''}</button>`);
+    const nota=!!(plTem(iso)||plTemRegistro(iso)), prat=plPrDia(iso).length;
+    cel.push(`<button data-go="planner/${iso}" class="${iso===hoje?'hoje ':''}${ev.some(e=>e.tipo==='fer')?'fer ':''}${nota?'nota ':''}${prat?'pr':''}" aria-label="${d} de ${MESES[mes-1]}${ev.map(e=>', '+esc(plNomeEv(e))).join('')}${nota?', com anotação':''}${prat?', com prática marcada':''}"><span class="tp"><span class="n">${d}</span>${lua?plLua(lua.fase,17):''}</span>${outros.length?`<span class="pl-mk">${outros.map(e=>`<i class="pl-m ${e.tipo}"><b>${esc(e.tipo==='aula'?'Aula '+n2(e.aula.numero):plNomeEv(e))}</b></i>`).join('')}</span>`:''}</button>`);
   }
-  const fasesMes=plFasesDoMes(mes);
   return `
   ${plTopo('hoje','Hoje')}
-  <section class="cl-hero pl-hero">${ornamento()}<div class="eyebrow">Planner ${PL_ANO}</div><h2 class="gt">${MESES[mes-1]}</h2><p class="cl-sub" style="font-size:17px">Luas, sabás e as suas intenções, mês a mês.</p></section>
+  <section class="cl-hero pl-hero">${ornamento()}<div class="eyebrow">Planner ${PL_ANO}</div><h2 class="gt">${MESES[mes-1]}</h2><p class="cl-sub" style="font-size:17px">${esc(plLinhaEstacao(plIso(mes,15)))}</p></section>
   ${plAbas('mes')}
   ${plAvisoSql()}
   ${hoje<PL_ANO+'-01-01'?`<p class="dica" id="pl-antes">${PL_ANO} ainda não começou: o planner abre em janeiro para você já ir se organizando. Quando o ano chegar, o dia de hoje aparece marcado.</p>`:hoje>PL_ANO+'-12-31'?`<p class="dica" id="pl-antes">${PL_ANO} já passou: o planner continua aqui para você reler.</p>`:''}
   <div class="card">
     <div class="calhead"><button ${mes>1?`data-go="planner/${plIso(mes-1)}" data-troca`:'disabled style="opacity:.35"'} aria-label="Mês anterior">${I.back}</button><h2 class="h2" style="text-transform:capitalize">${MESES[mes-1]} ${PL_ANO}</h2><button ${mes<12?`data-go="planner/${plIso(mes+1)}" data-troca`:'disabled style="opacity:.35"'} aria-label="Próximo mês">${I.chev}</button></div>
     <div class="pl-cal">${['D','S','T','Q','Q','S','S'].map(x=>`<span class="wd">${x}</span>`).join('')}${cel.join('')}</div>
-    <div class="pl-leg"><span><i class="pl-m saba"></i> Sabá</span><span><i class="pl-m fer"></i> Feriado</span><span><i class="pl-m aula"></i> Aula do Clube</span><span>Toque num dia para anotar</span></div>
+    <div class="pl-leg"><span><i class="pl-m saba"></i> Sabá</span><span><i class="pl-m fer"></i> Feriado</span><span><i class="pl-m aula"></i> Aula do Clube</span><span><i class="pl-m ritual"></i> Ritual do Coven</span><span><i class="pl-m escura"></i> Lua escura</span><span><i class="pl-m eclipse"></i> Eclipse</span><span>Traço embaixo: prática marcada</span><span>Toque num dia para anotar</span></div>
   </div>
   <div class="card"><div class="eyebrow">Neste mês</div><div class="pl-evs">${evs.map(([iso,d,e])=>`<button class="pl-ev" data-go="planner/${iso}"><span class="d">${n2(d)}<small>${PL_SEM[plSemana(iso)]}</small></span><span class="i">${e.tipo==='lua'?plLua(e.fase,22):`<i class="pl-m ${e.tipo}"></i>`}</span><span class="t">${esc(plNomeEv(e))}<small>${esc(plSubEv(e))}</small></span></button>`).join('')}</div></div>
   <section class="card pl-campo"><h2 class="h2">Intenções de ${MESES[mes-1]}</h2><p class="dica">O que você quer cuidar neste mês? Escreva do seu jeito, sem cobrança.</p>${plCampo(plIso(mes),'Intenções de '+MESES[mes-1],'Neste mês eu quero…')}</section>
-  <section class="cl-sec"><div><h2 class="h2">As Luas de ${MESES[mes-1]}</h2><p class="dica" style="margin-top:2px">Uma pergunta para cada fase. Responda quando a Lua chegar lá.</p></div>
-    <div class="pl-fases">${fasesMes.map(f=>`<div class="card pl-fase"><div class="cab">${plLua(f.fase,34)}<div><b>${esc(B.lua[f.fase].nome)}</b><small>${f.datas.length?f.datas.map(x=>`${+isoSP(x).slice(8)} de ${MESES[mes-1]}, ${plHora(x)}`).join(' e '):'não acontece neste mês'}</small></div></div><p class="q">${f.pergunta}</p>${plCampo(plIso(mes)+'-'+f.chave,B.lua[f.fase].nome+': '+f.pergunta,'Escreva aqui…')}</div>`).join('')}</div>
+  ${plBlocoMetasMes(mes)}
+  ${plBlocoLeitura(mes)}
+  ${plQuadro(mes)}
+  <section class="cl-sec"><div><h2 class="h2">As Luas de ${MESES[mes-1]}</h2><p class="dica" style="margin-top:2px">Uma pergunta para cada fase. Responda quando a Lua chegar lá: o que você escreve na nova volta nas fases seguintes.</p></div>
+    <div class="pl-fases">${plFasesNoMes(mes).map(plCartaoFase).join('')}</div>
   </section>
   ${plBotaoImprimir()}
   ${plRodape()}`;
@@ -3174,9 +3503,11 @@ function plTelaDia(mes,dia,hoje){
   const iso=plIso(mes,dia), ev=plEventos(iso,plAulas()), fd=plFaseDoDia(iso), lua=luaDoDia(plMeio(iso)), sem=B.dias[plSemana(iso)];
   const ant=dia>1?plIso(mes,dia-1):mes>1?plIso(mes-1,plDiasNoMes(mes-1)):'', prox=dia<plDiasNoMes(mes)?plIso(mes,dia+1):mes<12?plIso(mes+1,1):'';
   const linhas=ev.filter(e=>e.tipo!=='lua').map(e=>{
-    const dentro=`<span class="ic">${e.tipo==='saba'?I.roda:e.tipo==='aula'?I.aulas:I.sol}</span><span class="t"><span class="n">${esc(plNomeEv(e))}</span><span class="s">${esc(plSubEv(e))}</span></span>`;
-    return e.tipo==='fer'?`<div class="row">${dentro}</div>`:`<button class="row" data-go="${e.tipo==='saba'?'item/sabas/'+e.id:'clube/aula/'+e.aula.id}">${dentro}<span class="chev">${I.chev}</span></button>`;
+    const dentro=`<span class="ic">${e.tipo==='saba'?I.roda:e.tipo==='aula'?I.aulas:e.tipo==='ritual'?I.chave:e.tipo==='fer'?I.sol:I.lua}</span><span class="t"><span class="n">${esc(plNomeEv(e))}</span><span class="s">${esc(plSubEv(e))}</span></span>`;
+    const go=e.tipo==='saba'?'planner/roda/'+e.id:e.tipo==='aula'?'clube/aula/'+e.aula.id:e.tipo==='ritual'?'item/rituais/'+esc(e.rit.id):'';
+    return go?`<button class="row" data-go="${go}">${dentro}<span class="chev">${I.chev}</span></button>`:`<div class="row">${dentro}</div>`;
   }).join('');
+  const doy=Math.round((Date.UTC(PL_ANO,mes-1,dia)-Date.UTC(PL_ANO,0,0))/864e5), temReg=plTemRegistro(iso);
   return `
   ${plTopo('planner/'+plIso(mes),Mai(MESES[mes-1]))}
   <div class="pl-dia-nav"><button ${ant?`data-go="planner/${ant}" data-troca`:'disabled'} aria-label="Dia anterior">${I.back}</button>
@@ -3192,7 +3523,12 @@ function plTelaDia(mes,dia,hoje){
     </div>
   </div>
   ${linhas?`<div class="list">${linhas}</div>`:''}
+  <section class="card"><div class="eyebrow">Práticas do dia</div>${plChips(iso)}${lua.info&&lua.info.praticas?`<p class="dica"><b>Prática da Lua:</b> ${esc(lua.info.praticas[doy%lua.info.praticas.length])}.</p>`:''}</section>
   <section class="card pl-campo"><h2 class="h2">Anotações do dia</h2>${plCampo(iso,`Anotações de ${dia} de ${MESES[mes-1]}`,'Compromissos, lembretes, como foi o dia…','style="min-height:170px"')}</section>
+  <details class="card pl-rit" id="pl-rit" data-v="${iso}" ${temReg||PL.ritAberto===iso?'open':''}><summary><span class="h2">Registro de ritual</span><small>${temReg?'com anotações':'toque para abrir'}</small></summary>
+    <p class="dica">Fez um ritual neste dia? Registre enquanto está fresco e volte depois para anotar o que observou. Nenhum ritual garante resultado: o registro serve para você se conhecer.</p>
+    ${PL_RIT.map(([k,t,d])=>`<label class="field">${t}${plCampo(iso+'-'+k,'Registro de ritual: '+t,d,'style="min-height:76px"')}</label>`).join('')}</details>
+  <button class="btn ghost" data-go="planner/semana/${iso}">Ver a semana</button>
   <button class="btn ghost" data-go="planner/${plIso(mes)}">Ver ${MESES[mes-1]} inteiro</button>`;
 }
 // mês em miniatura (tela do ano e página impressa): fase exata vira o desenho da Lua; sabá, bolinha dourada; feriado, número rosa
@@ -3216,9 +3552,12 @@ function plTelaAno(hoje){
   <section class="cl-hero pl-hero">${ornamento()}<h2 class="gt">Planner ${PL_ANO}</h2><p class="cl-sub" style="font-size:17px">O ano inteiro: as Luas, os oito sabás e os feriados.</p></section>
   ${plAbas('ano')}
   ${plAvisoSql()}
-  <section class="card pl-campo"><h2 class="h2">${PL_ANO} em uma página</h2><p class="dica">As suas intenções para o ano: o que você quer estudar, cuidar, experimentar. Dá para voltar e mudar quando quiser.</p>${plCampo('ano-'+PL_ANO,PL_ANO+' em uma página','Em '+PL_ANO+' eu quero…','style="min-height:190px"')}</section>
+  <section class="card pl-campo"><h2 class="h2">${PL_ANO} em uma página</h2><p class="dica">As suas intenções para o ano: o que você quer estudar, cuidar, experimentar. Dá para voltar e mudar quando quiser.</p>${plCampo('ano-'+PL_ANO,PL_ANO+' em uma página','Em '+PL_ANO+' eu quero…','style="min-height:150px"')}</section>
+  <section class="cl-sec"><div><h2 class="h2">As três metas de ${PL_ANO}</h2><p class="dica" style="margin-top:2px">Poucas e claras. Cada uma com o próximo passo, que é o que cabe fazer agora. Elas voltam nas metas de cada mês e na revisão dos quatro portais da Roda.</p></div>
+    <div class="pl-fases">${[1,2,3].map(i=>`<div class="card pl-fase"><div class="eyebrow">Meta ${i}</div>${plCampo(`meta-${PL_ANO}-${i}`,'Meta '+i+' de '+PL_ANO,i===1?'Ex.: terminar a primeira trilha de leitura até junho':'Escreva a meta…','style="min-height:70px"')}<p class="q" style="font-size:16.5px">Próximo passo</p>${plCampo(`meta-${PL_ANO}-${i}-passo`,'Próximo passo da meta '+i,'O que dá para fazer ainda nesta lunação…','style="min-height:60px"')}</div>`).join('')}</div></section>
   <div class="pl-ano">${meses}</div>
   <div class="pl-leg"><span>${plLua('nova',13)} Nova</span><span>${plLua('quarto-crescente',13)} Crescente</span><span>${plLua('cheia',13)} Cheia</span><span>${plLua('quarto-minguante',13)} Minguante</span><span><i class="pl-m saba" style="width:10px;height:10px"></i> Sabá</span><span><b class="f">12</b> Feriado</span></div>
+  <button class="btn ghost" data-go="planner/balanco">Ver o ano até aqui</button>
   ${plBotaoImprimir()}
   ${plRodape()}`;
 }
@@ -3230,7 +3569,7 @@ function plTelaImprimir(){
   <div><div class="eyebrow">Planner ${PL_ANO}</div><h1 class="h1" style="margin-top:6px">Para imprimir</h1></div>
   <div class="card">
     <p style="font-size:15px;color:var(--ink2)">Um caderno em A4 com 28 páginas:</p>
-    <ul class="pl-lista"><li>capa</li><li>${PL_ANO} em uma página, com o ano inteiro e as suas intenções</li><li>os oito sabás de ${PL_ANO}, com data e horário</li><li>para cada mês: o calendário com Luas, sabás e feriados, e ao lado a página das intenções e das quatro Luas</li></ul>
+    <ul class="pl-lista"><li>capa</li><li>${PL_ANO} em uma página, com o ano inteiro, as suas intenções e as três metas</li><li>os oito sabás de ${PL_ANO}, com data e horário</li><li>para cada mês: o calendário com Luas, sabás e feriados, e ao lado a página das intenções, do quadro de práticas e das quatro Luas</li></ul>
     <label class="check"><input type="checkbox" id="pl-notas" ${PL.comNotas?'checked':''}><span><b>Incluir minhas anotações</b><br>Desmarcado, o planner sai em branco, com linhas para escrever à mão.</span></label>
     <button class="btn" data-act="pl-imprimir">Imprimir ou salvar em PDF</button>
     <p class="msg erro" id="pl-imp-msg" role="alert" hidden></p>
@@ -3263,7 +3602,8 @@ function plImpressao(){
   pags.push(`<section class="pp"><div><h2>${PL_ANO}<small>em uma página</small></h2><p class="sub">O ano inteiro: as Luas, os oito sabás e os feriados nacionais.</p></div>
     <div class="pp-ano">${MESES.map((nome,i)=>`<div class="pp-mini"><b>${nome}</b><div class="g">${plMini(i+1,'',f=>luaImp(f,3))}</div></div>`).join('')}</div>
     <div class="pp-leg"><span>${luaImp('nova',3)} Lua Nova</span><span>${luaImp('quarto-crescente',3)} Quarto Crescente</span><span>${luaImp('cheia',3)} Lua Cheia</span><span>${luaImp('quarto-minguante',3)} Quarto Minguante</span><span><i class="s"></i> sabá</span><span><b class="f">12</b> feriado ou ponto facultativo</span></div>
-    <div class="cx" style="flex:1"><h3>Minhas intenções para ${PL_ANO}</h3>${caixa('ano-'+PL_ANO,13)}</div>
+    <div class="cx" style="flex:1"><h3>Minhas intenções para ${PL_ANO}</h3>${caixa('ano-'+PL_ANO,5)}</div>
+    <div class="cx" style="flex:1.3"><h3>As três metas de ${PL_ANO}<small>e o próximo passo de cada uma</small></h3><div class="pp-metas">${[1,2,3].map(i=>{const t=com?plMetaAno(i):'', ps=com?plTem(`meta-${PL_ANO}-${i}-passo`):'';return `<div class="m"><b>${i}</b>${t?`<p class="txt">${esc(t)}${ps?'\n→ '+esc(ps):''}</p>`:linhas(2)}</div>`;}).join('')}</div></div>
     ${rod('Planner '+PL_ANO)}</section>`);
   // os oito sabás
   const sabas=Object.keys(cal.dias).sort().flatMap(k=>cal.dias[k].filter(e=>e.tipo==='saba').map(e=>[k,e]));
@@ -3279,12 +3619,13 @@ function plImpressao(){
       cel.push(`<div class="c ${ev.some(e=>e.tipo==='fer')?'fer':''}"><div class="tp"><span class="n">${d}</span>${lua?`<span class="lu">${plHora(lua.data)} ${luaImp(lua.fase,3.6)}</span>`:''}</div>${outros.map(e=>`<span class="e ${e.tipo}">${esc(plNomeEv(e))}${e.astro?' '+plHora(e.data):''}</span>`).join('')}${t?`<p class="txt">${esc(t)}</p>`:linhas(Math.max(2,nLin-outros.length))}</div>`);
     }
     while(cel.length%7)cel.push('<div class="c out"></div>');
-    const fm=plFasesDoMes(mes), crono=cal.fases.filter(f=>isoSP(f.data).startsWith(plIso(mes)));
+    const prm=plPrMes(mes), fm=plFasesDoMes(mes), crono=cal.fases.filter(f=>isoSP(f.data).startsWith(plIso(mes)));
     pags.push(`<section class="pp"><div class="pp-cab"><h2>${Mai(MESES[mes-1])}<small>${PL_ANO}</small></h2><div class="pp-luas">${crono.map(f=>`<span>${luaImp(f.fase,3.2)} ${nomeFase[f.fase]} · dia ${+isoSP(f.data).slice(8)}, ${plHora(f.data)}</span>`).join('')}</div></div>
       <div class="pp-grade">${['dom','seg','ter','qua','qui','sex','sáb'].map(x=>`<div class="wd">${x}</div>`).join('')}${cel.join('')}</div>
       ${rod(Mai(MESES[mes-1])+' · horários de Brasília')}</section>`);
     pags.push(`<section class="pp"><div><h2>${Mai(MESES[mes-1])}<small>intenções e Luas</small></h2><p class="sub">Uma pergunta para cada fase. Responda quando a Lua chegar lá.</p></div>
-      <div class="cx" style="height:62mm;flex-shrink:0"><h3>Intenções de ${MESES[mes-1]}</h3>${caixa(plIso(mes),6)}</div>
+      <div class="cx" style="height:44mm;flex-shrink:0"><h3>Intenções de ${MESES[mes-1]}</h3>${caixa(plIso(mes),4)}</div>
+      <div class="cx" style="flex-shrink:0;gap:1.2mm"><h3>Práticas de ${MESES[mes-1]}<small>pinte o dia em que fez</small></h3><div class="pp-prat"><span></span><div class="dz">${Array.from({length:31},(_,d)=>`<b>${d<n?d+1:''}</b>`).join('')}</div>${PL_PRAT.map(([c,nome])=>`<span>${nome}</span><div class="dz">${Array.from({length:31},(_,d)=>`<i class="${d>=n?'fora':com&&String(prm[d+1]||'').includes(c)?'on':''}"></i>`).join('')}</div>`).join('')}</div></div>
       <div class="pp-fases">${fm.map(f=>`<div class="cx"><h3>${luaImp(f.fase,6)}<span>${esc(B.lua[f.fase].nome)}<br><small>${f.datas.length?f.datas.map(x=>`${+isoSP(x).slice(8)} de ${MESES[mes-1]}, ${plHora(x)}`).join(' e '):'não acontece neste mês'}</small></span></h3><p class="q">${f.pergunta}</p>${caixa(plIso(mes)+'-'+f.chave,8)}</div>`).join('')}</div>
       ${rod(Mai(MESES[mes-1])+' · intenções e Luas')}</section>`);
   }
