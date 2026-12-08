@@ -252,8 +252,8 @@ window.TRILHAS=[
           {id:'bruxa-solitaria', titulo:'A Bruxa Solitária', autor:'Rae Beth',
             nota:'Cartas de uma bruxa a dois aprendizes, com ritos de sabás e de esbás para adaptar. Boa companhia para quem pratica sem grupo. Os ritos seguem as estações do hemisfério norte: troque as datas pelas daqui.',
             achar:[['bruxa solitaria']], fora:['guia essencial'], prefere:['rae beth']},
-          {id:'livro-das-sombras-cunningham', titulo:'O Livro das Sombras', autor:'Scott Cunningham',
-            nota:'As anotações do próprio Cunningham sobre a sua prática, publicadas depois da morte dele. Leia como exemplo de como alguém organiza ritos, receitas e correspondências, e não como modelo para copiar. O seu livro das sombras é escrito por você.',
+          {id:'livro-das-sombras-cunningham', titulo:'Wicca: o Livro das Sombras', autor:'Compilação, sem autoria definida',
+            nota:'Uma compilação em português, com textos reunidos de sites sobre a Wicca: o neopaganismo, a caça às bruxas, incensos, as Luas do ano e tabelas dos planetas e dos dias. Costuma circular com o nome de Scott Cunningham, mas não é o livro dele. Use como caderno de consulta e como exemplo de organização. O seu livro das sombras é escrito por você.',
             achar:[['livro das sombras'],['book of shadows']], prefere:['cunningham']}
         ],
         pratica:{id:'p3',
