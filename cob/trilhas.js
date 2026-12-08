@@ -5,6 +5,7 @@
 //   fora:  trechos que NÃO podem aparecer (para não pegar outro livro de nome parecido)
 //   prefere: se houver mais de um título que serve, ganha o que tiver um destes trechos (em geral o sobrenome de quem escreveu)
 //   requer:  id de outra trilha, ou lista de ids; esta só abre para quem concluiu todas (a admin vê sempre)
+//   convite: texto do cartão enquanto a trilha não foi começada (padrão: "Comece por aqui")
 //   leque:   ids dos três livros cujas capas aparecem no topo
 // Se a admin trocar o arquivo de um livro na Estante, a trilha continua achando pelo título.
 // Ao mudar este arquivo, suba o ?v= no index.html e o CACHE no sw.js.
@@ -198,5 +199,68 @@ window.TRILHAS=[
       }
     ],
     fim:'Você atravessou as três trilhas: da erva no quintal aos deuses da Grécia e, deles, à Deusa das tochas. Daqui em diante o caminho é seu. Volte às fontes, cuide da chama e leve ao Coven o que aprendeu. Flamma et Furor.'
+  },
+  {
+    id:'wicca',
+    selo:'Trilha aberta',
+    convite:'Aberta: comece quando quiser',     // sem "requer": não depende das outras trilhas
+    leque:['misterios-wiccanos','wicca-para-todos','bruxa-solitaria'],
+    titulo:'Wicca: do zero ao primeiro ritual',
+    resumo:'Oito leituras para entender no que a Wicca acredita, como ela celebra a Deusa, o Deus e a Roda do Ano, e como montar o altar e os primeiros ritos por conta própria.',
+    porque:'A Wicca é uma das religiões da bruxaria moderna, e não a única. Esta trilha fica aberta para quem quiser conhecê-la, em qualquer ponto do caminho.',
+    etapas:[
+      {
+        id:'e1', nome:'Fundamentos',
+        objetivo:'Entender o que é a Wicca, no que ela acredita e como se pratica sem coven.',
+        livros:[
+          {id:'wicca-para-todos', titulo:'Wicca para Todos', autor:'Claudiney Prieto',
+            nota:'Um dos autores mais conhecidos da Wicca no Brasil apresenta a religião desde o começo: a Deusa e o Deus, o altar, o círculo, os sabás e os esbás. O livro é longo. Nesta etapa, leia os primeiros capítulos e deixe o compêndio de rituais do fim para consultar depois.',
+            achar:[['wicca para todos']], prefere:['prieto']},
+          {id:'guia-essencial-bruxa-solitaria', titulo:'Guia Essencial da Bruxa Solitária', autor:'Scott Cunningham',
+            nota:'O clássico de quem pratica sem grupo: a teoria em linguagem direta, os instrumentos, o círculo e um ritual de base. A última parte é um livro das sombras pronto, o das Pedras Erguidas. Você volta a ele na etapa de prática.',
+            achar:[['guia essencial','bruxa solitaria']], prefere:['cunningham']}
+        ],
+        pratica:{id:'p1',
+          texto:'No seu grimório, explique com as suas palavras quem são a Deusa e o Deus para a Wicca, o que guarda cada um dos quatro elementos e o que diz a Rede Wiccana. Depois escreva uma frase sobre o que faz sentido para você e o que ainda não faz.',
+          dica:'Não é prova. Escrever sem consultar mostra o que você já entendeu e o que vale reler.'}
+      },
+      {
+        id:'e2', nome:'Aprofundamento',
+        objetivo:'Conhecer a teologia, as tradições e o simbolismo da Wicca, com senso crítico sobre a história que ela conta de si mesma.',
+        livros:[
+          {id:'wicca-religiao-da-deusa', titulo:'Wicca: a Religião da Deusa', autor:'Claudiney Prieto',
+            nota:'O lado religioso da Wicca, com a Deusa no centro: os mitos, as faces e o culto. Ajuda a separar a religião da simples prática de feitiços. A edição da Estante é escaneada: aumente o zoom do leitor se a letra ficar pequena.',
+            achar:[['religiao da deusa']], prefere:['prieto']},
+          {id:'wicca-crencas-e-praticas', titulo:'Wicca: Crenças e Práticas', autor:'Gary Cantrell',
+            nota:'As tradições da Wicca lado a lado, a ética (a Rede e a Regra de Três), a iniciação e a vida em coven, com ritos para quem pratica só e em grupo. Mostra como a religião funciona além da prática solitária.',
+            achar:[['wicca','crencas'],['cantrell']], prefere:['cantrell']},
+          {id:'misterios-wiccanos', titulo:'Os Mistérios Wiccanos', autor:'Raven Grimassi',
+            nota:'O sentido simbólico dos sabás, dos instrumentos e dos mitos, e uma versão das origens antigas da Wicca. Essa parte histórica é contestada por quem pesquisa o assunto: leia como a tradição conta a própria história, e não como fato comprovado. Edição escaneada.',
+            achar:[['misterios wiccanos']], prefere:['grimassi']}
+        ],
+        pratica:{id:'p2',
+          texto:'Faça a sua tabela da Roda do Ano no hemisfério sul: os oito sabás, a data de cada um por aqui e o que se celebra. Compare com as datas dos livros, escritos para o hemisfério norte, e anote onde a história contada por eles pede cautela.',
+          dica:'As datas do sul estão na Biblioteca, em Roda do Ano, e no Planner.'}
+      },
+      {
+        id:'e3', nome:'Prática',
+        objetivo:'Montar o altar, trabalhar com os elementos e conduzir um rito simples por conta própria.',
+        livros:[
+          {id:'magia-natural-cunningham', titulo:'Magia Natural', autor:'Scott Cunningham',
+            nota:'Magia com o que a natureza oferece: terra, ar, fogo e água, pedras, árvores, nós, velas e espelhos. É material concreto para o altar e para os primeiros ritos. Com fogo e vela, vale o cuidado de sempre: base firme e você por perto.',
+            achar:[['magia natural']], fora:['elementos','grimorio'], prefere:['cunningham']},
+          {id:'bruxa-solitaria', titulo:'A Bruxa Solitária', autor:'Rae Beth',
+            nota:'Cartas de uma bruxa a dois aprendizes, com ritos de sabás e de esbás para adaptar. Boa companhia para quem pratica sem grupo. Os ritos seguem as estações do hemisfério norte: troque as datas pelas daqui.',
+            achar:[['bruxa solitaria']], fora:['guia essencial'], prefere:['rae beth']},
+          {id:'livro-das-sombras-cunningham', titulo:'O Livro das Sombras', autor:'Scott Cunningham',
+            nota:'As anotações do próprio Cunningham sobre a sua prática, publicadas depois da morte dele. Leia como exemplo de como alguém organiza ritos, receitas e correspondências, e não como modelo para copiar. O seu livro das sombras é escrito por você.',
+            achar:[['livro das sombras'],['book of shadows']], prefere:['cunningham']}
+        ],
+        pratica:{id:'p3',
+          texto:'Monte um altar pequeno, com um objeto para cada elemento, e escreva um rito curto para o próximo esbá: abrir, dizer a que veio, agradecer e fechar. Faça o rito e registre no grimório o que planejou, o que aconteceu e o que mudaria.',
+          dica:'A data da próxima Lua cheia está na aba Lua. Vela sempre em base firme e com você por perto. No Planner, cada dia tem um registro de ritual para isso.'}
+      }
+    ],
+    fim:'Você conheceu a Wicca por dentro: no que ela acredita, como celebra e como se pratica. Fique com o que conversa com o seu caminho e leve as dúvidas ao Covil de Estudos.'
   }
 ];

@@ -1,9 +1,9 @@
 // COB — service worker (escopo /cob/, separado do Grimório)
 // index.html e manifest: rede primeiro. Scripts com ?v=N, ícones e fontes: cache primeiro.
 // Ao mudar lua.js, biblioteca.js ou aulas.js, suba o ?v= no index.html e o CACHE aqui.
-const CACHE='cob-v29';
+const CACHE='cob-v30';
 const SHELL=['./','index.html','config.js','manifest.webmanifest'];
-const STATIC=['lua.js?v=1','biblioteca.js?v=6','aulas.js?v=2','trilhas.js?v=4','termos.js?v=3','fonts/Garet-Heavy.woff2','icon-192.png','icon-512.png'];
+const STATIC=['lua.js?v=1','biblioteca.js?v=6','aulas.js?v=2','trilhas.js?v=5','termos.js?v=3','fonts/Garet-Heavy.woff2','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(async c=>{

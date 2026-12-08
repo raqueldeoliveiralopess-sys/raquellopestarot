@@ -575,7 +575,7 @@ main.cheia{padding:0;gap:0}
 <script src="lua.js?v=1"></script>
 <script src="biblioteca.js?v=6"></script>
 <script src="aulas.js?v=2"></script>
-<script src="trilhas.js?v=4"></script>
+<script src="trilhas.js?v=5"></script>
 <script src="termos.js?v=3"></script>
 <script src="config.js"></script>
 <script>
@@ -2490,7 +2490,7 @@ const trFaltaFrase=a=>{const c=trConta(a);return (c.totalLivros-c.livros+c.total
 const trAtual=()=>TRL.find(t=>!trFechada(t)&&!trCompleta(t))||TRL.filter(t=>!trFechada(t)).pop()||TRL[0];
 function trResumo(t){const c=trConta(t),tudo=c.livros===c.totalLivros&&c.praticas===c.totalPraticas;
   if(trFechada(t)){const pd=trPendentes(t);return pd.length>1?`Abre quando você concluir as ${pd.length} trilhas anteriores`:`Abre quando você concluir ${trNomes(pd)}`;}
-  return tudo?'Trilha concluída':!c.livros&&!c.praticas?'Comece por aqui':`${c.livros} de ${c.totalLivros} livros lidos`;}
+  return tudo?'Trilha concluída':!c.livros&&!c.praticas?(t.convite||'Comece por aqui'):`${c.livros} de ${c.totalLivros} livros lidos`;}
 function cartaoTrilha(t){
   const fechada=trFechada(t);
   return `<button class="row tr-atalho${fechada?' fechada':''}" data-go="trilha/${esc(t.id)}"><span class="ic">${fechada?I.cadeado:I.livro}</span><span class="t"><span class="s tr-selo">${esc(t.selo||'Trilha de leitura')}</span><span class="n">${esc(t.titulo)}</span><span class="s">${esc(trResumo(t))}</span></span><span class="chev">${I.chev}</span></button>`;
