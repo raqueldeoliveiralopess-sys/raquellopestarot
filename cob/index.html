@@ -2182,7 +2182,7 @@ function itensDe(sec,grupo){
 // O conteúdo de cada ritual NÃO fica neste arquivo nem no repositório, porque o site publica tudo o que está aqui.
 // Ele mora no bucket privado da Estante, em rituais/indice.json ({rituais:[…]}), e só chega a quem está logado como membro.
 // A apostila é um livro comum da Estante (categoria "rituais"); o ritual aponta para ela pelo caminho do arquivo.
-// Campos de cada ritual: id, saba, selo, titulo, epitetos, inicio (ISO com fuso), resumo, como, apostila{arquivo,texto},
+// Campos de cada ritual: id, saba, selo, titulo, epitetos, inicio (ISO com fuso), resumo, como, apostila{arquivo,texto} ou apostilas[{titulo,arquivo,texto}],
 // datas[{quando,oque}], playlist{titulo,texto,url}, avisos[], sigilo, duvidas, saudacao. Nos textos, *assim* vira negrito.
 const RT={lista:null,erro:'',indo:false}, RT_GUARDA='cob-rituais';
 async function carregarRituais(){
@@ -2237,9 +2237,12 @@ function telaRitual(id,voltar){
     if(RT.lista===null)return `${voltar}${RT.erro?`<p class="msg erro">${esc(RT.erro)} <button class="link" data-act="rt-recarregar">Tentar de novo</button></p>`:`<div class="card"><p style="color:var(--muted)">Abrindo o ritual…</p></div>`}`;
     return telaBiblioteca(['biblioteca','rituais']);
   }
-  const d=rtData(x), feitos=(S.rituais||{})[x.id]||{}, ap=x.apostila||null;
-  if(ap&&E.livros===null&&!E.erro)carregarLivros();
-  const livro=ap&&ap.arquivo?(E.livros||[]).find(b=>b.arquivo===ap.arquivo):null;
+  // um ritual pode ter mais de uma apostila (apostilas:[…]); o campo antigo "apostila" continua valendo
+  const d=rtData(x), feitos=(S.rituais||{})[x.id]||{}, aps=(Array.isArray(x.apostilas)&&x.apostilas.length?x.apostilas:x.apostila?[x.apostila]:[]).filter(Boolean);
+  if(aps.length&&E.livros===null&&!E.erro)carregarLivros();
+  const cartaoApostila=ap=>{const livro=ap.arquivo?(E.livros||[]).find(b=>b.arquivo===ap.arquivo):null;
+    return `<div class="card"><div class="eyebrow">${esc(ap.titulo||'Apostila de preparo')}</div>${ap.texto?`<p>${rtTxt(ap.texto)}</p>`:''}
+    ${livro?`<button class="btn rt-link" data-go="ler/${livro.id}">${I.ler}Ler a apostila</button>`:`<p class="tr-falta">${E.livros===null&&!E.erro?'Buscando a apostila…':'A apostila chega em breve por aqui.'}</p>`}</div>`;};
   return `${voltar}
   <div class="night rt-topo">
     <div class="eyebrow">${esc(x.selo||'Ritual coletivo')}</div>
@@ -2249,8 +2252,7 @@ function telaRitual(id,voltar){
   </div>
   ${x.resumo?`<p style="font-size:15.5px;color:var(--ink2);line-height:1.55">${rtTxt(x.resumo)}</p>`:''}
   ${x.como?`<div class="card"><div class="eyebrow">Como vai funcionar</div><p>${rtTxt(x.como)}</p></div>`:''}
-  ${ap?`<div class="card"><div class="eyebrow">Apostila de preparo</div>${ap.texto?`<p>${rtTxt(ap.texto)}</p>`:''}
-    ${livro?`<button class="btn rt-link" data-go="ler/${livro.id}">${I.ler}Ler a apostila</button>`:`<p class="tr-falta">${E.livros===null&&!E.erro?'Buscando a apostila…':'A apostila chega em breve por aqui.'}</p>`}</div>`:''}
+  ${aps.map(cartaoApostila).join('')}
   ${(x.datas||[]).length?`<div class="card"><div class="eyebrow">Datas para anotar</div><div class="rt-datas">${x.datas.map((t,i)=>`<button class="rt-data${feitos[i]?' ok':''}" data-act="rt-feito" data-v="${esc(x.id)}|${i}" aria-pressed="${!!feitos[i]}"><span class="rt-cx">${feitos[i]?I.check:''}</span><span class="rt-q">${esc(t.quando)}</span><span class="rt-o">${rtTxt(t.oque)}</span></button>`).join('')}</div><p class="tr-falta">Toque para marcar o que já está feito.</p></div>`:''}
   ${x.playlist&&/^https:\/\//.test(x.playlist.url||'')?`<div class="card"><div class="eyebrow">${esc(x.playlist.titulo||'Playlist de preparo')}</div>${x.playlist.texto?`<p>${rtTxt(x.playlist.texto)}</p>`:''}<a class="btn ghost rt-link" href="${esc(x.playlist.url)}" target="_blank" rel="noopener">${I.play}Abrir a playlist</a></div>`:''}
   ${(x.avisos||[]).map(t=>`<p class="warn perigo">${rtTxt(t)}</p>`).join('')}
