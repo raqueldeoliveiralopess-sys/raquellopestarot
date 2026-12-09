@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { isLocalDate } from '../lib/dates';
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 const id = z.string().min(1).max(80);
 const localDate = z.string().refine(isLocalDate, 'Data local inválida (esperado YYYY-MM-DD)');
@@ -11,7 +11,6 @@ const longText = z.string().max(20_000);
 
 export const level = z.enum(['baixa', 'media', 'alta']);
 export const liveLetter = z.enum(['L', 'I', 'V', 'E']);
-export const virtue = z.enum(['prudencia', 'justica', 'fortaleza', 'temperanca']);
 export const pleasure = z.enum(['gostei', 'neutro', 'nao-gostei', 'nao-percebi']);
 export const itemType = z.enum(['valor', 'interesse', 'necessidade', 'limite']);
 export const itemStatus = z.enum(['explorando', 'quero-manter', 'nao-faz-sentido-agora']);
@@ -43,6 +42,12 @@ export const settingsSchema = z.object({
   trailStart: localDate.optional(),
   /** Endereço do planner pessoal, informado pela usuária. Só é usado como link; o app nunca o acessa sozinho. */
   plannerUrl: z.string().max(300).regex(/^https:\/\/[^\s<>"']+$/).optional(),
+  /** Nome de quem acompanha a usuária na terapia, digitado por ela. Fica só neste aparelho. */
+  therapistName: z.string().max(80).optional(),
+  /** Dia da semana da sessão (0 = domingo). */
+  sessionWeekday: z.number().int().min(0).max(6).optional(),
+  /** Habilidades em treino indicadas na terapia. Com alguma aqui, elas substituem a trilha na habilidade do dia. */
+  focusSkillIds: z.array(id).max(12).optional(),
 });
 
 export const checkInSchema = z.object({
@@ -105,7 +110,6 @@ export const identityChangeSchema = z.object({
 export const evidenceSchema = z.object({
   id,
   itemIds: z.array(id).max(50),
-  virtues: z.array(virtue).max(4).optional(),
   text: z.string().min(1).max(2000),
   date: localDate,
   experienceId: id.optional(),
@@ -168,6 +172,15 @@ export const routineBlockSchema = z.object({
   createdAt: timestamp,
 });
 
+/** Anotação para a terapia: tarefa combinada na sessão ou assunto para levar à próxima. */
+export const therapyNoteSchema = z.object({
+  id,
+  kind: z.enum(['tarefa', 'levar']),
+  text: z.string().min(1).max(2000),
+  done: z.boolean().optional(),
+  createdAt: timestamp,
+});
+
 export const activityStateSchema = z.object({
   activityId: id,
   favorite: z.boolean().optional(),
@@ -195,12 +208,12 @@ export const exportSchema = z.object({
     activityStates: z.array(activityStateSchema),
     skillUses: z.array(skillUseSchema),
     routineBlocks: z.array(routineBlockSchema).max(1000),
+    therapyNotes: z.array(therapyNoteSchema).max(5000),
   }),
 });
 
 export type Level = z.infer<typeof level>;
 export type LiveLetter = z.infer<typeof liveLetter>;
-export type Virtue = z.infer<typeof virtue>;
 export type Pleasure = z.infer<typeof pleasure>;
 export type ItemType = z.infer<typeof itemType>;
 export type ItemStatus = z.infer<typeof itemStatus>;
@@ -221,6 +234,7 @@ export type WeeklyReview = z.infer<typeof weeklyReviewSchema>;
 export type ActivityState = z.infer<typeof activityStateSchema>;
 export type SkillUse = z.infer<typeof skillUseSchema>;
 export type RoutineBlock = z.infer<typeof routineBlockSchema>;
+export type TherapyNote = z.infer<typeof therapyNoteSchema>;
 export type RoutineKind = z.infer<typeof routineKind>;
 export type ExportFile = z.infer<typeof exportSchema>;
 export type ExportData = ExportFile['data'];
@@ -279,7 +293,6 @@ export interface MissionTemplate {
   minutes: number;
   live: LiveLetter;
   dbt: DbtSkill;
-  virtue: Virtue;
   pillars: Pillar[];
   energy: Level[];
   place: 'casa' | 'fora' | 'qualquer';

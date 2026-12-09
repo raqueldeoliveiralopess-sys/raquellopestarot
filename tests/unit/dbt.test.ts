@@ -301,3 +301,61 @@ describe('exercícios de prática', () => {
     expect(exerciseOfDay('nao-existe', 3)).toBeUndefined();
   });
 });
+
+describe('apoio à terapia', () => {
+  it('habilidades em treino definem a habilidade do dia e ignoram ids desconhecidos', async () => {
+    const { focusSkillOfDay } = await import('../../src/engine/trail');
+    const known = (id: string) => id !== 'nao-existe';
+    expect(focusSkillOfDay(undefined, known, 3)).toBeUndefined();
+    expect(focusSkillOfDay(['nao-existe'], known, 3)).toBeUndefined();
+    expect(focusSkillOfDay(['stop', 'nao-existe', 'tip'], known, 0)).toBe('stop');
+    expect(focusSkillOfDay(['stop', 'nao-existe', 'tip'], known, 1)).toBe('tip');
+    expect(focusSkillOfDay(['stop', 'tip'], known, 2)).toBe('stop');
+    expect(focusSkillOfDay(['stop', 'tip'], known, -1)).toBe('tip');
+  });
+
+  it('resumo para a sessão lista sete dias com o que foi registrado, sem repetir habilidade', async () => {
+    const { sessionSummary, daysToSession } = await import('../../src/engine/session');
+    const at = '2026-03-10T12:00:00.000Z';
+    const days = sessionSummary({
+      skillUses: [{ id: '2026-03-10:stop', date: '2026-03-10', skillId: 'stop', createdAt: at }],
+      skillSessions: [{ id: 's1', date: '2026-03-10', skillId: 'stop', createdAt: at }, { id: 's2', date: '2026-03-08', skillId: 'tip', createdAt: at }, { id: 's3', date: '2026-03-01', skillId: 'tip', createdAt: at }],
+      checkIns: [{ id: 'c1', date: '2026-03-10', emotionIntensity: 'alta', createdAt: at }],
+    }, '2026-03-10');
+    expect(days.map((d) => d.date)).toEqual(['2026-03-04', '2026-03-05', '2026-03-06', '2026-03-07', '2026-03-08', '2026-03-09', '2026-03-10']);
+    expect(days[6]).toMatchObject({ skillIds: ['stop'], emotion: 'alta' });
+    expect(days[4]!.skillIds).toEqual(['tip']);
+    expect(days[0]!.skillIds).toEqual([]);
+    expect(daysToSession(undefined, 2)).toBeUndefined();
+    expect(daysToSession(2, 2)).toBe(0);
+    expect(daysToSession(1, 2)).toBe(6);
+  });
+
+  it('arquivo v2 migra para v3: ganha anotações vazias e perde as virtudes das evidências', async () => {
+    const { migrateExport, parseExport } = await import('../../src/db/transfer');
+    const at = '2026-03-10T12:00:00.000Z';
+    const empty = { settings: [], checkIns: [], missionInstances: [], experiences: [], identityItems: [], identityChanges: [], skillSessions: [], diaryEntries: [], copingPlans: [], weeklyReviews: [], activityStates: [], skillUses: [], routineBlocks: [] };
+    const v2 = { format: 'ancora-export', schemaVersion: 2, exportedAt: at, data: { ...empty, evidence: [{ id: 'e1', itemIds: [], virtues: ['prudencia'], text: 'exemplo genérico', date: '2026-03-10', createdAt: at }] } };
+    const migrated = migrateExport(v2) as { schemaVersion: number; data: { therapyNotes: unknown[]; evidence: Record<string, unknown>[] } };
+    expect(migrated.schemaVersion).toBe(3);
+    expect(migrated.data.therapyNotes).toEqual([]);
+    expect(migrated.data.evidence[0]).not.toHaveProperty('virtues');
+    expect(parseExport(JSON.stringify(v2)).ok).toBe(true);
+  });
+
+  it('anotações para a terapia: guardar, marcar e exportar', async () => {
+    const { AncoraDb } = await import('../../src/db/db');
+    const { addTherapyNote, toggleTherapyNote } = await import('../../src/db/repo');
+    const { exportAll } = await import('../../src/db/transfer');
+    const d = new AncoraDb(`terapia-${Math.random()}`);
+    await addTherapyNote('tarefa', '  praticar uma habilidade  ', d);
+    await addTherapyNote('levar', '   ', d);
+    const [n] = await d.therapyNotes.toArray();
+    expect(await d.therapyNotes.count()).toBe(1);
+    expect(n).toMatchObject({ kind: 'tarefa', text: 'praticar uma habilidade' });
+    await toggleTherapyNote(n!.id, d);
+    expect((await d.therapyNotes.get(n!.id))?.done).toBe(true);
+    expect((await exportAll(d)).data.therapyNotes).toHaveLength(1);
+    d.close();
+  });
+});

@@ -29,16 +29,6 @@ independente comprovada.
 
 No app é um ciclo não linear: nada é bloqueado e não existe pontuação de identidade.
 
-## Virtudes cardeais
-
-Práticas filosóficas (Platão, Aristóteles), **não** conceitos clínicos da DBT. A associação entre virtudes e
-habilidades é integração autoral deste app.
-
-- **Prudência** — escolher: verificar fatos, ponderar consequências, decidir no momento adequado.
-- **Justiça** — respeitar: a própria dignidade e a dos outros; limites; reparação sem humilhação.
-- **Fortaleza** — sustentar: coragem diante do desconforto, inclusive pedir ajuda ou descansar.
-- **Temperança** — moderar: equilíbrio, sem confundir autocontrole com repressão, privação ou vergonha.
-
 ## Original × adaptação
 
 Cada missão e ferramenta carrega um campo de fonte, mostrado na interface:

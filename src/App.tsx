@@ -10,6 +10,7 @@ import { Identity } from './pages/Identity';
 import { Onboarding } from './pages/Onboarding';
 import { Routine } from './pages/Routine';
 import { SettingsPage } from './pages/Settings';
+import { Therapy } from './pages/Therapy';
 import { Support } from './pages/Support';
 import { Today } from './pages/Today';
 import { ToolRunner, Tools } from './pages/Tools';
@@ -79,6 +80,7 @@ function Shell() {
           <Route path="/ferramentas/:id" element={<ToolRunner />} />
           <Route path="/exercicios" element={<Exercises />} />
           <Route path="/guia" element={<Guide settings={settings} today={today} />} />
+          <Route path="/terapia" element={<Therapy settings={settings} today={today} />} />
           <Route path="/rotina" element={<Routine settings={settings} />} />
           <Route path="/diario" element={<Diary today={today} />} />
           <Route path="/diario/semana" element={<WeeklyReviewPage today={today} />} />

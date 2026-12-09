@@ -23,8 +23,7 @@ describe('biblioteca de missões', () => {
     }
   });
 
-  it('cobre as quatro virtudes, as quatro letras LIVE e os oito pilares', () => {
-    expect(new Set(MISSIONS.map((m) => m.virtue)).size).toBe(4);
+  it('cobre as quatro letras LIVE e os oito pilares', () => {
     expect(new Set(MISSIONS.map((m) => m.live)).size).toBe(4);
     expect(new Set(MISSIONS.flatMap((m) => m.pillars)).size).toBe(8);
   });

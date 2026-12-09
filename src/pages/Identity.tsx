@@ -3,10 +3,10 @@ import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Card, Chips, Confirm, Empty, MultiChips, PageTitle, TextField } from '../components/ui';
 import { ACTIVITY_BY_ID } from '../content/activities';
-import { MISSION_BY_ID, SUGGESTED_INTERESTS, SUGGESTED_VALUES, VIRTUE_LABEL } from '../content/missions';
+import { MISSION_BY_ID, SUGGESTED_INTERESTS, SUGGESTED_VALUES } from '../content/missions';
 import { db } from '../db/db';
 import { addEvidence, addIdentityItem, changeIdentityItem, deleteIdentityItem, revertIdentityChange, updateSettings } from '../db/repo';
-import type { IdentityItem, ItemStatus, ItemType, Settings, Virtue } from '../domain/schemas';
+import type { IdentityItem, ItemStatus, ItemType, Settings } from '../domain/schemas';
 import { detectMixed, detectPatterns, gaps, patternSentence, type PatternContext } from '../engine/patterns';
 import { formatShort } from '../lib/dates';
 import { STATUS_LABEL, TYPE_LABEL, experienceTitle } from '../lib/exportFormats';
@@ -14,7 +14,6 @@ import { STATUS_LABEL, TYPE_LABEL, experienceTitle } from '../lib/exportFormats'
 const TYPES: ItemType[] = ['valor', 'interesse', 'necessidade', 'limite'];
 const TYPE_ONE: Record<ItemType, string> = { valor: 'Valor', interesse: 'Interesse', necessidade: 'Necessidade', limite: 'Limite' };
 const STATUSES: { value: ItemStatus; label: string }[] = [{ value: 'explorando', label: 'Explorando' }, { value: 'quero-manter', label: 'Quero manter' }, { value: 'nao-faz-sentido-agora', label: 'Não faz sentido agora' }];
-const VIRTUES = (Object.keys(VIRTUE_LABEL) as Virtue[]).map((v) => ({ value: v, label: VIRTUE_LABEL[v].name }));
 
 function ItemRow({ item }: { item: IdentityItem }) {
   const evidence = useLiveQuery(() => db.evidence.where('itemIds').equals(item.id).reverse().sortBy('date'), [item.id]);
@@ -68,7 +67,6 @@ export function Identity({ settings }: { settings: Settings }) {
   const [label, setLabel] = useState('');
   const [evText, setEvText] = useState('');
   const [evItems, setEvItems] = useState<string[]>([]);
-  const [evVirtues, setEvVirtues] = useState<string[]>([]);
   const [saved, setSaved] = useState(false);
 
   const ctx: PatternContext = useMemo(() => ({
@@ -90,9 +88,9 @@ export function Identity({ settings }: { settings: Settings }) {
   const evDefault = sourceExp ? `Em ${formatShort(sourceExp.date)}: ${experienceTitle(sourceExp, { missionInstances: instances ?? [] })}${sourceExp.pleasure === 'gostei' ? ' — gostei' : ''}.` : '';
   const text = evText || evDefault;
   const saveEvidence = async () => {
-    await addEvidence({ text: text.trim(), itemIds: evItems, virtues: evVirtues as Virtue[], experienceId: sourceExp?.id, date: sourceExp?.date });
+    await addEvidence({ text: text.trim(), itemIds: evItems, experienceId: sourceExp?.id, date: sourceExp?.date });
     if (sourceExp && evItems.length > 0) await db.experiences.update(sourceExp.id, { valueIds: [...new Set([...sourceExp.valueIds, ...evItems])] });
-    setEvText(''); setEvItems([]); setEvVirtues([]); setSaved(true);
+    setEvText(''); setEvItems([]); setSaved(true);
     if (fromExp) setParams({}, { replace: true });
   };
   const loose = (evidence ?? []).filter((e) => e.itemIds.length === 0);
@@ -145,7 +143,6 @@ export function Identity({ settings }: { settings: Settings }) {
         <p className="muted small">Uma escolha ou observação concreta. Por exemplo: “Em três ocasiões escolhi desenhar por vontade própria” é uma observação — o aplicativo nunca transforma isso em rótulo.</p>
         <TextField label="O que aconteceu" value={text} onChange={(v) => { setEvText(v); setSaved(false); }} multiline />
         {items.length > 0 && <MultiChips label="Ligar a itens do mapa (opcional)" options={items.map((i) => ({ value: i.id, label: i.label }))} values={evItems} onChange={setEvItems} />}
-        <MultiChips label="Virtude em ação (opcional)" options={VIRTUES} values={evVirtues} onChange={setEvVirtues} />
         <button type="button" className="btn btn-primary" disabled={!text.trim()} onClick={saveEvidence}>Salvar evidência</button>
         {saved && <p role="status">Evidência guardada.</p>}
       </Card>

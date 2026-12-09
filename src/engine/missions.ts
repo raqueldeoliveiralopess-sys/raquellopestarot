@@ -67,7 +67,7 @@ function score(m: MissionTemplate, input: EngineInput, salt: string): number {
     if (h.templateId === m.id) s -= ENGAGED.has(h.status) ? 6 : 3; // variedade: evitar repetição recente
     if (h.localDate === yesterday) {
       const prev = MISSIONS.find((x) => x.id === h.templateId);
-      if (prev && prev.id !== m.id && prev.virtue === m.virtue) s -= 1;
+      if (prev && prev.id !== m.id && prev.dbt === m.dbt) s -= 1;
     }
   }
   // Desempate estável por dia.

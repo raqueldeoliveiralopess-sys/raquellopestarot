@@ -15,7 +15,7 @@ test('primeira sessão: sem login nem questionário, missão em uma ação', asy
   await expect(page.getByRole('textbox')).toHaveCount(0); // nada para preencher antes de começar
   await page.getByRole('button', { name: 'Pular e ver a missão de hoje' }).click(); // ação 1
   await expect(mission(page).getByRole('heading', { name: 'Uma música só sua' })).toBeVisible();
-  await expect(mission(page)).toContainText('Virtude: Temperança');
+  await expect(mission(page)).not.toContainText('Virtude');
   await expect(mission(page)).toContainText('LIVE: Localizar');
   await expect(mission(page)).toContainText('Habilidade DBT: Mindfulness');
   await expect(mission(page)).toContainText('Primeiro passo:');
@@ -70,7 +70,6 @@ test('começar missão adaptada, registrar prazer, vincular evidência e consult
   const ev = page.getByRole('region', { name: 'Registrar evidência' });
   await expect(ev.getByLabel('O que aconteceu')).toHaveValue(/Uma música só sua — gostei\./);
   await ev.getByRole('group', { name: 'Ligar a itens do mapa (opcional)' }).getByRole('button', { name: 'Paz' }).click();
-  await ev.getByRole('group', { name: 'Virtude em ação (opcional)' }).getByRole('button', { name: 'Temperança' }).click();
   await ev.getByRole('button', { name: 'Salvar evidência' }).click();
   await expect(page.getByText('Evidência guardada.')).toBeVisible();
   await expect(page.getByText('1 evidência', { exact: true })).toBeVisible();
@@ -227,7 +226,7 @@ test('exportar, apagar tudo e importar (texto e backup criptografado)', async ({
   const plainPath = await (await dl).path();
   const plain = JSON.parse(readFileSync(plainPath, 'utf8'));
   expect(plain.format).toBe('ancora-export');
-  expect(plain.schemaVersion).toBe(2);
+  expect(plain.schemaVersion).toBe(3);
   expect(plain.data.identityItems[0].label).toBe('Dignidade');
   await expect(page.getByText(/Qualquer pessoa com acesso a ele consegue ler/)).toBeVisible();
 

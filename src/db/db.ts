@@ -1,7 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import type {
   ActivityState, CheckIn, CopingPlan, DiaryEntry, Evidence, Experience, IdentityChange, IdentityItem,
-  MissionInstance, RoutineBlock, Settings, SkillSession, SkillUse, WeeklyReview,
+  MissionInstance, RoutineBlock, Settings, SkillSession, SkillUse, TherapyNote, WeeklyReview,
 } from '../domain/schemas';
 
 // IndexedDB local via Dexie. ATENÇÃO: o IndexedDB NÃO é criptografado; a proteção em repouso
@@ -26,6 +26,7 @@ export class AncoraDb extends Dexie {
   activityStates!: Table<ActivityState, string>;
   skillUses!: Table<SkillUse, string>;
   routineBlocks!: Table<RoutineBlock, string>;
+  therapyNotes!: Table<TherapyNote, string>;
 
   constructor(name = 'ancora') {
     super(name);
@@ -48,13 +49,17 @@ export class AncoraDb extends Dexie {
       skillUses: 'id, date, skillId',
       routineBlocks: 'id, start, source',
     }).upgrade(() => undefined);
+    // v3: anotações para a terapia; as virtudes saíram do aplicativo e o campo some das evidências antigas.
+    this.version(3).stores({
+      therapyNotes: 'id, kind',
+    }).upgrade((tx) => tx.table('evidence').toCollection().modify((e: Record<string, unknown>) => { delete e.virtues; }));
   }
 }
 
 export const TABLES = [
   'settings', 'checkIns', 'missionInstances', 'experiences', 'identityItems', 'identityChanges',
   'evidence', 'skillSessions', 'diaryEntries', 'copingPlans', 'weeklyReviews', 'activityStates',
-  'skillUses', 'routineBlocks',
+  'skillUses', 'routineBlocks', 'therapyNotes',
 ] as const;
 export type TableName = (typeof TABLES)[number];
 

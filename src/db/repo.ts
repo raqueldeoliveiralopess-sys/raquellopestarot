@@ -1,6 +1,6 @@
 import {
   DEFAULT_SETTINGS, type Evidence, type Experience, type IdentityItem, type ItemStatus, type ItemType,
-  type MissionInstance, type RoutineBlock, type Settings,
+  type MissionInstance, type RoutineBlock, type Settings, type TherapyNote,
 } from '../domain/schemas';
 import { nowIso, orderedNowIso, toLocalDate } from '../lib/dates';
 import { newId } from '../lib/ids';
@@ -160,4 +160,15 @@ export async function replacePlannerBlocks(blocks: Omit<RoutineBlock, 'createdAt
     await db.routineBlocks.bulkPut(blocks.map((b) => ({ ...b, createdAt })));
   });
   return blocks.length;
+}
+
+// ───────── Terapia ─────────
+
+export async function addTherapyNote(kind: TherapyNote['kind'], text: string, db: AncoraDb = defaultDb): Promise<void> {
+  const clean = text.trim().slice(0, 2000);
+  if (clean) await db.therapyNotes.add({ id: newId(), kind, text: clean, createdAt: orderedNowIso() });
+}
+
+export async function toggleTherapyNote(id: string, db: AncoraDb = defaultDb): Promise<void> {
+  await db.therapyNotes.where('id').equals(id).modify((n) => { n.done = !n.done; });
 }

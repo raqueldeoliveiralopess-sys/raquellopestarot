@@ -162,7 +162,7 @@ details[open] > summary::before { content: '–'; }
   :root:not([data-motion='reduzido']) .btn, :root:not([data-motion='reduzido']) .chip, :root:not([data-motion='reduzido']) .tab { transition: background-color 0.15s ease, color 0.15s ease; }
 }
 @media print {
-  .tabbar, .topbar { display: none; }
+  .tabbar, .topbar, .no-print { display: none; }
 }
 button.tile { font: inherit; text-align: left; width: 100%; cursor: pointer; }
 .tool-link { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--serif); font-size: 1.1rem; color: var(--accent-strong); }

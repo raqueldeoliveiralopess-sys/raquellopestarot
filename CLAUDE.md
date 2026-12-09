@@ -27,6 +27,9 @@ Comandos: `npm run check` (lint, typecheck, unitários, build) e `npm run build 
   incluídas a pedido da dona do projeto. Ficam fora da trilha e da habilidade do dia, nunca são sugeridas
   sozinhas, mantêm os avisos de segurança e não recomendam ficar ou sair de uma relação nem explicam a
   história dela.
+- É ferramenta de apoio à terapia DBT presencial e ao treino individual de habilidades (`/terapia`). O que a
+  profissional combina vale mais que a trilha. O nome de quem acompanha a usuária é dado pessoal: ela digita no
+  app, nunca entra no repositório. O app não envia nada à profissional; o resumo é impresso por ela.
 - O planner pessoal é privado: nunca colocar o endereço, o código ou o conteúdo dele no repositório. A ligação
   é por arquivo trazido pela usuária (`docs/INTEGRACAO_PLANNER.md`).
 - Sem streaks, pontos, medalhas, rankings, confete ou porcentagem de identidade.
@@ -41,8 +44,9 @@ Comandos: `npm run check` (lint, typecheck, unitários, build) e `npm run build 
   "Hoje você registrou uma preferência."
 - Evitar: "parabéns", "você deveria", "não desista", "sequência", qualquer termo clínico aplicado à usuária.
 - Exemplos em ferramentas são sempre marcados como exemplo genérico, nunca como fato sobre a usuária.
-- LIVE é proposta complementar (Bonavitacola e Buerger, 2022), não módulo de Linehan. Virtudes são prática
-  filosófica, não conceito de DBT. Não alegar endosso de autores. Não transcrever fichas protegidas.
+- LIVE é proposta complementar (Bonavitacola e Buerger, 2022), não módulo de Linehan. Não alegar endosso de
+  autores. Não transcrever fichas protegidas.
+- As virtudes cardeais foram retiradas a pedido da dona do projeto: o app se baseia só na DBT. Não reintroduzir.
 
 ## Arquitetura
 

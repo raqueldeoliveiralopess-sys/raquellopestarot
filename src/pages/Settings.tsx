@@ -239,6 +239,11 @@ export function SettingsPage({ settings }: { settings: Settings }) {
       <PageTitle>Configurações</PageTitle>
       <Appearance s={settings} />
       <Missions s={settings} />
+      <Card label="Minha terapia">
+        <h2>Minha terapia</h2>
+        <p className="muted">Habilidades em treino, tarefas combinadas, assuntos para levar e um resumo da semana para mostrar na sessão.</p>
+        <Link className="btn" to="/terapia">Abrir minha terapia</Link>
+      </Card>
       <Card label="Rotina e guia">
         <h2>Rotina e guia de habilidades</h2>
         <p className="muted">A rotina mostra, na tela Hoje, onde uma prática cabe no seu dia. O guia organiza as habilidades em uma trilha de 24 semanas.</p>

@@ -15,14 +15,22 @@ export async function exportAll(db: AncoraDb = defaultDb): Promise<ExportFile> {
 /**
  * Ponto único para migrar arquivos de versões antigas.
  * v1 → v2: surgiram as tabelas `skillUses` e `routineBlocks`; um arquivo antigo passa a tê-las vazias.
+ * v2 → v3: surgiu `therapyNotes`; o campo `virtues` das evidências deixou de existir e é descartado.
  */
 export function migrateExport(raw: unknown): unknown {
   if (!raw || typeof raw !== 'object') return raw;
   const file = raw as { schemaVersion?: unknown; data?: unknown };
-  if (file.schemaVersion === 1 && file.data && typeof file.data === 'object') {
-    return { ...file, schemaVersion: 2, data: { skillUses: [], routineBlocks: [], ...(file.data as object) } };
+  if (!file.data || typeof file.data !== 'object') return raw;
+  let version = file.schemaVersion;
+  let data = file.data as Record<string, unknown>;
+  if (version === 1) { data = { skillUses: [], routineBlocks: [], ...data }; version = 2; }
+  if (version === 2) {
+    const evidence = Array.isArray(data.evidence)
+      ? data.evidence.map((e) => { if (!e || typeof e !== 'object') return e; const rest = { ...(e as Record<string, unknown>) }; delete rest.virtues; return rest; })
+      : data.evidence;
+    data = { therapyNotes: [], ...data, evidence }; version = 3;
   }
-  return raw;
+  return { ...file, schemaVersion: version, data };
 }
 
 export type ParseResult = { ok: true; file: ExportFile } | { ok: false; error: string };
@@ -69,6 +77,7 @@ export const TABLE_LABEL: Record<TableName, string> = {
   activityStates: 'Marcações do catálogo',
   skillUses: 'Habilidades marcadas no cartão',
   routineBlocks: 'Blocos da rotina',
+  therapyNotes: 'Anotações para a terapia',
 };
 
 export async function previewImport(file: ExportFile, db: AncoraDb = defaultDb): Promise<ImportPreview> {

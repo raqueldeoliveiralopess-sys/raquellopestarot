@@ -2,7 +2,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Card, Chips, TextField } from '../components/ui';
-import { DBT_LABEL, LIVE_LABEL, MISSION_BY_ID, VIRTUE_LABEL } from '../content/missions';
+import { DBT_LABEL, LIVE_LABEL, MISSION_BY_ID } from '../content/missions';
+import { daysToSession } from '../engine/session';
 import { exerciseOfDay } from '../content/exercises';
 import { MODULE_LABEL, SKILL_BY_ID } from '../content/skills';
 import { db } from '../db/db';
@@ -10,7 +11,7 @@ import { addExperience, addMissionInstance, setHardDay, toggleSkillUse, updateSe
 import type { BasicAction, CheckIn, Level, MissionInstance, MissionTemplate, MissionVariant, Pleasure, Settings } from '../domain/schemas';
 import { selectMissions } from '../engine/missions';
 import { routineMinutes, routineNow } from '../engine/routine';
-import { skillOfDay } from '../engine/trail';
+import { focusSkillOfDay, skillOfDay } from '../engine/trail';
 import { addDays, diffDays, formatLong, greeting, isEvening, nowIso } from '../lib/dates';
 import { newId } from '../lib/ids';
 import { KIND_LABEL } from './Routine';
@@ -73,7 +74,6 @@ function CheckInForm({ today, checkIn, settings }: { today: string; checkIn?: Ch
 function Why({ m }: { m: MissionTemplate }) {
   return (
     <dl className="why" aria-label="Por que esta missão">
-      <div><dt>Virtude: </dt><dd>{VIRTUE_LABEL[m.virtue].name} — {VIRTUE_LABEL[m.virtue].verb}</dd></div>
       <div><dt>LIVE: </dt><dd>{LIVE_LABEL[m.live].short} — {LIVE_LABEL[m.live].long}</dd></div>
       <div><dt>Habilidade DBT: </dt><dd>{DBT_LABEL[m.dbt]}</dd></div>
       <div><dt>Fonte: </dt><dd>{m.source === 'original' ? 'prática de habilidade descrita na fonte, com texto próprio' : 'adaptação autoral deste aplicativo'}</dd></div>
@@ -123,12 +123,13 @@ function useClock(): { minutes: number; dow: number } {
 
 function SkillOfDay({ settings, today }: { settings: Settings; today: string }) {
   const { week, skillId } = skillOfDay(settings.trailStart ?? settings.firstUseDate, today);
-  const skill = SKILL_BY_ID.get(skillId);
+  const focusId = focusSkillOfDay(settings.focusSkillIds, (id) => SKILL_BY_ID.has(id), diffDays('2026-01-01', today));
+  const skill = SKILL_BY_ID.get(focusId ?? skillId);
   if (!skill) return null;
   const exercise = exerciseOfDay(skill.id, diffDays('2026-01-01', today));
   return (
     <Card label="Habilidade do dia">
-      <p className="eyebrow">Habilidade do dia · {MODULE_LABEL[skill.module].name} · semana {week.week} da trilha</p>
+      <p className="eyebrow">Habilidade do dia · {MODULE_LABEL[skill.module].name} · {focusId ? 'em treino na terapia' : `semana ${week.week} da trilha`}</p>
       <h2>{skill.title}</h2>
       <p>{skill.summary}</p>
       {exercise && (
@@ -140,6 +141,24 @@ function SkillOfDay({ settings, today }: { settings: Settings; today: string }) 
         <Link className="btn btn-quiet" to="/guia">Qual habilidade usar agora?</Link>
       </div>
       <p className="muted small">É só uma sugestão de estudo. Pular não deixa nada pendente.</p>
+    </Card>
+  );
+}
+
+function TherapyCard({ settings }: { settings: Settings }) {
+  const open = useLiveQuery(() => db.therapyNotes.filter((n) => !n.done).toArray(), []);
+  const left = daysToSession(settings.sessionWeekday, new Date().getDay());
+  const tasks = (open ?? []).filter((n) => n.kind === 'tarefa').length;
+  const bring = (open ?? []).filter((n) => n.kind === 'levar').length;
+  const who = settings.therapistName ? ` com ${settings.therapistName}` : '';
+  return (
+    <Card label="Minha terapia">
+      <p className="eyebrow">Minha terapia</p>
+      {left === 0 && <p><strong>Hoje tem sessão{who}.</strong></p>}
+      {left === 1 && <p>Amanhã tem sessão{who}.</p>}
+      {left !== undefined && left > 1 && <p>Próxima sessão{who} em {left} dias.</p>}
+      {(tasks > 0 || bring > 0) && <p className="muted">{tasks > 0 && `Tarefas combinadas em aberto: ${tasks}. `}{bring > 0 && `Assuntos para levar: ${bring}.`}</p>}
+      <Link className="btn btn-quiet" to="/terapia">Abrir minha terapia</Link>
     </Card>
   );
 }
@@ -167,7 +186,7 @@ function SkillCard({ settings, today }: { settings: Settings; today: string }) {
   const sessions = useLiveQuery(() => db.skillSessions.where('date').equals(today).toArray(), [today]);
   const { week } = skillOfDay(settings.trailStart ?? settings.firstUseDate, today);
   const marked = new Set((uses ?? []).map((u) => u.skillId));
-  const ids = [...new Set([...week.skills, ...(sessions ?? []).map((s) => s.skillId), ...marked])].filter((id) => SKILL_BY_ID.has(id));
+  const ids = [...new Set([...(settings.focusSkillIds ?? []), ...week.skills, ...(sessions ?? []).map((s) => s.skillId), ...marked])].filter((id) => SKILL_BY_ID.has(id));
   return (
     <details>
       <summary>Cartão de habilidades de hoje (opcional){marked.size > 0 ? ` · ${marked.size}` : ''}</summary>
@@ -339,7 +358,7 @@ export function Today({ settings, today }: { settings: Settings; today: string }
           <ul className="list">
             {suggestion.secondary.map((m) => (
               <li key={m.id}>
-                <strong>{m.title}</strong> <span className="meta">· {m.minutes} min · {LIVE_LABEL[m.live].short} · {VIRTUE_LABEL[m.virtue].name}</span>
+                <strong>{m.title}</strong> <span className="meta">· {m.minutes} min · {LIVE_LABEL[m.live].short}</span>
                 <p className="muted">{m.description}</p>
                 <button type="button" className="btn" onClick={() => act(m, 'iniciada', 'completa')}>Escolher: {m.title}</button>
               </li>
@@ -348,6 +367,7 @@ export function Today({ settings, today }: { settings: Settings; today: string }
         </details>
       )}
 
+      <TherapyCard settings={settings} />
       <SkillOfDay settings={settings} today={today} />
       <SkillCard settings={settings} today={today} />
 

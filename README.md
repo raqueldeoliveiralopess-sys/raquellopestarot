@@ -1,8 +1,8 @@
 # Âncora — meu cotidiano, minha identidade
 
 Aplicativo pessoal (PWA) em português do Brasil para apoiar, por meio de pequenas experiências e escolhas
-cotidianas, a construção de um senso de identidade contínuo e flexível. Integra habilidades da DBT, o ciclo
-LIVE e as quatro virtudes cardeais.
+cotidianas, a construção de um senso de identidade contínuo e flexível. É uma ferramenta de apoio à terapia DBT presencial e ao treino individual
+de habilidades; usa as habilidades da DBT e o ciclo LIVE.
 
 **É um complemento ao cuidado profissional.** Não faz diagnóstico, não promete cura, não substitui
 psicoterapia ou psiquiatria e não é serviço de emergência.
@@ -50,15 +50,18 @@ A publicação não é automática; cada nova versão precisa ser enviada de nov
 ## O que está implementado
 
 - **Hoje**: saudação neutra e data local; check-in opcional (energia, intensidade emocional, sono, tempo);
-  uma missão principal com motivo (virtude + LIVE + habilidade DBT + fonte), duração e primeiro passo; ações
+  uma missão principal com motivo (habilidade DBT + LIVE + fonte), duração e primeiro passo; ações
   começar, adaptar (versão mínima), trocar, descansar, não hoje; até duas sugestões secundárias recolhidas;
   registro de um toque (gostei / neutro / não gostei / não consegui perceber) com comentário opcional.
 - **Motor de missões** determinístico e local (`src/engine/missions.ts`) com 63 missões autorais.
 - **Descobrir**: catálogo de 31 experimentos com filtros por tempo, energia, interesse, lugar e companhia;
   favoritar, salvar para depois, experimentar/repetir, arquivar; antes/depois opcional.
 - **Minha identidade**: mapa de valores, interesses, necessidades e limites com status editável, evidências
-  ligadas a itens e virtudes, histórico datado e reversível, sugestões de padrão sempre como pergunta,
+  ligadas a itens, histórico datado e reversível, sugestões de padrão sempre como pergunta,
   variações de gosto e períodos sem dados mostrados sem julgamento.
+- **Minha terapia** (`/terapia`): nome de quem acompanha e dia da sessão (digitados no aparelho), habilidades
+  em treino (passam a definir a habilidade do dia), tarefas combinadas, assuntos para levar e resumo de 7 dias
+  para imprimir.
 - **Ferramentas**: 59 cartões e 779 exercícios de prática organizados pelos quatro módulos do manual de habilidades em DBT (mindfulness,
   tolerância ao mal-estar, regulação emocional, efetividade interpessoal) e pelas habilidades gerais; modo
   rápido; "Sair sem salvar" sempre visível; registro só se a usuária quiser. Ver `docs/AUDITORIA_DBT.md`.
