@@ -179,3 +179,12 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .goals li:first-child { border-top: 0; }
 .goals span { color: var(--mute); font-size: 12px; text-align: right; flex: none; max-width: 46%; }
 #why { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; padding: 10px 12px; resize: vertical; }
+
+/* Evolução e constância */
+.up { display: block; width: calc(100% - 20px); margin: 0 10px 10px; text-align: left; background: color-mix(in srgb, var(--ok) 14%, var(--card)); border: 1px solid var(--ok); border-radius: 12px; padding: 10px 12px; font-size: 14px; color: var(--ink); }
+.hero-btn { margin-top: 12px; background: rgba(255,255,255,.18); color: #fff; border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 700; min-height: 44px; width: 100%; }
+.stats.four { grid-template-columns: repeat(2, 1fr); }
+.prog.dark { background: var(--line); } .prog.dark div { background: var(--brand); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.row .btn { flex: 1; text-align: center; cursor: pointer; }
+.m-hist { font-size: 13px; color: var(--mute); margin: 0 0 14px; }

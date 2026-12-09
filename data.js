@@ -373,6 +373,14 @@ const GUIDE = `
 <p><b>O que faz diferença de verdade:</b> subir a carga sempre que der, comer proteína suficiente (cerca de 1,6 a 2 g por kg de peso por dia) e não cortar demais as calorias — músculo não cresce em dieta muito restrita.</p>
 <p><b>Prazo realista:</b> mais firmeza e postura em 4–8 semanas, mudança visível em 3–4 meses, e um físico como o das fotos costuma levar de 1 a 2 anos de treino constante. Fotos de referência também têm pose, luz, "pump" de pós-treino e, às vezes, edição — use como direção, não como régua.</p></div>
 
+<div class="card"><h3>Constância por 2 anos</h3>
+<ul><li><b>Ciclos de 8 semanas:</b> 7 semanas subindo carga e 1 semana leve (menos séries, mesma carga). O app conta as semanas e avisa. A semana leve não é perda de tempo: é ela que evita estagnar e se machucar.</li>
+<li><b>Quando subir a carga:</b> depois de 2 treinos completos com o mesmo peso, o app sugere o próximo. Só aceite se chegou ao topo das repetições com boa técnica.</li>
+<li><b>Dia corrido:</b> use o botão da versão de 15 min. Um treino curto mantém o hábito; um dia pulado costuma virar dois.</li>
+<li><b>Meta realista:</b> 7 treinos é o plano, mas 5 ou mais na semana já conta como semana cumprida. O que constrói o corpo é a média de dois anos, não a semana perfeita.</li>
+<li><b>Horário fixo:</b> escolha um horário e coloque um alarme diário no celular. O app não envia lembretes.</li>
+<li><b>Guarde seus dados:</b> adicione o app à tela inicial do celular e faça o backup na aba Progresso uma vez por mês.</li></ul></div>
+
 <div class="card"><h3>Como usar o kit de 40 kg</h3>
 <ul><li><b>Monte os dois halteres iguais</b>, com as mesmas anilhas dos dois lados de cada barra. Com anilhas de 1, 2 e 3 kg, as cargas sobem de 2 em 2 kg: 2, 4, 6, 8, 10… até 18 kg por halter (3 anilhas de cada lado).</li>
 <li>O app mostra a <b>carga inicial sugerida</b> e quais anilhas colocar de cada lado. É só um ponto de partida: ajuste pelo esforço.</li>

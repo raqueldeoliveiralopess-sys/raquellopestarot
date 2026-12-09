@@ -2,7 +2,7 @@
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const KEY = 'treino-casa-v1';
-  const S = Object.assign({ log: {}, weights: {}, measures: [] }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+  const S = Object.assign({ log: {}, weights: {}, measures: [], hist: {} }, JSON.parse(localStorage.getItem(KEY) || '{}'));
   const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 
   // ---------- datas ----------
@@ -13,14 +13,33 @@
   const monday = (d) => addDays(d, -widx(d));
   const fmt = (d) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
 
+  const parse = (k) => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+
+  // ---------- jornada: semanas contadas desde o primeiro uso; a cada 8 semanas, uma semana leve ----------
+  if (!S.start) { S.start = dkey(monday(today())); save(); }
+  const weekNo = (d) => Math.max(1, Math.round((monday(d) - parse(S.start)) / 6048e5) + 1);
+  const isLight = (d) => weekNo(d) % 8 === 0;
+
+  // treino do dia já ajustado: semana leve (menos séries) e "dia corrido" (versão de 15 min)
+  function dayBlocks(d) {
+    const express = !!(S.log[dkey(d)] && S.log[dkey(d)].express), light = isLight(d);
+    return PLAN[widx(d)].blocks.map((b) => ({ ...b, items: (express ? b.items.slice(0, 1) : b.items).map((x) => {
+      if (x.bike) return express && x.segs.reduce((a, g) => a + g[1], 0) > 10 ? { bike: true, title: 'Bike 10 min', segs: [['Pedal moderado', 10, 'moderado']] } : x;
+      let sets = x.sets;
+      if (light) sets = Math.max(1, Math.ceil(sets * .6));
+      if (express) sets = Math.min(sets, 2);
+      return sets === x.sets ? x : { ...x, sets };
+    }) }));
+  }
+
   let tab = 'meta';
   let sel = today(); // dia exibido na aba Treino
 
   // ---------- progresso do dia ----------
-  const flat = (plan) => plan.blocks.flatMap((b, bi) => b.items.map((item, ii) => ({ item, key: `${bi}-${ii}`, n: item.bike ? 1 : item.sets })));
+  const flat = (blocks) => blocks.flatMap((b, bi) => b.items.map((item, ii) => ({ item, key: `${bi}-${ii}`, n: item.bike ? 1 : item.sets })));
   const dayLog = (k, create) => S.log[k] || (create ? (S.log[k] = { sets: {}, done: false }) : { sets: {}, done: false });
   const dayProgress = (d) => {
-    const items = flat(PLAN[widx(d)]), log = dayLog(dkey(d));
+    const items = flat(dayBlocks(d)), log = dayLog(dkey(d));
     const total = items.reduce((a, x) => a + x.n, 0);
     const done = items.reduce((a, x) => a + Math.min(log.sets[x.key] || 0, x.n), 0);
     return { total, done, pct: total ? Math.round(done / total * 100) : 0 };
@@ -32,6 +51,28 @@
     while (isDone(d)) { n++; d = addDays(d, -1); }
     return n;
   };
+  const weekCount = (mon) => PLAN.filter((_, i) => isDone(addDays(mon, i))).length;
+  const weekStreak = () => { // semanas seguidas com 5 ou mais treinos
+    let m = monday(today()), n = weekCount(m) >= 5 ? 1 : 0;
+    for (m = addDays(m, -7); weekCount(m) >= 5; m = addDays(m, -7)) n++;
+    return n;
+  };
+
+  // ---------- cargas: histórico por exercício e aviso de quando subir ----------
+  const curKg = (item) => S.weights[item.ex] ?? item.kg;
+  function record(ex, k, kg) {
+    const h = S.hist[ex] ||= [], e = h.find((x) => x.d === k);
+    if (kg == null) { S.hist[ex] = h.filter((x) => x.d !== k); return; }
+    if (e) e.kg = kg; else { h.push({ d: k, kg }); h.sort((a, b) => (a.d < b.d ? -1 : 1)); }
+    if (h.length > 400) h.shift();
+  }
+  function nextUp(item, d) {
+    if (!item.w || isLight(d)) return '';
+    const cur = curKg(item), last = (S.hist[item.ex] || []).filter((x) => x.d < dkey(d)).slice(-2);
+    if (last.length < 2 || last.some((x) => x.kg !== cur)) return '';
+    if (cur + 2 > 18) return `<p class="up">🏆 Você chegou ao limite do kit aqui (18 kg). Desça em 3–4 s, faça pausa embaixo ou una as barras.</p>`;
+    return `<button class="up" type="button" data-up="${item.ex}" data-kg="${cur + 2}">⬆ 2 treinos completos com ${cur} kg. Fez o máximo de repetições em todas as séries? <b>Subir para ${cur + 2} kg</b></button>`;
+  }
 
   // ---------- peças de interface ----------
   const anim = (id, lazy = true) => `<div class="anim"><img src="img/${id}_0.webp" alt="" ${lazy ? 'loading="lazy"' : ''}><img src="img/${id}_1.webp" alt="" ${lazy ? 'loading="lazy"' : ''}></div>`;
@@ -47,6 +88,7 @@
         <h2>${e.n}</h2><p class="g">${e.g}</p>
         <ol>${e.how.map((h) => `<li>${h}</li>`).join('')}</ol>
         <div class="m-tip">💡 ${e.tip}</div>
+        ${(S.hist[id] || []).length ? `<p class="m-hist"><b>Suas cargas:</b> ${S.hist[id].slice(-6).map((x) => `${x.d.slice(8)}/${x.d.slice(5, 7)} · ${x.kg} kg`).join(' → ')}</p>` : ''}
         <button class="btn wide" style="margin:0" data-close type="button">Entendi</button>
       </div>`;
     $('#modal').showModal();
@@ -117,14 +159,14 @@
 
   // ---------- TREINO ----------
   function viewHoje() {
-    const plan = PLAN[widx(sel)], k = dkey(sel), log = dayLog(k), p = dayProgress(sel);
+    const plan = PLAN[widx(sel)], k = dkey(sel), log = dayLog(k), p = dayProgress(sel), light = isLight(sel);
     const mon = monday(sel), tk = dkey(today());
     const days = PLAN.map((pl, i) => {
       const d = addDays(mon, i);
       return `<button type="button" data-day="${dkey(d)}" class="${dkey(d) === k ? 'sel' : ''} ${dkey(d) === tk ? 'today' : ''} ${isDone(d) ? 'done' : ''}">${pl.short}<b>${d.getDate()}</b><i></i></button>`;
     }).join('');
 
-    const blocks = plan.blocks.map((b, bi) => `
+    const blocks = dayBlocks(sel).map((b, bi) => `
       <h3 class="block-title">${b.title}</h3>${b.note ? `<p class="block-note">${b.note}</p>` : ''}
       ${b.items.map((item, ii) => {
         const key = `${bi}-${ii}`, n = log.sets[key] || 0;
@@ -141,16 +183,18 @@
         const e = EX[item.ex], w = S.weights[item.ex];
         return `<div class="ex ${n >= item.sets ? 'complete' : ''}">
           <button class="ex-head" type="button" data-ex="${item.ex}">${anim(item.ex)}
-            <div class="ex-info"><b>${e.n}</b><span>${item.sets} × ${item.reps}</span>${item.kg ? `<span class="sug">Comece com ${item.kg} kg ${item.one ? '(um halter só)' : 'em cada halter'} · anilhas ${plates(item.kg)} de cada lado</span>` : ''}<em>Ver como fazer ›</em></div></button>
+            <div class="ex-info"><b>${e.n}</b><span>${item.sets} × ${item.reps}</span>${item.kg ? `<span class="sug">${w ? 'Sua carga:' : 'Comece com'} ${curKg(item)} kg ${item.one ? '(um halter só)' : 'em cada halter'} · anilhas ${plates(curKg(item))} de cada lado</span>` : ''}<em>Ver como fazer ›</em></div></button>
           <div class="ex-foot">
             <div class="sets">${Array.from({ length: item.sets }, (_, i) => `<button type="button" class="${i < n ? 'on' : ''}" data-set="${key}" data-i="${i}" data-rest="${item.rest}" aria-label="Série ${i + 1}">${i + 1}</button>`).join('')}</div>
             ${item.w ? `<label class="kg">Carga <input type="number" inputmode="decimal" min="0" step="0.5" placeholder="${item.kg}" value="${w ?? ''}" data-w="${item.ex}"> kg</label>` : ''}
-          </div></div>`;
+          </div>${nextUp(item, sel)}</div>`;
       }).join('')}`).join('');
 
     return `<div class="days">${days}</div>
-      <div class="hero"><small>${plan.kind} · ~${plan.min} min</small><h2>${plan.title}</h2>
-        <div class="prog"><div style="width:${p.pct}%"></div></div><p>${p.done} de ${p.total} séries concluídas</p></div>
+      <div class="hero"><small>Semana ${weekNo(sel)}${light ? ' · semana leve' : ''} · ${plan.kind} · ~${log.express ? 15 : plan.min} min</small><h2>${plan.title}</h2>
+        <div class="prog"><div style="width:${p.pct}%"></div></div><p>${p.done} de ${p.total} séries concluídas</p>
+        ${light ? '<p>🌙 Semana leve: menos séries, mesma carga. É o descanso que faz as próximas 7 semanas renderem.</p>' : ''}
+        <button class="hero-btn" type="button" data-express>${log.express ? '↩ Voltar ao treino completo' : '⚡ Dia corrido? Fazer a versão de 15 min'}</button></div>
       ${blocks}
       <button class="btn wide ${log.done ? 'ok' : ''}" type="button" data-finish>${log.done ? '✓ Treino concluído — toque para desfazer' : 'Concluir treino de ' + plan.day.toLowerCase()}</button>`;
   }
@@ -208,10 +252,15 @@
       return `<div class="${isDone(d) ? 'on' : ''} ${dkey(d) === dkey(t) ? 'now' : ''}">${d.getDate()}</div>`;
     }).join('');
     const ms = [...S.measures].reverse();
-    return `<div class="stats">
+    const wn = weekNo(t), toLight = 8 - (wn % 8), sinceBk = S.lastBackup ? Math.round((t - parse(S.lastBackup)) / 864e5) : null;
+    return `<div class="stats four">
         <div class="stat"><b>${streak()}</b><span>dias seguidos</span></div>
         <div class="stat"><b>${week}/7</b><span>nesta semana</span></div>
+        <div class="stat"><b>${weekStreak()}</b><span>semanas seguidas com 5+ treinos</span></div>
         <div class="stat"><b>${total}</b><span>treinos no total</span></div></div>
+      <div class="card"><h3>Jornada de 2 anos</h3>
+        <div class="prog dark"><div style="width:${Math.min(100, wn / 104 * 100)}%"></div></div>
+        <p style="font-size:14px;margin-top:8px">Semana <b>${wn}</b> de 104 · ciclo ${Math.ceil(wn / 8)} · ${isLight(t) ? 'esta é a semana leve' : toLight === 1 ? 'a próxima é a semana leve' : `semana leve em ${toLight} semanas`}</p></div>
       <div class="card"><h3>Últimas 4 semanas</h3>
         <div class="heat">${PLAN.map((p) => `<div class="hd">${p.short[0]}</div>`).join('')}${cells}</div></div>
       <div class="card"><h3>Medidas</h3><p style="color:var(--mute);font-size:14px">Registre a cada 2 semanas, sempre no mesmo horário.</p>
@@ -225,8 +274,12 @@
           ms.map((m) => `<tr style="cursor:default"><td>${m.date.split('-').reverse().slice(0, 2).join('/')}</td><td>${m.cintura ?? '—'}</td><td>${m.peso ?? '—'}</td><td>${m.diastase ?? '—'}</td><td><button type="button" data-delm="${m.date}" aria-label="Apagar">🗑️</button></td></tr>`).join('')}</tbody></table></div>` : ''}
       </div>
       <div class="card"><h3>Cargas atuais</h3>${
-        Object.keys(S.weights).length ? `<ul>${Object.entries(S.weights).filter(([id]) => EX[id]).map(([id, w]) => `<li>${EX[id].n}: <b>${w} kg</b></li>`).join('')}</ul>`
-          : '<p style="color:var(--mute);font-size:14px">Anote a carga nos exercícios e ela aparece aqui.</p>'}</div>`;
+        Object.keys(S.weights).length ? `<ul>${Object.entries(S.weights).filter(([id]) => EX[id]).map(([id, w]) => { const f = (S.hist[id] || [])[0]; return `<li>${EX[id].n}: ${f && f.kg !== w ? `${f.kg} → ` : ''}<b>${w} kg</b></li>`; }).join('')}</ul>`
+          : '<p style="color:var(--mute);font-size:14px">Anote a carga nos exercícios e ela aparece aqui.</p>'}</div>
+      <div class="card"><h3>Backup dos seus dados</h3>
+        <p style="color:var(--mute);font-size:14px">Tudo fica salvo só neste aparelho. Baixe uma cópia de vez em quando para não perder o histórico.${sinceBk == null ? ' Você ainda não fez nenhum backup.' : ` Último backup há ${sinceBk} dia(s).`}</p>
+        <div class="row"><button class="btn" type="button" data-export>Baixar backup</button>
+          <label class="btn ghost">Restaurar backup<input type="file" accept="application/json,.json" hidden id="imp"></label></div></div>`;
   }
 
   // ---------- render ----------
@@ -250,24 +303,35 @@
   });
 
   $('#view').addEventListener('click', (ev) => {
-    const t = ev.target.closest('[data-set],[data-ex],[data-day],[data-bike],[data-finish],[data-print],[data-delm],[data-go],[data-pic]');
+    const t = ev.target.closest('[data-set],[data-ex],[data-day],[data-bike],[data-finish],[data-print],[data-delm],[data-go],[data-pic],[data-up],[data-express],[data-export]');
     if (!t) return;
     if (t.hasAttribute('data-go')) { tab = 'hoje'; sel = today(); return render(); }
     if (t.dataset.pic) { if (confirm('Remover esta foto do mural?')) Board.del(+t.dataset.pic).then(() => render(true)); return; }
+    if (t.dataset.up) { S.weights[t.dataset.up] = +t.dataset.kg; save(); return render(true); }
+    if (t.hasAttribute('data-export')) {
+      S.lastBackup = dkey(today()); save();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' }));
+      a.download = `meu-treino-backup-${S.lastBackup}.json`; a.click();
+      return render(true);
+    }
     if (t.dataset.ex) return openEx(t.dataset.ex);
     if (t.dataset.day) { const [y, m, d] = t.dataset.day.split('-').map(Number); sel = new Date(y, m - 1, d); tab = 'hoje'; return render(tab !== 'hoje'); }
     if (t.hasAttribute('data-print')) return print();
     if (t.dataset.delm) { S.measures = S.measures.filter((m) => m.date !== t.dataset.delm); save(); return render(true); }
 
-    const k = dkey(sel), log = dayLog(k, true), plan = PLAN[widx(sel)];
+    const k = dkey(sel), log = dayLog(k, true), blocks = dayBlocks(sel);
+    if (t.hasAttribute('data-express')) { log.express = !log.express; save(); return render(); }
     if (t.dataset.bike) {
-      const [bi, ii] = t.dataset.bike.split('-').map(Number), item = plan.blocks[bi].items[ii];
+      const [bi, ii] = t.dataset.bike.split('-').map(Number), item = blocks[bi].items[ii];
       return Timer.run(item.segs.map((s) => ({ label: s[0], sec: s[1] * 60, cls: s[2] })), () => { dayLog(k, true).sets[t.dataset.bike] = 1; autoDone(k); save(); render(true); });
     }
     if (t.dataset.set) {
       const i = +t.dataset.i, cur = log.sets[t.dataset.set] || 0;
       const next = i < cur ? i : i + 1;
       log.sets[t.dataset.set] = next;
+      const [bi, ii] = t.dataset.set.split('-').map(Number), item = blocks[bi].items[ii];
+      if (item.w && !log.express) record(item.ex, k, next >= item.sets ? curKg(item) : null);
       if (next > cur && +t.dataset.rest) Timer.run([{ label: 'Descanso', sec: +t.dataset.rest }]);
       autoDone(k);
     }
@@ -284,11 +348,22 @@
       const files = [...ev.target.files]; if (!files.length) return;
       return Board.add(files).then((fail) => { render(true); if (fail) alert(`${fail} foto(s) não puderam ser lidas. Tente outro formato (JPG ou PNG).`); });
     }
+    if (ev.target.id === 'imp') {
+      const f = ev.target.files[0]; if (!f) return;
+      return f.text().then((txt) => {
+        const data = JSON.parse(txt);
+        if (!data || typeof data.log !== 'object') throw new Error('formato');
+        if (!confirm('Restaurar este backup? Os dados atuais deste aparelho serão substituídos.')) return;
+        for (const key of Object.keys(S)) delete S[key];
+        Object.assign(S, { log: {}, weights: {}, measures: [], hist: {} }, data); save(); render();
+      }).catch(() => alert('Não consegui ler esse arquivo. Escolha um backup baixado por este app.'));
+    }
     if (ev.target.id === 'why') { S.why = ev.target.value.slice(0, 600); return save(); }
     const id = ev.target.dataset.w; if (!id) return;
     const v = parseFloat(ev.target.value);
     if (v > 0) S.weights[id] = v; else delete S.weights[id];
-    save();
+    const h = (S.hist[id] || []).find((x) => x.d === dkey(sel)); if (h && v > 0) h.kg = v;
+    save(); render(true);
   });
   $('#view').addEventListener('submit', (ev) => {
     if (ev.target.id !== 'mform') return;
@@ -348,12 +423,13 @@
     return {
       run(q, cb) {
         queue = q; idx = 0; onEnd = cb || null; beep(520, 80);
-        if (q.length > 1 && navigator.wakeLock) navigator.wakeLock.request('screen').then((l) => { lock = l; }).catch(() => {});
+        if (navigator.wakeLock) navigator.wakeLock.request('screen').then((l) => { lock = l; }).catch(() => {});
         start();
       },
     };
   })();
 
+  navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {});
   render();
   Board.load().then(() => { if (tab === 'meta') render(true); });
 })();
