@@ -23,7 +23,10 @@
   // treino do dia já ajustado: semana leve (menos séries) e "dia corrido" (versão de 15 min)
   function dayBlocks(d) {
     const express = !!(S.log[dkey(d)] && S.log[dkey(d)].express), light = isLight(d);
-    return PLAN[widx(d)].blocks.map((b) => ({ ...b, items: (express ? b.items.slice(0, 1) : b.items).map((x) => {
+    const ph = CORE[S.corePhase] ? S.corePhase : 1, swap = Math.ceil(weekNo(d) / 8) % 2 === 0;
+    return PLAN[widx(d)].blocks.map((b) => (b.core ? { ...b, title: `${b.title} · fase ${ph}`, note: CORE[ph].note, items: CORE[ph][b.core] } : b))
+      .map((b) => ({ ...b, items: (express ? b.items.slice(0, 1) : b.items).map((x) => {
+      if (swap && ALT[x.ex]) x = { ...x, ex: ALT[x.ex], alt: true };
       if (x.bike) return express && x.segs.reduce((a, g) => a + g[1], 0) > 10 ? { bike: true, title: 'Bike 10 min', segs: [['Pedal moderado', 10, 'moderado']] } : x;
       let sets = x.sets;
       if (light) sets = Math.max(1, Math.ceil(sets * .6));
@@ -96,17 +99,20 @@
   $('#modal').addEventListener('click', (ev) => { if (ev.target.id === 'modal' || ev.target.closest('[data-close]')) $('#modal').close(); });
 
   // ---------- MURAL DA META (fotos ficam só neste aparelho, em IndexedDB) ----------
-  const Board = (() => {
-    let db, pics = [], n = 0;
-    const open = () => new Promise((res, rej) => {
-      const r = indexedDB.open('treino-mural', 1);
-      r.onupgradeneeded = () => r.result.createObjectStore('pics', { keyPath: 'id' });
-      r.onsuccess = () => res(db = r.result); r.onerror = () => rej(r.error);
-    });
-    const tx = (mode, fn) => new Promise((res, rej) => {
-      const t = db.transaction('pics', mode), rq = fn(t.objectStore('pics'));
+  const openDB = (() => {
+    let p;
+    return () => (p ||= new Promise((res, rej) => {
+      const r = indexedDB.open('treino-mural', 2);
+      r.onupgradeneeded = () => { for (const n of ['pics', 'evo']) if (!r.result.objectStoreNames.contains(n)) r.result.createObjectStore(n, { keyPath: 'id' }); };
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    }));
+  })();
+  function photoStore(name) {
+    let pics = [], n = 0;
+    const tx = (mode, fn) => openDB().then((db) => new Promise((res, rej) => {
+      const t = db.transaction(name, mode), rq = fn(t.objectStore(name));
       t.oncomplete = () => res(rq.result); t.onerror = () => rej(t.error);
-    });
+    }));
     async function shrink(file) {
       const bmp = await createImageBitmap(file), k = Math.min(1, 1000 / Math.max(bmp.width, bmp.height));
       const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
@@ -116,26 +122,28 @@
     return {
       get pics() { return pics; },
       async load() {
-        try { await open(); pics = (await tx('readonly', (s) => s.getAll())).map((p) => ({ id: p.id, url: URL.createObjectURL(p.blob) })); }
+        try { pics = (await tx('readonly', (s) => s.getAll())).map((p) => ({ id: p.id, d: p.d, url: URL.createObjectURL(p.blob) })); }
         catch (e) { pics = []; }
       },
       async add(files) {
         let fail = 0;
         for (const f of files) {
-          try { const blob = await shrink(f), id = Date.now() * 100 + (n++ % 100); await tx('readwrite', (s) => s.put({ id, blob })); pics.push({ id, url: URL.createObjectURL(blob) }); }
+          try { const blob = await shrink(f), id = Date.now() * 100 + (n++ % 100), d = dkey(today()); await tx('readwrite', (s) => s.put({ id, blob, d })); pics.push({ id, d, url: URL.createObjectURL(blob) }); }
           catch (e) { fail++; }
         }
         return fail;
       },
       async del(id) { await tx('readwrite', (s) => s.delete(id)); pics = pics.filter((p) => p.id !== id); },
     };
-  })();
+  }
+  const Board = photoStore('pics'), Evo = photoStore('evo');
+  const br = (k) => `${k.slice(8)}/${k.slice(5, 7)}/${k.slice(2, 4)}`;
 
   function viewMeta() {
     const t = today(), plan = PLAN[widx(t)], p = dayProgress(t), mon = monday(t);
     const week = PLAN.filter((_, i) => isDone(addDays(mon, i))).length;
     const quote = QUOTES[Math.floor(t.getTime() / 864e5) % QUOTES.length];
-    const pics = Board.pics;
+    const pics = Board.pics, peso = ([...S.measures].reverse().find((m) => m.peso) || {}).peso;
     return `<section class="vb">
         <p class="vb-kicker">Meu corpo-meta</p>
         <p class="vb-quote">${quote}</p>
@@ -153,6 +161,12 @@
         <div class="stat"><b>${p.pct}%</b><span>do treino de hoje</span></div></div>
       <div class="card"><h3>O que estou construindo</h3>
         <ul class="goals">${GOALS.map((g) => `<li><b>${g[0]}</b><span>${g[1]}</span></li>`).join('')}</ul></div>
+      <div class="card"><h3>Proteína do dia</h3>${peso
+        ? `<p>Meta: <b>${Math.round(peso * 1.6)} a ${Math.round(peso * 2)} g por dia</b>, para ${peso} kg de peso corporal. Dá cerca de ${Math.round(peso * 1.8 / 4)} g em cada uma de 4 refeições.</p><p style="color:var(--mute);font-size:13px">Referências: 1 ovo ≈ 6 g · 100 g de frango ≈ 30 g · 1 copo de leite ≈ 7 g · 1 concha de feijão ≈ 7 g.</p>`
+        : '<p style="color:var(--mute);font-size:14px">Registre seu peso corporal na aba Progresso (Medidas) e sua meta diária de proteína aparece aqui.</p>'}</div>
+      <div class="card"><h3>Lembrete diário</h3>
+        <p style="color:var(--mute);font-size:14px">Escolha o horário do treino e adicione ao calendário do celular: ele avisa todo dia.</p>
+        <div class="row"><input type="time" id="rem" value="${S.rem || '07:00'}" aria-label="Horário do treino"><button class="btn" type="button" data-ics>Adicionar ao calendário</button></div></div>
       <div class="card"><h3>Meu porquê</h3>
         <textarea id="why" rows="3" placeholder="Escreva por que você começou. Releia nos dias difíceis.">${(S.why || '').replace(/</g, '&lt;')}</textarea></div>`;
   }
@@ -183,7 +197,7 @@
         const e = EX[item.ex], w = S.weights[item.ex];
         return `<div class="ex ${n >= item.sets ? 'complete' : ''}">
           <button class="ex-head" type="button" data-ex="${item.ex}">${anim(item.ex)}
-            <div class="ex-info"><b>${e.n}</b><span>${item.sets} × ${item.reps}</span>${item.kg ? `<span class="sug">${w ? 'Sua carga:' : 'Comece com'} ${curKg(item)} kg ${item.one ? '(um halter só)' : 'em cada halter'} · anilhas ${plates(curKg(item))} de cada lado</span>` : ''}<em>Ver como fazer ›</em></div></button>
+            <div class="ex-info"><b>${e.n}</b><span>${item.sets} × ${item.reps}</span>${item.alt ? '<span class="sug">🔁 Variação deste ciclo</span>' : ''}${item.kg ? `<span class="sug">${w ? 'Sua carga:' : 'Comece com'} ${curKg(item)} kg ${item.one ? '(um halter só)' : 'em cada halter'} · anilhas ${plates(curKg(item))} de cada lado</span>` : ''}<em>Ver como fazer ›</em></div></button>
           <div class="ex-foot">
             <div class="sets">${Array.from({ length: item.sets }, (_, i) => `<button type="button" class="${i < n ? 'on' : ''}" data-set="${key}" data-i="${i}" data-rest="${item.rest}" aria-label="Série ${i + 1}">${i + 1}</button>`).join('')}</div>
             ${item.w ? `<label class="kg">Carga <input type="number" inputmode="decimal" min="0" step="0.5" placeholder="${item.kg}" value="${w ?? ''}" data-w="${item.ex}"> kg</label>` : ''}
@@ -226,7 +240,7 @@
     }).join('');
     const detail = PLAN.map((p, i) => `<div class="card wk-day" style="border-left-color:var(--${p.color})">
         <h3><span>${p.day} — ${p.title}</span><button class="btn ghost" style="padding:4px 12px;min-height:36px" type="button" data-day="${dkey(addDays(mon, i))}">Abrir</button></h3>
-        <ol>${p.blocks.flatMap((b) => b.items).map((x) => x.bike ? `<li>🚴‍♀️ ${x.title}</li>` : `<li>${EX[x.ex].n} <span>— ${x.sets} × ${x.reps}${x.kg ? ` · ${x.kg} kg` : ''}</span></li>`).join('')}</ol>
+        <ol>${dayBlocks(addDays(mon, i)).flatMap((b) => b.items).map((x) => x.bike ? `<li>🚴‍♀️ ${x.title}</li>` : `<li>${EX[x.ex].n} <span>— ${x.sets} × ${x.reps}${x.kg ? ` · ${x.kg} kg` : ''}</span></li>`).join('')}</ol>
       </div>`).join('');
     return `<div class="table-wrap"><table><thead><tr><th>Dia</th><th>Treino</th><th>Duração</th><th>Feito</th></tr></thead><tbody>${rows}</tbody></table></div>
       <button class="btn ghost" type="button" data-print style="width:100%">🖨️ Imprimir / salvar planilha em PDF</button>
@@ -252,6 +266,9 @@
       return `<div class="${isDone(d) ? 'on' : ''} ${dkey(d) === dkey(t) ? 'now' : ''}">${d.getDate()}</div>`;
     }).join('');
     const ms = [...S.measures].reverse();
+    const ph = CORE[S.corePhase] ? S.corePhase : 1, dia = ([...S.measures].reverse().find((m) => m.diastase != null) || {}).diastase;
+    const evo = Evo.pics, lastEvo = evo.length ? Math.round((t - parse(evo.at(-1).d)) / 864e5) : null;
+    const evoDue = lastEvo == null ? ' Tire as primeiras hoje: são o seu ponto de partida.' : lastEvo >= 30 ? ` <b>Já faz ${lastEvo} dias da última: hora das fotos do mês.</b>` : '';
     const wn = weekNo(t), toLight = 8 - (wn % 8), sinceBk = S.lastBackup ? Math.round((t - parse(S.lastBackup)) / 864e5) : null;
     return `<div class="stats four">
         <div class="stat"><b>${streak()}</b><span>dias seguidos</span></div>
@@ -273,6 +290,17 @@
         ${ms.length ? `<div class="table-wrap" style="margin-bottom:0"><table><thead><tr><th>Data</th><th>Cintura</th><th>Peso</th><th>Diástase</th><th></th></tr></thead><tbody>${
           ms.map((m) => `<tr style="cursor:default"><td>${m.date.split('-').reverse().slice(0, 2).join('/')}</td><td>${m.cintura ?? '—'}</td><td>${m.peso ?? '—'}</td><td>${m.diastase ?? '—'}</td><td><button type="button" data-delm="${m.date}" aria-label="Apagar">🗑️</button></td></tr>`).join('')}</tbody></table></div>` : ''}
       </div>
+      <div class="card"><h3>Fase do abdômen</h3>
+        <div class="seg">${[1, 2, 3].map((n) => `<button type="button" data-phase="${n}" class="${n === ph ? 'on' : ''}">Fase ${n}</button>`).join('')}</div>
+        <p style="margin-top:10px"><b>${CORE[ph].name}</b></p>
+        <ul>${CORE[ph].base.concat(CORE[ph].plus.filter((x) => !CORE[ph].base.some((y) => y.ex === x.ex))).map((x) => `<li>${EX[x.ex].n}</li>`).join('')}</ul>
+        ${ph < 3 ? `<p style="font-size:14px"><b>Quando avançar para a fase ${ph + 1}:</b> ${CORE[ph + 1].when}</p>` : ''}
+        <p style="color:var(--mute);font-size:13px">${dia == null ? 'Registre a diástase em Medidas (autoteste no Guia) para acompanhar.' : `Sua última medida: ${dia} dedo(s). Pela medida, a fase indicada é a ${dia <= 1 ? 3 : dia <= 2 ? 2 : 1}${(dia <= 1 ? 3 : dia <= 2 ? 2 : 1) > ph ? ', desde que os exercícios da fase atual estejam sem abaulamento.' : '.'}`}</p></div>
+      <div class="card"><h3>Fotos de evolução</h3>
+        <p style="color:var(--mute);font-size:14px">Uma vez por mês: mesma luz, mesma roupa, frente, lado e costas. Ficam salvas só neste aparelho.${evoDue}</p>
+        ${evo.length >= 2 ? `<div class="m-imgs ba"><figure><img src="${evo[0].url}" alt="Primeira foto"><figcaption>Início · ${br(evo[0].d)}</figcaption></figure><figure><img src="${evo.at(-1).url}" alt="Foto mais recente"><figcaption>Agora · ${br(evo.at(-1).d)}</figcaption></figure></div>` : ''}
+        <div class="evo-grid">${evo.map((x) => `<button type="button" class="evo" data-evo="${x.id}" aria-label="Foto de ${br(x.d)}, toque para remover"><img src="${x.url}" alt=""><span>${br(x.d)}</span></button>`).join('')}
+          <label class="evo add"><input type="file" accept="image/*" multiple hidden id="evo-file"><b>＋</b><span>Adicionar</span></label></div></div>
       <div class="card"><h3>Cargas atuais</h3>${
         Object.keys(S.weights).length ? `<ul>${Object.entries(S.weights).filter(([id]) => EX[id]).map(([id, w]) => { const f = (S.hist[id] || [])[0]; return `<li>${EX[id].n}: ${f && f.kg !== w ? `${f.kg} → ` : ''}<b>${w} kg</b></li>`; }).join('')}</ul>`
           : '<p style="color:var(--mute);font-size:14px">Anote a carga nos exercícios e ela aparece aqui.</p>'}</div>
@@ -303,10 +331,21 @@
   });
 
   $('#view').addEventListener('click', (ev) => {
-    const t = ev.target.closest('[data-set],[data-ex],[data-day],[data-bike],[data-finish],[data-print],[data-delm],[data-go],[data-pic],[data-up],[data-express],[data-export]');
+    const t = ev.target.closest('[data-set],[data-ex],[data-day],[data-bike],[data-finish],[data-print],[data-delm],[data-go],[data-pic],[data-up],[data-express],[data-export],[data-phase],[data-evo],[data-ics]');
     if (!t) return;
     if (t.hasAttribute('data-go')) { tab = 'hoje'; sel = today(); return render(); }
     if (t.dataset.pic) { if (confirm('Remover esta foto do mural?')) Board.del(+t.dataset.pic).then(() => render(true)); return; }
+    if (t.dataset.phase) { S.corePhase = +t.dataset.phase; save(); return render(true); }
+    if (t.dataset.evo) { if (confirm('Remover esta foto de evolução?')) Evo.del(+t.dataset.evo).then(() => render(true)); return; }
+    if (t.hasAttribute('data-ics')) {
+      const [h, m] = (S.rem || '07:00').split(':'), d = dkey(today()).replace(/-/g, '');
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Meu Treino em Casa//PT-BR', 'BEGIN:VEVENT', 'UID:treino-diario@meu-treino-em-casa',
+        `DTSTAMP:${d}T000000Z`, `DTSTART:${d}T${h}${m}00`, 'DURATION:PT45M', 'RRULE:FREQ=DAILY', 'SUMMARY:Treino 💪', `URL:${location.origin}/`,
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Hora do treino', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'treino-diario.ics'; a.click();
+      return;
+    }
     if (t.dataset.up) { S.weights[t.dataset.up] = +t.dataset.kg; save(); return render(true); }
     if (t.hasAttribute('data-export')) {
       S.lastBackup = dkey(today()); save();
@@ -348,6 +387,11 @@
       const files = [...ev.target.files]; if (!files.length) return;
       return Board.add(files).then((fail) => { render(true); if (fail) alert(`${fail} foto(s) não puderam ser lidas. Tente outro formato (JPG ou PNG).`); });
     }
+    if (ev.target.id === 'evo-file') {
+      const files = [...ev.target.files]; if (!files.length) return;
+      return Evo.add(files).then((fail) => { render(true); if (fail) alert(`${fail} foto(s) não puderam ser lidas. Tente outro formato (JPG ou PNG).`); });
+    }
+    if (ev.target.id === 'rem') { S.rem = ev.target.value || '07:00'; return save(); }
     if (ev.target.id === 'imp') {
       const f = ev.target.files[0]; if (!f) return;
       return f.text().then((txt) => {
@@ -432,4 +476,12 @@
   navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {});
   render();
   Board.load().then(() => { if (tab === 'meta') render(true); });
+  Evo.load().then(() => { if (tab === 'progresso') render(true); });
+
+  // funciona sem internet: registra o service worker e guarda as fotos dos exercícios em segundo plano
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => setTimeout(() => {
+      Object.keys(EX).forEach((id) => [0, 1].forEach((n) => fetch(`img/${id}_${n}.webp`).catch(() => {})));
+    }, 3000)).catch(() => {});
+  }
 })();

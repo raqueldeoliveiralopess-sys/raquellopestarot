@@ -207,6 +207,51 @@ const EX = {
       'Segure respirando. Troque de lado.'],
     tip: 'Fase 2: só inclua quando conseguir manter a barriga plana, sem "cone". Pernas estendidas (como na foto) é a evolução.' },
 
+  'Plank': {
+    n: 'Prancha frontal', g: 'Core / Abdômen',
+    how: ['Apoie os antebraços no chão, cotovelos sob os ombros.',
+      'Estenda as pernas (ou apoie os joelhos) e alinhe cabeça, quadril e calcanhares.',
+      'Segure respirando, com a barriga recolhida e os glúteos contraídos.'],
+    tip: 'Fase 2: com os joelhos no chão ou as mãos no sofá. Fase 3: como na foto. Se a barriga abaular ou a lombar afundar, termine a série.' },
+  'Reverse_Crunch': {
+    n: 'Abdominal reverso', g: 'Core / Abdômen inferior',
+    how: ['Deitada de costas, braços ao lado do corpo, joelhos dobrados sobre o quadril.',
+      'Solte o ar e enrole o quadril, tirando o cóccix do chão sem dar impulso.',
+      'Desça devagar até a posição inicial.'],
+    tip: 'Só na fase 3. Movimento pequeno e controlado — não precisa subir tanto quanto na foto.' },
+
+  // ---------- VARIAÇÕES (entram nos ciclos pares) ----------
+  'Bent_Over_Two-Dumbbell_Row_With_Palms_In': {
+    n: 'Remada curvada pegada neutra', g: 'Costas',
+    how: ['Tronco inclinado, coluna reta, halteres pendurados com as palmas viradas uma para a outra.',
+      'Puxe os cotovelos para trás, rente às costelas.',
+      'Desça controlando.'],
+    tip: 'A pegada neutra pega mais o meio das costas e é mais confortável para o ombro.' },
+  'Dumbbell_Alternate_Bicep_Curl': {
+    n: 'Rosca alternada', g: 'Bíceps',
+    how: ['Em pé, halteres ao lado do corpo.',
+      'Suba um halter girando a palma para cima e aperte o bíceps no topo.',
+      'Desça devagar e repita com o outro braço.'],
+    tip: 'Conte as repetições por braço.' },
+  'Zottman_Curl': {
+    n: 'Rosca Zottman', g: 'Bíceps / Antebraço',
+    how: ['Suba os halteres com as palmas para cima, como na rosca direta.',
+      'No topo, gire as palmas para baixo.',
+      'Desça bem devagar com as palmas para baixo e gire de volta embaixo.'],
+    tip: 'A descida lenta define o antebraço. Use a mesma carga da rosca martelo ou um pouco menos.' },
+  'Arnold_Dumbbell_Press': {
+    n: 'Desenvolvimento Arnold', g: 'Ombros',
+    how: ['Sentada, halteres à frente do rosto com as palmas viradas para você.',
+      'Empurre para cima girando as palmas para a frente.',
+      'Desça fazendo o giro inverso.'],
+    tip: 'Pega o ombro inteiro. Comece com 2 kg a menos que no desenvolvimento normal.' },
+  'Dumbbell_Lunges': {
+    n: 'Afundo à frente', g: 'Coxas / Glúteos',
+    how: ['Em pé, halteres ao lado do corpo.',
+      'Dê um passo à frente e desça até os dois joelhos formarem cerca de 90°.',
+      'Empurre o chão com a perna da frente para voltar. Troque de perna.'],
+    tip: 'Passo mais longo pega mais glúteo. Se o quadril incomodar, volte para o afundo fixo.' },
+
   // ---------- MOBILIDADE ----------
   'Cat_Stretch': {
     n: 'Gato', g: 'Mobilidade (coluna)',
@@ -247,22 +292,33 @@ const EX = {
 const it = (ex, sets, reps, rest, kg, mode) => ({ ex, sets, reps, rest, kg: kg || 0, one: mode === 'um', w: !!kg });
 const bikeWarm = { bike: true, title: 'Aquecimento na bike', segs: [['Pedal leve, cadência solta', 5, 'leve']] };
 
-const coreBase = {
-  title: 'Protocolo diástase', note: 'Todos os dias. Solte o ar no esforço e observe a barriga: sem "cone" no meio.',
-  items: [
-    it('Stomach_Vacuum', 2, '8 respirações (segure 5–10s)', 20),
-    it('Pelvic_Tilt_Into_Bridge', 2, '12', 20),
-    it('Dead_Bug', 2, '8 cada lado', 30),
-  ],
+/* Abdômen em 3 fases. A fase é escolhida na aba Progresso; o treino do dia usa a fase atual. */
+const CORE = {
+  1: { name: 'Fase 1 · fechar e ativar', when: 'Ponto de partida. Fique aqui enquanto a diástase tiver mais de 2 dedos ou a barriga abaular nos exercícios.',
+    note: 'Solte o ar no esforço e observe a barriga: sem "cone" no meio.',
+    base: [it('Stomach_Vacuum', 2, '8 respirações (segure 5–10s)', 20), it('Pelvic_Tilt_Into_Bridge', 2, '12', 20), it('Dead_Bug', 2, '8 cada lado (toque o calcanhar)', 30)],
+    plus: [it('Stomach_Vacuum', 3, '10 respirações (segure 10s)', 20), it('Pelvic_Tilt_Into_Bridge', 2, '12', 20), it('Dead_Bug', 3, '8 cada lado (toque o calcanhar)', 30), it('Side_Bridge', 2, '20s cada lado (joelhos no chão)', 20)] },
+  2: { name: 'Fase 2 · fortalecer', when: 'Quando a diástase estiver em 2 dedos ou menos e você fizer a fase 1 inteira sem abaulamento há pelo menos 4 semanas.',
+    note: 'Pranchas com apoio de joelhos. Barriga abaulou? Termine a série e volte uma fase nesse exercício.',
+    base: [it('Stomach_Vacuum', 2, '8 respirações (segure 10s)', 20), it('Dead_Bug', 3, '10 cada lado (perna estendida)', 30), it('Side_Bridge', 2, '25s cada lado (joelhos no chão)', 20)],
+    plus: [it('Stomach_Vacuum', 2, '10 respirações (segure 10s)', 20), it('Dead_Bug', 3, '10 cada lado (perna estendida)', 30), it('Side_Bridge', 3, '25s cada lado (joelhos no chão)', 20), it('Plank', 3, '20–30s (joelhos no chão)', 30)] },
+  3: { name: 'Fase 3 · definir', when: 'Quando a diástase estiver em 1 dedo ou menos, com a linha do meio firme ao toque, e a fase 2 estiver fácil e sem abaulamento.',
+    note: 'Agora o abdômen trabalha de verdade. A regra continua: sem "cone" e soltando o ar no esforço.',
+    base: [it('Plank', 3, '30–40s', 30), it('Side_Bridge', 2, '30s cada lado (pernas estendidas)', 20), it('Reverse_Crunch', 3, '10–12', 30)],
+    plus: [it('Plank', 3, '40s', 30), it('Side_Bridge', 3, '30s cada lado (pernas estendidas)', 20), it('Reverse_Crunch', 3, '12', 30), it('Dead_Bug', 3, '10 cada lado (bem lento)', 30)] },
 };
-const corePlus = {
-  title: 'Protocolo diástase + cintura', note: 'Versão completa. A prancha lateral só entra se a barriga ficar plana durante o exercício.',
-  items: [
-    it('Stomach_Vacuum', 3, '10 respirações (segure 10s)', 20),
-    it('Pelvic_Tilt_Into_Bridge', 2, '12', 20),
-    it('Dead_Bug', 3, '8 cada lado', 30),
-    it('Side_Bridge', 2, '20–30s cada lado', 20),
-  ],
+const coreBase = { core: 'base', title: 'Abdômen e diástase', items: CORE[1].base };
+const corePlus = { core: 'plus', title: 'Abdômen, diástase e cintura', items: CORE[1].plus };
+
+/* Variações: nos ciclos pares (semanas 9–16, 25–32…) estes exercícios trocam, para variar o estímulo e não enjoar. */
+const ALT = {
+  'Bent_Over_Two-Dumbbell_Row': 'Bent_Over_Two-Dumbbell_Row_With_Palms_In',
+  'Dumbbell_Bicep_Curl': 'Dumbbell_Alternate_Bicep_Curl',
+  'Hammer_Curls': 'Zottman_Curl',
+  'Seated_Dumbbell_Press': 'Arnold_Dumbbell_Press',
+  'Standing_Dumbbell_Triceps_Extension': 'Lying_Dumbbell_Tricep_Extension',
+  'Dumbbell_Rear_Lunge': 'Dumbbell_Step_Ups',
+  'Split_Squat_with_Dumbbells': 'Dumbbell_Lunges',
 };
 const hipBlock = {
   title: 'Glúteos e quadril', note: 'Segunda dose de glúteo da semana. Sempre em amplitude sem dor: pontada = pare o exercício.',
@@ -378,7 +434,9 @@ const GUIDE = `
 <li><b>Quando subir a carga:</b> depois de 2 treinos completos com o mesmo peso, o app sugere o próximo. Só aceite se chegou ao topo das repetições com boa técnica.</li>
 <li><b>Dia corrido:</b> use o botão da versão de 15 min. Um treino curto mantém o hábito; um dia pulado costuma virar dois.</li>
 <li><b>Meta realista:</b> 7 treinos é o plano, mas 5 ou mais na semana já conta como semana cumprida. O que constrói o corpo é a média de dois anos, não a semana perfeita.</li>
-<li><b>Horário fixo:</b> escolha um horário e coloque um alarme diário no celular. O app não envia lembretes.</li>
+<li><b>Horário fixo:</b> na aba Meta, escolha um horário e adicione o lembrete diário ao calendário do celular.</li>
+<li><b>Variação:</b> a cada ciclo de 8 semanas, alguns exercícios trocam por uma variação parecida. As cargas de cada um ficam guardadas.</li>
+<li><b>Sem internet:</b> depois de aberto uma vez, o app funciona offline.</li>
 <li><b>Guarde seus dados:</b> adicione o app à tela inicial do celular e faça o backup na aba Progresso uma vez por mês.</li></ul></div>
 
 <div class="card"><h3>Como usar o kit de 40 kg</h3>
@@ -400,10 +458,10 @@ const GUIDE = `
 
 <div class="card"><h3>Diástase: o que fazer e o que evitar</h3>
 <p><b>Faça:</b> ativação do transverso, inclinação pélvica, ponte, dead bug, e solte o ar em todo esforço (ao levantar o halter, o bebê, ao subir do agachamento).</p>
-<p><b>Evite por enquanto:</b> abdominal tradicional (crunch), sit-up, prancha frontal completa, elevação das duas pernas deitada e qualquer exercício em que a barriga forme um <b>"cone" ou abaulamento</b> na linha do meio.</p>
+<p><b>Evite até a fase indicada:</b> abdominal tradicional (crunch), sit-up, prancha frontal completa, elevação das duas pernas deitada e qualquer exercício em que a barriga forme um <b>"cone" ou abaulamento</b> na linha do meio.</p>
 <p><b>Autoteste:</b> deitada, joelhos dobrados, levante só a cabeça e sinta com os dedos acima do umbigo quantos dedos cabem entre os músculos. Anote em <i>Progresso</i> a cada 2 semanas.</p>
 <p><b>Para levantar da cama ou do chão:</b> vire de lado e empurre com os braços, em vez de subir "de frente".</p>
-<p>Abdômen definido vem depois: primeiro fechar e fortalecer por dentro, depois reduzir gordura (bike + alimentação).</p></div>
+<p><b>Três fases:</b> o abdômen evolui de ativar (fase 1) para fortalecer (fase 2) e definir (fase 3). Você muda de fase na aba Progresso, e cada uma diz quando avançar. Na dúvida, fique mais tempo na fase atual.</p></div>
 
 <div class="card"><h3>Quadril no pós-parto</h3>
 <p>Os exercícios de glúteo médio (abdução), ponte e coice estabilizam a bacia e costumam aliviar a dor. Regras:</p>
