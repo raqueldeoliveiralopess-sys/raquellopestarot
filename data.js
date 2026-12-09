@@ -242,124 +242,131 @@ const EX = {
     tip: 'Importante depois da bike.' },
 };
 
-/* Blocos reutilizados */
-const it = (ex, sets, reps, rest, w) => ({ ex, sets, reps, rest, w: !!w });
-const bikeWarm = { bike: true, title: 'Aquecimento na bike', segs: [['Pedal leve, cadência solta', 8, 'leve']] };
+/* Blocos reutilizados.
+   it(exercício, séries, repetições, descanso em s, carga inicial sugerida em kg por halter, 'um' = usa um halter só) */
+const it = (ex, sets, reps, rest, kg, mode) => ({ ex, sets, reps, rest, kg: kg || 0, one: mode === 'um', w: !!kg });
+const bikeWarm = { bike: true, title: 'Aquecimento na bike', segs: [['Pedal leve, cadência solta', 5, 'leve']] };
 
 const coreBase = {
   title: 'Protocolo diástase', note: 'Todos os dias. Solte o ar no esforço e observe a barriga: sem "cone" no meio.',
   items: [
-    it('Stomach_Vacuum', 3, '8 respirações (segure 5–10s)', 30),
-    it('Pelvic_Tilt_Into_Bridge', 2, '12', 30),
-    it('Dead_Bug', 2, '8 cada lado', 40),
+    it('Stomach_Vacuum', 2, '8 respirações (segure 5–10s)', 20),
+    it('Pelvic_Tilt_Into_Bridge', 2, '12', 20),
+    it('Dead_Bug', 2, '8 cada lado', 30),
   ],
 };
 const corePlus = {
   title: 'Protocolo diástase + cintura', note: 'Versão completa. A prancha lateral só entra se a barriga ficar plana durante o exercício.',
   items: [
-    it('Stomach_Vacuum', 3, '10 respirações (segure 10s)', 30),
-    it('Pelvic_Tilt_Into_Bridge', 3, '12', 30),
-    it('Dead_Bug', 3, '8 cada lado', 40),
-    it('Side_Bridge', 2, '20–30s cada lado', 30),
+    it('Stomach_Vacuum', 3, '10 respirações (segure 10s)', 20),
+    it('Pelvic_Tilt_Into_Bridge', 2, '12', 20),
+    it('Dead_Bug', 3, '8 cada lado', 30),
+    it('Side_Bridge', 2, '20–30s cada lado', 20),
   ],
 };
 const hipBlock = {
   title: 'Fortalecimento do quadril', note: 'Sempre em amplitude sem dor. Dor aguda ou pontada = pare o exercício.',
   items: [
-    it('Butt_Lift_Bridge', 3, '15 (segure 2s no topo)', 40),
-    it('Side_Leg_Raises', 3, '15 cada lado', 30),
-    it('Glute_Kickback', 2, '15 cada lado', 30),
-    it('Hip_Circles_prone', 2, '8 círculos por sentido', 20),
+    it('Butt_Lift_Bridge', 2, '15 (segure 2s no topo)', 30),
+    it('Side_Leg_Raises', 2, '15 cada lado', 20),
+    it('Glute_Kickback', 2, '15 cada lado', 20),
+    it('Hip_Circles_prone', 1, '8 círculos por sentido, cada perna', 0),
   ],
 };
 
-/* Planilha semanal — índice 0 = segunda */
+/* Planilha semanal — índice 0 = segunda. Cada dia cabe em ~45 min.
+   Nos dias de força os exercícios vão da carga mais pesada para a mais leve:
+   assim você só tira anilhas, sem precisar remontar o halter. */
 const PLAN = [
-  { day: 'Segunda', short: 'Seg', title: 'Costas + Bíceps', kind: 'Força · superiores', min: 50, color: 'a',
+  { day: 'Segunda', short: 'Seg', title: 'Costas + Bíceps', kind: 'Força · superiores', min: 45, color: 'a',
     blocks: [
       { title: 'Aquecimento', items: [bikeWarm] },
-      { title: 'Costas', note: 'Última repetição difícil, mas com técnica. Descida sempre lenta.', items: [
-        it('Bent_Over_Two-Dumbbell_Row', 4, '10–12', 60, 1),
-        it('One-Arm_Dumbbell_Row', 3, '10–12 cada lado', 45, 1),
-        it('Reverse_Flyes', 3, '12–15', 45, 1) ] },
-      { title: 'Bíceps', items: [
-        it('Dumbbell_Bicep_Curl', 3, '10–12', 45, 1),
-        it('Hammer_Curls', 3, '10–12', 45, 1),
-        it('Concentration_Curls', 2, '12 cada braço', 30, 1) ] },
+      { title: 'Costas — halteres pesados', note: 'Última repetição difícil, mas com técnica. Descida sempre lenta.', items: [
+        it('Bent_Over_Two-Dumbbell_Row', 4, '10–12', 60, 8),
+        it('One-Arm_Dumbbell_Row', 3, '10–12 cada lado', 30, 8, 'um') ] },
+      { title: 'Bíceps — tire anilhas', items: [
+        it('Dumbbell_Bicep_Curl', 3, '10–12', 45, 4),
+        it('Hammer_Curls', 3, '10–12', 45, 4) ] },
+      { title: 'Ombro posterior — carga mínima', items: [
+        it('Reverse_Flyes', 3, '12–15', 40, 2) ] },
       coreBase ] },
-  { day: 'Terça', short: 'Ter', title: 'Coxas + Panturrilha', kind: 'Força · inferiores', min: 55, color: 'b',
+  { day: 'Terça', short: 'Ter', title: 'Coxas + Panturrilha', kind: 'Força · inferiores', min: 45, color: 'b',
     blocks: [
       { title: 'Aquecimento', items: [bikeWarm, it('Standing_Hip_Circles', 1, '8 por sentido, cada perna', 0)] },
-      { title: 'Coxas', note: 'Se o quadril doer em algum exercício, reduza a amplitude ou a carga.', items: [
-        it('Dumbbell_Squat', 4, '12', 75, 1),
-        it('Plie_Dumbbell_Squat', 3, '12–15', 60, 1),
-        it('Dumbbell_Rear_Lunge', 3, '10 cada perna', 60, 1),
-        it('Dumbbell_Step_Ups', 3, '10 cada perna', 60, 1) ] },
-      { title: 'Panturrilha', items: [
-        it('Standing_Dumbbell_Calf_Raise', 4, '15–20', 40, 1),
-        it('Dumbbell_Seated_One-Leg_Calf_Raise', 3, '15 cada perna', 30, 1) ] },
-      { title: 'Quadril', items: [it('Side_Leg_Raises', 2, '15 cada lado', 30)] },
+      { title: 'Coxas — mesma montagem o treino todo', note: 'Se o quadril doer em algum exercício, reduza a amplitude ou faça sem peso.', items: [
+        it('Dumbbell_Squat', 4, '12', 60, 8),
+        it('Dumbbell_Rear_Lunge', 3, '10 cada perna', 45, 8),
+        it('Plie_Dumbbell_Squat', 3, '12–15', 45, 8, 'um') ] },
+      { title: 'Panturrilha e quadril', items: [
+        it('Standing_Dumbbell_Calf_Raise', 4, '15–20', 30, 8),
+        it('Side_Leg_Raises', 2, '15 cada lado', 20) ] },
       coreBase ] },
-  { day: 'Quarta', short: 'Qua', title: 'Bike + Core + Quadril', kind: 'Cardio moderado', min: 55, color: 'c',
+  { day: 'Quarta', short: 'Qua', title: 'Bike + Core + Quadril', kind: 'Cardio moderado', min: 45, color: 'c',
     blocks: [
       { title: 'Bike — ritmo contínuo', note: 'Moderado = você consegue falar frases curtas, mas não cantar.', items: [
-        { bike: true, title: 'Pedal contínuo 35 min', segs: [['Aquecimento leve', 5, 'leve'], ['Ritmo moderado e constante', 25, 'moderado'], ['Desaceleração', 5, 'leve']] } ] },
+        { bike: true, title: 'Pedal contínuo 25 min', segs: [['Aquecimento leve', 4, 'leve'], ['Ritmo moderado e constante', 18, 'moderado'], ['Desaceleração', 3, 'leve']] } ] },
       hipBlock, corePlus ] },
-  { day: 'Quinta', short: 'Qui', title: 'Ombros + Tríceps', kind: 'Força · superiores', min: 55, color: 'a',
+  { day: 'Quinta', short: 'Qui', title: 'Ombros + Tríceps', kind: 'Força · superiores', min: 45, color: 'a',
     blocks: [
       { title: 'Aquecimento', items: [bikeWarm] },
-      { title: 'Ombros', note: 'Ombros definidos fazem a cintura parecer mais fina.', items: [
-        it('Seated_Dumbbell_Press', 4, '10–12', 60, 1),
-        it('Side_Lateral_Raise', 4, '12–15', 45, 1),
-        it('Front_Dumbbell_Raise', 3, '12', 45, 1),
-        it('Seated_Bent-Over_Rear_Delt_Raise', 3, '12–15', 45, 1) ] },
-      { title: 'Tríceps + Peito', items: [
-        it('Standing_Dumbbell_Triceps_Extension', 3, '10–12', 45, 1),
-        it('Tricep_Dumbbell_Kickback', 3, '12–15 cada braço', 30, 1),
-        it('Lying_Dumbbell_Tricep_Extension', 3, '12', 45, 1),
-        it('Incline_Push-Up', 3, '8–12', 60) ] },
+      { title: 'Ombro e tríceps — carga média', note: 'Ombros definidos fazem a cintura parecer mais fina.', items: [
+        it('Seated_Dumbbell_Press', 3, '10–12', 60, 6),
+        it('Standing_Dumbbell_Triceps_Extension', 3, '10–12', 45, 6, 'um') ] },
+      { title: 'Tríceps — tire anilhas', items: [
+        it('Tricep_Dumbbell_Kickback', 3, '12–15 cada braço', 20, 4, 'um') ] },
+      { title: 'Ombros — carga mínima', items: [
+        it('Side_Lateral_Raise', 3, '12–15', 40, 2),
+        it('Seated_Bent-Over_Rear_Delt_Raise', 3, '12–15', 40, 2),
+        it('Incline_Push-Up', 2, '8–12', 45) ] },
       coreBase ] },
-  { day: 'Sexta', short: 'Sex', title: 'Posterior + Glúteos + Panturrilha', kind: 'Força · inferiores', min: 55, color: 'b',
+  { day: 'Sexta', short: 'Sex', title: 'Posterior + Glúteos + Panturrilha', kind: 'Força · inferiores', min: 45, color: 'b',
     blocks: [
       { title: 'Aquecimento', items: [bikeWarm, it('Standing_Hip_Circles', 1, '8 por sentido, cada perna', 0)] },
-      { title: 'Posterior e glúteos', items: [
-        it('Stiff-Legged_Dumbbell_Deadlift', 4, '10–12', 75, 1),
-        it('Butt_Lift_Bridge', 4, '12–15 (halter no quadril)', 60, 1),
-        it('Split_Squat_with_Dumbbells', 3, '10 cada perna', 60, 1),
-        it('Single_Leg_Glute_Bridge', 3, '10 cada perna', 45),
-        it('Glute_Kickback', 3, '15 cada lado', 30) ] },
-      { title: 'Quadril e panturrilha', items: [
-        it('Side_Leg_Raises', 3, '15 cada lado', 30),
-        it('Standing_Dumbbell_Calf_Raise', 4, '15–20', 40, 1) ] },
+      { title: 'Posterior e glúteos — mesma montagem', items: [
+        it('Stiff-Legged_Dumbbell_Deadlift', 4, '10–12', 60, 8),
+        it('Butt_Lift_Bridge', 3, '12–15 (halter no quadril)', 45, 8, 'um'),
+        it('Split_Squat_with_Dumbbells', 3, '10 cada perna', 45, 8),
+        it('Standing_Dumbbell_Calf_Raise', 3, '15–20', 30, 8) ] },
+      { title: 'Quadril — sem peso', items: [
+        it('Glute_Kickback', 2, '15 cada lado', 20),
+        it('Side_Leg_Raises', 2, '15 cada lado', 20) ] },
       coreBase ] },
-  { day: 'Sábado', short: 'Sáb', title: 'Bike intervalada + Core', kind: 'Cardio intenso', min: 50, color: 'c',
+  { day: 'Sábado', short: 'Sáb', title: 'Bike intervalada + Core', kind: 'Cardio intenso', min: 40, color: 'c',
     blocks: [
       { title: 'Bike — intervalos', note: 'Forte = respiração ofegante, só palavras soltas. Leve = recupera o fôlego. Queima gordura e ajuda a afinar a cintura.', items: [
-        { bike: true, title: 'Intervalado 34 min (8 tiros)', segs: [['Aquecimento leve', 5, 'leve'],
-          ...Array.from({ length: 8 }, (_, i) => [[`Tiro ${i + 1}/8 — FORTE`, 1, 'forte'], ['Recuperação leve', 2, 'leve']]).flat(),
-          ['Desaceleração', 5, 'leve']] } ] },
+        { bike: true, title: 'Intervalado 29 min (7 tiros)', segs: [['Aquecimento leve', 5, 'leve'],
+          ...Array.from({ length: 7 }, (_, i) => [[`Tiro ${i + 1}/7 — FORTE`, 1, 'forte'], ['Recuperação leve', 2, 'leve']]).flat(),
+          ['Desaceleração', 3, 'leve']] } ] },
       corePlus ] },
   { day: 'Domingo', short: 'Dom', title: 'Recuperação ativa', kind: 'Bike leve + mobilidade', min: 40, color: 'd',
     blocks: [
       { title: 'Bike leve', note: 'Dia de movimento sem cobrança: é aqui que o músculo se reconstrói.', items: [
-        { bike: true, title: 'Giro leve 20 min', segs: [['Pedal leve e confortável', 20, 'leve']] } ] },
+        { bike: true, title: 'Giro leve 15 min', segs: [['Pedal leve e confortável', 15, 'leve']] } ] },
       { title: 'Mobilidade', note: 'Segure cada posição respirando fundo. Nada deve doer.', items: [
-        it('Cat_Stretch', 2, '10 movimentos', 0),
-        it('Childs_Pose', 2, '30s', 0),
+        it('Cat_Stretch', 1, '10 movimentos', 0),
+        it('Childs_Pose', 1, '40s', 0),
         it('Kneeling_Hip_Flexor', 2, '30s cada lado', 0),
         it('Ankle_On_The_Knee', 2, '30s cada lado', 0),
-        it('Knee_Across_The_Body', 2, '30s cada lado', 0),
+        it('Knee_Across_The_Body', 1, '30s cada lado', 0),
         it('Hug_Knees_To_Chest', 1, '40s', 0),
-        it('Hamstring_Stretch', 2, '30s cada perna', 0),
-        it('Standing_Gastrocnemius_Calf_Stretch', 2, '30s cada perna', 0) ] },
+        it('Hamstring_Stretch', 1, '30s cada perna', 0),
+        it('Standing_Gastrocnemius_Calf_Stretch', 1, '30s cada perna', 0) ] },
       { title: 'Diástase — só ativação', items: [
-        it('Stomach_Vacuum', 3, '10 respirações (segure 10s)', 30),
-        it('Pelvic_Tilt_Into_Bridge', 2, '12', 30) ] } ] },
+        it('Stomach_Vacuum', 3, '10 respirações (segure 10s)', 20),
+        it('Pelvic_Tilt_Into_Bridge', 2, '12', 20) ] } ] },
 ];
 
 const GUIDE = `
-<div class="card warn"><h3>Antes de começar</h3>
-<p>Este plano é um guia geral de treino e <b>não substitui avaliação profissional</b>. Com diástase e dor no quadril no pós-parto, o ideal é ter liberação médica e, se possível, uma avaliação com fisioterapeuta pélvica — ela mede a diástase e confirma quais exercícios de abdômen você já pode fazer.</p></div>
+<div class="card"><h3>Seu plano</h3>
+<p>Montado para <b>45 minutos por dia</b>, com o seu kit ajustável de 40 kg e a bike, pensando em 1 ano de pós-parto com liberação médica. Mesmo com liberação, se puder, vale uma avaliação com fisioterapeuta pélvica para medir a diástase e orientar a evolução do abdômen.</p></div>
+
+<div class="card"><h3>Como usar o kit de 40 kg</h3>
+<ul><li><b>Monte os dois halteres iguais</b>, com as mesmas anilhas dos dois lados de cada barra. Com anilhas de 1, 2 e 3 kg, as cargas sobem de 2 em 2 kg: 2, 4, 6, 8, 10… até 18 kg por halter (3 anilhas de cada lado).</li>
+<li>O app mostra a <b>carga inicial sugerida</b> e quais anilhas colocar de cada lado. É só um ponto de partida: ajuste pelo esforço.</li>
+<li>Os exercícios estão <b>na ordem da carga mais pesada para a mais leve</b>. Você só tira anilhas entre os blocos, sem remontar tudo.</li>
+<li><b>Rosqueie a presilha até o fim</b> antes de cada exercício, principalmente nos que passam acima da cabeça ou do rosto.</li>
+<li>Em "um halter só" (sumô, ponte, tríceps francês), deixe o outro halter montado no chão. No sumô você também pode usar a alça de kettlebell.</li>
+<li>Quando 18 kg por halter ficar leve no stiff e no agachamento, <b>una as duas barras com o conector</b> e use como barra (até 36 kg).</li></ul></div>
 
 <div class="card"><h3>Como a semana funciona (7 dias, sem folga)</h3>
 <p>Você treina todos os dias, mas <b>cada músculo descansa pelo menos 48 h</b> antes de ser exigido de novo — é no descanso que ele cresce:</p>
@@ -384,8 +391,8 @@ const GUIDE = `
 
 <div class="card"><h3>Qual carga usar e como evoluir</h3>
 <ul><li>Escolha um peso em que as <b>2 últimas repetições sejam difíceis</b>, mas ainda com boa técnica.</li>
-<li>Quando fizer o número máximo de repetições em todas as séries por 2 treinos seguidos, <b>aumente a carga</b> (1–2 kg) ou acrescente 1 série.</li>
-<li>Sem halter mais pesado? Desça em 3–4 segundos, faça pausa de 2 s embaixo ou reduza o descanso.</li>
+<li>Quando fizer o número máximo de repetições em todas as séries por 2 treinos seguidos, <b>aumente a carga</b> (2 kg por halter: uma anilha de 1 kg de cada lado) ou acrescente 1 série.</li>
+<li>Chegou no limite do kit? Desça em 3–4 segundos, faça pausa de 2 s embaixo ou reduza o descanso.</li>
 <li>Anote o peso em cada exercício: o app lembra para o próximo treino.</li></ul></div>
 
 <div class="card"><h3>Sinais para parar e procurar ajuda</h3>
@@ -396,7 +403,7 @@ const GUIDE = `
 
 <div class="card"><h3>Para o resultado aparecer</h3>
 <ul><li><b>Proteína</b> em todas as refeições (ovos, carnes, laticínios, leguminosas) — é o tijolo do músculo.</li>
-<li><b>Água</b> e sono o quanto der — se estiver amamentando, não faça dieta restritiva sem orientação.</li>
+<li><b>Água</b> e sono o quanto der. Se estiver amamentando, não faça dieta restritiva sem orientação.</li>
 <li>Não dá para perder gordura só da cintura: ela afina com músculo nos ombros/costas, transverso forte e redução de gordura geral.</li>
 <li>Tire medidas a cada 2 semanas em vez de se pesar todo dia.</li></ul></div>
 

@@ -79,10 +79,10 @@
         const e = EX[item.ex], w = S.weights[item.ex];
         return `<div class="ex ${n >= item.sets ? 'complete' : ''}">
           <button class="ex-head" type="button" data-ex="${item.ex}">${anim(item.ex)}
-            <div class="ex-info"><b>${e.n}</b><span>${item.sets} × ${item.reps}</span><em>Ver como fazer ›</em></div></button>
+            <div class="ex-info"><b>${e.n}</b><span>${item.sets} × ${item.reps}</span>${item.kg ? `<span class="sug">Comece com ${item.kg} kg ${item.one ? '(um halter só)' : 'em cada halter'} · anilhas ${plates(item.kg)} de cada lado</span>` : ''}<em>Ver como fazer ›</em></div></button>
           <div class="ex-foot">
             <div class="sets">${Array.from({ length: item.sets }, (_, i) => `<button type="button" class="${i < n ? 'on' : ''}" data-set="${key}" data-i="${i}" data-rest="${item.rest}" aria-label="Série ${i + 1}">${i + 1}</button>`).join('')}</div>
-            ${item.w ? `<label class="kg">Carga <input type="number" inputmode="decimal" min="0" step="0.5" placeholder="kg" value="${w ?? ''}" data-w="${item.ex}"> kg</label>` : ''}
+            ${item.w ? `<label class="kg">Carga <input type="number" inputmode="decimal" min="0" step="0.5" placeholder="${item.kg}" value="${w ?? ''}" data-w="${item.ex}"> kg</label>` : ''}
           </div></div>`;
       }).join('')}`).join('');
 
@@ -91,6 +91,12 @@
         <div class="prog"><div style="width:${p.pct}%"></div></div><p>${p.done} de ${p.total} séries concluídas</p></div>
       ${blocks}
       <button class="btn wide ${log.done ? 'ok' : ''}" type="button" data-finish>${log.done ? '✓ Treino concluído — toque para desfazer' : 'Concluir treino de ' + plan.day.toLowerCase()}</button>`;
+  }
+  // anilhas (1, 2 e 3 kg) para colocar de cada lado da barra, até 3 por lado
+  function plates(kg) {
+    let side = Math.round(kg / 2); const out = [];
+    for (const p of [3, 2, 1]) while (side >= p && out.length < 3) { out.push(p); side -= p; }
+    return out.join(' + ') + ' kg';
   }
   // agrupa os tiros repetidos para a lista ficar curta
   function compact(segs) {
@@ -114,7 +120,7 @@
     }).join('');
     const detail = PLAN.map((p, i) => `<div class="card wk-day" style="border-left-color:var(--${p.color})">
         <h3><span>${p.day} — ${p.title}</span><button class="btn ghost" style="padding:4px 12px;min-height:36px" type="button" data-day="${dkey(addDays(mon, i))}">Abrir</button></h3>
-        <ol>${p.blocks.flatMap((b) => b.items).map((x) => x.bike ? `<li>🚴‍♀️ ${x.title}</li>` : `<li>${EX[x.ex].n} <span>— ${x.sets} × ${x.reps}</span></li>`).join('')}</ol>
+        <ol>${p.blocks.flatMap((b) => b.items).map((x) => x.bike ? `<li>🚴‍♀️ ${x.title}</li>` : `<li>${EX[x.ex].n} <span>— ${x.sets} × ${x.reps}${x.kg ? ` · ${x.kg} kg` : ''}</span></li>`).join('')}</ol>
       </div>`).join('');
     return `<div class="table-wrap"><table><thead><tr><th>Dia</th><th>Treino</th><th>Duração</th><th>Feito</th></tr></thead><tbody>${rows}</tbody></table></div>
       <button class="btn ghost" type="button" data-print style="width:100%">🖨️ Imprimir / salvar planilha em PDF</button>
