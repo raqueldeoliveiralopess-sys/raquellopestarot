@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { MISSIONS, isLowEnergyMission } from '../../src/content/missions';
+import { DBT_MODULE, MISSIONS, isLowEnergyMission } from '../../src/content/missions';
 import { SKILLS } from '../../src/content/skills';
 import { ACTIVITIES } from '../../src/content/activities';
-import { FIRST_DAY_MISSION, cycleLetter, selectMissions, type EngineInput } from '../../src/engine/missions';
+import { FIRST_DAY_MISSION, selectMissions, type EngineInput } from '../../src/engine/missions';
 import { addDays } from '../../src/lib/dates';
 
 const base: EngineInput = {
-  date: '2026-03-10', availableMinutes: 5, interests: [], excludedMissionIds: [], excludedTags: [], history: [], firstUseDate: '2026-03-10',
+  date: '2026-03-10', availableMinutes: 5, interests: [], excludedMissionIds: [], excludedTags: [], history: [],
 };
 const withHistory = (h: EngineInput['history']): EngineInput => ({ ...base, history: h });
 
@@ -23,8 +23,7 @@ describe('biblioteca de missões', () => {
     }
   });
 
-  it('cobre as quatro letras LIVE e os oito pilares', () => {
-    expect(new Set(MISSIONS.map((m) => m.live)).size).toBe(4);
+  it('cobre os oito pilares', () => {
     expect(new Set(MISSIONS.flatMap((m) => m.pillars)).size).toBe(8);
   });
 
@@ -147,25 +146,20 @@ describe('motor de missões', () => {
     expect(again.main?.id).toBe('l-musica-2min');
   });
 
-  it('ciclo sugerido de quatro semanas: L, I, V, E e recomeça', () => {
-    expect(cycleLetter(undefined, '2026-03-10')).toBe('L');
-    expect(cycleLetter('2026-03-10', '2026-03-16')).toBe('L');
-    expect(cycleLetter('2026-03-10', '2026-03-17')).toBe('I');
-    expect(cycleLetter('2026-03-10', '2026-03-24')).toBe('V');
-    expect(cycleLetter('2026-03-10', '2026-03-31')).toBe('E');
-    expect(cycleLetter('2026-03-10', '2026-04-07')).toBe('L');
-    expect(cycleLetter('2026-03-10', '2026-03-01')).toBe('L');
-  });
-
-  it('o ciclo só inclina a sugestão: todas as letras continuam disponíveis em qualquer semana', () => {
-    const letters = new Set<string>();
+  it('o módulo em foco só inclina a sugestão: os outros continuam disponíveis', () => {
+    const modules = new Set<string>();
     const history: EngineInput['history'] = [{ localDate: '2026-01-01', templateId: 'x', status: 'concluida' }];
     for (let i = 0; i < 40; i++) {
-      const out = selectMissions({ ...base, energy: 'media', availableMinutes: 20, history });
+      const out = selectMissions({ ...base, energy: 'media', availableMinutes: 20, history, module: 'tolerancia' });
       if (!out.main) break;
-      letters.add(out.main.live);
+      if (i === 0) expect(DBT_MODULE[out.main.dbt]).toBe('tolerancia');
+      modules.add(DBT_MODULE[out.main.dbt]);
       history.push({ localDate: base.date, templateId: out.main.id, status: 'trocada' });
     }
-    expect(letters.size).toBe(4);
+    expect(modules.size).toBe(4);
+  });
+
+  it('toda habilidade das missões pertence a um módulo do manual', () => {
+    for (const m of MISSIONS) expect(['mindfulness', 'regulacao', 'tolerancia', 'interpessoal']).toContain(DBT_MODULE[m.dbt]);
   });
 });

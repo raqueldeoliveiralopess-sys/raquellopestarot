@@ -48,8 +48,7 @@ terapeuta e manual para o paciente (fichas e fichas de tarefas).
    que pertencem à terapia individual.
 6. **Cuidado de saúde no TIP.** O manual avisa sobre água fria e exercício intenso para quem tem
    problema cardíaco ou usa certos remédios. O aplicativo mostra esse aviso antes do primeiro passo.
-7. **O que já estava alinhado e foi mantido:** texto próprio, origem de cada ferramenta declarada, LIVE
-   apresentado como proposta complementar e não como módulo de Linehan, análise em cadeia opcional,
+7. **O que já estava alinhado e foi mantido:** texto próprio, origem de cada ferramenta declarada, análise em cadeia opcional,
    apoio e emergência sempre visíveis, nenhum registro obrigatório.
 
 ## Matriz de cobertura (manual do paciente)

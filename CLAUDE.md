@@ -44,15 +44,15 @@ Comandos: `npm run check` (lint, typecheck, unitários, build) e `npm run build 
   "Hoje você registrou uma preferência."
 - Evitar: "parabéns", "você deveria", "não desista", "sequência", qualquer termo clínico aplicado à usuária.
 - Exemplos em ferramentas são sempre marcados como exemplo genérico, nunca como fato sobre a usuária.
-- LIVE é proposta complementar (Bonavitacola e Buerger, 2022), não módulo de Linehan. Não alegar endosso de
-  autores. Não transcrever fichas protegidas.
-- As virtudes cardeais foram retiradas a pedido da dona do projeto: o app se baseia só na DBT. Não reintroduzir.
+- Não alegar endosso de autores. Não transcrever fichas protegidas.
+- As virtudes cardeais e o ciclo LIVE foram retirados a pedido da dona do projeto: o app se baseia só na DBT.
+  Não reintroduzir. As missões se inclinam pelo módulo em foco (terapia ou trilha).
 
 ## Arquitetura
 
 - `src/content/` — missões, catálogo, ferramentas por módulo, trilha de 24 semanas, guia por situação,
   referências (conteúdo autoral; ids estáveis, nunca renomear).
-- `src/engine/` — motor de missões, padrões LIVE, revisão semanal, trilha e rotina. Funções puras e
+- `src/engine/` — motor de missões, padrões, revisão semanal, trilha e rotina. Funções puras e
   determinísticas, com testes.
 - `src/domain/schemas.ts` — schemas Zod, tipos e `SCHEMA_VERSION`.
 - `src/db/` — Dexie (`db.ts`), escritas e cascatas (`repo.ts`), exportação/importação (`transfer.ts`).

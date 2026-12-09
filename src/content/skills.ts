@@ -89,7 +89,7 @@ export const SKILLS: Skill[] = [
   },
   {
     id: 'acao-valores', title: 'Ação coerente com valores', summary: 'Um passo pequeno na direção do que importa.', origin: 'adaptacao', quick: false, module: 'regulacao',
-    originNote: 'Adaptação autoral inspirada no trabalho com valores da DBT e na etapa I do LIVE.',
+    originNote: 'Adaptação autoral inspirada no trabalho com valores da DBT.',
     steps: [
       { label: 'Um valor', text: 'Escolha um valor seu que importa hoje.', field: 'valor' },
       { label: 'Um passo', text: 'Qual é o menor passo possível nessa direção?', field: 'passo' },
@@ -98,7 +98,7 @@ export const SKILLS: Skill[] = [
   },
   {
     id: 'cope-ahead', title: 'Plano para obstáculos', summary: 'Combinar antes o que fazer se algo atrapalhar.', origin: 'original', quick: false, module: 'regulacao',
-    originNote: 'Habilidade “Cope Ahead” da DBT (Linehan, 2015); corresponde à etapa E do LIVE. Texto próprio.',
+    originNote: 'Habilidade “Cope Ahead” da DBT (Linehan, 2015). Texto próprio.',
     steps: [
       { label: 'Se acontecer…', text: 'Qual situação costuma atrapalhar?', field: 'trigger', example: EX + '“se eu estiver cansada”.' },
       { label: '…então eu…', text: 'Qual resposta simples você quer ter pronta?', field: 'action', example: EX + '“faço a versão de 2 minutos”.' },
@@ -115,7 +115,7 @@ export const SKILLS: Skill[] = [
   },
   {
     id: 'pequenos-prazeres', title: 'Pequenos prazeres', summary: 'Uma coisa agradável e curta, agora.', origin: 'adaptacao', quick: true, module: 'regulacao',
-    originNote: 'Adaptação autoral de “acumular experiências positivas” (DBT) e da etapa L do LIVE.',
+    originNote: 'Adaptação autoral de “acumular experiências positivas” (DBT).',
     steps: [
       { label: 'Escolha uma', text: 'Uma música. Um gole de algo gostoso. Olhar pela janela. Um cheiro bom. Esticar o corpo.' },
       { label: 'Só notar', text: 'Foi agradável, neutro, ou não deu para perceber? Qualquer resposta serve.', field: 'notei' },

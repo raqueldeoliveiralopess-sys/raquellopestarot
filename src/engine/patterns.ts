@@ -1,6 +1,6 @@
 import type { Experience } from '../domain/schemas';
 
-// Etapa I do LIVE: sugerir padrões só a partir de dados reais, sempre como pergunta à usuária.
+// Sugerir padrões só a partir de dados reais, sempre como pergunta à usuária.
 // O limiar (3 experiências em 2 datas) é heurística de produto, não critério científico.
 
 export const PATTERN_MIN_COUNT = 3;

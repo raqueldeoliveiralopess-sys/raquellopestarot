@@ -7,7 +7,7 @@ const ctx: PatternContext = { templateOfInstance: new Map([['inst-1', 'l-rabisco
 let n = 0;
 const exp = (p: Partial<Experience>): Experience => ({ id: `e${n++}`, date: '2026-03-01', valueIds: [], createdAt: '2026-03-01T10:00:00.000Z', ...p });
 
-describe('padrões LIVE', () => {
+describe('padrões', () => {
   it('sem registros suficientes não infere nada', () => {
     expect(detectPatterns([], ctx)).toEqual([]);
     expect(detectPatterns([exp({ activityId: 'a-desenho', pleasure: 'gostei' }), exp({ activityId: 'a-desenho', pleasure: 'gostei', date: '2026-03-02' })], ctx)).toEqual([]);

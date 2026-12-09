@@ -10,7 +10,6 @@ const shortText = z.string().max(200);
 const longText = z.string().max(20_000);
 
 export const level = z.enum(['baixa', 'media', 'alta']);
-export const liveLetter = z.enum(['L', 'I', 'V', 'E']);
 export const pleasure = z.enum(['gostei', 'neutro', 'nao-gostei', 'nao-percebi']);
 export const itemType = z.enum(['valor', 'interesse', 'necessidade', 'limite']);
 export const itemStatus = z.enum(['explorando', 'quero-manter', 'nao-faz-sentido-agora']);
@@ -213,7 +212,6 @@ export const exportSchema = z.object({
 });
 
 export type Level = z.infer<typeof level>;
-export type LiveLetter = z.infer<typeof liveLetter>;
 export type Pleasure = z.infer<typeof pleasure>;
 export type ItemType = z.infer<typeof itemType>;
 export type ItemStatus = z.infer<typeof itemStatus>;
@@ -291,7 +289,6 @@ export interface MissionTemplate {
   description: string;
   firstStep: string;
   minutes: number;
-  live: LiveLetter;
   dbt: DbtSkill;
   pillars: Pillar[];
   energy: Level[];

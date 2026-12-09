@@ -1,6 +1,7 @@
-import { MISSIONS } from '../content/missions';
-import type { Level, LiveLetter, MissionInstance, MissionTemplate } from '../domain/schemas';
-import { addDays, diffDays, type LocalDate } from '../lib/dates';
+import { DBT_MODULE, MISSIONS } from '../content/missions';
+import type { SkillModule } from '../content/skills';
+import type { Level, MissionInstance, MissionTemplate } from '../domain/schemas';
+import { addDays, type LocalDate } from '../lib/dates';
 import { hash } from '../lib/ids';
 
 // Motor determinístico e local: mesma entrada → mesma sugestão. Nenhuma IA, nenhuma rede.
@@ -16,7 +17,8 @@ export interface EngineInput {
   excludedMissionIds: string[];
   excludedTags: string[];
   history: Pick<MissionInstance, 'localDate' | 'templateId' | 'status'>[];
-  firstUseDate?: LocalDate;
+  /** Módulo de habilidades em foco (o que está em treino na terapia ou a semana da trilha). Só inclina a sugestão. */
+  module?: SkillModule;
 }
 
 export interface EngineOutput {
@@ -27,15 +29,7 @@ export interface EngineOutput {
 }
 
 export const FIRST_DAY_MISSION = 'l-musica-2min';
-const LIVE_ORDER: LiveLetter[] = ['L', 'I', 'V', 'E'];
 const ENGAGED = new Set(['iniciada', 'concluida']);
-
-/** Letra do ciclo sugerido de quatro semanas. É só um empurrão leve na pontuação; nada é bloqueado. */
-export function cycleLetter(firstUseDate: LocalDate | undefined, date: LocalDate): LiveLetter {
-  if (!firstUseDate) return 'L';
-  const weeks = Math.floor(Math.max(0, diffDays(firstUseDate, date)) / 7);
-  return LIVE_ORDER[weeks % 4] ?? 'L';
-}
 
 export function isGentle(energy?: Level, emotionIntensity?: Level): boolean {
   return energy === 'baixa' || emotionIntensity === 'alta';
@@ -57,7 +51,7 @@ export function eligible(m: MissionTemplate, input: EngineInput): boolean {
 
 function score(m: MissionTemplate, input: EngineInput, salt: string): number {
   let s = 0;
-  if (m.live === cycleLetter(input.firstUseDate, input.date)) s += 3;
+  if (input.module && DBT_MODULE[m.dbt] === input.module) s += 3;
   if (m.interest && input.interests.includes(m.interest)) s += 2;
 
   const weekAgo = addDays(input.date, -7);
@@ -95,12 +89,12 @@ export function selectMissions(input: EngineInput, library: MissionTemplate[] = 
   if (!main) return { main: undefined, secondary: [], gentle };
 
   const secondary: MissionTemplate[] = [];
-  const usedLetters = new Set<LiveLetter>([main.live]);
+  const usedSkills = new Set<string>([main.dbt]);
   for (const m of ranked) {
     if (secondary.length === 2) break;
-    if (m.id === main.id || usedLetters.has(m.live)) continue;
+    if (m.id === main.id || usedSkills.has(m.dbt)) continue;
     secondary.push(m);
-    usedLetters.add(m.live);
+    usedSkills.add(m.dbt);
   }
   for (const m of ranked) {
     if (secondary.length === 2) break;

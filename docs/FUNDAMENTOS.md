@@ -17,18 +17,6 @@ Habilidades usadas, com texto próprio:
 Regras de uso: validar emoções sem validar interpretações infundadas ou comportamentos nocivos; em
 sofrimento intenso, primeiro reduzir demandas e favorecer segurança — nunca forçar análise.
 
-## LIVE (Bonavitacola e Buerger, 2022)
-
-Proposta clínica **complementar**. Não é um módulo original de Linehan nem um protocolo com eficácia
-independente comprovada.
-
-- **L / Locate**: experimentar atividades agradáveis ou significativas e observar o efeito.
-- **I / Identify**: encontrar padrões de interesse e valores; hipóteses sempre confirmadas pela usuária.
-- **V / Validate**: reconhecer interesses e valores internamente; apoio de pessoas respeitosas.
-- **E / Expect**: antecipar obstáculos e ter um plano simples.
-
-No app é um ciclo não linear: nada é bloqueado e não existe pontuação de identidade.
-
 ## Original × adaptação
 
 Cada missão e ferramenta carrega um campo de fonte, mostrado na interface:
@@ -43,9 +31,6 @@ A distribuição aparece na tela **Sobre e fontes**, calculada a partir de `src/
 1. Linehan, M. M. (2015). *DBT Skills Training Manual*, 2nd ed. Guilford Press.
 2. Linehan, M. M.; Wilks, C. R. (2015). The Course and Evolution of Dialectical Behavior Therapy.
    *American Journal of Psychotherapy*, 69(2), 97–110. https://doi.org/10.1176/appi.psychotherapy.2015.69.2.97
-3. Bonavitacola, L.; Buerger, W. (2022). Identity Disturbance: Clinical Implications for DBT Treatment of
-   Self Dysfunction in BPD. *DBT Bulletin*, 6(2), pp. 20–25.
-   https://static1.squarespace.com/static/62e933212ea2a15419c196cd/t/63763102725422641fc7b7c8/1668690179847/DBTBulletin_V7.pdf#page=20
 4. Platão, *República*, livro IV; Aristóteles, *Ética a Nicômaco*, livros II, III, V e VI.
 
 As referências foram copiadas da especificação. Os links não foram abertos nem conferidos durante o

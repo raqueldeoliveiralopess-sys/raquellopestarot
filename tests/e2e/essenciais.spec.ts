@@ -16,7 +16,7 @@ test('primeira sessão: sem login nem questionário, missão em uma ação', asy
   await page.getByRole('button', { name: 'Pular e ver a missão de hoje' }).click(); // ação 1
   await expect(mission(page).getByRole('heading', { name: 'Uma música só sua' })).toBeVisible();
   await expect(mission(page)).not.toContainText('Virtude');
-  await expect(mission(page)).toContainText('LIVE: Localizar');
+  await expect(mission(page)).not.toContainText('LIVE');
   await expect(mission(page)).toContainText('Habilidade DBT: Mindfulness');
   await expect(mission(page)).toContainText('Primeiro passo:');
   await expect(page.getByText(/sequência|pontos|medalha/i)).toHaveCount(0);
@@ -302,8 +302,8 @@ test('configurações: nome, tamanho do texto e missão oculta', async ({ page }
   await expect(page.locator('.brand')).toHaveText('Meu canto');
   await expect(page).toHaveTitle('Meu canto');
   await page.getByRole('link', { name: 'Sobre e fontes' }).click();
-  await expect(page.getByText(/não é um módulo original de Linehan/i)).toBeVisible();
-  await expect(page.getByText(/Bonavitacola, L\.; Buerger, W\. \(2022\)/)).toBeVisible();
+  await expect(page.getByText(/apoio à terapia, não uma terapeuta/i)).toBeVisible();
+  await expect(page.getByText(/Bonavitacola/)).toHaveCount(0);
 });
 
 test('layout: sem rolagem horizontal e alvos de toque de 44px', async ({ page }) => {

@@ -22,7 +22,7 @@ describe('ferramentas', () => {
     for (const m of MODULE_ORDER) expect(SKILLS.filter((s) => s.module === m).length).toBeGreaterThanOrEqual(2);
     for (const s of SKILLS) {
       expect(s.steps.length).toBeGreaterThanOrEqual(2);
-      expect(s.originNote).toMatch(/Linehan|autoral|LIVE/);
+      expect(s.originNote).toMatch(/Linehan|autoral/);
       for (const st of s.steps) expect(st.text.length).toBeGreaterThan(10);
     }
   });

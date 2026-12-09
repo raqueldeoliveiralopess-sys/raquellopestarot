@@ -2,7 +2,7 @@
 
 Aplicativo pessoal (PWA) em português do Brasil para apoiar, por meio de pequenas experiências e escolhas
 cotidianas, a construção de um senso de identidade contínuo e flexível. É uma ferramenta de apoio à terapia DBT presencial e ao treino individual
-de habilidades; usa as habilidades da DBT e o ciclo LIVE.
+de habilidades; baseia-se só nas habilidades da DBT.
 
 **É um complemento ao cuidado profissional.** Não faz diagnóstico, não promete cura, não substitui
 psicoterapia ou psiquiatria e não é serviço de emergência.
@@ -27,7 +27,7 @@ Verificações:
 ```bash
 npm run lint
 npm run typecheck
-npm test           # Vitest: motor de missões, padrões LIVE, schema/importação, datas, exclusão, backup
+npm test           # Vitest: motor de missões, padrões, schema/importação, datas, exclusão, backup
 npm run build && npm run test:e2e   # Playwright (390 px e desktop) contra o build de produção
 npm run check      # lint + typecheck + testes unitários + build
 ```
@@ -50,7 +50,7 @@ A publicação não é automática; cada nova versão precisa ser enviada de nov
 ## O que está implementado
 
 - **Hoje**: saudação neutra e data local; check-in opcional (energia, intensidade emocional, sono, tempo);
-  uma missão principal com motivo (habilidade DBT + LIVE + fonte), duração e primeiro passo; ações
+  uma missão principal com motivo (habilidade DBT + módulo + fonte), duração e primeiro passo; ações
   começar, adaptar (versão mínima), trocar, descansar, não hoje; até duas sugestões secundárias recolhidas;
   registro de um toque (gostei / neutro / não gostei / não consegui perceber) com comentário opcional.
 - **Motor de missões** determinístico e local (`src/engine/missions.ts`) com 63 missões autorais.

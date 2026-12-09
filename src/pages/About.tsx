@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { Card, PageTitle } from '../components/ui';
-import { LIVE_LABEL, MISSIONS } from '../content/missions';
+import { MISSIONS } from '../content/missions';
 import { REFERENCES } from '../content/references';
 import { MODULE_LABEL, MODULE_ORDER, SKILLS } from '../content/skills';
-import type { LiveLetter, Settings } from '../domain/schemas';
+import type { Settings } from '../domain/schemas';
 
 export function About({ settings }: { settings: Settings }) {
   return (
@@ -29,18 +29,9 @@ export function About({ settings }: { settings: Settings }) {
         ))}
       </Card>
 
-      <Card label="LIVE">
-        <h2>LIVE — um ciclo, não uma escada</h2>
-        <p>O LIVE é uma proposta clínica complementar de Lauren Bonavitacola e William Buerger (2022). Não é um módulo original de Linehan nem um protocolo com eficácia independente comprovada.</p>
-        <ul>
-          {(Object.keys(LIVE_LABEL) as LiveLetter[]).map((l) => <li key={l}><strong>{l} · {LIVE_LABEL[l].short}</strong>: {LIVE_LABEL[l].long}.</li>)}
-        </ul>
-        <p className="muted">O aplicativo sugere um ciclo de quatro semanas (uma letra por semana), mas nada é bloqueado e não existe pontuação de identidade.</p>
-      </Card>
-
       <Card label="Missões">
         <h2>Missões</h2>
-        <p>A biblioteca tem {MISSIONS.length} missões escritas para este aplicativo. Cada uma indica a habilidade DBT e a letra do LIVE relacionadas, e se pratica diretamente uma habilidade descrita na fonte ({MISSIONS.filter((m) => m.source === 'original').length}) ou se é adaptação autoral ({MISSIONS.filter((m) => m.source === 'adaptacao').length}). As sugestões são escolhidas por regras fixas neste aparelho, sem inteligência artificial.</p>
+        <p>A biblioteca tem {MISSIONS.length} missões escritas para este aplicativo. Cada uma indica a habilidade DBT relacionada, e se pratica diretamente uma habilidade descrita na fonte ({MISSIONS.filter((m) => m.source === 'original').length}) ou se é adaptação autoral ({MISSIONS.filter((m) => m.source === 'adaptacao').length}). As sugestões são escolhidas por regras fixas neste aparelho, sem inteligência artificial.</p>
         <p className="muted">O critério para sugerir um padrão (3 registros de “gostei” em pelo menos 2 datas) é uma escolha de produto, não um critério científico.</p>
       </Card>
 

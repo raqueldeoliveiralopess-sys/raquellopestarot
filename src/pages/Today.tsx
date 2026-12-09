@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Card, Chips, TextField } from '../components/ui';
-import { DBT_LABEL, LIVE_LABEL, MISSION_BY_ID } from '../content/missions';
+import { DBT_LABEL, DBT_MODULE, MISSION_BY_ID } from '../content/missions';
 import { daysToSession } from '../engine/session';
 import { exerciseOfDay } from '../content/exercises';
 import { MODULE_LABEL, SKILL_BY_ID } from '../content/skills';
@@ -74,8 +74,8 @@ function CheckInForm({ today, checkIn, settings }: { today: string; checkIn?: Ch
 function Why({ m }: { m: MissionTemplate }) {
   return (
     <dl className="why" aria-label="Por que esta missão">
-      <div><dt>LIVE: </dt><dd>{LIVE_LABEL[m.live].short} — {LIVE_LABEL[m.live].long}</dd></div>
       <div><dt>Habilidade DBT: </dt><dd>{DBT_LABEL[m.dbt]}</dd></div>
+      <div><dt>Módulo: </dt><dd>{MODULE_LABEL[DBT_MODULE[m.dbt]].name}</dd></div>
       <div><dt>Fonte: </dt><dd>{m.source === 'original' ? 'prática de habilidade descrita na fonte, com texto próprio' : 'adaptação autoral deste aplicativo'}</dd></div>
     </dl>
   );
@@ -265,7 +265,7 @@ export function Today({ settings, today }: { settings: Settings; today: string }
       excludedTags: settings.excludedTags,
       // Sem nenhum registro anterior, o motor começa pela missão mais simples.
       history: anyHistory === 0 ? [] : history.length > 0 ? history : [{ localDate: addDays(today, -30), templateId: '-', status: 'concluida' as const }],
-      firstUseDate: settings.firstUseDate,
+      module: SKILL_BY_ID.get(focusSkillOfDay(settings.focusSkillIds, (id) => SKILL_BY_ID.has(id), diffDays('2026-01-01', today)) ?? '')?.module ?? skillOfDay(settings.trailStart ?? settings.firstUseDate, today).week.module,
     });
   }, [history, anyHistory, today, checkIn, settings, fromRoutine]);
 
@@ -358,7 +358,7 @@ export function Today({ settings, today }: { settings: Settings; today: string }
           <ul className="list">
             {suggestion.secondary.map((m) => (
               <li key={m.id}>
-                <strong>{m.title}</strong> <span className="meta">· {m.minutes} min · {LIVE_LABEL[m.live].short}</span>
+                <strong>{m.title}</strong> <span className="meta">· {m.minutes} min · {DBT_LABEL[m.dbt]}</span>
                 <p className="muted">{m.description}</p>
                 <button type="button" className="btn" onClick={() => act(m, 'iniciada', 'completa')}>Escolher: {m.title}</button>
               </li>
