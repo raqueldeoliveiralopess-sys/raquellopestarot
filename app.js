@@ -13,7 +13,7 @@
   const monday = (d) => addDays(d, -widx(d));
   const fmt = (d) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
 
-  let tab = 'hoje';
+  let tab = 'meta';
   let sel = today(); // dia exibido na aba Treino
 
   // ---------- progresso do dia ----------
@@ -52,6 +52,68 @@
     $('#modal').showModal();
   }
   $('#modal').addEventListener('click', (ev) => { if (ev.target.id === 'modal' || ev.target.closest('[data-close]')) $('#modal').close(); });
+
+  // ---------- MURAL DA META (fotos ficam só neste aparelho, em IndexedDB) ----------
+  const Board = (() => {
+    let db, pics = [], n = 0;
+    const open = () => new Promise((res, rej) => {
+      const r = indexedDB.open('treino-mural', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('pics', { keyPath: 'id' });
+      r.onsuccess = () => res(db = r.result); r.onerror = () => rej(r.error);
+    });
+    const tx = (mode, fn) => new Promise((res, rej) => {
+      const t = db.transaction('pics', mode), rq = fn(t.objectStore('pics'));
+      t.oncomplete = () => res(rq.result); t.onerror = () => rej(t.error);
+    });
+    async function shrink(file) {
+      const bmp = await createImageBitmap(file), k = Math.min(1, 1000 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      return new Promise((r) => c.toBlob(r, 'image/jpeg', .82));
+    }
+    return {
+      get pics() { return pics; },
+      async load() {
+        try { await open(); pics = (await tx('readonly', (s) => s.getAll())).map((p) => ({ id: p.id, url: URL.createObjectURL(p.blob) })); }
+        catch (e) { pics = []; }
+      },
+      async add(files) {
+        let fail = 0;
+        for (const f of files) {
+          try { const blob = await shrink(f), id = Date.now() * 100 + (n++ % 100); await tx('readwrite', (s) => s.put({ id, blob })); pics.push({ id, url: URL.createObjectURL(blob) }); }
+          catch (e) { fail++; }
+        }
+        return fail;
+      },
+      async del(id) { await tx('readwrite', (s) => s.delete(id)); pics = pics.filter((p) => p.id !== id); },
+    };
+  })();
+
+  function viewMeta() {
+    const t = today(), plan = PLAN[widx(t)], p = dayProgress(t), mon = monday(t);
+    const week = PLAN.filter((_, i) => isDone(addDays(mon, i))).length;
+    const quote = QUOTES[Math.floor(t.getTime() / 864e5) % QUOTES.length];
+    const pics = Board.pics;
+    return `<section class="vb">
+        <p class="vb-kicker">Meu corpo-meta</p>
+        <p class="vb-quote">${quote}</p>
+        <div class="vb-wall ${pics.length ? '' : 'empty'}">
+          ${pics.map((x) => `<button type="button" class="vb-pic" data-pic="${x.id}" aria-label="Foto do mural, toque para remover"><img src="${x.url}" alt=""></button>`).join('')}
+          <label class="vb-add"><input type="file" accept="image/*" multiple hidden id="vb-file">
+            <b>＋</b><span>${pics.length ? 'Adicionar fotos' : 'Toque para montar seu mural com as fotos de inspiração'}</span></label>
+        </div>
+        ${pics.length ? '<p class="vb-hint">Toque em uma foto para remover. As fotos ficam salvas só neste aparelho.</p>' : '<p class="vb-hint">As fotos ficam salvas só neste aparelho, não vão para a internet.</p>'}
+      </section>
+      <button class="btn wide" type="button" data-go>${isDone(t) ? '✓ Treino de hoje feito' : `Bora treinar: ${plan.title} ›`}</button>
+      <div class="stats">
+        <div class="stat"><b>${streak()}</b><span>dias seguidos</span></div>
+        <div class="stat"><b>${week}/7</b><span>nesta semana</span></div>
+        <div class="stat"><b>${p.pct}%</b><span>do treino de hoje</span></div></div>
+      <div class="card"><h3>O que estou construindo</h3>
+        <ul class="goals">${GOALS.map((g) => `<li><b>${g[0]}</b><span>${g[1]}</span></li>`).join('')}</ul></div>
+      <div class="card"><h3>Meu porquê</h3>
+        <textarea id="why" rows="3" placeholder="Escreva por que você começou. Releia nos dias difíceis.">${(S.why || '').replace(/</g, '&lt;')}</textarea></div>`;
+  }
 
   // ---------- TREINO ----------
   function viewHoje() {
@@ -168,10 +230,10 @@
   }
 
   // ---------- render ----------
-  const TITLES = { hoje: null, semana: 'Planilha semanal', exercicios: 'Exercícios', progresso: 'Meu progresso', guia: 'Guia e cuidados' };
+  const TITLES = { meta: 'Minha meta', hoje: null, semana: 'Planilha semanal', exercicios: 'Exercícios', progresso: 'Meu progresso', guia: 'Guia e cuidados' };
   function render(keepScroll) {
     const y = scrollY;
-    const view = { hoje: viewHoje, semana: viewSemana, exercicios: viewExercicios, progresso: viewProgresso, guia: () => GUIDE }[tab]();
+    const view = { meta: viewMeta, hoje: viewHoje, semana: viewSemana, exercicios: viewExercicios, progresso: viewProgresso, guia: () => GUIDE }[tab]();
     $('#view').innerHTML = view;
     const isToday = dkey(sel) === dkey(today());
     $('#top-sub').textContent = tab === 'hoje' ? sel.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }) : '7 dias · halteres + bike';
@@ -188,8 +250,10 @@
   });
 
   $('#view').addEventListener('click', (ev) => {
-    const t = ev.target.closest('[data-set],[data-ex],[data-day],[data-bike],[data-finish],[data-print],[data-delm]');
+    const t = ev.target.closest('[data-set],[data-ex],[data-day],[data-bike],[data-finish],[data-print],[data-delm],[data-go],[data-pic]');
     if (!t) return;
+    if (t.hasAttribute('data-go')) { tab = 'hoje'; sel = today(); return render(); }
+    if (t.dataset.pic) { if (confirm('Remover esta foto do mural?')) Board.del(+t.dataset.pic).then(() => render(true)); return; }
     if (t.dataset.ex) return openEx(t.dataset.ex);
     if (t.dataset.day) { const [y, m, d] = t.dataset.day.split('-').map(Number); sel = new Date(y, m - 1, d); tab = 'hoje'; return render(tab !== 'hoje'); }
     if (t.hasAttribute('data-print')) return print();
@@ -216,6 +280,11 @@
   }
 
   $('#view').addEventListener('change', (ev) => {
+    if (ev.target.id === 'vb-file') {
+      const files = [...ev.target.files]; if (!files.length) return;
+      return Board.add(files).then((fail) => { render(true); if (fail) alert(`${fail} foto(s) não puderam ser lidas. Tente outro formato (JPG ou PNG).`); });
+    }
+    if (ev.target.id === 'why') { S.why = ev.target.value.slice(0, 600); return save(); }
     const id = ev.target.dataset.w; if (!id) return;
     const v = parseFloat(ev.target.value);
     if (v > 0) S.weights[id] = v; else delete S.weights[id];
@@ -286,4 +355,5 @@
   })();
 
   render();
+  Board.load().then(() => { if (tab === 'meta') render(true); });
 })();

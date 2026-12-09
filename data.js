@@ -265,11 +265,11 @@ const corePlus = {
   ],
 };
 const hipBlock = {
-  title: 'Fortalecimento do quadril', note: 'Sempre em amplitude sem dor. Dor aguda ou pontada = pare o exercício.',
+  title: 'Glúteos e quadril', note: 'Segunda dose de glúteo da semana. Sempre em amplitude sem dor: pontada = pare o exercício.',
   items: [
-    it('Butt_Lift_Bridge', 2, '15 (segure 2s no topo)', 30),
-    it('Side_Leg_Raises', 2, '15 cada lado', 20),
-    it('Glute_Kickback', 2, '15 cada lado', 20),
+    it('Butt_Lift_Bridge', 3, '15 (halter no quadril, segure 2s no topo)', 40, 8, 'um'),
+    it('Side_Leg_Raises', 3, '15 cada lado', 20),
+    it('Glute_Kickback', 3, '15 cada lado', 20),
     it('Hip_Circles_prone', 1, '8 círculos por sentido, cada perna', 0),
   ],
 };
@@ -278,7 +278,7 @@ const hipBlock = {
    Nos dias de força os exercícios vão da carga mais pesada para a mais leve:
    assim você só tira anilhas, sem precisar remontar o halter. */
 const PLAN = [
-  { day: 'Segunda', short: 'Seg', title: 'Costas + Bíceps', kind: 'Força · superiores', min: 45, color: 'a',
+  { day: 'Segunda', short: 'Seg', title: 'Costas + Bíceps + Ombros', kind: 'Força · superiores', min: 45, color: 'a',
     blocks: [
       { title: 'Aquecimento', items: [bikeWarm] },
       { title: 'Costas — halteres pesados', note: 'Última repetição difícil, mas com técnica. Descida sempre lenta.', items: [
@@ -286,9 +286,10 @@ const PLAN = [
         it('One-Arm_Dumbbell_Row', 3, '10–12 cada lado', 30, 8, 'um') ] },
       { title: 'Bíceps — tire anilhas', items: [
         it('Dumbbell_Bicep_Curl', 3, '10–12', 45, 4),
-        it('Hammer_Curls', 3, '10–12', 45, 4) ] },
-      { title: 'Ombro posterior — carga mínima', items: [
-        it('Reverse_Flyes', 3, '12–15', 40, 2) ] },
+        it('Hammer_Curls', 2, '10–12', 45, 4) ] },
+      { title: 'Ombros — carga mínima', note: 'Ombro largo + costas abertas = cintura visualmente mais fina.', items: [
+        it('Reverse_Flyes', 3, '12–15', 30, 2),
+        it('Side_Lateral_Raise', 3, '12–15', 30, 2) ] },
       coreBase ] },
   { day: 'Terça', short: 'Ter', title: 'Coxas + Panturrilha', kind: 'Força · inferiores', min: 45, color: 'b',
     blocks: [
@@ -301,10 +302,10 @@ const PLAN = [
         it('Standing_Dumbbell_Calf_Raise', 4, '15–20', 30, 8),
         it('Side_Leg_Raises', 2, '15 cada lado', 20) ] },
       coreBase ] },
-  { day: 'Quarta', short: 'Qua', title: 'Bike + Core + Quadril', kind: 'Cardio moderado', min: 45, color: 'c',
+  { day: 'Quarta', short: 'Qua', title: 'Bike + Glúteos + Core', kind: 'Cardio + glúteos', min: 45, color: 'c',
     blocks: [
       { title: 'Bike — ritmo contínuo', note: 'Moderado = você consegue falar frases curtas, mas não cantar.', items: [
-        { bike: true, title: 'Pedal contínuo 25 min', segs: [['Aquecimento leve', 4, 'leve'], ['Ritmo moderado e constante', 18, 'moderado'], ['Desaceleração', 3, 'leve']] } ] },
+        { bike: true, title: 'Pedal contínuo 20 min', segs: [['Aquecimento leve', 3, 'leve'], ['Ritmo moderado e constante', 14, 'moderado'], ['Desaceleração', 3, 'leve']] } ] },
       hipBlock, corePlus ] },
   { day: 'Quinta', short: 'Qui', title: 'Ombros + Tríceps', kind: 'Força · superiores', min: 45, color: 'a',
     blocks: [
@@ -315,29 +316,33 @@ const PLAN = [
       { title: 'Tríceps — tire anilhas', items: [
         it('Tricep_Dumbbell_Kickback', 3, '12–15 cada braço', 20, 4, 'um') ] },
       { title: 'Ombros — carga mínima', items: [
-        it('Side_Lateral_Raise', 3, '12–15', 40, 2),
+        it('Side_Lateral_Raise', 4, '12–15', 30, 2),
         it('Seated_Bent-Over_Rear_Delt_Raise', 3, '12–15', 40, 2),
         it('Incline_Push-Up', 2, '8–12', 45) ] },
       coreBase ] },
-  { day: 'Sexta', short: 'Sex', title: 'Posterior + Glúteos + Panturrilha', kind: 'Força · inferiores', min: 45, color: 'b',
+  { day: 'Sexta', short: 'Sex', title: 'Glúteos + Posterior + Panturrilha', kind: 'Força · inferiores', min: 45, color: 'b',
     blocks: [
       { title: 'Aquecimento', items: [bikeWarm, it('Standing_Hip_Circles', 1, '8 por sentido, cada perna', 0)] },
-      { title: 'Posterior e glúteos — mesma montagem', items: [
-        it('Stiff-Legged_Dumbbell_Deadlift', 4, '10–12', 60, 8),
-        it('Butt_Lift_Bridge', 3, '12–15 (halter no quadril)', 45, 8, 'um'),
-        it('Split_Squat_with_Dumbbells', 3, '10 cada perna', 45, 8),
-        it('Standing_Dumbbell_Calf_Raise', 3, '15–20', 30, 8) ] },
+      { title: 'Glúteos e posterior — mesma montagem', note: 'O dia mais importante para o glúteo. Aqui a carga precisa subir com o tempo.', items: [
+        it('Butt_Lift_Bridge', 4, '12–15 (halter no quadril, segure 2s no topo)', 45, 10, 'um'),
+        it('Stiff-Legged_Dumbbell_Deadlift', 4, '10–12', 60, 10),
+        it('Split_Squat_with_Dumbbells', 3, '10 cada perna', 45, 10),
+        it('Standing_Dumbbell_Calf_Raise', 3, '15–20', 30, 10) ] },
       { title: 'Quadril — sem peso', items: [
         it('Glute_Kickback', 2, '15 cada lado', 20),
         it('Side_Leg_Raises', 2, '15 cada lado', 20) ] },
       coreBase ] },
-  { day: 'Sábado', short: 'Sáb', title: 'Bike intervalada + Core', kind: 'Cardio intenso', min: 40, color: 'c',
+  { day: 'Sábado', short: 'Sáb', title: 'Bike intervalada + Braços', kind: 'Cardio intenso + braços', min: 45, color: 'c',
     blocks: [
-      { title: 'Bike — intervalos', note: 'Forte = respiração ofegante, só palavras soltas. Leve = recupera o fôlego. Queima gordura e ajuda a afinar a cintura.', items: [
-        { bike: true, title: 'Intervalado 29 min (7 tiros)', segs: [['Aquecimento leve', 5, 'leve'],
-          ...Array.from({ length: 7 }, (_, i) => [[`Tiro ${i + 1}/7 — FORTE`, 1, 'forte'], ['Recuperação leve', 2, 'leve']]).flat(),
+      { title: 'Bike — intervalos', note: 'Forte = respiração ofegante, só palavras soltas. Leve = recupera o fôlego. É o que mais ajuda a secar a cintura.', items: [
+        { bike: true, title: 'Intervalado 22 min (5 tiros)', segs: [['Aquecimento leve', 4, 'leve'],
+          ...Array.from({ length: 5 }, (_, i) => [[`Tiro ${i + 1}/5 — FORTE`, 1, 'forte'], ['Recuperação leve', 2, 'leve']]).flat(),
           ['Desaceleração', 3, 'leve']] } ] },
-      corePlus ] },
+      { title: 'Braços e ombros — segunda dose', note: 'Descanso curto, movimento controlado. É o volume extra que define o braço.', items: [
+        it('Dumbbell_Bicep_Curl', 3, '12–15', 30, 4),
+        it('Tricep_Dumbbell_Kickback', 3, '12–15 cada braço', 20, 4, 'um'),
+        it('Side_Lateral_Raise', 3, '15', 30, 2) ] },
+      coreBase ] },
   { day: 'Domingo', short: 'Dom', title: 'Recuperação ativa', kind: 'Bike leve + mobilidade', min: 40, color: 'd',
     blocks: [
       { title: 'Bike leve', note: 'Dia de movimento sem cobrança: é aqui que o músculo se reconstrói.', items: [
@@ -360,6 +365,14 @@ const GUIDE = `
 <div class="card"><h3>Seu plano</h3>
 <p>Montado para <b>45 minutos por dia</b>, com o seu kit ajustável de 40 kg e a bike, pensando em 1 ano de pós-parto com liberação médica. Mesmo com liberação, se puder, vale uma avaliação com fisioterapeuta pélvica para medir a diástase e orientar a evolução do abdômen.</p></div>
 
+<div class="card"><h3>Rumo ao corpo-meta</h3>
+<p>O visual da sua meta é <b>ombros e braços marcados, costas definidas, cintura fina e glúteos cheios</b>. O plano dá prioridade a isso:</p>
+<ul><li><b>Ombros 3× por semana</b> (elevação lateral na seg, qui e sáb) — é o que mais muda a silhueta.</li>
+<li><b>Glúteos 3× por semana</b> (ter, qua e sex), com a ponte com carga como exercício principal.</li>
+<li><b>Braços 2×</b> e <b>costas 1× com volume alto</b>.</li></ul>
+<p><b>O que faz diferença de verdade:</b> subir a carga sempre que der, comer proteína suficiente (cerca de 1,6 a 2 g por kg de peso por dia) e não cortar demais as calorias — músculo não cresce em dieta muito restrita.</p>
+<p><b>Prazo realista:</b> mais firmeza e postura em 4–8 semanas, mudança visível em 3–4 meses, e um físico como o das fotos costuma levar de 1 a 2 anos de treino constante. Fotos de referência também têm pose, luz, "pump" de pós-treino e, às vezes, edição — use como direção, não como régua.</p></div>
+
 <div class="card"><h3>Como usar o kit de 40 kg</h3>
 <ul><li><b>Monte os dois halteres iguais</b>, com as mesmas anilhas dos dois lados de cada barra. Com anilhas de 1, 2 e 3 kg, as cargas sobem de 2 em 2 kg: 2, 4, 6, 8, 10… até 18 kg por halter (3 anilhas de cada lado).</li>
 <li>O app mostra a <b>carga inicial sugerida</b> e quais anilhas colocar de cada lado. É só um ponto de partida: ajuste pelo esforço.</li>
@@ -371,8 +384,9 @@ const GUIDE = `
 <div class="card"><h3>Como a semana funciona (7 dias, sem folga)</h3>
 <p>Você treina todos os dias, mas <b>cada músculo descansa pelo menos 48 h</b> antes de ser exigido de novo — é no descanso que ele cresce:</p>
 <ul><li><b>Seg e Qui</b> — superiores (costas, bíceps, ombros, tríceps)</li>
-<li><b>Ter e Sex</b> — inferiores (coxas, glúteos, panturrilha, quadril)</li>
-<li><b>Qua e Sáb</b> — bike + core + quadril</li>
+<li><b>Ter e Sex</b> — inferiores (coxas, glúteos, posterior, panturrilha)</li>
+<li><b>Qua</b> — bike + segunda dose de glúteos + core</li>
+<li><b>Sáb</b> — bike intervalada + segunda dose de braços e ombros</li>
 <li><b>Dom</b> — bike leve e mobilidade (recuperação ativa)</li></ul>
 <p>O protocolo de diástase aparece em todos os dias: frequência é o que fecha a diástase.</p></div>
 
@@ -408,3 +422,24 @@ const GUIDE = `
 <li>Tire medidas a cada 2 semanas em vez de se pesar todo dia.</li></ul></div>
 
 <p class="credit">Fotos dos exercícios: free-exercise-db (domínio público).</p>`;
+
+/* Mural da meta */
+const GOALS = [
+  ['Ombros largos e definidos', 'Seg · Qui · Sáb'],
+  ['Costas desenhadas', 'Seg · Qui'],
+  ['Bíceps e tríceps marcados', 'Seg · Qui · Sáb'],
+  ['Cintura fina e abdômen firme', 'Core todo dia · bike qua e sáb'],
+  ['Glúteos cheios', 'Ter · Qua · Sex'],
+  ['Coxas torneadas', 'Ter · Sex'],
+  ['Panturrilha definida', 'Ter · Sex'],
+  ['Quadril forte e sem dor', 'Ter · Qua · Sex · Dom'],
+];
+const QUOTES = [
+  'Você não precisa de motivação todo dia. Precisa aparecer todo dia.',
+  'Cada série é um tijolo. O corpo que você quer está sendo construído agora.',
+  'Forte é o novo você. Uma repetição de cada vez.',
+  'Disciplina é lembrar do que você quer de verdade.',
+  'O treino de hoje é o corpo de daqui a seis meses.',
+  'Ninguém se arrepende do treino que fez.',
+  '45 minutos seus. O resto do dia pode esperar.',
+];

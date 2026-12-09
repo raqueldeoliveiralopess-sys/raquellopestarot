@@ -134,7 +134,7 @@ td small { color: var(--mute); }
 
 /* Navegação */
 #tabs { position: fixed; bottom: 0; left: 0; right: 0; height: calc(var(--nav) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
-  background: var(--card); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); z-index: 10; }
+  background: var(--card); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(6, 1fr); z-index: 10; }
 #tabs button { font-size: 11px; color: var(--mute); display: grid; place-content: center; justify-items: center; gap: 2px; }
 #tabs span { font-size: 20px; filter: grayscale(1); opacity: .7; }
 #tabs .on { color: var(--brand); font-weight: 700; }
@@ -160,3 +160,22 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
   .card, .table-wrap { break-inside: avoid; }
 }
 .ex-info .sug { display: block; font-size: 12px; margin-top: 2px; }
+
+/* Mural da meta */
+.vb { background: #120d12; color: #f3eaf0; border-radius: 22px; padding: 18px 14px 14px; margin: 8px 0 0; }
+.vb-kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .18em; color: #e0577f; font-weight: 800; text-align: center; }
+.vb-quote { font-size: 21px; line-height: 1.25; font-weight: 800; text-align: center; margin: 6px 8px 14px; text-wrap: balance; }
+.vb-wall { columns: 2; column-gap: 8px; }
+@media (min-width: 620px) { .vb-wall { columns: 3; } }
+.vb-pic, .vb-add { display: block; width: 100%; margin: 0 0 8px; border-radius: 14px; overflow: hidden; break-inside: avoid; padding: 0; }
+.vb-pic img { width: 100%; filter: saturate(.9) contrast(1.05); }
+.vb-add { border: 1.5px dashed #5a4753; color: #cdbcc6; text-align: center; padding: 22px 10px; cursor: pointer; font-size: 13px; }
+.vb-add b { display: block; font-size: 28px; line-height: 1; color: #e0577f; margin-bottom: 4px; }
+.vb-wall.empty { columns: 1; }
+.vb-wall.empty .vb-add { padding: 48px 20px; font-size: 15px; }
+.vb-hint { font-size: 12px; color: #9c8b95; text-align: center; margin-top: 4px; }
+.goals { list-style: none; padding: 0 !important; }
+.goals li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); margin: 0; align-items: baseline; }
+.goals li:first-child { border-top: 0; }
+.goals span { color: var(--mute); font-size: 12px; text-align: right; flex: none; max-width: 46%; }
+#why { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; padding: 10px 12px; resize: vertical; }
