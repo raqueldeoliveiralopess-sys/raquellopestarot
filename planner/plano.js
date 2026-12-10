@@ -34,14 +34,14 @@ function blocos(dt,opt){
       p:['Escolher uma entrega só para este bloco','Celular no silencioso e longe','Criar o conteúdo do dia','Parar quando o timer tocar'],
       d:'A parte que pede mais cabeça vem primeiro: carrossel, roteiro ou projeto.',
       lv:{t:'Trabalhar: o mínimo do dia',tm:45,p:['Responder o que tem prazo hoje','Uma entrega pequena']}});
-    B('pausa1','10:30','10:45','Pausa e lanche',{k:'cuidado',p:['Levantar da cadeira','Comer e beber água'],lv:{}});
+    B('pausa1','10:30','10:45','Pausa e lanche',{k:'cuidado',p:['Levantar da cadeira','Comer e beber água']});
     B('foco2','10:45','11:45','Trabalhar: foco 2',{k:'trabalho',tm:60,
       p:['Mensagens, DMs e e-mails','Agendar e confirmar atendimentos','Fechar o que ficou do foco 1']});
     if(qua){
       B('almoco','11:45','12:30','Almoço',{k:'ancora',al:1,p:['Comer sentada, sem tela'],lv:{}});
       B('terapia','12:30','14:00','Terapia às 13h',{k:'ancora',al:1,
         p:['Sair de casa às 12h30','Abrir a lista “Para a terapia”','Sessão às 13h'],d:'Toda quarta. É a âncora da semana: o resto do dia se organiza em volta dela.',lv:{}});
-      B('volta','14:00','14:30','Voltar e respirar',{k:'cuidado',p:['Anotar em uma frase o que ficou da sessão','Água e um lanche'],lv:{}});
+      B('volta','14:00','14:30','Voltar e respirar',{k:'cuidado',p:['Anotar em uma frase o que ficou da sessão','Água e um lanche']});
       B('atender','14:30','16:00','Atender',{k:'atender',al:1,pl:'atender',
         p:['Conferir a agenda do dia','Preparar o espaço e os materiais','Atendimentos','Anotar pagamento e próximo passo de cada pessoa'],
         d:'Quarta tem menos horário por causa da terapia. Sem cliente marcado, use para divulgar a agenda.',lv:{d:'Só os atendimentos já marcados.'}});
@@ -51,10 +51,9 @@ function blocos(dt,opt){
         p:['Conferir a agenda do dia','Preparar o espaço e os materiais','Atendimentos','Anotar pagamento e próximo passo de cada pessoa'],
         d:'Sem cliente marcado, use o bloco para divulgar a agenda e responder interessadas.',lv:{d:'Só os atendimentos já marcados.'}});
     }
-    B('lanche','16:00','16:30','Lanche e pausa',{k:'cuidado',lv:{}});
+    B('lanche','16:00','16:30','Lanche e pausa',{k:'cuidado'});
     B('estudar','16:30','17:30','Estudar',{k:'estudo',al:1,pl:'estudo',tm:50,
-      p:['Abrir só o material de hoje','Ler ou assistir por 25 min','Pausa de 5 min','Mais 20 min e anotar três pontos'],
-      lv:{t:'Estudar: 15 minutos',tm:15,p:['Ler um trecho curto','Anotar um ponto']}});
+      p:['Abrir só o material de hoje','Ler ou assistir por 25 min','Pausa de 5 min','Mais 20 min e anotar três pontos']});
     if(antes)B('plano','17:30','17:50',opt.gen?'Planejamento 2027: a pergunta do dia':'Planejamento 2027: a pergunta do dia',{k:'plano',tm:20,q:perguntaDe(dt),
       d:opt.gen?'':PERGUNTAS[perguntaDe(dt)],p:['Abrir a aba 2027','Responder sem editar, do jeito que vier']});
   }else if(dow===6){
@@ -78,7 +77,7 @@ function blocos(dt,opt){
     p:['Abrir o que ficou pronto de manhã','Conferir texto e links','Publicar e responder os primeiros comentários','Fechar o aplicativo'],
     d:'Trinta minutos e fecha. O que não saiu hoje entra amanhã.'});
   B('livre2','19:30','21:15','Noite livre',{k:'cuidado',op:1,d:'Nada de trabalho daqui para a frente.'});
-  B('fechar','21:15','21:30','Preparar amanhã',{k:'cuidado',tm:15,p:['Separar a roupa de treino','Olhar a agenda de amanhã','Deixar água e remédios da manhã à vista'],lv:{p:['Deixar água e remédios da manhã à vista']}});
+  B('fechar','21:15','21:30','Preparar amanhã',{k:'cuidado',tm:15,p:['Separar a roupa de treino','Olhar a agenda de amanhã','Deixar água e remédios da manhã à vista']});
   B('medn','21:30','21:35','Medicação da noite',{k:'ancora',al:1,pl:'medn',d:'Conforme a orientação da sua equipe.',lv:{}});
   B('desacelerar','21:35','22:15','Desacelerar',{k:'cuidado',p:['Telas e luzes baixas','Higiene e rotina de pele','Leitura leve ou silêncio'],lv:{}});
   B('sono','22:15','22:30','Estar dormindo',{k:'ancora',d:'Dormir e acordar no mesmo horário é o que mais segura o humor.',lv:{}});
