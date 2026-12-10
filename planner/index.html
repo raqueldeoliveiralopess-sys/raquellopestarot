@@ -104,6 +104,8 @@ dialog::backdrop{background:rgba(30,10,18,.5)}
 
 .ag{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .ag b{font-variant-numeric:tabular-nums;color:var(--ac-tx)}
+.eq{aspect-ratio:1;width:100%;max-width:300px;margin:0 auto;border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--line);touch-action:none;cursor:grab;background:var(--soft)}
+.eq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-select:none;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{nav,.row,.seg,.days,#toast,.ico{display:none}body{background:#fff}}
 </style>
@@ -185,7 +187,7 @@ function vVisao(){
   var A=atual(),h='<div class="hero"><div class="ano">2027</div><label class="sm mut" for="pal" style="display:block;margin-top:6px">Minha palavra do ano</label><input id="pal" type="text" maxlength="40" placeholder="toque para escrever" value="'+esc(S.palavra)+'" data-palavra></div>';
   h+='<div class="vb">';
   S.vb.forEach(function(c,i){
-    if(c.tipo==='img')h+='<button class="vc" data-card="'+i+'">'+(IMG[c.id]?'<img src="'+IMG[c.id]+'" alt="'+esc(c.tx||'Foto do meu vision board')+'">':'<span class="vc vz" style="border:0">Foto guardada em outro aparelho</span>')+(c.tx?'<span class="cap">'+esc(c.tx)+'</span>':'')+'</button>';
+    if(c.tipo==='img')h+='<button class="vc" data-card="'+i+'">'+(IMG[c.id]?'<img src="'+IMG[c.id]+'" style="'+enq(c)+'" alt="'+esc(c.tx||'Foto do meu vision board')+'">':'<span class="vc vz" style="border:0">Foto guardada em outro aparelho</span>')+(c.tx?'<span class="cap">'+esc(c.tx)+'</span>':'')+'</button>';
     else h+='<button class="vc tx" data-card="'+i+'" style="background:var(--t'+(c.cor||1)+')">'+esc(c.tx)+'</button>';
   });
   if(S.vb.length<6)AREAS.filter(function(a){return !S.vb.some(function(c){return c.area===a[0]})}).slice(0,6-S.vb.length).forEach(function(a){h+='<button class="vc vz" data-foto="'+a[0]+'">+ '+a[1]+'</button>'});
@@ -194,12 +196,22 @@ function vVisao(){
   h+='<button class="card" data-go="hoje" style="width:100%;text-align:left;display:block"><span class="sm mut">'+(A.cur?'Agora, '+hl(A.cur.h):A.prox?'Depois, às '+hl(A.prox.h):'Hoje')+'</span><br><b style="font-size:1.1rem">'+esc(A.cur?A.cur.t:A.prox?A.prox.t:'O dia está fechado')+'</b><br><span class="sm" style="color:var(--ac-tx);font-weight:600">Ir para o meu dia</span></button>';
   $('#v-visao').innerHTML=h;
 }
+function enq(c){var x=c.px==null?50:c.px,y=c.py==null?50:c.py,z=c.z||1;return 'object-position:'+x+'% '+y+'%;transform-origin:'+x+'% '+y+'%;transform:scale('+z+')'}
+var EQ=null;
 function abreCard(i){
   var c=S.vb[i],d=$('#dlg');
-  d.innerHTML='<h2 style="margin:0 0 12px">'+(c.tipo==='img'?'Foto':'Frase')+'</h2><label class="sm mut" for="ctx">'+(c.tipo==='img'?'Legenda (opcional)':'Texto')+'</label><textarea id="ctx" maxlength="120">'+esc(c.tx)+'</textarea>'+
+  EQ={px:c.px==null?50:c.px,py:c.py==null?50:c.py,z:c.z||1};
+  d.innerHTML='<h2 style="margin:0 0 12px">'+(c.tipo==='img'?'Foto':'Frase')+'</h2>'+(c.tipo==='img'&&IMG[c.id]?'<div id="eq" class="eq"><img src="'+IMG[c.id]+'" alt="" style="'+enq(c)+'" draggable="false"></div><p class="sm mut" style="margin:6px 0 8px;text-align:center">Arraste a foto para escolher o que aparece no quadrado.</p><label class="sm mut" for="eqz">Aproximar</label><input type="range" id="eqz" min="1" max="3" step="0.05" value="'+EQ.z+'" style="width:100%;accent-color:var(--ac-tx);min-height:36px"><div class="row" style="margin:4px 0 12px"><button class="btn gh" data-eq-reset style="flex:1;min-height:40px">Centralizar</button></div>':'')+'<label class="sm mut" for="ctx">'+(c.tipo==='img'?'Legenda (opcional)':'Texto')+'</label><textarea id="ctx" maxlength="120">'+esc(c.tx)+'</textarea>'+
     (c.tipo==='txt'?'<div class="pick" style="margin-top:10px">'+[1,2,3,4,5].map(function(n){return '<button data-cor="'+n+'" aria-pressed="'+((c.cor||1)===n)+'" aria-label="Cor '+n+'" style="background:var(--t'+n+')"></button>'}).join('')+'</div>':'')+
     '<div class="row"><button class="btn pri" data-card-ok="'+i+'">Salvar</button><button class="btn" data-card-del="'+i+'">Remover</button></div><div class="row"><button class="btn gh" data-fecha style="flex:1">Cancelar</button></div>';
   d.dataset.cor=c.cor||1;d.showModal();
+  var box=$('#eq');if(!box)return;var im=box.firstChild,last=null;
+  function pinta(){im.style.cssText=enq(EQ)}
+  box.addEventListener('pointerdown',function(e){last=[e.clientX,e.clientY];box.setPointerCapture(e.pointerId);e.preventDefault()});
+  box.addEventListener('pointermove',function(e){if(!last)return;var w=box.clientWidth,k=120/(w*EQ.z);
+    EQ.px=Math.max(0,Math.min(100,EQ.px-(e.clientX-last[0])*k));EQ.py=Math.max(0,Math.min(100,EQ.py-(e.clientY-last[1])*k));last=[e.clientX,e.clientY];pinta()});
+  ['pointerup','pointercancel'].forEach(function(t){box.addEventListener(t,function(){last=null})});
+  $('#eqz').addEventListener('input',function(){EQ.z=+this.value;pinta()});
 }
 
 /* ---------- Hoje ---------- */
@@ -356,8 +368,9 @@ document.addEventListener('click',function(ev){
   if(d.foto!==undefined){capPend=d.foto;return $('#arq').click()}
   if('frase' in d){S.vb.push({tipo:'txt',tx:'',cor:1+S.vb.length%4});save();return abreCard(S.vb.length-1)}
   if(d.card!==undefined)return abreCard(+d.card);
+  if('eqReset' in d){EQ={px:50,py:50,z:1};$('#eq').firstChild.style.cssText=enq(EQ);$('#eqz').value=1;return}
   if(d.cor){dg.dataset.cor=d.cor;dg.querySelectorAll('[data-cor]').forEach(function(b){b.setAttribute('aria-pressed',b===t)});return}
-  if(d.cardOk!==undefined){var c=S.vb[+d.cardOk],v=$('#ctx').value.trim();if(c.tipo==='txt'&&!v){S.vb.splice(+d.cardOk,1)}else{c.tx=v;if(c.tipo==='txt')c.cor=+dg.dataset.cor}save();dg.close();return render()}
+  if(d.cardOk!==undefined){var c=S.vb[+d.cardOk],v=$('#ctx').value.trim();if(c.tipo==='txt'&&!v){S.vb.splice(+d.cardOk,1)}else{c.tx=v;if(c.tipo==='txt')c.cor=+dg.dataset.cor;else if(EQ){c.px=Math.round(EQ.px);c.py=Math.round(EQ.py);c.z=EQ.z}}save();dg.close();return render()}
   if(d.cardDel!==undefined){var x=S.vb.splice(+d.cardDel,1)[0];if(x&&x.id)tiraImg(x.id);save();dg.close();return render()}
   if('fecha' in d){var i=S.vb.length-1;if(i>=0&&S.vb[i].tipo==='txt'&&!S.vb[i].tx){S.vb.pop();save()}dg.close();return render()}
   if(d.ritmo){D.r=d.ritmo;save();return render()}
