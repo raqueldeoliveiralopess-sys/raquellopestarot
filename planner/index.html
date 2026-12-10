@@ -13,18 +13,18 @@
 <meta name="apple-mobile-web-app-title" content="Planner">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fdf3f6;--card:#fff;--ink:#2e1b22;--mut:#735f66;--line:#f3dbe3;--ac:#f4b6c8;--ac-ink:#4a1a2b;--ac-tx:#b03a64;--soft:#fbe6ed;--glow:#f4b6c855;--star:#d98aa5;--navbg:#fffffff2;
   --ancora:#8a4b16;--ancora-bg:#fbeedd;--corpo:#1f6b55;--corpo-bg:#e0f2ec;--trabalho:#2d4fa3;--trabalho-bg:#e4ebfa;--atender:#6a3d94;--atender-bg:#efe6f8;--estudo:#0f6674;--estudo-bg:#dff1f4;--plano:#8a2f55;--plano-bg:#fbdce8;--cuidado:#b03a64;--cuidado-bg:#fde3ec;--warn:#8a4b16;--warn-bg:#fbeedd;
   --t1:#fbd3de;--t2:#fde9c9;--t3:#dcefe6;--t4:#e3e2f7;--t5:#fff}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1f1519;--card:#2a1d22;--ink:#f6eaee;--mut:#b8a3ab;--line:#44303a;--ac:#f4b6c8;--ac-ink:#3a1422;--ac-tx:#f4b6c8;--soft:#3a2630;--glow:#f4b6c833;--star:#f4b6c8;--navbg:#2a1d22f2;
+@media(prefers-color-scheme:dark){:root{--bg:#1f1519;--card:#2a1d22;--ink:#f6eaee;--mut:#b8a3ab;--line:#44303a;--ac:#f4b6c8;--ac-ink:#3a1422;--ac-tx:#f4b6c8;--soft:#3a2630;--glow:#f4b6c833;--star:#f4b6c8;--navbg:#2a1d22f2;
   --ancora:#f0b77c;--ancora-bg:#3a2a1b;--corpo:#7fd1b5;--corpo-bg:#17332b;--trabalho:#9db6f2;--trabalho-bg:#1c2745;--atender:#c9a8ef;--atender-bg:#2c2340;--estudo:#86d3df;--estudo-bg:#12313a;--plano:#f3a6c4;--plano-bg:#42202f;--cuidado:#f4b6c8;--cuidado-bg:#3a2630;--warn:#f0b77c;--warn-bg:#3a2a1b;
   --t1:#5a2c3c;--t2:#4d3b1e;--t3:#1f3d33;--t4:#2e2c50;--t5:#2a1d22}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Figtree,system-ui,sans-serif;padding:0 0 calc(76px + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
 h1{font-size:1.5rem}h2{font-size:1.2rem;margin:22px 0 10px}
 main{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px 0}
 section{display:none}section.on{display:block}
@@ -53,7 +53,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .btn.gh{flex:0 0 auto;color:var(--mut)}
 .ico{border:1px solid var(--line);background:var(--card);border-radius:12px;width:44px;height:44px;display:grid;place-items:center;color:var(--mut);flex:none}
 .ico svg,nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.timer{font:600 2.6rem/1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:tabular-nums;text-align:center;margin:14px 0 2px}
+.timer{font:600 2.6rem/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums;text-align:center;margin:14px 0 2px}
 .xp{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .xp span{font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
 .xp span.ok{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
@@ -86,13 +86,13 @@ th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}th{color:
 .ed input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac-tx)}
 /* vision board */
 .hero{text-align:center;padding:10px 0 16px}
-.hero .ano{font:600 3.4rem/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em}
-.hero input{border:0;border-bottom:2px solid var(--ac);border-radius:0;background:none;text-align:center;font:italic 500 1.35rem 'Cormorant Garamond',Georgia,serif;min-height:44px;padding:4px;max-width:320px;margin:6px auto 0;display:block}
+.hero .ano{font:600 3.4rem/1 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.hero input{border:0;border-bottom:2px solid var(--ac);border-radius:0;background:none;text-align:center;font:italic 500 1.35rem Fraunces,Georgia,serif;min-height:44px;padding:4px;max-width:320px;margin:6px auto 0;display:block}
 .vb{columns:2;column-gap:10px}
 .vc{break-inside:avoid;margin:0 0 10px;border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--line);background:var(--card);display:block;width:100%;padding:0;text-align:left}
 .vc img{display:block;width:100%;height:auto}
 .vc .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;color:#fff;font-weight:600;font-size:.875rem;background:linear-gradient(transparent,rgba(30,10,18,.72))}
-.vc.tx{padding:20px 14px;font:italic 500 1.2rem/1.25 'Cormorant Garamond',Georgia,serif;color:var(--ink);min-height:110px;display:flex;align-items:center}
+.vc.tx{padding:20px 14px;font:italic 500 1.2rem/1.25 Fraunces,Georgia,serif;color:var(--ink);min-height:110px;display:flex;align-items:center}
 .vc.vz{border:2px dashed var(--ac);background:none;min-height:96px;display:grid;place-items:center;text-align:center;color:var(--ac-tx);font-weight:600;padding:12px;font-size:.9rem}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav button{border:0;background:none;padding:10px 2px 9px;font-size:.75rem;font-weight:600;color:var(--mut);display:grid;gap:3px;justify-items:center;min-height:58px}
@@ -102,29 +102,6 @@ nav button[aria-current=page]{color:var(--ac-tx)}
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:18px;width:min(92vw,420px)}
 dialog::backdrop{background:rgba(30,10,18,.5)}
 
-/* tema místico e gótico */
-body{background:var(--bg) radial-gradient(1.5px 1.5px at 12% 8%,var(--star) 50%,#0000 51%),radial-gradient(1.5px 1.5px at 78% 14%,var(--star) 50%,#0000 51%),radial-gradient(2px 2px at 42% 22%,var(--star) 50%,#0000 51%),radial-gradient(1.5px 1.5px at 88% 38%,var(--star) 50%,#0000 51%),radial-gradient(1.5px 1.5px at 22% 46%,var(--star) 50%,#0000 51%),radial-gradient(2px 2px at 64% 62%,var(--star) 50%,#0000 51%),radial-gradient(1.5px 1.5px at 8% 78%,var(--star) 50%,#0000 51%),radial-gradient(1.5px 1.5px at 92% 86%,var(--star) 50%,#0000 51%),radial-gradient(120% 60% at 50% -10%,var(--soft) 0%,#0000 70%);background-attachment:fixed}
-h1{font-size:1.75rem;font-weight:700}h2{font-size:1.4rem}
-.now h2{font-size:1.9rem}
-.card{border-color:var(--line);box-shadow:inset 0 1px 0 #ffffff0a}
-.now{border:2px solid var(--ac);box-shadow:0 0 0 4px var(--soft),0 0 28px var(--glow);border-radius:22px 22px 18px 18px}
-.tag,.part,.lua{font-family:Cinzel,serif;letter-spacing:.12em}
-.tag{font-size:.68rem;font-weight:600;border:1px solid currentColor;background:none!important}
-.part{font-size:.78rem;color:var(--ac-tx);display:flex;align-items:center;gap:10px}
-.part::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),#0000)}
-.lua{font-size:.72rem;color:var(--ac-tx);text-transform:uppercase}
-.orn{text-align:center;color:var(--ac);letter-spacing:.6em;margin:4px 0 14px;font-size:.8rem}
-.hero .ano{font:700 3.6rem/1 Cinzel,serif;letter-spacing:.06em;color:var(--ac-tx)}
-.hero input{border-bottom:1px solid var(--ac);font-size:1.6rem;color:var(--ink)}
-.vc{border-radius:50% 50% 14px 14px/72px 72px 14px 14px;border:1px solid var(--ac)}
-.vc img{min-height:120px;object-fit:cover}
-.vc.tx{padding:44px 14px 22px;text-align:center;justify-content:center;font-size:1.3rem;min-height:150px}
-.vc.vz{border:1.5px dashed var(--ac);min-height:130px;padding-top:34px;color:var(--ac-tx);font-family:Cinzel,serif;font-size:.78rem;letter-spacing:.08em}
-.btn{border-radius:12px}.btn.pri{font-weight:700}
-.seg button[aria-pressed=true]{box-shadow:0 1px 3px rgba(0,0,0,.12),inset 0 0 0 1px var(--ac)}
-.xp span.ok,.days button[aria-pressed=true],.pick button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
-nav{background:var(--navbg);backdrop-filter:blur(8px)}
-dialog{box-shadow:0 0 40px #0006}
 .ag{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .ag b{font-variant-numeric:tabular-nums;color:var(--ac-tx)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -205,7 +182,7 @@ function atual(){var D=dia(),L=lista(hoje(),D.r),n=agoraMin(),pend=L.filter(func
 
 /* ---------- Visão ---------- */
 function vVisao(){
-  var A=atual(),h='<div class="hero"><div class="lua">✦ '+lua(hoje())+' ✦</div><div class="ano">2027</div><label class="sm mut" for="pal" style="display:block;margin-top:6px">Minha palavra do ano</label><input id="pal" type="text" maxlength="40" placeholder="toque para escrever" value="'+esc(S.palavra)+'" data-palavra></div>';
+  var A=atual(),h='<div class="hero"><div class="ano">2027</div><label class="sm mut" for="pal" style="display:block;margin-top:6px">Minha palavra do ano</label><input id="pal" type="text" maxlength="40" placeholder="toque para escrever" value="'+esc(S.palavra)+'" data-palavra></div>';
   h+='<div class="vb">';
   S.vb.forEach(function(c,i){
     if(c.tipo==='img')h+='<button class="vc" data-card="'+i+'">'+(IMG[c.id]?'<img src="'+IMG[c.id]+'" alt="'+esc(c.tx||'Foto do meu vision board')+'">':'<span class="vc vz" style="border:0">Foto guardada em outro aparelho</span>')+(c.tx?'<span class="cap">'+esc(c.tx)+'</span>':'')+'</button>';
@@ -213,7 +190,7 @@ function vVisao(){
   });
   if(S.vb.length<6)AREAS.filter(function(a){return !S.vb.some(function(c){return c.area===a[0]})}).slice(0,6-S.vb.length).forEach(function(a){h+='<button class="vc vz" data-foto="'+a[0]+'">+ '+a[1]+'</button>'});
   h+='</div><div class="row"><button class="btn pri" data-foto="">Adicionar foto</button><button class="btn" data-frase>Adicionar frase</button></div>';
-  h+='<p class="sm mut" style="text-align:center;margin:10px 0 6px">Toque em uma foto ou frase para editar ou remover.</p><div class="orn">✦ ☾ ✦</div>';
+  h+='<p class="sm mut" style="text-align:center;margin:10px 0 18px">Toque em uma foto ou frase para editar ou remover.</p>';
   h+='<button class="card" data-go="hoje" style="width:100%;text-align:left;display:block"><span class="sm mut">'+(A.cur?'Agora, '+hl(A.cur.h):A.prox?'Depois, às '+hl(A.prox.h):'Hoje')+'</span><br><b style="font-size:1.1rem">'+esc(A.cur?A.cur.t:A.prox?A.prox.t:'O dia está fechado')+'</b><br><span class="sm" style="color:var(--ac-tx);font-weight:600">Ir para o meu dia</span></button>';
   $('#v-visao').innerHTML=h;
 }
@@ -229,7 +206,7 @@ function abreCard(i){
 function vHoje(){
   var A=atual(),D=A.D,L=A.L,n=A.n,cur=A.cur,prox=A.prox,dt=hoje(),h='';
   var feitos=L.filter(function(b){return D.ok[b.id]===1}).length;
-  h+='<div class="top"><div><h1>'+DIAS_SEM[dt.getDay()]+', '+dt.getDate()+'/'+(dt.getMonth()+1)+'</h1><small>'+hl(toH(n))+' · <span class="lua">'+lua(dt)+'</span></small></div><button class="ico" data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>';
+  h+='<div class="top"><div><h1>'+DIAS_SEM[dt.getDay()]+', '+dt.getDate()+'/'+(dt.getMonth()+1)+'</h1><small>'+hl(toH(n))+'</small></div><button class="ico" data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>';
   h+='<div class="seg" role="group" aria-label="Ritmo de hoje">'+[['l','Dia leve'],['h','Dia habitual']].map(function(r){return '<button data-ritmo="'+r[0]+'" aria-pressed="'+(D.r===r[0])+'">'+r[1]+'</button>'}).join('')+'</div>';
   h+='<p class="sm mut" style="margin:0 2px 14px">'+{l:'Só o que segura o humor: remédios, comer, mexer o corpo um pouco, o que já está marcado e dormir no horário.',h:'Um bloco por vez. Olhe só para o próximo.'}[D.r]+'</p>';
   if(D.reg.s===undefined&&n<14*60)h+='<div class="card"><b>Quantas horas você dormiu?</b><div class="pick" style="margin-top:10px">'+[4,5,6,7,8,9].map(function(x){return '<button data-sono="'+x+'">'+(x===4?'4 ou menos':x===9?'9 ou mais':x)+'</button>'}).join('')+'</div></div>';
