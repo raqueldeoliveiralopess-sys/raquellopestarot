@@ -644,5 +644,17 @@ footer p{max-width:760px;margin:10px auto 0}
   <a class="bt" href="#oferta">Ver os planos</a>
 </div>
 
+<script>
+// Leva a origem da visita (utm_* do link da bio) até o checkout, para a venda aparecer com a origem na Kiwify.
+(function(){try{
+  var q=new URLSearchParams(location.search),nomes=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'],g={};
+  try{g=JSON.parse(sessionStorage.getItem('origem')||'{}')||{};}catch(e){}
+  nomes.forEach(function(n){var v=q.get(n);if(v)g[n]=v.slice(0,120);});
+  try{sessionStorage.setItem('origem',JSON.stringify(g));}catch(e){}
+  if(!Object.keys(g).length)return;
+  document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(function(a){
+    var u=new URL(a.href);Object.keys(g).forEach(function(n){if(nomes.indexOf(n)>-1)u.searchParams.set(n,g[n]);});a.href=u.toString();});
+}catch(e){}})();
+</script>
 </body>
 </html>
