@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>COB · Curso Online de Bruxaria do Coven Strix</title>
-<meta name="description" content="Estude bruxaria com ordem, com fonte e com companhia. Aulas de bruxaria natural, filosofia clássica e bruxaria hekatina, apps para aprender Tarot e Lenormand, comunidade e rituais coletivos da Roda do Ano. R$ 20 por mês, para maiores de 18 anos.">
+<meta name="description" content="Estude bruxaria com ordem, com fonte e com companhia. Aulas de bruxaria natural, filosofia clássica e bruxaria hekatina, apps para aprender Tarot e Lenormand, comunidade e rituais coletivos da Roda do Ano. Plano anual por R$ 98 ou mensal por R$ 20, para maiores de 18 anos.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="COB · Curso Online de Bruxaria">
-<meta property="og:description" content="Aulas, dois apps para aprender Tarot e Lenormand, comunidade e rituais coletivos da Roda do Ano. R$ 20 por mês, para maiores de 18 anos.">
+<meta property="og:description" content="Aulas, dois apps para aprender Tarot e Lenormand, comunidade e rituais coletivos da Roda do Ano. Menos de R$ 0,30 por dia no plano anual. Para maiores de 18 anos.">
 <meta property="og:image" content="https://covenstrixcob.netlify.app/curso/img/og.jpg">
 <meta name="theme-color" content="#0A0A0B">
 <meta name="color-scheme" content="dark">
@@ -108,6 +108,20 @@ section{padding:clamp(56px,9vw,104px) 0}
 .vis .foto{width:100%;aspect-ratio:16/10;overflow:hidden}
 .vis .foto img{width:100%;height:100%;object-fit:cover;object-position:center top}
 
+/* valor de cada item */
+.val{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:16px}
+.val s{color:var(--prata2);font-size:19px}
+.papel .val s{color:var(--tinta2)}
+.val small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--prata2)}
+.papel .val small{color:var(--tinta2)}
+.selo-v{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding:5px 11px 4px;background:linear-gradient(180deg,#FFFFFF,#C9CCD1);color:#0A0A0B}
+.papel .selo-v{background:var(--tinta);color:var(--papel)}
+.total-b{margin-top:8px;border:1px solid var(--prata2);padding:clamp(22px,4vw,34px);display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center}
+.total-b b{font-family:var(--tit);font-weight:500;font-size:clamp(26px,4vw,36px);line-height:1.1}
+.total-b s{font-family:var(--tit);font-size:clamp(34px,6vw,54px);color:var(--prata2);white-space:nowrap}
+.total-b p{grid-column:1/-1;font-size:clamp(21px,2.6vw,25px);font-style:italic;color:var(--prata)}
+.total-b .bt{grid-column:1/-1;justify-self:start;margin-top:6px}
+
 /* ainda no app */
 .mais{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--tinta)}
 .mais>div{padding:22px 22px 22px 0;border-bottom:1px solid var(--fio-claro)}
@@ -123,13 +137,33 @@ section{padding:clamp(56px,9vw,104px) 0}
 .pilha li{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--fio)}
 .pilha b{font-weight:500;font-size:20px}
 .pilha small{display:block;font-size:15.5px;color:var(--prata2);font-weight:400}
-.pilha .v{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--prata);white-space:nowrap}
+.pilha .v{white-space:nowrap;text-align:right;color:var(--prata2);font-size:18px}
+.pilha .tot{border-bottom:0;padding-top:20px}
+.pilha .tot b{font-family:var(--tit);font-size:27px}
+.pilha .tot .v{font-family:var(--tit);font-size:34px;color:var(--branco)}
+.pilha .tot .v small{display:inline;font-family:var(--txt);font-size:15px;color:var(--prata2)}
 .preco{text-align:center;position:relative}
 .preco .de{font-size:17px;color:var(--prata2)}
 .preco .valor{font-family:var(--tit);font-size:clamp(84px,17vw,132px);line-height:.95;margin:6px 0 2px}
 .preco .valor small{font-size:.3em;letter-spacing:.02em;color:var(--prata)}
 .preco .dia{font-style:italic;color:var(--prata);font-size:20px;margin-bottom:24px}
 .preco .bt{width:100%}
+
+/* planos */
+.planos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:34px auto 0;align-items:stretch}
+.plano{position:relative;border:1px solid var(--fio);background:var(--carvao);padding:clamp(24px,4vw,36px);display:flex;flex-direction:column}
+.plano.dest{border-color:var(--prata)}
+.plano .fita{position:absolute;top:-13px;right:18px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding:6px 12px 5px;background:linear-gradient(180deg,#FFFFFF,#C9CCD1);color:#0A0A0B}
+.plano h3{font-size:30px}
+.plano .p{font-family:var(--tit);font-size:clamp(64px,11vw,92px);line-height:1;margin:12px 0 4px}
+.plano .p small{font-size:.3em;color:var(--prata)}
+.plano .eq{font-style:italic;color:var(--prata);font-size:19px;min-height:2.9em}
+.plano ul{list-style:none;margin:16px 0 24px;padding:0;display:grid;gap:9px;flex:1}
+.plano li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:17.5px;color:var(--prata)}
+.plano li::before{content:'✓';color:var(--branco)}
+.plano .bt{width:100%}
+.plano.sec .bt{background:transparent;color:var(--branco);box-shadow:inset 0 0 0 1px var(--prata)}
+.miudo{max-width:760px;margin:22px auto 0;text-align:center;font-size:15.5px;color:var(--prata2)}
 
 /* risco */
 .risco{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:center;max-width:860px;margin:0 auto}
@@ -188,7 +222,10 @@ footer p{max-width:760px;margin:10px auto 0}
 
 @media (max-width:820px){
   body{font-size:18px}
-  .tres,.mais,.passos,.quatro,.duas{grid-template-columns:minmax(0,1fr)}
+  .tres,.mais,.passos,.quatro,.duas,.planos{grid-template-columns:minmax(0,1fr)}
+  .planos{gap:26px}
+  .total-b{grid-template-columns:minmax(0,1fr)}
+  .total-b .bt{justify-self:stretch}
   .tres>div,.tres>div+div,.mais>div,.mais>div:not(:nth-child(3n+1)){padding:22px 0;border-left:0}
   .frente,.bonus,.conduz{grid-template-columns:minmax(0,1fr)}
   .frente.inv .img{order:0}
@@ -200,8 +237,11 @@ footer p{max-width:760px;margin:10px auto 0}
   .hero .bt,.fecho .bt{width:100%}
   .barra{display:flex}
   .hero .cx{padding-top:52vw}
-  .pilha li{grid-template-columns:1fr}
-  .pilha .v{display:none}
+  .pilha li{grid-template-columns:1fr auto;gap:6px 12px}
+  .pilha b{font-size:18.5px}
+  .pilha .tot{grid-template-columns:minmax(0,1fr)}
+  .pilha .tot b{font-size:24px}
+  .pilha .tot .v{text-align:left;font-size:38px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bt{transition:none}}
 </style>
@@ -211,7 +251,7 @@ footer p{max-width:760px;margin:10px auto 0}
 <header class="topo">
   <div class="cx">
     <a class="marca" href="#topo" aria-label="COB, Curso Online de Bruxaria">COB<small>Coven Strix</small></a>
-    <a class="bt" href="https://pay.kiwify.com.br/gBIjxOd">Entrar · R$ 20/mês</a>
+    <a class="bt" href="#oferta">Ver os planos</a>
   </div>
 </header>
 
@@ -224,10 +264,10 @@ footer p{max-width:760px;margin:10px auto 0}
     <p class="rot">Curso Online de Bruxaria · Coven Strix</p>
     <h1 class="prata-t">Estude bruxaria com ordem, com fonte e com companhia.</h1>
     <p class="lead">O COB reúne em um só aplicativo as aulas do Coven Strix, dois apps para aprender Tarot e Lenormand do zero ao avançado, a comunidade e os rituais coletivos da Roda do Ano.</p>
-    <a class="bt" href="https://pay.kiwify.com.br/gBIjxOd">Quero estudar no COB <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="bt" href="#oferta">Quero estudar no COB <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <ul class="selos">
-      <li>R$ 20 por mês</li>
-      <li>Sem fidelidade</li>
+      <li>Menos de R$ 0,30 por dia no plano anual</li>
+      <li>Ou R$ 20 por mês, sem fidelidade</li>
       <li>Para maiores de 18 anos</li>
     </ul>
   </div>
@@ -282,6 +322,7 @@ footer p{max-width:760px;margin:10px auto 0}
         <h3>Bruxaria natural</h3>
         <p>A base de quem pratica em casa, com o que tem à mão. As ervas e os seus cuidados, as fases da Lua, as velas e a Roda do Ano no calendário do hemisfério sul.</p>
         <ul><li>Ervas</li><li>Lua</li><li>Velas</li><li>Roda do Ano</li></ul>
+        <p class="val"><small>Valor</small><s>R$ 198</s><span class="selo-v">Incluído</span></p>
       </div>
     </article>
 
@@ -292,6 +333,7 @@ footer p{max-width:760px;margin:10px auto 0}
         <h3>Filosofia clássica aplicada à bruxaria</h3>
         <p>De onde vêm as ideias que sustentam a prática: os filósofos antigos, os Oráculos Caldeus, a Alma do Mundo e a teurgia. Para entender o porquê antes do como.</p>
         <ul><li>Filósofos antigos</li><li>Oráculos Caldeus</li><li>Teurgia</li></ul>
+        <p class="val"><small>Valor</small><s>R$ 298</s><span class="selo-v">Incluído</span></p>
       </div>
     </article>
 
@@ -302,6 +344,7 @@ footer p{max-width:760px;margin:10px auto 0}
         <h3>Bruxaria hekatina</h3>
         <p>Hekate pelas fontes e pelo culto: os epítetos, as tochas, a chave e a encruzilhada, a Lua escura e a devoção no dia a dia.</p>
         <ul><li>Epítetos</li><li>Símbolos</li><li>Lua escura</li><li>Devoção</li></ul>
+        <p class="val"><small>Valor</small><s>R$ 298</s><span class="selo-v">Incluído</span></p>
       </div>
     </article>
 
@@ -314,8 +357,8 @@ footer p{max-width:760px;margin:10px auto 0}
   <div class="cx">
     <div class="cab">
       <p class="rot">Entra junto</p>
-      <h2 class="prata-t">Quatro bônus que já vêm na assinatura</h2>
-      <p class="lead">Cada um resolve uma coisa que, sozinha, pediria outro curso ou outro grupo.</p>
+      <h2 class="prata-t">Quatro bônus que você leva de graça</h2>
+      <p class="lead">Assinando o COB, você leva os quatro sem pagar nada a mais. Cada um resolve uma coisa que, sozinha, pediria outro curso ou outro grupo.</p>
     </div>
 
     <article class="bonus">
@@ -330,7 +373,7 @@ footer p{max-width:760px;margin:10px auto 0}
           <li>Quiz e tiragens para treinar a leitura</li>
           <li>Jornada em sete capítulos, dos Arcanos Maiores aos quatro naipes</li>
         </ul>
-        <p class="antes">Vendido sozinho, o Grimório Arcano custava R$ 29,90 por mês. No COB ele está incluído.</p>
+        <p class="val"><small>Valor normal</small><s>R$ 128</s><span class="selo-v">Grátis</span></p>
       </div>
       <div class="vis">
         <div class="fone"><img src="img/app-tarot.webp" width="390" height="760" loading="lazy" decoding="async" alt="Tela inicial do Grimório Arcano, com a carta do dia"></div>
@@ -350,6 +393,7 @@ footer p{max-width:760px;margin:10px auto 0}
           <li>O tempo nas cartas: velozes, lentas e paradas</li>
           <li>Flashcards, quiz e dez tiragens, da carta do dia ao quadrado de nove</li>
         </ul>
+        <p class="val"><small>Valor normal</small><s>R$ 128</s><span class="selo-v">Grátis</span></p>
       </div>
       <div class="vis">
         <div class="fone"><img src="img/app-lenormand.webp" width="390" height="760" loading="lazy" decoding="async" alt="Tela inicial do Grimório Lenormand, com a carta do dia"></div>
@@ -369,6 +413,7 @@ footer p{max-width:760px;margin:10px auto 0}
           <li>Práticas de Tiragens, para exercitar a leitura</li>
           <li>Sem propaganda, sem pressão e com sigilo sobre o que é dito nos grupos</li>
         </ul>
+        <p class="val"><small>Valor normal</small><s>R$ 102</s><span class="selo-v">Grátis</span></p>
       </div>
       <div class="vis"><div class="foto"><img src="img/coruja.webp" width="1200" height="640" loading="lazy" decoding="async" alt="Coruja-das-torres pousada em um galho, à noite"></div></div>
     </article>
@@ -384,9 +429,16 @@ footer p{max-width:760px;margin:10px auto 0}
           <li>Datas no calendário do hemisfério sul</li>
           <li>Uma versão sem divindade para quem prefere celebrar assim</li>
         </ul>
+        <p class="val"><small>Valor normal</small><s>R$ 288</s><span class="selo-v">Grátis</span></p>
       </div>
       <div class="vis"><div class="foto"><img src="img/caldeirao.webp" width="1200" height="600" loading="lazy" decoding="async" alt="Caldeirão de ferro com fogo, ervas secas e folhas de louro"></div></div>
     </article>
+
+    <div class="total-b">
+      <b>Valor total dos bônus</b><s>R$ 646</s>
+      <p>Você leva os quatro sem pagar nada a mais.</p>
+      <a class="bt" href="#oferta">Garantir os meus bônus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
   </div>
 </section>
 
@@ -396,6 +448,7 @@ footer p{max-width:760px;margin:10px auto 0}
     <div class="cab">
       <p class="rot">E ainda</p>
       <h2>O que mais está dentro do app</h2>
+      <p class="lead">Vendido à parte, este conjunto passaria de R$ 398. Na assinatura, vem junto.</p>
     </div>
     <div class="mais">
       <div><p class="rot">Aula gravada</p><h3>Clube do Livro</h3><p>Uma obra de referência por vez, com dúvidas embaixo de cada aula e perguntas para o seu grimório.</p></div>
@@ -408,32 +461,58 @@ footer p{max-width:760px;margin:10px auto 0}
   </div>
 </section>
 
-<!-- 7. A oferta: tudo empilhado, depois o preço e a conta -->
+<!-- 7. A oferta: tudo empilhado com o valor de cada item, o total e os dois planos -->
 <section class="oferta" id="oferta">
   <div class="cx">
     <div class="cab meio">
       <p class="rot">A assinatura</p>
-      <h2 class="prata-t">Tudo isso, em uma assinatura só</h2>
+      <h2 class="prata-t">O COB inteiro por menos de R$ 0,30 por dia.</h2>
+      <p class="lead">No plano anual, tudo o que está nesta página sai por R$ 98 por ano. Se preferir, assine mês a mês por R$ 20.</p>
     </div>
     <div class="caixa">
       <ul class="pilha">
-        <li><b>Aulas de bruxaria natural<small>Ervas, Lua, velas e a Roda do Ano</small></b><span class="v">Incluído</span></li>
-        <li><b>Aulas de filosofia clássica aplicada à bruxaria<small>O porquê antes do como</small></b><span class="v">Incluído</span></li>
-        <li><b>Aulas de bruxaria hekatina<small>Hekate pelas fontes e pelo culto</small></b><span class="v">Incluído</span></li>
-        <li><b>Bônus 1 · Grimório Arcano<small>Tarot do zero ao avançado. Sozinho, custava R$ 29,90 por mês</small></b><span class="v">Incluído</span></li>
-        <li><b>Bônus 2 · Grimório Lenormand<small>Lenormand do zero ao avançado</small></b><span class="v">Incluído</span></li>
-        <li><b>Bônus 3 · Comunidade do Coven Strix<small>Três grupos de convivência, estudo e prática</small></b><span class="v">Incluído</span></li>
-        <li><b>Bônus 4 · Rituais coletivos da Roda do Ano<small>Com apostila de preparo no aplicativo</small></b><span class="v">Incluído</span></li>
-        <li><b>Clube do Livro, Biblioteca, Lua, Planner 2027 e trilhas<small>Tudo no mesmo app, com o mesmo login</small></b><span class="v">Incluído</span></li>
+        <li><b>Aulas de bruxaria natural<small>Ervas, Lua, velas e a Roda do Ano</small></b><s class="v">R$ 198</s></li>
+        <li><b>Aulas de filosofia clássica aplicada à bruxaria<small>O porquê antes do como</small></b><s class="v">R$ 298</s></li>
+        <li><b>Aulas de bruxaria hekatina<small>Hekate pelas fontes e pelo culto</small></b><s class="v">R$ 298</s></li>
+        <li><b>Bônus 1 · Grimório Arcano<small>O app para aprender Tarot do zero ao avançado</small></b><s class="v">R$ 128</s></li>
+        <li><b>Bônus 2 · Grimório Lenormand<small>O app para aprender Lenormand do zero ao avançado</small></b><s class="v">R$ 128</s></li>
+        <li><b>Bônus 3 · Comunidade do Coven Strix<small>Três grupos de convivência, estudo e prática</small></b><s class="v">R$ 102</s></li>
+        <li><b>Bônus 4 · Rituais coletivos da Roda do Ano<small>Com apostila de preparo no aplicativo</small></b><s class="v">R$ 288</s></li>
+        <li><b>Clube do Livro, Biblioteca, Lua, Planner 2027 e trilhas<small>Tudo no mesmo app, com o mesmo login</small></b><s class="v">R$ 398</s></li>
+        <li class="tot"><b>Valor de tudo, vendido separadamente</b><span class="v"><small>mais de </small>R$ 1.838</span></li>
       </ul>
-      <div class="preco">
-        <p class="de">Só o app de Tarot custava R$ 29,90 por mês. O COB inteiro sai por</p>
-        <p class="valor prata-t"><small>R$</small> 20<small> /mês</small></p>
-        <p class="dia">Menos de R$ 0,70 por dia.</p>
-        <a class="bt" href="https://pay.kiwify.com.br/gBIjxOd">Entrar para o COB <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <p class="nota">Pagamento pela Kiwify. Para maiores de 18 anos.</p>
+    </div>
+
+    <div class="planos">
+      <div class="plano dest">
+        <span class="fita">Melhor valor</span>
+        <h3>Plano anual</h3>
+        <p class="p prata-t"><small>R$</small> 98<small> /ano</small></p>
+        <p class="eq">Equivale a R$ 8,17 por mês. São R$ 142 a menos do que doze meses no plano mensal.</p>
+        <ul>
+          <li>As três frentes de aula</li>
+          <li>Grimório Arcano e Grimório Lenormand</li>
+          <li>Comunidade do Coven Strix</li>
+          <li>Rituais coletivos da Roda do Ano</li>
+          <li>Clube do Livro, Biblioteca, Lua, Planner 2027 e trilhas</li>
+        </ul>
+        <a class="bt" href="https://pay.kiwify.com.br/hGoGdyA">Quero o plano anual <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="plano sec">
+        <h3>Plano mensal</h3>
+        <p class="p prata-t"><small>R$</small> 20<small> /mês</small></p>
+        <p class="eq">Sem fidelidade: saia quando quiser.</p>
+        <ul>
+          <li>As três frentes de aula</li>
+          <li>Grimório Arcano e Grimório Lenormand</li>
+          <li>Comunidade do Coven Strix</li>
+          <li>Rituais coletivos da Roda do Ano</li>
+          <li>Clube do Livro, Biblioteca, Lua, Planner 2027 e trilhas</li>
+        </ul>
+        <a class="bt" href="https://pay.kiwify.com.br/gBIjxOd">Quero o plano mensal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
+    <p class="miudo">Pagamento seguro pela Kiwify. Para maiores de 18 anos. Os valores riscados são o preço de cada item se vendido separadamente, em pagamento único.</p>
   </div>
 </section>
 
@@ -443,9 +522,9 @@ footer p{max-width:760px;margin:10px auto 0}
     <div class="risco">
       <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="28" r="15"/><circle cx="50" cy="28" r="5"/><path d="M50 43v46M50 68h14M50 80h10"/></svg>
       <div>
-        <h2>Sem fidelidade. A chave fica com você.</h2>
-        <p>A assinatura é mensal e você sai quando quiser, sem multa. Se sair, o acesso fica pausado e as suas anotações continuam guardadas: voltando, você encontra tudo na mesma conta.</p>
-        <p>E, como em toda compra feita pela internet, você tem 7 dias para desistir e pedir o valor de volta.</p>
+        <h2>A chave fica com você.</h2>
+        <p>No plano mensal não há fidelidade: você sai quando quiser, sem multa. No anual, você garante doze meses de acesso de uma vez. Se sair, o acesso fica pausado e as suas anotações continuam guardadas: voltando, você encontra tudo na mesma conta.</p>
+        <p>E, nos dois planos, como em toda compra feita pela internet, você tem 7 dias para desistir e pedir o valor de volta.</p>
       </div>
     </div>
   </div>
@@ -504,7 +583,7 @@ footer p{max-width:760px;margin:10px auto 0}
       <h2 class="prata-t">Três passos até a primeira aula</h2>
     </div>
     <div class="passos">
-      <div class="cartao"><h3>Assine</h3><p>A assinatura é mensal, de R$ 20, e o pagamento é feito pela Kiwify.</p></div>
+      <div class="cartao"><h3>Escolha o plano</h3><p>Anual, por R$ 98, ou mensal, por R$ 20. O pagamento é feito pela Kiwify.</p></div>
       <div class="cartao"><h3>Crie a sua conta</h3><p>No aplicativo, use o mesmo e-mail da compra. O cadastro pede nome completo, CPF, e-mail, WhatsApp, data de nascimento e o aceite dos Preceitos.</p></div>
       <div class="cartao"><h3>Comece</h3><p>Com o pagamento confirmado, o acesso abre sozinho. Os links dos grupos ficam na área de membros.</p></div>
     </div>
@@ -522,9 +601,10 @@ footer p{max-width:760px;margin:10px auto 0}
       <details><summary>Preciso ter experiência?</summary><p>Não. O Clube do Livro começa pela história da bruxaria, os dois aplicativos de cartas partem do zero e o kit de boas-vindas traz um guia de primeiros passos.</p></details>
       <details><summary>O Coven é uma religião?</summary><p>É uma comunidade independente de estudo. Não exige vinculação religiosa nem culto obrigatório, e a sua liberdade de crença é respeitada.</p></details>
       <details><summary>Os dois aplicativos de cartas estão mesmo incluídos?</summary><p>Estão. O mesmo login abre o COB, o Grimório Arcano e o Grimório Lenormand, sem pagar nada a mais.</p></details>
+      <details><summary>Qual é a diferença entre o plano anual e o mensal?</summary><p>O conteúdo é o mesmo. No anual você paga R$ 98 uma vez por ano, o que equivale a R$ 8,17 por mês. No mensal você paga R$ 20 por mês e sai quando quiser.</p></details>
       <details><summary>As aulas são ao vivo?</summary><p>As aulas são gravadas e ficam no aplicativo, para você assistir quando puder. Quando há encontro ao vivo, ligar a câmera e o microfone é opcional.</p></details>
       <details><summary>Funciona no celular?</summary><p>Sim. O aplicativo abre no navegador do celular e do computador e pode ser instalado na tela inicial. A entrada é por um link enviado ao seu e-mail.</p></details>
-      <details><summary>Posso sair quando quiser?</summary><p>Pode, a qualquer momento. Sem a assinatura ativa o acesso fica pausado, e os seus dados e anotações continuam guardados. Se você voltar, encontra tudo na mesma conta.</p></details>
+      <details><summary>Posso sair quando quiser?</summary><p>No plano mensal, pode, a qualquer momento. No anual, o acesso vale pelos doze meses pagos. Sem a assinatura ativa o acesso fica pausado, e os seus dados e anotações continuam guardados. Se você voltar, encontra tudo na mesma conta.</p></details>
       <details><summary>O que o COB não ensina?</summary><p>Magia do Caos e Thelema não fazem parte das aulas, por decisão pedagógica. Também não se ensinam amarrações nem práticas para prejudicar ou coagir alguém.</p></details>
       <details><summary>Por que só maiores de 18 anos?</summary><p>A comunidade é exclusiva para adultos, e o cadastro pede a data de nascimento.</p></details>
     </div>
@@ -536,9 +616,9 @@ footer p{max-width:760px;margin:10px auto 0}
   <div class="fundo" aria-hidden="true"></div>
   <div class="cx">
     <h2 class="prata-t">As tochas estão acesas.</h2>
-    <p class="lead">A porta está aberta para quem quer estudar. Aulas, dois apps de cartas, comunidade e rituais coletivos, por R$ 20 por mês.</p>
-    <a class="bt" href="https://pay.kiwify.com.br/gBIjxOd">Quero estudar no COB <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <p class="nota">Sem fidelidade. Saia quando quiser.</p>
+    <p class="lead">A porta está aberta para quem quer estudar. Aulas, dois apps de cartas, comunidade e rituais coletivos, por menos de R$ 0,30 por dia.</p>
+    <a class="bt" href="#oferta">Quero estudar no COB <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="nota">Plano anual por R$ 98, ou mensal por R$ 20.</p>
   </div>
 </section>
 
@@ -553,8 +633,8 @@ footer p{max-width:760px;margin:10px auto 0}
 </footer>
 
 <div class="barra">
-  <div><b>R$ 20 <span style="font-size:.6em">/mês</span></b><small>Sem fidelidade</small></div>
-  <a class="bt" href="https://pay.kiwify.com.br/gBIjxOd">Quero entrar</a>
+  <div><b>R$ 98 <span style="font-size:.6em">/ano</span></b><small>ou R$ 20 por mês</small></div>
+  <a class="bt" href="#oferta">Ver os planos</a>
 </div>
 
 </body>

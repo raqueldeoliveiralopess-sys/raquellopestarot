@@ -21,10 +21,12 @@ Como está montado:
 
 ## Página de vendas do COB (`/curso/`)
 
-Fica em `curso/index.html` (HTML puro, com as imagens em `curso/img/`) e é publicada em `https://covenstrixcob.netlify.app/curso/`. Segue o tema gótico preto e branco e a estrutura de oferta do Hormozi: problema, solução, as três frentes de aula (bruxaria natural, filosofia clássica aplicada à bruxaria e bruxaria hekatina), quatro bônus (Grimório Arcano, Grimório Lenormand, comunidade do Coven Strix e rituais coletivos da Roda do Ano), a pilha de tudo o que entra, o preço (R$ 20 por mês), a saída sem fidelidade, para quem é, quem conduz, como entrar e dúvidas.
+Fica em `curso/index.html` (HTML puro, com as imagens em `curso/img/`) e é publicada em `https://covenstrixcob.netlify.app/curso/`. Segue o tema gótico preto e branco e a estrutura de oferta do Hormozi: problema, solução, as três frentes de aula (bruxaria natural, filosofia clássica aplicada à bruxaria e bruxaria hekatina), quatro bônus (Grimório Arcano, Grimório Lenormand, comunidade do Coven Strix e rituais coletivos da Roda do Ano), a pilha de tudo o que entra com o valor de cada item, os dois planos, a garantia, para quem é, quem conduz, como entrar e dúvidas.
 
-- Todos os botões levam ao checkout do Coven na Kiwify (`https://pay.kiwify.com.br/gBIjxOd`, o mesmo de `checkoutCoven`).
-- A página não tem rastreadores (sem Pixel) nem depoimentos, e não atribui valores inventados aos bônus: a única âncora de preço é a real, o Grimório Arcano vendido sozinho por R$ 29,90 por mês até 30/11/2026.
+- **Dois planos, do mesmo produto na Kiwify (Coven Strix):** anual por R$ 98 (`https://pay.kiwify.com.br/hGoGdyA`) e mensal por R$ 20 (`https://pay.kiwify.com.br/gBIjxOd`, o de `checkoutCoven`). Os botões do topo, da abertura e do fecho levam à seção dos planos (`#oferta`).
+- **Valores empilhados (definidos pela Raquel em 11/12/2026, preço de cada item se vendido separadamente, em pagamento único):** bruxaria natural R$ 198; filosofia clássica R$ 298; bruxaria hekatina R$ 298; Grimório Arcano R$ 128; Grimório Lenormand R$ 128; comunidade R$ 102; rituais coletivos R$ 288; o restante do app, mais de R$ 398. Bônus somam R$ 646; tudo, mais de R$ 1.838. Ao mudar um valor, refaça as duas somas na página.
+- **Webhook:** `ehCoven` em `netlify/functions/kiwify-webhook.mjs` reconhece a compra pelo id do produto, pelo código de um dos dois checkouts ou pelo nome "Coven Strix".
+- A página não tem rastreadores (sem Pixel), depoimentos nem urgência falsa ("só hoje").
 - Regras de marca: nada de "Raquel", "Lopes", telefone escrito ou endereço do app; quem conduz é a Sacerdotisa Strix.
 - As fotos de fundo foram geradas no Magnific para as artes do @covendehekate; as telas dos apps são capturas reais com conta de teste.
 

@@ -10,7 +10,7 @@
 //   KIWIFY_PRODUCT_ID          (opcional) id do produto Grimório; avisos de outros produtos são ignorados
 //   KIWIFY_TOKEN_COVEN         (opcional) token do webhook do Coven, se ele for um webhook separado na Kiwify
 //   KIWIFY_COVEN_PRODUCT_ID    (opcional) id do produto Coven Strix. Sem ele, o aviso é reconhecido pelo checkout ou pelo nome do produto
-//   KIWIFY_COVEN_CHECKOUT      (opcional) código do checkout do Coven; padrão gBIjxOd
+//   KIWIFY_COVEN_CHECKOUT      (opcional) códigos dos checkouts do Coven, separados por vírgula; padrão gBIjxOd (mensal) e hGoGdyA (anual)
 //   COB_URL                    (opcional) endereço do app do COB; padrão APP_URL + /cob/
 //   BREVO_API_KEY              (opcional) chave de API do Brevo; com ela, a assinante nova recebe o e-mail de boas-vindas
 //   APP_URL                    (opcional) endereço do app; padrão https://covenstrixcob.netlify.app
@@ -62,8 +62,9 @@ export function classify(body) {
 export function ehCoven(c, env = process.env) {
   const id = env.KIWIFY_COVEN_PRODUCT_ID;
   if (id && c.produto) return c.produto === id;
-  const ck = String(env.KIWIFY_COVEN_CHECKOUT || 'gBIjxOd').toLowerCase();
-  if (c.checkout && String(c.checkout).toLowerCase().replace(/^.*\//, '') === ck) return true;
+  // dois checkouts do mesmo produto: gBIjxOd (mensal) e hGoGdyA (anual); a variável aceita uma lista separada por vírgula
+  const cks = String(env.KIWIFY_COVEN_CHECKOUT || 'gBIjxOd,hGoGdyA').toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
+  if (c.checkout && cks.includes(String(c.checkout).toLowerCase().replace(/^.*\//, ''))) return true;
   return /coven\s*strix/i.test(c.produtoNome || '');
 }
 
