@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#DADDE1"/><stop offset="1" stop-color="#8F939B"/></linearGradient><radialGradient id="h" cx=".5" cy=".12" r=".75"><stop offset="0" stop-color="#C9CCD1" stop-opacity=".2"/><stop offset=".7" stop-color="#0A0A0B" stop-opacity="0"/></radialGradient></defs>
+<rect width="512" height="512" fill="#0A0A0B"/><rect width="512" height="512" fill="url(#h)"/>
+<path d="M132 428V250C132 158 196 104 256 72C316 104 380 158 380 250V428Z" fill="#111113" stroke="url(#p)" stroke-width="9" stroke-linejoin="round"/>
+<path d="M152 428V252C152 174 206 126 256 98C306 126 360 174 360 252V428" fill="none" stroke="#C9CCD1" stroke-opacity=".45" stroke-width="3"/>
+<path d="M256 34l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="url(#p)"/><path d="M256 262c-28-36-74-20-74 18 0 36 42 62 74 92 32-30 74-56 74-92 0-38-46-54-74-18z" fill="url(#p)"/><text x="256" y="216" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="46" fill="#DADDE1">24</text></svg>

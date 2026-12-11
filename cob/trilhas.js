@@ -1,0 +1,267 @@
+// COB — trilhas de leitura: caminhos pelos livros da Estante, em etapas, cada uma fechada por uma prática.
+//
+// Cada livro da trilha é ligado ao livro da Estante pelo TÍTULO, sem depender do número dele no banco:
+//   achar: alternativas; cada alternativa é uma lista de trechos que precisam aparecer todos no título (sem acento, minúsculas)
+//   fora:  trechos que NÃO podem aparecer (para não pegar outro livro de nome parecido)
+//   prefere: se houver mais de um título que serve, ganha o que tiver um destes trechos (em geral o sobrenome de quem escreveu)
+//   requer:  id de outra trilha, ou lista de ids; esta só abre para quem concluiu todas (a admin vê sempre).
+//            Hoje nenhuma trilha usa: a pedido da dona, todas ficam abertas e a ordem é só sugestão.
+//   convite: texto do cartão enquanto a trilha não foi começada (padrão: "Comece por aqui")
+//   leque:   ids dos três livros cujas capas aparecem no topo
+// Se a admin trocar o arquivo de um livro na Estante, a trilha continua achando pelo título.
+// Ao mudar este arquivo, suba o ?v= no index.html e o CACHE no sw.js.
+window.TRILHAS=[
+  {
+    id:'bruxaria-natural',
+    selo:'Trilha inicial',
+    titulo:'Bruxaria natural com ervas, Lua e velas',
+    resumo:'Oito livros da Estante, em três etapas, para começar a praticar em casa com ervas, fases da Lua e velas. Cada etapa termina com uma prática simples para o seu grimório.',
+    porque:'É o caminho que o Coven indica para quem está chegando. Siga na ordem e no seu tempo: não há prazo.',
+    etapas:[
+      {
+        id:'e1', nome:'Fundamentos',
+        objetivo:'Entender o que é bruxaria natural e aprender a olhar para o lugar onde você vive.',
+        livros:[
+          {id:'bruxa-natural', titulo:'Bruxa Natural', autor:'Arin Murphy-Hiscock',
+            nota:'A porta de entrada. A autora mostra a bruxaria verde a partir da casa, do quintal e da rua, sem exigir religião nem ferramentas caras. Leia sem pressa: é a base de tudo o que vem depois.',
+            achar:[['bruxa natural']], fora:['casa da bruxa','bem-estar','bem estar'], prefere:['guia completo','hiscock']},
+          {id:'elementos-magia-natural', titulo:'Elementos da Magia Natural', autor:'Marian Green',
+            nota:'Terra, água, fogo e ar como alicerce da prática. Enquanto lê, repare onde cada elemento já aparece no seu dia: o banho, o fogão, a janela aberta, os vasos.',
+            achar:[['elementos','magia natural']], prefere:['marian','green']}
+        ],
+        pratica:{id:'p1',
+          texto:'Durante sete dias, anote no grimório a fase da Lua, o tempo lá fora e uma planta que cruzou o seu caminho: na rua, no quintal ou na cozinha. Ainda não é hora de interpretar. É hora de olhar.',
+          dica:'A fase da Lua de cada dia está na aba Lua.'}
+      },
+      {
+        id:'e2', nome:'Aprofundamento',
+        objetivo:'Conhecer as ervas mais comuns e os ciclos da Lua e das estações, que dão ritmo à prática.',
+        livros:[
+          {id:'enciclopedia-ervas', titulo:'Enciclopédia de Ervas Mágicas', autor:'Scott Cunningham',
+            nota:'Livro de consulta, para ter sempre à mão. Reúne o uso mágico tradicional de centenas de plantas. É uso ritual, e não indicação de saúde: várias ervas citadas são tóxicas e não devem ser ingeridas.',
+            achar:[['enciclopedia','ervas']], prefere:['cunningham']},
+          {id:'livro-magico-lua', titulo:'Livro Mágico da Lua', autor:'D. J. Conway',
+            nota:'Mitos, tradições e rituais ligados à Lua ao longo do ano. Ajuda a entender o que cada fase pede e o que ela favorece.',
+            achar:[['magico da lua'],['magia da lua']], prefere:['conway']},
+          {id:'roda-do-ano', titulo:'Guia Prático para Celebrar a Roda do Ano', autor:'',
+            nota:'Os oito sabás celebrados com gestos simples. Atenção ao calendário: muitos livros seguem o hemisfério norte. No Brasil a Roda gira ao contrário, e a aba Lua já mostra as datas daqui.',
+            achar:[['celebrar','roda do ano'],['roda do ano']]}
+        ],
+        pratica:{id:'p2',
+          texto:'Escolha três ervas que você já tem em casa e conhece bem, como alecrim, manjericão e louro. Faça uma ficha de cada uma: uso tradicional, cuidados e a fase da Lua que combina com ela. Use só plantas que você identifica com certeza.',
+          dica:'As Fichas para o grimório, no kit de boas-vindas, servem para isso. Na Biblioteca, cada erva traz os cuidados e a toxicidade.'}
+      },
+      {
+        id:'e3', nome:'Prática',
+        objetivo:'Preparar banhos simples, receitas e um trabalho com vela, anotando o que fez e o que percebeu.',
+        livros:[
+          {id:'manual-magia-ervas', titulo:'Manual de Magia com as Ervas', autor:'Bruno Gimenes e Patrícia Cândido',
+            nota:'Banhos, defumações e sachês com plantas fáceis de encontrar no Brasil. Compare as receitas com as fichas que você fez na etapa anterior.',
+            achar:[['manual','magia','ervas']], prefere:['gimenes','candido']},
+          {id:'cozinha-bruxa-moderna', titulo:'A Cozinha da Bruxa Moderna', autor:'Eddie Van Feu',
+            nota:'A autora brasileira leva a prática para o fogão: temperos, receitas e intenção no preparo. Um jeito discreto de praticar todos os dias.',
+            achar:[['cozinha','bruxa']], prefere:['van feu','eddie']},
+          {id:'magia-das-velas', titulo:'A Magia das Velas', autor:'Gerina Dunwich',
+            nota:'Velas, cores e óleos. É aqui que as fichas de ervas e o calendário da Lua se encontram em um rito curto.',
+            achar:[['magia das velas']], prefere:['dunwich']}
+        ],
+        pratica:{id:'p3',
+          texto:'Na Lua cheia, prepare um banho com uma erva das suas fichas, do pescoço para baixo, depois de testar em um pedacinho da pele. Se quiser, acenda uma vela em um pires firme e fique por perto até ela apagar. Depois anote o que fez e como se sentiu.',
+          dica:'Prefere sem fogo? Troque a vela por uma tigela com água. Gestantes, lactantes e quem usa medicação contínua conversam antes com um profissional de saúde.'}
+      }
+    ],
+    fim:'Você percorreu a trilha inteira. Releia o seu grimório do primeiro dia até hoje e, se quiser, conte no Covil de Estudos o que descobriu pelo caminho.'
+  },
+  {
+    id:'deuses-gregos',
+    selo:'Segunda trilha',
+    convite:'Aberta: sugerida depois da trilha inicial',     // sem "requer": todas as trilhas ficam abertas; a ordem é só sugestão
+    leque:['mitologia-grega','teogonia','circle-hekate'],
+    titulo:'Deuses gregos: do mito à devoção',
+    resumo:'Nove leituras em três etapas: os mitos nas fontes gregas, os Mistérios e a filosofia que cresceram com eles e, por fim, o estudo de uma divindade com constância e respeito.',
+    porque:'É o caminho para quem já tem a prática em casa e quer conhecer os deuses pelo que os gregos deixaram escrito. Hekate atravessa a trilha inteira: repare onde ela aparece.',
+    etapas:[
+      {
+        id:'e1', nome:'Fundamentos',
+        objetivo:'Conhecer os deuses, as gerações divinas e os heróis, lendo as fontes gregas com o apoio de um bom estudo.',
+        livros:[
+          {id:'mitologia-grega', titulo:'Mitologia Grega, volume 1', autor:'Junito de Souza Brandão',
+            nota:'O grande estudo brasileiro sobre o tema. Começa pelo que é mito e rito, passa pela Grécia antes dos gregos, por Homero e Hesíodo, e chega às gerações divinas, sempre explicando a origem dos nomes. Deixe à mão durante toda a trilha, como livro de consulta.',
+            achar:[['mitologia grega']], fora:['vol. 2','vol. 3','vol 2','vol 3','volume 2','volume 3','vol. ii','volume ii'], prefere:['junito','brandao','vol. 1','volume 1']},
+          {id:'teogonia', titulo:'Teogonia: a origem dos deuses', autor:'Hesíodo, com estudo e tradução de Jaa Torrano',
+            nota:'O poema mais antigo sobre o nascimento do mundo e dos deuses, do Caos ao reinado de Zeus. O estudo que abre o livro ajuda a ler o poema como pensamento religioso. No meio dele está o hino a Hekate, a fonte mais antiga sobre a Deusa.',
+            achar:[['teogonia']], prefere:['hesiodo','torrano']},
+          {id:'iliada', titulo:'Ilíada', autor:'Homero, na tradução de Odorico Mendes',
+            nota:'Os deuses em ação: tomam partido, atendem preces, cobram o que lhes é devido. A tradução é do século XIX, em verso e em português antigo. Leia um canto por vez, reparando em como se reza, se jura e se oferece.',
+            achar:[['iliada']], fora:['odisseia'], prefere:['homero','odorico']}
+        ],
+        pratica:{id:'p1',
+          texto:'Abra duas páginas do grimório. Na primeira, desenhe as três gerações divinas da Teogonia: a de Urano, a de Crono e a de Zeus, com quem nasce de quem. Na segunda, copie com as suas palavras as honras que o hino a Hekate dá à Deusa na terra, no mar e no céu.',
+          dica:'O hino fica perto da metade do poema, entre os versos 404 e 453. O estudo de Torrano comenta esse trecho.'}
+      },
+      {
+        id:'e2', nome:'Aprofundamento',
+        objetivo:'Entender como os gregos viviam o sagrado nos Mistérios, na magia e na filosofia, e não só nas histórias.',
+        livros:[
+          {id:'mitologia-dos-gregos', titulo:'A Mitologia dos Gregos, volume 1', autor:'Karl Kerényi',
+            nota:'Kerényi reconta as histórias dos deuses como um contador que conhece todas as versões, sempre indicando a fonte antiga de cada uma. Leia depois de Junito: os mesmos mitos voltam com variantes que mudam o sentido.',
+            achar:[['mitologia dos gregos']], prefere:['kerenyi']},
+          {id:'homero-tempo-mito-magia', titulo:'Homero: tempo, mito e magia', autor:'Maria Regina Candido',
+            nota:'Artigo curto de uma historiadora brasileira, publicado na revista Phoînix. Mostra como mito e magia andam juntos nos poemas de Homero e por que conhecer esses mitos vem antes de estudar a magia grega antiga.',
+            achar:[['tempo','mito','magia']], prefere:['candido','homero']},
+          {id:'misterios-eleusianos', titulo:'Mistérios Eleusianos: o mito de Deméter e Perséfone', autor:'Tradição Imortais da Terra',
+            nota:'Texto breve de um grupo religioso de hoje, que reconta o mito central de Elêusis. Leia como a voz de uma tradição contemporânea, e não como estudo histórico. Vale para ter o mito inteiro diante dos olhos antes da prática desta etapa.',
+            achar:[['misterios eleusianos'],['demeter','persefone']], prefere:['imortais']},
+          {id:'vidas-de-pitagoras', titulo:'Vidas de Pitágoras', autor:'David Hernández de la Fuente',
+            nota:'Em espanhol. Reúne e comenta os relatos antigos sobre Pitágoras, escritos séculos depois dele e cheios de lenda. Mostra uma Grécia em que filosofia, regra de vida e culto eram uma coisa só. Não precisa ler de uma vez: comece pelo estudo de abertura.',
+            achar:[['vidas de pitagoras'],['vida de pitagoras']], prefere:['hernandez','fuente']}
+        ],
+        pratica:{id:'p2',
+          texto:'Releia o mito de Deméter e Perséfone e marque os três momentos de Hekate: quando ela ouve o rapto, quando procura Deméter com as tochas e quando passa a acompanhar Perséfone. Escreva o que cada gesto ensina sobre atravessar uma perda. Guarde a página e volte a ela na próxima Lua nova.',
+          dica:'Esses momentos estão no Hino Homérico a Deméter, que Junito e Kerényi resumem. A data da Lua nova está na aba Lua.'}
+      },
+      {
+        id:'e3', nome:'Prática',
+        objetivo:'Escolher uma divindade, estudá-la a fundo e manter uma devoção simples, feita de estudo, oferenda e constância.',
+        livros:[
+          {id:'deusas-e-a-mulher', titulo:'As Deusas e a Mulher', autor:'Jean Shinoda Bolen',
+            nota:'Uma psiquiatra junguiana lê sete deusas gregas como padrões da vida interior. É psicologia moderna, e não religião grega: ajuda a perceber que deusa fala mais alto em você, mas não substitui as fontes antigas.',
+            achar:[['deusas e a mulher']], prefere:['bolen']},
+          {id:'circle-hekate', titulo:'Circle for Hekate, volume 1', autor:'Sorita d\'Este',
+            nota:'Em inglês. Reúne a história e a mitologia de Hekate a partir das fontes antigas: ancestrais, nomes, lugares de culto e símbolos. É o exemplo de como se estuda uma divindade antes de cultuá-la.',
+            achar:[['circle for hekate']], prefere:['sorita','este']}
+        ],
+        pratica:{id:'p3',
+          texto:'Escolha uma divindade e faça a ficha dela no grimório: nomes e epítetos, símbolos, oferendas tradicionais e as fontes em que aparece. Depois, durante um ciclo inteiro da Lua, reserve um momento por semana para ler um trecho sobre ela, deixar uma oferenda simples (água, pão, uma flor) e anotar o que percebeu.',
+          dica:'Se acender vela, use um pires firme e fique por perto até ela apagar. Para Hekate, a Biblioteca tem o grupo Jardim de Hekate, com as plantas e os epítetos.'}
+      }
+    ],
+    fim:'Você chegou ao fim da segunda trilha. A devoção continua depois do último livro: mantenha a ficha da sua divindade viva, volte às fontes sempre que surgir uma dúvida e conte no Covil de Estudos o que encontrou.'
+  },
+  {
+    id:'hekate',
+    selo:'Terceira trilha',
+    convite:'Aberta: sugerida depois dos deuses gregos',
+    leque:['hekate-ctonica','caverna-de-hecate','hekates-cauldron'],
+    titulo:'Hekate: a tocha, a chave e a encruzilhada',
+    resumo:'Oito leituras sobre a Deusa, em português e em inglês, em três etapas: quem ela é pela história, o que ela ensina na escuridão e como se cultua no dia a dia.',
+    porque:'Esta trilha parte do Circle for Hekate, de Sorita d\'Este, que está na trilha dos deuses gregos: se você ainda não leu, vale começar por ele. Aqui a ordem importa: primeiro a história, depois a sombra, e só então o rito.',
+    etapas:[
+      {
+        id:'e1', nome:'Fundamentos',
+        objetivo:'Saber quem é Hekate pelas fontes e pela história, antes de qualquer rito.',
+        livros:[
+          {id:'hekate-ctonica', titulo:'Hekate, de deusa ctônica à deusa da feitiçaria', autor:'Tricia Magalhães Carnevale',
+            nota:'Dissertação de mestrado em História, defendida na UERJ sob orientação de Maria Regina Candido, a autora do artigo sobre Homero da segunda trilha. Reúne os mitos, a arqueologia, os lugares de culto e o vocabulário da magia grega, e mostra como a Deusa dos atenienses virou a deusa da feitiçaria no imaginário do Ocidente. É leitura de estudo: vá por capítulos.',
+            achar:[['hekate','ctonica']], prefere:['carnevale']},
+          {id:'hecate-deusa-das-bruxas', titulo:'Hécate: a Deusa das Bruxas', autor:'Courtney Weber',
+            nota:'Uma bruxa de hoje percorre a história, a família e os símbolos da Deusa e conta a própria caminhada com ela. É a ponte entre o estudo e a prática: traz ritos simples para o primeiro encontro. Compare o que ela afirma com o que você leu na dissertação.',
+            achar:[['hecate','deusa das bruxas']], prefere:['weber']}
+        ],
+        pratica:{id:'p1',
+          texto:'Faça a sua página de Hekate no grimório. Anote três fontes antigas em que ela aparece, cinco epítetos com o sentido de cada um e os símbolos que a acompanham: as tochas, a chave, o cão e a encruzilhada. Ao lado de cada informação, escreva de que livro ela veio.',
+          dica:'O hino da Teogonia e o mito de Deméter e Perséfone, da segunda trilha, já são duas das fontes. Na Biblioteca, o grupo Jardim de Hekate mostra epítetos ligados às plantas.'}
+      },
+      {
+        id:'e2', nome:'Aprofundamento',
+        objetivo:'Entrar na parte escura do ciclo: a Lua negra, a descida e o que precisa ser visto para poder sair.',
+        livros:[
+          {id:'misterios-da-lua-negra', titulo:'Mistérios da Lua Negra', autor:'Demetra George',
+            nota:'A fase escura da Lua como tempo de recolhimento, fim e renovação, e as deusas ligadas a ela. O capítulo sobre Deméter e Perséfone retoma o mito da segunda trilha por outro ângulo. A leitura é de uma astróloga e pensadora de hoje, e não de uma historiadora: leia como interpretação.',
+            achar:[['misterios da lua negra']], prefere:['demetra','george']},
+          {id:'caverna-de-hecate', titulo:'Entrando na Caverna de Hécate', autor:'Cyndi Brannen',
+            nota:'Um caminho de trabalho com a sombra em quinze passos, cada um sob um epíteto da Deusa, da encruzilhada à descida e ao retorno. A edição da Estante é uma tradução automática, e o texto tropeça em alguns trechos. O livro mexe fundo: leia devagar, um capítulo por vez.',
+            achar:[['caverna de hecate'],['caverna','hekate']], prefere:['brannen']}
+        ],
+        pratica:{id:'p2',
+          texto:'Na próxima Lua nova, faça a noite de Hekate. Limpe a casa e separe o que precisa sair da sua vida. Escreva em um papel o que você deixa para trás. Ponha uma oferenda simples no altar ou na soleira (alho, ovo, pão ou mel) e fique um tempo em silêncio, com uma única chama acesa. No dia seguinte, devolva a oferenda à terra e anote o que percebeu.',
+          dica:'A data da Lua nova está na aba Lua. A vela fica em um pires firme, com você por perto. Se a leitura da Caverna tocar em dores antigas, respeite o seu ritmo e procure o apoio de um profissional.'}
+      },
+      {
+        id:'e3', nome:'Prática',
+        objetivo:'Levar o culto para o dia a dia: o altar, as plantas, os ritos e a constância.',
+        livros:[
+          {id:'bruxaria-hekatina', titulo:'Bruxaria Hekatina', autor:'Marcia C. Silva',
+            nota:'O guia brasileiro para começar: quem é a Deusa, os símbolos e as correspondências, como montar o altar, a devoção diária, as oferendas e as datas do mês e do ano. É o mais direto dos livros da trilha. Use como roteiro e ajuste ao que você aprendeu nas etapas anteriores.',
+            achar:[['bruxaria hekatina']], prefere:['marcia']},
+          {id:'hekates-garden', titulo:'Entering Hekate\'s Garden', autor:'Cyndi Brannen',
+            nota:'Em inglês. A bruxaria das plantas sob Hekate, Circe e Medeia, com trinta e nove plantas, cada uma ligada a um epíteto. Várias são venenosas, e o livro descreve preparos com elas: fique no estudo e consulte a ficha de cada planta na Biblioteca antes de qualquer uso.',
+            achar:[['hekates garden'],['hekate','garden']], prefere:['brannen']},
+          {id:'hekates-cauldron', titulo:'Entering Hekate\'s Cauldron', autor:'Cyndi Brannen',
+            nota:'Em inglês. O livro mais prático da autora: o altar e a chama, a Lua negra, a história e os títulos da Deusa, a feitura de feitiços e sigilos, os espíritos e a iniciação. Traz muitos ritos. Escolha um e fique nele até fazer sentido, em vez de tentar todos.',
+            achar:[['cauldron','hekate']], prefere:['brannen']},
+          {id:'banimento-de-hecate', titulo:'Banimento de Hécate e Pó de Sumiço', autor:'',
+            nota:'Duas páginas, sem autoria: uma receita popular de origem italiana e uma oração de banimento. Leia como exemplo de magia de tradição oral, e repare no que ela tem em comum com o que os livros ensinam e no que não tem. Se for queimar papel, use um recipiente firme e fique por perto.',
+            achar:[['banimento','hecate']]}
+        ],
+        pratica:{id:'p3',
+          texto:'Escreva a sua própria prece a Hekate, com três epítetos escolhidos por você e um pedido simples. Monte um altar pequeno: uma chama, uma chave e uma planta segura do Jardim de Hekate, como alecrim, louro ou lavanda. Mantenha a prece por um ciclo inteiro da Lua, sempre na mesma hora, e anote o que acontecer.',
+          dica:'Comece e termine na Lua nova. Ao fim do ciclo, releia no grimório as páginas das três trilhas.'}
+      }
+    ],
+    fim:'Você atravessou as três trilhas: da erva no quintal aos deuses da Grécia e, deles, à Deusa das tochas. Daqui em diante o caminho é seu. Volte às fontes, cuide da chama e leve ao Coven o que aprendeu. Flamma et Furor.'
+  },
+  {
+    id:'wicca',
+    selo:'Trilha aberta',
+    convite:'Aberta: comece quando quiser',     // sem "requer": não depende das outras trilhas
+    leque:['misterios-wiccanos','wicca-para-todos','bruxa-solitaria'],
+    titulo:'Wicca: do zero ao primeiro ritual',
+    resumo:'Oito leituras para entender no que a Wicca acredita, como ela celebra a Deusa, o Deus e a Roda do Ano, e como montar o altar e os primeiros ritos por conta própria.',
+    porque:'A Wicca é uma das religiões da bruxaria moderna, e não a única. Esta trilha fica aberta para quem quiser conhecê-la, em qualquer ponto do caminho.',
+    etapas:[
+      {
+        id:'e1', nome:'Fundamentos',
+        objetivo:'Entender o que é a Wicca, no que ela acredita e como se pratica sem coven.',
+        livros:[
+          {id:'wicca-para-todos', titulo:'Wicca para Todos', autor:'Claudiney Prieto',
+            nota:'Um dos autores mais conhecidos da Wicca no Brasil apresenta a religião desde o começo: a Deusa e o Deus, o altar, o círculo, os sabás e os esbás. O livro é longo. Nesta etapa, leia os primeiros capítulos e deixe o compêndio de rituais do fim para consultar depois.',
+            achar:[['wicca para todos']], prefere:['prieto']},
+          {id:'guia-essencial-bruxa-solitaria', titulo:'Guia Essencial da Bruxa Solitária', autor:'Scott Cunningham',
+            nota:'O clássico de quem pratica sem grupo: a teoria em linguagem direta, os instrumentos, o círculo e um ritual de base. A última parte é um livro das sombras pronto, o das Pedras Erguidas. Você volta a ele na etapa de prática.',
+            achar:[['guia essencial','bruxa solitaria']], prefere:['cunningham']}
+        ],
+        pratica:{id:'p1',
+          texto:'No seu grimório, explique com as suas palavras quem são a Deusa e o Deus para a Wicca, o que guarda cada um dos quatro elementos e o que diz a Rede Wiccana. Depois escreva uma frase sobre o que faz sentido para você e o que ainda não faz.',
+          dica:'Não é prova. Escrever sem consultar mostra o que você já entendeu e o que vale reler.'}
+      },
+      {
+        id:'e2', nome:'Aprofundamento',
+        objetivo:'Conhecer a teologia, as tradições e o simbolismo da Wicca, com senso crítico sobre a história que ela conta de si mesma.',
+        livros:[
+          {id:'wicca-religiao-da-deusa', titulo:'Wicca: a Religião da Deusa', autor:'Claudiney Prieto',
+            nota:'O lado religioso da Wicca, com a Deusa no centro: os mitos, as faces e o culto. Ajuda a separar a religião da simples prática de feitiços. A edição da Estante é escaneada: aumente o zoom do leitor se a letra ficar pequena.',
+            achar:[['religiao da deusa']], prefere:['prieto']},
+          {id:'wicca-crencas-e-praticas', titulo:'Wicca: Crenças e Práticas', autor:'Gary Cantrell',
+            nota:'As tradições da Wicca lado a lado, a ética (a Rede e a Regra de Três), a iniciação e a vida em coven, com ritos para quem pratica só e em grupo. Mostra como a religião funciona além da prática solitária.',
+            achar:[['wicca','crencas'],['cantrell']], prefere:['cantrell']},
+          {id:'misterios-wiccanos', titulo:'Os Mistérios Wiccanos', autor:'Raven Grimassi',
+            nota:'O sentido simbólico dos sabás, dos instrumentos e dos mitos, e uma versão das origens antigas da Wicca. Essa parte histórica é contestada por quem pesquisa o assunto: leia como a tradição conta a própria história, e não como fato comprovado. Edição escaneada.',
+            achar:[['misterios wiccanos']], prefere:['grimassi']}
+        ],
+        pratica:{id:'p2',
+          texto:'Faça a sua tabela da Roda do Ano no hemisfério sul: os oito sabás, a data de cada um por aqui e o que se celebra. Compare com as datas dos livros, escritos para o hemisfério norte, e anote onde a história contada por eles pede cautela.',
+          dica:'As datas do sul estão na Biblioteca, em Roda do Ano, e no Planner.'}
+      },
+      {
+        id:'e3', nome:'Prática',
+        objetivo:'Montar o altar, trabalhar com os elementos e conduzir um rito simples por conta própria.',
+        livros:[
+          {id:'magia-natural-cunningham', titulo:'Magia Natural', autor:'Scott Cunningham',
+            nota:'Magia com o que a natureza oferece: terra, ar, fogo e água, pedras, árvores, nós, velas e espelhos. É material concreto para o altar e para os primeiros ritos. Com fogo e vela, vale o cuidado de sempre: base firme e você por perto.',
+            achar:[['magia natural']], fora:['elementos','grimorio'], prefere:['cunningham']},
+          {id:'bruxa-solitaria', titulo:'A Bruxa Solitária', autor:'Rae Beth',
+            nota:'Cartas de uma bruxa a dois aprendizes, com ritos de sabás e de esbás para adaptar. Boa companhia para quem pratica sem grupo. Os ritos seguem as estações do hemisfério norte: troque as datas pelas daqui.',
+            achar:[['bruxa solitaria']], fora:['guia essencial'], prefere:['rae beth']},
+          {id:'livro-das-sombras-cunningham', titulo:'Wicca: o Livro das Sombras', autor:'Compilação, sem autoria definida',
+            nota:'Uma compilação em português, com textos reunidos de sites sobre a Wicca: o neopaganismo, a caça às bruxas, incensos, as Luas do ano e tabelas dos planetas e dos dias. Costuma circular com o nome de Scott Cunningham, mas não é o livro dele. Use como caderno de consulta e como exemplo de organização. O seu livro das sombras é escrito por você.',
+            achar:[['livro das sombras'],['book of shadows']], prefere:['cunningham']}
+        ],
+        pratica:{id:'p3',
+          texto:'Monte um altar pequeno, com um objeto para cada elemento, e escreva um rito curto para o próximo esbá: abrir, dizer a que veio, agradecer e fechar. Faça o rito e registre no grimório o que planejou, o que aconteceu e o que mudaria.',
+          dica:'A data da próxima Lua cheia está na aba Lua. Vela sempre em base firme e com você por perto. No Planner, cada dia tem um registro de ritual para isso.'}
+      }
+    ],
+    fim:'Você conheceu a Wicca por dentro: no que ela acredita, como celebra e como se pratica. Fique com o que conversa com o seu caminho e leve as dúvidas ao Covil de Estudos.'
+  }
+];
