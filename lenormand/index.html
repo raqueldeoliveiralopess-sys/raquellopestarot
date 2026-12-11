@@ -2,8 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#0A0A0B">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#F2F2EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grimório Lenormand</title>
 <meta name="description" content="Estudo do baralho Lenormand: as 36 cartas, combinações, flashcards, quiz e tiragens.">
@@ -15,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Grenze+Gotisch:wght@400;500;600&family=Jost:wght@400;500;600&display=swap">
 <style>
-:root{--paper:#0A0A0B;--card:#151517;--line:#2E2E33;--ink:#F2F2EF;--ink2:#D5D6D9;--muted:#9A9EA6;--plum:#F2F2EF;--plum2:#FFFFFF;--wood:#E4E6EA;--caramel:#A9ADB4;--pink:#C9CCD1;--butter:#DADDE1;--sand:#1F1F23;--night:#050506;--green:#8FD3A0;--green-bg:#1E2E22;--red:#E59A9A;--red-bg:#3A1F1F;--amber-bg:#26262A}
+:root{--paper:#F2F2EF;--card:#FFFFFF;--line:#D8D8D4;--ink:#111113;--ink2:#34343A;--muted:#66676D;--plum:#111113;--plum2:#2C2C31;--wood:#1F1F22;--caramel:#8A8D94;--pink:#C9CCD1;--butter:#DADDE1;--sand:#E7E7E3;--night:#0A0A0B;--green:#3F6E4A;--green-bg:#E6F0E6;--red:#8A2F2F;--red-bg:#FBEDED;--amber-bg:#ECECE8}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
@@ -187,7 +188,9 @@ ol.passos{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px;line-he
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--night);color:#EDEDED;padding:10px 16px;border-radius:99px;font-size:14px;z-index:20;box-shadow:0 8px 20px rgba(0,0,0,.3);max-width:86vw;text-align:center}
 @media (min-width:600px){.grade{grid-template-columns:repeat(4,minmax(0,1fr))}.h1{font-size:40px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-/* Tema gótico preto e branco: o que era pensado para fundo claro */
+/* Modo escuro: o tema gótico em fundo preto */
+@media (prefers-color-scheme:dark){
+:root{--paper:#0A0A0B;--card:#151517;--line:#2E2E33;--ink:#F2F2EF;--ink2:#D5D6D9;--muted:#9A9EA6;--plum:#F2F2EF;--plum2:#FFFFFF;--wood:#E4E6EA;--caramel:#A9ADB4;--sand:#1F1F23;--night:#050506;--green:#8FD3A0;--green-bg:#1E2E22;--red:#E59A9A;--red-bg:#3A1F1F;--amber-bg:#26262A}
 .dark{background:linear-gradient(150deg,#202024,#111113 55%,#050506);border:1px solid var(--line)}
 .lc.verso{background:linear-gradient(150deg,#2A2A2F,#131315 60%,#050506);border-color:var(--line)}
 .btn,.pill.on{color:#0A0A0B}
@@ -198,6 +201,7 @@ ol.passos{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px;line-he
 .op.certa{border-color:#3C5E44;color:var(--green)}
 .op.errada{border-color:#6E3B3B}
 .tag.neu{color:var(--ink2)}
+}
 </style>
 </head>
 <body>

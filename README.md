@@ -6,13 +6,18 @@ Os flashcards seguem o modelo do Anki (SM-2 simplificado): cada carta tem uma da
 
 ## Tema visual
 
-Os três apps (COB, Grimório Arcano e Grimório Lenormand) usam um tema único, gótico em preto e branco, igual ao das artes do @covendehekate: fundo preto, texto branco e prata, títulos em Grenze Gotisch. Não há mais versão clara: as regras que antes valiam só no modo escuro (`@media (prefers-color-scheme:dark)`) viraram `@media all`.
+Os três apps (COB, Grimório Arcano e Grimório Lenormand) usam o mesmo tema gótico em preto e branco das artes do @covendehekate, com títulos em Grenze Gotisch. O tema segue o modo do aparelho:
 
-- As cores ficam nas variáveis de `:root` de cada `index.html` (`--paper`, `--card`, `--ink`, `--plum`...). Os nomes antigos foram mantidos para não mexer no resto do código; `--plum`, por exemplo, hoje é branco.
+- **Modo escuro:** fundo preto, texto branco e prata.
+- **Modo claro:** papel claro, tinta preta e os destaques (faixas, botões principais) em preto.
+
+Como está montado:
+
+- As cores ficam nas variáveis de `:root` de cada `index.html` (`--paper`, `--card`, `--ink`, `--plum`...), com os valores do modo escuro em `@media (prefers-color-scheme:dark)`. Os nomes antigos foram mantidos para não mexer no resto do código; `--plum`, por exemplo, hoje é preto no claro e branco no escuro.
 - Continuam coloridos, de propósito: acerto e erro (verde e vermelho), avisos de perigo, as amostras de cor das velas e as imagens das cartas.
-- No Planner, os marcadores do calendário se distinguem pela forma: sabá (ponto branco), feriado (ponto cinza), aula do Clube (quadrado), ritual do Coven (losango), eclipse (anel) e Lua escura (ponto escuro com contorno).
-- O caderno de impressão do Planner continua em papel branco com tinta preta.
-- Os ícones dos três apps foram redesenhados em preto e branco (`icon-192.png`, `icon-512.png` e os `icon.svg`).
+- No Planner, os marcadores do calendário se distinguem pela forma: sabá (ponto cheio), feriado (ponto cinza), aula do Clube (quadrado), ritual do Coven (losango), eclipse (anel) e Lua escura (ponto escuro com contorno).
+- O caderno de impressão do Planner é sempre em papel branco com tinta preta.
+- Os ícones dos três apps são um arco ogival prateado sobre fundo preto, cada um com o seu símbolo: estrela (Arcano), lua (COB) e coração (Lenormand). Ficam em `icon-192.png`, `icon-512.png` e nos `icon.svg`.
 
 ## Página de vendas
 
