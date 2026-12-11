@@ -29,3 +29,17 @@
   to = "https://covenstrix.netlify.app/"
   status = 302
   force = true
+
+# A página de vendas do COB mora em um site próprio (cursodebruxaria.netlify.app), para o endereço da plataforma
+# não aparecer para quem ainda não assinou. O código-fonte continua em curso/, mas este site não o serve.
+[[redirects]]
+  from = "/curso"
+  to = "https://cursodebruxaria.netlify.app/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/curso/*"
+  to = "https://cursodebruxaria.netlify.app/"
+  status = 302
+  force = true

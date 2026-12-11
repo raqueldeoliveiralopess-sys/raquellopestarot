@@ -19,14 +19,20 @@ Como está montado:
 - O caderno de impressão do Planner é sempre em papel branco com tinta preta.
 - Os ícones dos três apps são um arco ogival prateado sobre fundo preto, cada um com o seu símbolo: estrela (Arcano), lua (COB) e coração (Lenormand). Ficam em `icon-192.png`, `icon-512.png` e nos `icon.svg`.
 
-## Página de vendas do COB (`/curso/`)
+## Página de vendas do COB (site próprio)
 
-Fica em `curso/index.html` (HTML puro, com as imagens em `curso/img/`) e é publicada em `https://covenstrixcob.netlify.app/curso/`. Segue o tema gótico preto e branco e a estrutura de oferta do Hormozi: problema, solução, as três frentes de aula (bruxaria natural, filosofia clássica aplicada à bruxaria e bruxaria hekatina), quatro bônus (Grimório Arcano, Grimório Lenormand, comunidade do Coven Strix e rituais coletivos da Roda do Ano), a pilha de tudo o que entra com o valor de cada item, os dois planos, a garantia, para quem é, quem conduz, como entrar e dúvidas.
+É publicada em **`https://cursodebruxaria.netlify.app/`**, um site separado na Netlify (projeto `cursodebruxaria`), para o endereço da plataforma não aparecer para quem ainda não assinou. O código-fonte fica aqui, em `curso/index.html` (HTML puro, com as imagens em `curso/img/`), mas este site **não** o serve: `/curso` e `/curso/*` redirecionam para o endereço novo (`netlify.toml`).
 
+**Para publicar uma mudança:** o site `cursodebruxaria` não está ligado ao repositório. Depois de editar `curso/`, é preciso enviar a pasta (o `index.html` e `img/` na raiz) como um deploy manual daquele site.
+
+A página segue o tema gótico preto e branco e a estrutura de oferta do Hormozi: problema, solução, as três trilhas de estudo (bruxaria natural, filosofia clássica aplicada à bruxaria e bruxaria hekatina), quatro bônus (Grimório Arcano, Grimório Lenormand, comunidade do Coven Strix e rituais coletivos da Roda do Ano), a pilha de tudo o que entra com o valor de cada item, os dois planos, a garantia, para quem é, quem conduz, como entrar e dúvidas.
+
+- **As "aulas" da oferta são as trilhas de estudo do app:** bruxaria natural é a trilha `bruxaria-natural` (8 leituras); filosofia clássica aplicada à bruxaria é a `deuses-gregos` (9 leituras); bruxaria hekatina é a `hekate` (8 leituras). Cada uma tem três etapas e três práticas. A trilha de Wicca aparece como extra.
 - **Dois planos, do mesmo produto na Kiwify (Coven Strix):** anual por R$ 98 (`https://pay.kiwify.com.br/hGoGdyA`) e mensal por R$ 20 (`https://pay.kiwify.com.br/gBIjxOd`, o de `checkoutCoven`). Os botões do topo, da abertura e do fecho levam à seção dos planos (`#oferta`).
 - **Valores empilhados (definidos pela Raquel em 11/12/2026, preço de cada item se vendido separadamente, em pagamento único):** bruxaria natural R$ 198; filosofia clássica R$ 298; bruxaria hekatina R$ 298; Grimório Arcano R$ 128; Grimório Lenormand R$ 128; comunidade R$ 102; rituais coletivos R$ 288; o restante do app, mais de R$ 398. Bônus somam R$ 646; tudo, mais de R$ 1.838. Ao mudar um valor, refaça as duas somas na página.
+- **Garantia "O risco é meu":** 7 dias, reembolso integral, nos dois planos (confirmada pela Raquel).
 - **Webhook:** `ehCoven` em `netlify/functions/kiwify-webhook.mjs` reconhece a compra pelo id do produto, pelo código de um dos dois checkouts ou pelo nome "Coven Strix".
-- A página não tem rastreadores (sem Pixel), depoimentos nem urgência falsa ("só hoje").
+- A página não tem rastreadores (sem Pixel), depoimentos nem urgência falsa ("só hoje"), e não cita o endereço da plataforma.
 - Regras de marca: nada de "Raquel", "Lopes", telefone escrito ou endereço do app; quem conduz é a Sacerdotisa Strix.
 - As fotos de fundo foram geradas no Magnific para as artes do @covendehekate; as telas dos apps são capturas reais com conta de teste.
 
