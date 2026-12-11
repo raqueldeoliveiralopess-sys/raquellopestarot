@@ -33,7 +33,7 @@ A página segue o tema gótico preto e branco e a estrutura de oferta do Hormozi
 - **Garantia "O risco é meu":** 7 dias, reembolso integral, nos dois planos (confirmada pela Raquel).
 - **Webhook:** `ehCoven` em `netlify/functions/kiwify-webhook.mjs` reconhece a compra pelo id do produto, pelo código de um dos dois checkouts ou pelo nome "Coven Strix".
 - A página não tem rastreadores (sem Pixel), depoimentos nem urgência falsa ("só hoje"), e não cita o endereço da plataforma.
-- Regras de marca: nada de "Raquel", "Lopes", telefone escrito ou endereço do app; quem conduz é a Sacerdotisa Strix.
+- Quem conduz aparece como **Raquel Lopes** (pedido dela em 11/12/2026; nas páginas do Coven Strix e do Coven de Hekate continua "Sacerdotisa Strix"). A página não traz telefone escrito nem o endereço do app.
 - As fotos de fundo foram geradas no Magnific para as artes do @covendehekate; as telas dos apps são capturas reais com conta de teste.
 
 ## Página de vendas
