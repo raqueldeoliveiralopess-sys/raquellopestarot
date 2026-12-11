@@ -2,10 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#0A0A0B">
+<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grimório Arcano</title>
-<meta name="theme-color" content="#402327" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171013" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Grimório">
@@ -13,21 +13,22 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Grenze+Gotisch:wght@400;500;600&family=Jost:wght@400;500;600&display=swap">
 <style>
-:root{--paper:#F4ECE1;--card:#FFFDF9;--line:#E2D3C2;--ink:#402327;--ink2:#5E4038;--muted:#7A5A4E;--wood:#593122;--caramel:#AD7E62;--pink:#F4B1C8;--butter:#ECDF90;--sand:#EDE1D2;--green:#3F6E4A;--green-bg:#EAF2EA;--red:#7E2C2C;--red-bg:#FBEDED}
+:root{--paper:#0A0A0B;--card:#151517;--line:#2E2E33;--ink:#F2F2EF;--ink2:#D5D6D9;--muted:#9A9EA6;--wood:#E4E6EA;--caramel:#A9ADB4;--pink:#C9CCD1;--butter:#DADDE1;--sand:#1F1F23;--green:#8FD3A0;--green-bg:#1E2E22;--red:#E59A9A;--red-bg:#3A1F1F}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 button{font-family:inherit;cursor:pointer;color:inherit}
 h1,h2,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0}
+h1,h2,.gt{font-family:'Grenze Gotisch','Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:.005em}
 #app{flex:1;display:flex;flex-direction:column;max-width:520px;width:100%;margin:0 auto;min-height:0;position:relative}
-#topbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:rgba(244,236,225,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:5}
+#topbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:rgba(237,237,237,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:5}
 button:active{opacity:.85}
 main>*{flex-shrink:0}
 main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 28px;display:flex;flex-direction:column;gap:18px}
 nav{display:grid;grid-template-columns:repeat(var(--tabs,5),1fr);border-top:1px solid var(--line);background:var(--card);padding:6px 8px calc(10px + env(safe-area-inset-bottom,0px));flex-shrink:0}
-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:48px;padding:6px 0;border:none;background:transparent;color:#A0857A;font-size:10.5px;font-weight:500}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:48px;padding:6px 0;border:none;background:transparent;color:#8B8B8B;font-size:10.5px;font-weight:500}
 nav[style*="--tabs: 6"] button{font-size:10px;letter-spacing:-.01em}
 nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 nav button.on{color:var(--ink)}
@@ -45,19 +46,19 @@ nav button.on{color:var(--ink)}
 .pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .pills.wrap{flex-wrap:wrap;overflow:visible}
 .pills.wrap .pill{white-space:normal;text-align:left;max-width:100%}
-.pill{min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid #D9C7B3;background:var(--card);color:var(--wood);font-size:13px;font-weight:500;white-space:nowrap}
+.pill{min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid #CACACA;background:var(--card);color:var(--wood);font-size:13px;font-weight:500;white-space:nowrap}
 .pill.on{border-color:var(--ink);background:var(--ink);color:var(--butter);font-weight:600}
 .bar{height:6px;border-radius:99px;background:var(--sand);overflow:hidden}.bar i{display:block;height:100%;background:var(--caramel);border-radius:99px}
 .dark{background:var(--ink);color:var(--paper);border-radius:20px;padding:18px}
-.dark .bar{background:rgba(244,236,225,.18)}
+.dark .bar{background:rgba(237,237,237,.18)}
 .mod{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:72px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:left;width:100%}
 .mod .g{width:44px;height:44px;border-radius:12px;background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--caramel);flex-shrink:0}
 .mod .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .chip{padding:6px 10px;border-radius:99px;background:var(--ink);color:var(--butter);font-size:12px;font-weight:500}
 .box{padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .box.dark{border:none;background:var(--ink);color:var(--paper)}
-.notes{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;background:#FBF3E4;border:1px solid #E8D6B8}
-.notes textarea{width:100%;min-height:140px;padding:12px;border:1px solid #E2D3C2;border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;line-height:1.5;resize:vertical}
+.notes{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;background:#F4F4F4;border:1px solid #D8D8D8}
+.notes textarea{width:100%;min-height:140px;padding:12px;border:1px solid #D5D5D5;border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;line-height:1.5;resize:vertical}
 .notes textarea:focus{outline:2px solid var(--caramel);outline-offset:1px}
 .mchat{display:flex;flex-direction:column;gap:8px;max-height:380px;overflow-y:auto;padding:2px}
 .mb{max-width:88%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
@@ -82,13 +83,13 @@ p{margin:0;font-size:15px;line-height:1.5}
 .iconbtn{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--wood);display:flex;align-items:center;justify-content:center}
 .flash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:420px;padding:20px;border:1px solid var(--line);border-radius:22px;background:var(--card);text-align:center;width:100%}
 .flash.back{background:var(--ink);color:var(--paper)}
-.flash img{width:170px;height:280px;object-fit:cover;border-radius:10px;box-shadow:0 10px 24px rgba(64,35,39,.2);background:var(--sand)}
-.opt{display:flex;align-items:center;min-height:52px;padding:12px 14px;border-radius:14px;font-size:15px;text-align:left;width:100%;line-height:1.35;border:1px solid #D9C7B3;background:var(--card)}
+.flash img{width:170px;height:280px;object-fit:cover;border-radius:10px;box-shadow:0 10px 24px rgba(43,43,43,.2);background:var(--sand)}
+.opt{display:flex;align-items:center;min-height:52px;padding:12px 14px;border-radius:14px;font-size:15px;text-align:left;width:100%;line-height:1.35;border:1px solid #CACACA;background:var(--card)}
 .opt b{margin-right:8px;opacity:.7}
 .opt.correct{border-color:var(--green);background:var(--green-bg);color:#2F5A33;font-weight:600}
 .opt.wrong{border-color:#C98484;background:var(--red-bg);color:var(--red)}
-.opt.muted{border-color:var(--line);color:#A0857A}
-.mode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;min-height:56px;border-radius:14px;border:1px solid #D9C7B3;background:var(--card);text-align:left;width:100%}
+.opt.muted{border-color:var(--line);color:#8B8B8B}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;min-height:56px;border-radius:14px;border:1px solid #CACACA;background:var(--card);text-align:left;width:100%}
 .mode.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .mode small{font-size:12px;opacity:.8}.mode b{font-size:15px}
 .stack{display:flex;flex-direction:column;gap:8px}
@@ -96,14 +97,14 @@ p{margin:0;font-size:15px;line-height:1.5}
 .grid2>*{min-width:0;overflow-wrap:anywhere}
 .fb{font-size:14px;line-height:1.45;padding:12px 14px;border-radius:12px;background:var(--sand)}
 .layout{display:grid;gap:8px;width:100%}
-.pos{position:relative;aspect-ratio:1/1.6;border:1.5px dashed #C9B49C;border-radius:10px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px;text-align:center;overflow:hidden;color:var(--ink)}
+.pos{position:relative;aspect-ratio:1/1.6;border:1.5px dashed #B7B7B7;border-radius:10px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px;text-align:center;overflow:hidden;color:var(--ink)}
 .pos small{font-size:10px;line-height:1.15;color:var(--muted);padding:0 2px}
 .pos .num{position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:99px;background:var(--ink);color:var(--butter);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;z-index:2}
 .pos.live{border-style:solid;border-color:var(--line);padding:0;cursor:pointer}
 .pos img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}
 img.rev{transform:rotate(180deg)}
 .pos.on{outline:3px solid var(--caramel);outline-offset:1px}
-.pos.cross{position:absolute;width:72%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);box-shadow:0 4px 12px rgba(64,35,39,.3);z-index:3}
+.pos.cross{position:absolute;width:72%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);box-shadow:0 4px 12px rgba(43,43,43,.3);z-index:3}
 .pos.cross small{display:none}
 .wheel{position:relative;width:100%;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);background:var(--card)}
 .wheel .pos{position:absolute;aspect-ratio:auto}
@@ -113,7 +114,7 @@ img.rev{transform:rotate(180deg)}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .grid3 .tile{min-height:88px;padding:12px;gap:8px}.grid3 .tile b{font-size:14px}.grid3 .tile small{font-size:11px}
 /* no quiz, a imagem é cortada em cima (numeral) e embaixo (nome) para não entregar a resposta */
-.crop{width:150px;aspect-ratio:300/345;overflow:hidden;border-radius:8px;align-self:center;position:relative;background:var(--sand);box-shadow:0 8px 20px rgba(64,35,39,.18)}
+.crop{width:150px;aspect-ratio:300/345;overflow:hidden;border-radius:8px;align-self:center;position:relative;background:var(--sand);box-shadow:0 8px 20px rgba(43,43,43,.18)}
 .crop img{position:absolute;left:0;width:100%;height:calc(100% / .69);top:-21.74%;object-fit:cover}
 .qa{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .qa:first-child{border-top:none}
@@ -123,7 +124,7 @@ img.rev{transform:rotate(180deg)}
 .qa .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.4}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:13px;color:var(--ink2);font-weight:500}
-.field input,.field textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid #D9C7B3;border-radius:14px;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px}
+.field input,.field textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid #CACACA;border-radius:14px;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px}
 .field textarea{min-height:90px;resize:vertical;line-height:1.45}
 .field input:focus,.field textarea:focus{outline:2px solid var(--caramel);outline-offset:1px}
 .field input.code{font-size:26px;letter-spacing:.35em;text-align:center;font-weight:600}
@@ -142,7 +143,7 @@ img.rev{transform:rotate(180deg)}
 .post .pf{width:100%;max-height:420px;object-fit:cover;border-radius:12px;background:var(--sand)}
 .post .acts{display:flex;gap:6px;border-top:1px solid var(--line);padding-top:8px}
 .post .acts button{display:flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:none;border-radius:99px;background:transparent;color:var(--wood);font-size:14px;font-weight:500}
-.post .acts button.on{color:#AD4A6A}
+.post .acts button.on{color:#6B6B6B}
 .post .acts button.on svg{fill:currentColor}
 .tchip{display:inline-block;padding:3px 9px;border-radius:99px;background:var(--sand);color:var(--wood);font-size:11px;font-weight:600}
 .fixtag{display:inline-block;padding:3px 9px;border-radius:99px;background:var(--ink);color:var(--butter);font-size:11px;font-weight:600}
@@ -154,7 +155,7 @@ img.rev{transform:rotate(180deg)}
 .cmt .bd b{font-size:13px}.cmt .bd small{color:var(--muted);font-size:11px;margin-left:6px}
 .cmt .bd p{margin:2px 0 0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .avatar.xs{width:30px;height:30px;font-size:14px;border:1px solid var(--line)}
-.cform{display:flex;gap:8px}.cform input{flex:1;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #D9C7B3;border-radius:12px;background:var(--card);font-family:inherit;font-size:16px;color:var(--ink)}
+.cform{display:flex;gap:8px}.cform input{flex:1;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #CACACA;border-radius:12px;background:var(--card);font-family:inherit;font-size:16px;color:var(--ink)}
 .cform button{min-height:44px;padding:0 14px;border:none;border-radius:12px;background:var(--wood);color:var(--paper);font-weight:600;font-size:14px}
 .avatar.lg{width:96px;height:96px;font-size:40px;border:1px solid var(--line)}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
@@ -164,14 +165,14 @@ img.rev{transform:rotate(180deg)}
 .avbtn{border:none;background:transparent;padding:0;cursor:pointer;display:flex}
 .selo{display:inline-block;padding:3px 9px;border-radius:99px;background:var(--ink);color:var(--pink);font-size:11px;font-weight:600}
 .selo.xs{padding:1px 7px;font-size:10px;margin-left:6px;vertical-align:middle}
-.gfacil{background:#402327;color:#ECDF90}
+.gfacil{background:#2B2B2B;color:#DDDDDD}
 .irmas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .irmas button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:12px;line-height:1.2;text-align:center}
 .irmas img{width:56px;height:92px;object-fit:cover;border-radius:6px;background:var(--sand)}
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
 .cgrid>div,.cgrid>p{min-width:0}
 .ccol{display:flex;flex-direction:column;gap:8px;padding:12px 10px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
-.ccol img{width:96px;height:158px;object-fit:cover;border-radius:8px;background:var(--sand);box-shadow:0 8px 20px rgba(64,35,39,.18)}
+.ccol img{width:96px;height:158px;object-fit:cover;border-radius:8px;background:var(--sand);box-shadow:0 8px 20px rgba(43,43,43,.18)}
 .trilha{position:relative;display:flex;flex-direction:column;gap:8px}
 .trilha::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:var(--line);z-index:0}
 .cap{position:relative;z-index:1;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
@@ -196,39 +197,39 @@ img.rev{transform:rotate(180deg)}
 .conq>div.on{border-color:var(--caramel);background:var(--ink);color:var(--paper)}
 .conq .ic{font-size:24px;line-height:1.2;filter:grayscale(1);opacity:.45}.conq .on .ic{filter:none;opacity:1}
 .conq b{font-size:12px;color:inherit}
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:min(440px,calc(100% - 32px));background:#0E090A;color:#F4ECE1;border:1px solid var(--caramel);border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;z-index:20;box-shadow:0 12px 30px rgba(0,0,0,.35);animation:toastin .35s ease-out}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:min(440px,calc(100% - 32px));background:#0E090A;color:#EDEDED;border:1px solid var(--caramel);border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;z-index:20;box-shadow:0 12px 30px rgba(0,0,0,.35);animation:toastin .35s ease-out}
 .toast .ic{font-size:26px;line-height:1}.toast b{display:block;font-size:14px;color:var(--butter)}.toast small{font-size:12px;opacity:.9;line-height:1.35}
 @keyframes toastin{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 .confete{position:fixed;top:-14px;width:8px;height:12px;border-radius:2px;z-index:19;pointer-events:none;animation:cair 1.8s ease-in forwards}
 @keyframes cair{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
 /* modo escuro automático (segue o aparelho) */
-@media (prefers-color-scheme: dark){
-  :root{--paper:#171013;--card:#221719;--line:#3E2C2F;--ink:#F1E6D8;--ink2:#D8C6B6;--muted:#B39A8E;--wood:#E3B899;--caramel:#C9977A;--sand:#2F2225;--green:#8FD3A0;--green-bg:#1E2E22;--red:#E59A9A;--red-bg:#3A1F1F}
-  #topbar{background:rgba(23,16,19,.92)}
-  .dark,.box.dark,.flash.back,.conq>div.on{--paper:#F4ECE1;--ink:#F4ECE1;--ink2:#E6D8CA;--muted:#C9B4A8;--sand:rgba(244,236,225,.14);background:#0E090A;color:#F4ECE1}
-  .pill.on,.mode.on,.chip,.pos .num,.step b,.fixtag,.selo{background:var(--butter);color:#402327;border-color:var(--butter)}
-  .selo{color:#402327}
-  .btn{color:#171013}
-  .gfacil{background:#ECDF90;color:#402327}
+@media all{
+  :root{--paper:#0A0A0B;--card:#151517;--line:#2E2E33;--ink:#F2F2EF;--ink2:#D5D6D9;--muted:#9A9EA6;--wood:#E4E6EA;--caramel:#A9ADB4;--sand:#1F1F23;--green:#8FD3A0;--green-bg:#1E2E22;--red:#E59A9A;--red-bg:#3A1F1F}
+  #topbar{background:rgba(18,18,18,.92)}
+  .dark,.box.dark,.flash.back,.conq>div.on{--paper:#EDEDED;--ink:#EDEDED;--ink2:#DADADA;--muted:#B8B8B8;--sand:rgba(237,237,237,.14);background:#0E090A;color:#EDEDED}
+  .pill.on,.mode.on,.chip,.pos .num,.step b,.fixtag,.selo{background:var(--butter);color:#2B2B2B;border-color:var(--butter)}
+  .selo{color:#2B2B2B}
+  .btn{color:#121212}
+  .gfacil{background:#DDDDDD;color:#2B2B2B}
   .cap .no{background:var(--card)}
   .cap.ok .no{background:#8FD3A0;border-color:#8FD3A0;color:#102015}
   .cap.ok .selo{background:#8FD3A0!important;color:#102015!important}
   .opt,.mode,.pill,.field input,.field textarea,.cform input,.notes textarea{border-color:var(--line)}
   .opt.correct,.qa .mk.ok{color:#9FD9AC}
-  .opt.muted{color:#7D6A62}
-  .notes{background:#241A14;border-color:#4A3A28}
-  .pos{border-color:#5A463A}
-  nav button{color:#8F7A70}
+  .opt.muted{color:#6E6E6E}
+  .notes{background:#1C1C1C;border-color:#3D3D3D}
+  .pos{border-color:#4A4A4A}
+  nav button{color:#7E7E7E}
   .avatar.sm,.avatar.xs,.avatar.lg{border-color:var(--line)}
   .toast{border-color:var(--butter)}
   [style*="color:#2F5A33"],[style*="color:#5E8C61"]{color:#9FD9AC!important}
-  [style*="color:#7A5A4E"]{color:var(--muted)!important}
-  [style*="color:#8A6A1E"]{color:#E2C56A!important}
-  [style*="color:#AD4A6A"]{color:#F4B1C8!important}
-  [style*="color:#5B4E9B"]{color:#B9AEF0!important}
+  [style*="color:#616161"]{color:var(--muted)!important}
+  [style*="color:#6F6F6F"]{color:#C7C7C7!important}
+  [style*="color:#6B6B6B"]{color:#C3C3C3!important}
+  [style*="color:#595959"]{color:#B6B6B6!important}
   [style*="color:#9B3B3B"]{color:#E59A9A!important}
-  [style*="color:#5B7FB5"]{color:#9DC3F0!important}
-  [style*="background:#FBF3E4"]{background:#241A14!important}
+  [style*="color:#7E7E7E"]{color:#C0C0C0!important}
+  [style*="background:#F4F4F4"]{background:#1C1C1C!important}
 }
 /* ---------- blocos que viram colunas no computador (no celular seguem empilhados, na mesma ordem) ---------- */
 .hgrid,.hcol,.fgrid,.fg-a,.fg-b,.prgrid,.pr-a,.pr-b{display:flex;flex-direction:column;gap:18px;min-width:0}
@@ -442,7 +443,7 @@ function cartaDoDiaHtml(){
   const c=cartaDoDia(), q=perguntaDoDia(), feita=S.cdd.d===hojeStr()&&S.cdd.ok;
   return `<div class="dark stack" style="gap:12px"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="eyebrow" style="color:var(--pink)">Carta do dia</div><div style="font-size:12px;opacity:.8">${esc(new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'short'}))}</div></div>
   <div style="display:flex;gap:14px;align-items:center"><button class="avbtn" data-act="card" data-id="${c.id}" aria-label="Abrir a ficha de ${esc(c.name)}"><img src="${c.img}" alt="" style="width:84px;height:138px;object-fit:cover;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.35);background:var(--sand)"></button><div class="stack" style="gap:6px;min-width:0"><div class="serif" style="font-size:26px;line-height:1.05">${esc(c.name)}</div><div style="font-size:13px;opacity:.85">${esc(c.palavras)}</div><p style="font-size:14px;line-height:1.45"><b style="color:var(--butter)">Para refletir.</b> ${esc(q)}</p></div></div>
-  <div class="grid2"><button class="btn ghost" data-act="cddquiz" style="background:transparent;color:#F4ECE1;border-color:rgba(244,236,225,.4)">${feita?'Mais uma pergunta':'Responder 1 pergunta'}</button><button class="btn" data-act="cddref" style="background:var(--butter);color:#402327">Escrever reflexão</button></div>
+  <div class="grid2"><button class="btn ghost" data-act="cddquiz" style="background:transparent;color:#EDEDED;border-color:rgba(237,237,237,.4)">${feita?'Mais uma pergunta':'Responder 1 pergunta'}</button><button class="btn" data-act="cddref" style="background:var(--butter);color:#2B2B2B">Escrever reflexão</button></div>
   <div style="font-size:12px;opacity:.8">${feita?'Carta do dia feita. ':''}A carta é a mesma para todas as alunas hoje: vale conversar sobre ela na Comunidade.</div></div>`;
 }
 const naipeCompleto = id => cardsOf(id).every(c=>S.studied[c.id]);
@@ -508,7 +509,7 @@ function celebrar(){
   if(Date.now()-ultimaFesta<1500) return; ultimaFesta=Date.now();
   try{ if(navigator.vibrate) navigator.vibrate([30,40,30]); }catch(e){}
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const cores=['#F4B1C8','#ECDF90','#AD7E62','#8FD3A0','#9DC3F0'];
+  const cores=['#C3C3C3','#DDDDDD','#888888','#8FD3A0','#C0C0C0'];
   for(let i=0;i<28;i++){ const d=document.createElement('i'); d.className='confete'; d.style.left=(Math.random()*100)+'vw'; d.style.background=cores[i%cores.length]; d.style.animationDelay=(Math.random()*.6).toFixed(2)+'s'; d.style.animationDuration=(1.4+Math.random()).toFixed(2)+'s'; document.body.appendChild(d); setTimeout(()=>d.remove(),2800); }
 }
 function toast(ic,titulo,texto){ const el=document.createElement('div'); el.className='toast'; el.setAttribute('role','status'); el.innerHTML=`<span class="ic">${ic}</span><div><b>${esc(titulo)}</b><small>${esc(texto)}</small></div>`; document.body.appendChild(el); setTimeout(()=>el.remove(),3600); }
@@ -650,7 +651,7 @@ function compararView(){
   return `<div style="display:flex;justify-content:space-between;align-items:center;margin:-8px -8px 0"><button data-act="card" data-id="${a.id}" style="display:flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;border:none;background:transparent;color:var(--wood);font-size:15px">${ICONS.left}${esc(a.name)}</button></div>
   <div class="stack" style="gap:4px"><div class="eyebrow">Lado a lado</div><h1 style="font-size:28px;line-height:1.05">${esc(a.name)} e ${esc(b.name)}</h1><p style="font-size:14px;color:var(--ink2)">Leia as duas colunas como uma pergunta: o que muda quando a mesma etapa troca de elemento ou de estágio?</p></div>
   <div class="cgrid">${col(a,b)}${col(b,a)}</div>
-  ${lista('luz','#8A6A1E','Lado de luz')}
+  ${lista('luz','#6F6F6F','Lado de luz')}
   <div class="box dark" style="gap:6px">${lista('sombra','var(--pink)','Lado de sombra')}</div>
   <div class="stack" style="gap:6px"><div class="eyebrow">Significado geral</div><div class="cgrid"><p style="font-size:13px">${esc(a.geral)}</p><p style="font-size:13px">${esc(b.geral)}</p></div></div>
   <div class="stack" style="gap:6px"><div class="eyebrow">Invertidas</div><div class="cgrid"><p style="font-size:13px">${esc(a.invertido)}</p><p style="font-size:13px">${esc(b.invertido)}</p></div></div>
@@ -662,15 +663,15 @@ function cardView(){
   const chips=(c.palavras||'').split(/[•,]/).map(t=>t.trim()).filter(Boolean).map(t=>`<span class="chip">${esc(t)}</span>`).join('');
   const lis=a=>(a||[]).map(t=>`<div class="li">${esc(t)}</div>`).join('');
   return `<div style="display:flex;justify-content:space-between;align-items:center;margin:-8px -8px 0"><button data-act="go" data-screen="library" style="display:flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;border:none;background:transparent;color:var(--wood);font-size:15px">${ICONS.left}Cartas</button><div style="display:flex;gap:4px"><button class="iconbtn" data-act="prev" aria-label="Anterior">${ICONS.left}</button><button class="iconbtn" data-act="next" aria-label="Próxima">${ICONS.right}</button></div></div>
-  <div class="fgrid"><div class="fg-a"><div class="chead" style="display:flex;gap:16px;align-items:flex-end"><img class="cimg" src="${c.img}" alt="${esc(c.name)}" style="width:132px;height:218px;object-fit:cover;border-radius:10px;box-shadow:0 10px 24px rgba(64,35,39,.18);background:var(--sand);flex-shrink:0"><div class="stack" style="gap:6px;min-width:0"><div class="eyebrow">${c.suit==='maiores'?'Arcano '+ROMAN[c.id]+' · '+su.label:su.label+' · '+su.element}</div><h1 style="font-size:34px;line-height:1">${esc(c.name)}</h1><div style="font-size:13px;line-height:1.4;color:var(--ink2)"><b style="color:var(--wood)">Polaridade.</b> ${esc(c.polaridade)}</div></div></div>
+  <div class="fgrid"><div class="fg-a"><div class="chead" style="display:flex;gap:16px;align-items:flex-end"><img class="cimg" src="${c.img}" alt="${esc(c.name)}" style="width:132px;height:218px;object-fit:cover;border-radius:10px;box-shadow:0 10px 24px rgba(43,43,43,.18);background:var(--sand);flex-shrink:0"><div class="stack" style="gap:6px;min-width:0"><div class="eyebrow">${c.suit==='maiores'?'Arcano '+ROMAN[c.id]+' · '+su.label:su.label+' · '+su.element}</div><h1 style="font-size:34px;line-height:1">${esc(c.name)}</h1><div style="font-size:13px;line-height:1.4;color:var(--ink2)"><b style="color:var(--wood)">Polaridade.</b> ${esc(c.polaridade)}</div></div></div>
   <div style="display:flex;flex-wrap:wrap;gap:6px">${chips}</div>
   <button class="btn${st?' ghost':''}" data-act="toggle" style="${st?'border-color:#5E8C61;background:var(--green-bg);color:#2F5A33':''}">${st?'Estudada — toque para desmarcar':'Marcar como estudada'}</button>
   ${irmasHtml(c)}</div><div class="fg-b">
   <div class="stack" style="gap:6px"><h2 style="font-size:22px">Significado geral</h2><p>${esc(c.geral)}</p></div>
-  <div class="grid2"><div class="box"><div class="h" style="color:#8A6A1E">Lado de luz</div>${lis(c.luz)}</div><div class="box dark"><div class="h" style="color:var(--pink)">Lado de sombra</div>${lis(c.sombra)}</div></div>
+  <div class="grid2"><div class="box"><div class="h" style="color:#6F6F6F">Lado de luz</div>${lis(c.luz)}</div><div class="box dark"><div class="h" style="color:var(--pink)">Lado de sombra</div>${lis(c.sombra)}</div></div>
   <div class="stack"><h2 style="font-size:22px">Simbolismo</h2>${(c.simbolismo||[]).map(t=>`<div class="sym"><i></i><div>${esc(t)}</div></div>`).join('')}</div>
   <div class="box" style="background:var(--sand);border:none;gap:6px"><div class="h" style="color:var(--wood)">Invertida</div><p style="font-size:14px">${esc(c.invertido)}</p></div>
-  <div class="stack" style="gap:12px"><h2 style="font-size:22px">Nas áreas da vida</h2><div><div style="font-size:13px;font-weight:600;color:#AD4A6A">Amor</div><p style="font-size:14px">${esc(c.amor)}</p></div><div><div style="font-size:13px;font-weight:600;color:var(--green)">Financeiro</div><p style="font-size:14px">${esc(c.financeiro)}</p></div><div><div style="font-size:13px;font-weight:600;color:#5B4E9B">Espiritualidade</div><p style="font-size:14px">${esc(c.espiritualidade)}</p></div></div>
+  <div class="stack" style="gap:12px"><h2 style="font-size:22px">Nas áreas da vida</h2><div><div style="font-size:13px;font-weight:600;color:#6B6B6B">Amor</div><p style="font-size:14px">${esc(c.amor)}</p></div><div><div style="font-size:13px;font-weight:600;color:var(--green)">Financeiro</div><p style="font-size:14px">${esc(c.financeiro)}</p></div><div><div style="font-size:13px;font-weight:600;color:#595959">Espiritualidade</div><p style="font-size:14px">${esc(c.espiritualidade)}</p></div></div>
   ${mentoraHtml()}
   <div class="notes"><h2 style="font-size:22px">Minhas anotações</h2><label for="note" style="font-size:13px;color:var(--ink2)">Interpretações, intuições, tiragens em que ${esc(c.name)} apareceu, referências de outros estudos.</label><textarea id="note" data-note="${c.id}" placeholder="Escreva aqui…">${esc(S.notes[c.id]||'')}</textarea><div class="st"><span id="note-status">${S.notes[c.id]?salvoOnde():''}</span><span>${(S.notes[c.id]||'').length?((S.notes[c.id]||'').length+' caracteres'):''}</span></div></div></div></div>`;
 }
@@ -738,9 +739,9 @@ function salvarSessaoFlash(){
   S.flashHistory=[h].concat(S.flashHistory).slice(0,50);
 }
 const NOTA_LABEL={errei:'Errei',dificil:'Difícil',bom:'Bom',facil:'Fácil'};
-const NOTA_COR={errei:'var(--red)',dificil:'#8A6A1E',bom:'#2F5A33',facil:'var(--wood)'};
+const NOTA_COR={errei:'var(--red)',dificil:'#6F6F6F',bom:'#2F5A33',facil:'var(--wood)'};
 function flashDetail(h){
-  const rows=h.respostas.map((r,i)=>{ const c=CARDS[r.c]; return `<div class="qa"><span class="mk ${r.n==='errei'?'no':'ok'}" style="${r.n==='dificil'?'background:#FBF3E4;color:#8A6A1E;border-color:#D9B86A':r.n==='facil'?'background:var(--sand);color:var(--wood);border-color:var(--caramel)':''}">${r.n==='errei'?'✕':r.n==='dificil'?'~':'✓'}</span><div class="tx"><div style="display:flex;justify-content:space-between;gap:8px"><b style="color:var(--ink)">${esc(c.name)}</b><span style="color:${NOTA_COR[r.n]};font-weight:600;white-space:nowrap">${NOTA_LABEL[r.n]}</span></div><div style="font-size:12px;color:var(--muted)">${r.t==='nova'?'carta nova':r.t==='aprendendo'?'em aprendizado':'revisão'}</div>${r.n==='errei'?`<button class="link" data-act="card" data-id="${c.id}" style="align-self:flex-start;min-height:32px;padding:4px 0">Abrir a ficha de ${esc(c.name)}</button>`:''}</div></div>`; }).join('');
+  const rows=h.respostas.map((r,i)=>{ const c=CARDS[r.c]; return `<div class="qa"><span class="mk ${r.n==='errei'?'no':'ok'}" style="${r.n==='dificil'?'background:#F4F4F4;color:#6F6F6F;border-color:#BCBCBC':r.n==='facil'?'background:var(--sand);color:var(--wood);border-color:var(--caramel)':''}">${r.n==='errei'?'✕':r.n==='dificil'?'~':'✓'}</span><div class="tx"><div style="display:flex;justify-content:space-between;gap:8px"><b style="color:var(--ink)">${esc(c.name)}</b><span style="color:${NOTA_COR[r.n]};font-weight:600;white-space:nowrap">${NOTA_LABEL[r.n]}</span></div><div style="font-size:12px;color:var(--muted)">${r.t==='nova'?'carta nova':r.t==='aprendendo'?'em aprendizado':'revisão'}</div>${r.n==='errei'?`<button class="link" data-act="card" data-id="${c.id}" style="align-self:flex-start;min-height:32px;padding:4px 0">Abrir a ficha de ${esc(c.name)}</button>`:''}</div></div>`; }).join('');
   return `<div class="box" style="gap:0;border-color:var(--caramel)">${rows}<button class="link" data-act="fhdel" data-id="${h.id}" style="color:var(--red);align-self:flex-start">Apagar esta sessão</button></div>`;
 }
 function flashHistoryView(){
@@ -763,7 +764,7 @@ function flash(){
     body=`<p style="color:var(--ink2);font-size:14px">Repetição espaçada: você responde o quanto lembrou e o app decide quando mostrar a carta de novo. O que você acerta volta cada vez mais tarde; o que erra volta logo.</p>
     <div class="stack"><div class="eyebrow">Quais cartas</div><div class="pills wrap">${SCOPES.map(x=>`<button class="pill${S.flashScope===x.id?' on':''}" data-act="fscope" data-id="${x.id}">${x.label}</button>`).join('')}</div></div>
     <div class="dark stack" style="gap:10px"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="eyebrow" style="color:var(--pink)">Para hoje</div><div style="font-size:12px;opacity:.8">${scopeLabel(S.flashScope)}</div></div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center"><div><div class="serif" style="font-size:28px;color:#8FD3A0">${r.due}</div><div style="font-size:11px;opacity:.8">para revisar</div></div><div><div class="serif" style="font-size:28px;color:#9DC3F0">${r.novasSessao}</div><div style="font-size:11px;opacity:.8">novas</div></div><div><div class="serif" style="font-size:28px;color:var(--butter)">${r.dominadas}</div><div style="font-size:11px;opacity:.8">dominadas</div></div></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center"><div><div class="serif" style="font-size:28px;color:#8FD3A0">${r.due}</div><div style="font-size:11px;opacity:.8">para revisar</div></div><div><div class="serif" style="font-size:28px;color:#C0C0C0">${r.novasSessao}</div><div style="font-size:11px;opacity:.8">novas</div></div><div><div class="serif" style="font-size:28px;color:var(--butter)">${r.dominadas}</div><div style="font-size:11px;opacity:.8">dominadas</div></div></div>
       <div class="bar"><i style="width:${pct}%"></i></div><div style="font-size:12px;opacity:.85">${r.dominadas} de ${r.total} cartas dominadas (intervalo de 3 semanas ou mais)${r.aprendendo?` · ${r.aprendendo} em aprendizado`:''}</div></div>
     ${nada?`<div class="box" style="text-align:center;gap:6px"><b class="serif" style="font-size:22px">Tudo em dia</b><p style="font-size:14px;color:var(--ink2)">${r.proxima!=null?'Próxima revisão '+fmtQuando(r.proxima)+'.':''} ${r.novas?'Você já estudou as novas de hoje.':'Você já viu todas as cartas deste grupo.'}</p></div>${r.novas?`<button class="btn" data-act="fextra">Estudar mais ${Math.min(10,r.novas)} novas agora</button>`:''}`:`<button class="btn" data-act="fstart">Revisar · ${r.due+r.novasSessao} carta${r.due+r.novasSessao===1?'':'s'}</button>`}
     ${modos}
@@ -782,7 +783,7 @@ function flash(){
       <button class="btn" data-act="fgrade" data-id="bom" style="background:var(--green);flex-direction:column;gap:2px;min-height:60px;font-size:14px;display:flex;align-items:center;justify-content:center">Bom<small style="font-weight:400;font-size:11px;opacity:.85">${prev('bom')}</small></button>
       <button class="btn gfacil" data-act="fgrade" data-id="facil" style="flex-direction:column;gap:2px;min-height:60px;font-size:14px;display:flex;align-items:center;justify-content:center">Fácil<small style="font-weight:400;font-size:11px;opacity:.85">${prev('facil')}</small></button></div>`
       :`<button class="btn" data-act="flip">Mostrar resposta</button>`;
-    body=`<div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)"><span class="tchip">${tipo}</span><span><b style="color:#5B7FB5">${restantes.n}</b> · <b style="color:#9B3B3B">${restantes.a}</b> · <b style="color:#2F5A33">${restantes.r}</b></span></div>
+    body=`<div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)"><span class="tchip">${tipo}</span><span><b style="color:#7E7E7E">${restantes.n}</b> · <b style="color:#9B3B3B">${restantes.a}</b> · <b style="color:#2F5A33">${restantes.r}</b></span></div>
     <button class="flash${f.flipped?' back':''}" data-act="flip">${face}<div style="font-size:12px;opacity:.6">${f.flipped?'Toque para ver a frente':'Toque para virar'}</div></button>
     ${botoes}
     <div style="font-size:11px;color:var(--muted);text-align:center">azul: novas · vermelho: aprendendo · verde: revisões restantes</div>
@@ -949,7 +950,7 @@ function practiceView(sp){
   if(p){
     const d=pr.draw[p.n-1], c=CARDS[d.cardId];
     const area=sp.area==='amor'?c.amor:sp.area==='financeiro'?c.financeiro:c.geral;
-    panel=`<div class="box" style="gap:10px;border-color:var(--caramel)"><div style="display:flex;gap:14px"><img src="${c.img}" alt="" class="${d.rev?'rev':''}" style="width:84px;height:138px;object-fit:cover;border-radius:8px;flex-shrink:0;box-shadow:0 6px 16px rgba(64,35,39,.18);background:var(--sand)"><div class="stack" style="gap:4px;min-width:0"><div class="eyebrow">${p.n} · ${esc(p.label)}</div><div class="serif" style="font-size:24px;line-height:1.05">${esc(c.name)}${d.rev?' <span style="font-size:14px;color:var(--red);font-family:Jost,sans-serif">invertida</span>':''}</div><div style="font-size:13px;color:var(--ink2)">${esc(c.palavras)}</div></div></div>
+    panel=`<div class="box" style="gap:10px;border-color:var(--caramel)"><div style="display:flex;gap:14px"><img src="${c.img}" alt="" class="${d.rev?'rev':''}" style="width:84px;height:138px;object-fit:cover;border-radius:8px;flex-shrink:0;box-shadow:0 6px 16px rgba(43,43,43,.18);background:var(--sand)"><div class="stack" style="gap:4px;min-width:0"><div class="eyebrow">${p.n} · ${esc(p.label)}</div><div class="serif" style="font-size:24px;line-height:1.05">${esc(c.name)}${d.rev?' <span style="font-size:14px;color:var(--red);font-family:Jost,sans-serif">invertida</span>':''}</div><div style="font-size:13px;color:var(--ink2)">${esc(c.palavras)}</div></div></div>
     <div style="font-size:13px;line-height:1.45;color:var(--ink2)"><b style="color:var(--wood)">A posição.</b> ${esc(p.sentido)}</div>
     <div style="font-size:14px;line-height:1.5"><b style="color:var(--wood)">${d.rev?'A carta invertida.':'A carta aqui.'}</b> ${esc(d.rev?c.invertido:area)}</div>
     <span class="chip" style="align-self:flex-start;white-space:normal;line-height:1.3">${esc(p.jung)}</span>

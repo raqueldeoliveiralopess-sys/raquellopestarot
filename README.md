@@ -4,6 +4,16 @@ App de estudo das 78 cartas do tarot (fichas, flashcards com repetição espaça
 
 Os flashcards seguem o modelo do Anki (SM-2 simplificado): cada carta tem uma data de revisão; a aluna responde Errei, Difícil, Bom ou Fácil e o intervalo cresce ou volta ao começo. Limite de cartas novas por dia (5, 10 ou 20). Cada sessão fica registrada em "Meu histórico" na aba Flashcards, com as respostas carta a carta, as cartas mais erradas e os dias seguidos de estudo. Agendamento (`S.srs`) e histórico (`S.flashHistory`) entram no backup e na nuvem. PWA: pode ser adicionado à tela inicial do celular e funciona offline.
 
+## Tema visual
+
+Os três apps (COB, Grimório Arcano e Grimório Lenormand) usam um tema único, gótico em preto e branco, igual ao das artes do @covendehekate: fundo preto, texto branco e prata, títulos em Grenze Gotisch. Não há mais versão clara: as regras que antes valiam só no modo escuro (`@media (prefers-color-scheme:dark)`) viraram `@media all`.
+
+- As cores ficam nas variáveis de `:root` de cada `index.html` (`--paper`, `--card`, `--ink`, `--plum`...). Os nomes antigos foram mantidos para não mexer no resto do código; `--plum`, por exemplo, hoje é branco.
+- Continuam coloridos, de propósito: acerto e erro (verde e vermelho), avisos de perigo, as amostras de cor das velas e as imagens das cartas.
+- No Planner, os marcadores do calendário se distinguem pela forma: sabá (ponto branco), feriado (ponto cinza), aula do Clube (quadrado), ritual do Coven (losango), eclipse (anel) e Lua escura (ponto escuro com contorno).
+- O caderno de impressão do Planner continua em papel branco com tinta preta.
+- Os ícones dos três apps foram redesenhados em preto e branco (`icon-192.png`, `icon-512.png` e os `icon.svg`).
+
 ## Página de vendas
 
 Fica em `vendas/index.html` e é publicada junto com o app em `https://covenstrixcob.netlify.app/vendas/`. É a página "Chave da Leitura Espelho" em HTML puro, com copy enxuta e diagramação de página de app (fundos claros em degradê, etiquetas em pílula, um recurso por bloco com o celular ao lado, botão de compra depois de cada bloco, cartões de bônus e um cartão escuro de preço), nas cores e fontes do Grimório. As animações são em CSS (três celulares que mostram o app funcionando, leque de cartas, barra de vagas que enche ao aparecer na tela, blocos que surgem ao rolar) e desligam para quem pede movimento reduzido. As cartas vêm de `img/`; a foto da Raquel e o selo de garantia ficam em `vendas/img/`. As imagens abaixo da primeira dobra carregam sob demanda, então a abertura baixa cerca de 130 KB.
