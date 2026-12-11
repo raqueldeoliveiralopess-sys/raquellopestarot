@@ -53,3 +53,7 @@
   Cache-Control: public, max-age=31536000, immutable
 /lenormand/img/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Página de vendas do COB: imagens podem ficar uma semana em cache
+/curso/img/*
+  Cache-Control: public, max-age=604800

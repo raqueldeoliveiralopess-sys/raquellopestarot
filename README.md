@@ -19,6 +19,15 @@ Como está montado:
 - O caderno de impressão do Planner é sempre em papel branco com tinta preta.
 - Os ícones dos três apps são um arco ogival prateado sobre fundo preto, cada um com o seu símbolo: estrela (Arcano), lua (COB) e coração (Lenormand). Ficam em `icon-192.png`, `icon-512.png` e nos `icon.svg`.
 
+## Página de vendas do COB (`/curso/`)
+
+Fica em `curso/index.html` (HTML puro, com as imagens em `curso/img/`) e é publicada em `https://covenstrixcob.netlify.app/curso/`. Segue o tema gótico preto e branco e a estrutura de oferta do Hormozi: problema, solução, as três frentes de aula (bruxaria natural, filosofia clássica aplicada à bruxaria e bruxaria hekatina), quatro bônus (Grimório Arcano, Grimório Lenormand, comunidade do Coven Strix e rituais coletivos da Roda do Ano), a pilha de tudo o que entra, o preço (R$ 20 por mês), a saída sem fidelidade, para quem é, quem conduz, como entrar e dúvidas.
+
+- Todos os botões levam ao checkout do Coven na Kiwify (`https://pay.kiwify.com.br/gBIjxOd`, o mesmo de `checkoutCoven`).
+- A página não tem rastreadores (sem Pixel) nem depoimentos, e não atribui valores inventados aos bônus: a única âncora de preço é a real, o Grimório Arcano vendido sozinho por R$ 29,90 por mês até 30/11/2026.
+- Regras de marca: nada de "Raquel", "Lopes", telefone escrito ou endereço do app; quem conduz é a Sacerdotisa Strix.
+- As fotos de fundo foram geradas no Magnific para as artes do @covendehekate; as telas dos apps são capturas reais com conta de teste.
+
 ## Página de vendas
 
 Fica em `vendas/index.html` e é publicada junto com o app em `https://covenstrixcob.netlify.app/vendas/`. É a página "Chave da Leitura Espelho" em HTML puro, com copy enxuta e diagramação de página de app (fundos claros em degradê, etiquetas em pílula, um recurso por bloco com o celular ao lado, botão de compra depois de cada bloco, cartões de bônus e um cartão escuro de preço), nas cores e fontes do Grimório. As animações são em CSS (três celulares que mostram o app funcionando, leque de cartas, barra de vagas que enche ao aparecer na tela, blocos que surgem ao rolar) e desligam para quem pede movimento reduzido. As cartas vêm de `img/`; a foto da Raquel e o selo de garantia ficam em `vendas/img/`. As imagens abaixo da primeira dobra carregam sob demanda, então a abertura baixa cerca de 130 KB.

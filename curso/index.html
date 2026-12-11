@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COB · Curso Online de Bruxaria do Coven Strix</title>
+<meta name="description" content="Estude bruxaria com ordem, com fonte e com companhia. Aulas de bruxaria natural, filosofia clássica e bruxaria hekatina, apps para aprender Tarot e Lenormand, comunidade e rituais coletivos da Roda do Ano. R$ 20 por mês, para maiores de 18 anos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="COB · Curso Online de Bruxaria">
+<meta property="og:description" content="Aulas, dois apps para aprender Tarot e Lenormand, comunidade e rituais coletivos da Roda do Ano. R$ 20 por mês, para maiores de 18 anos.">
+<meta property="og:image" content="https://covenstrixcob.netlify.app/curso/img/og.jpg">
+<meta name="theme-color" content="#0A0A0B">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../cob/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Grenze+Gotisch:wght@400;500;600&display=swap">
+<style>
+:root{--preto:#0A0A0B;--carvao:#111113;--cartao:#151517;--fio:#2E2E33;--branco:#F2F2EF;--prata:#C9CCD1;--prata2:#9A9EA6;--papel:#F2F2EF;--tinta:#111113;--tinta2:#44454B;--fio-claro:#D8D8D4;
+  --tit:'Grenze Gotisch','EB Garamond',Georgia,serif;--txt:'EB Garamond',Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--preto);color:var(--branco);font-family:var(--txt);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--tit);font-weight:500;line-height:1.04;margin:0;text-wrap:balance}
+p{margin:0}
+.cx{width:min(1080px,100% - 40px);margin-inline:auto}
+.rot{font-size:13px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--prata2)}
+.prata-t{background:linear-gradient(180deg,#FFFFFF,#DADDE1 46%,#9A9EA6);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.lead{font-size:clamp(19px,2.3vw,23px);line-height:1.5;color:var(--prata)}
+section{padding:clamp(56px,9vw,104px) 0}
+.papel{background:var(--papel);color:var(--tinta)}
+.papel .rot{color:var(--tinta2)}.papel .lead{color:var(--tinta2)}
+.cab{max-width:720px;margin-bottom:clamp(28px,5vw,48px)}
+.cab h2{font-size:clamp(38px,6.4vw,64px);margin:14px 0 16px}
+.cab.meio{margin-inline:auto;text-align:center}
+
+/* botões */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 30px;background:linear-gradient(180deg,#FFFFFF,#DADDE1 55%,#B9BDC4);color:#0A0A0B;font-family:var(--txt);font-size:15px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;border:0;transition:transform .15s ease,box-shadow .15s ease}
+.bt:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(201,204,209,.18)}
+.bt:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--branco);outline-offset:4px}
+.papel .bt{background:var(--tinta);color:var(--papel)}
+.papel .bt:focus-visible,.papel a:focus-visible,.papel summary:focus-visible{outline-color:var(--tinta)}
+.bt svg{width:18px;height:18px;flex:none}
+.nota{font-size:15.5px;color:var(--prata2);margin-top:14px}
+.papel .nota{color:var(--tinta2)}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(10,10,11,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--fio)}
+.topo .cx{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.marca{font-family:var(--tit);font-size:25px;font-weight:500;text-decoration:none;white-space:nowrap}
+.marca small{font-family:var(--txt);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--prata2);margin-left:10px}
+.topo .bt{min-height:42px;padding:0 18px;font-size:12.5px;letter-spacing:.2em}
+
+/* abertura */
+.hero{position:relative;padding:0 0 clamp(56px,8vw,96px);overflow:hidden}
+.hero .fundo{position:absolute;inset:0 0 auto 0;height:min(74vw,640px);background:url(img/tochas.webp) center top/cover no-repeat}
+.hero .fundo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,0) 30%,rgba(10,10,11,.75) 66%,var(--preto) 96%)}
+.hero .cx{position:relative;padding-top:min(40vw,330px);text-align:center}
+.hero h1{font-size:clamp(46px,9vw,98px);margin:16px auto 22px;max-width:980px}
+.hero .lead{max-width:740px;margin:0 auto 30px}
+.selos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:20px;font-size:15.5px;color:var(--prata2);list-style:none;padding:0}
+.selos li::before{content:'✦';margin-right:9px;color:var(--prata)}
+
+/* problema */
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--tinta)}
+.tres>div{padding:26px 26px 26px 0;border-bottom:1px solid var(--fio-claro)}
+.tres>div+div{padding-left:26px;border-left:1px solid var(--fio-claro)}
+.tres h3{font-size:30px;margin-bottom:10px}
+.tres p{font-size:18px;color:var(--tinta2)}
+.fecho-p{margin-top:30px;font-size:clamp(21px,2.6vw,26px);font-style:italic;max-width:700px}
+
+/* solução */
+.quatro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cartao{background:var(--cartao);border:1px solid var(--fio);padding:28px}
+.cartao .n{font-family:var(--tit);font-size:22px;color:var(--prata2)}
+.cartao h3{font-size:31px;margin:8px 0 10px}
+.cartao p{color:var(--prata);font-size:18px}
+
+/* frentes de estudo */
+.frente{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,5vw,56px);align-items:center;padding:clamp(22px,4vw,36px) 0;border-top:1px solid var(--fio-claro)}
+.frente:last-of-type{border-bottom:1px solid var(--fio-claro)}
+.frente.inv .img{order:2}
+.frente .img{aspect-ratio:16/10;background:#0A0A0B;overflow:hidden}
+.frente .img img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.frente h3{font-size:clamp(34px,4.6vw,46px);margin:10px 0 12px}
+.frente p{color:var(--tinta2)}
+.frente ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.frente li{font-size:15px;letter-spacing:.04em;border:1px solid var(--fio-claro);padding:5px 12px}
+.obs{margin-top:28px;max-width:760px;color:var(--tinta2);font-size:18px}
+
+/* bônus */
+.bonus{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(30px,5vw,54px) 0;border-top:1px solid var(--fio)}
+.bonus.inv .vis{order:-1}
+.bonus .sel{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#0A0A0B;background:linear-gradient(180deg,#FFFFFF,#C9CCD1);padding:6px 12px 5px}
+.bonus h3{font-size:clamp(36px,5vw,52px);margin:16px 0 6px}
+.bonus .sub{font-style:italic;color:var(--prata);font-size:21px;margin-bottom:14px}
+.bonus p{color:var(--prata)}
+.bonus .marcas{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.bonus .marcas li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:18px}
+.bonus .marcas li::before{content:'✦';color:var(--prata2)}
+.bonus .antes{margin-top:18px;font-size:16.5px;color:var(--prata2);border-left:2px solid var(--prata2);padding-left:14px}
+.vis{display:flex;justify-content:center;gap:14px}
+.fone{width:min(46%,220px);border:1px solid #3A3B40;border-radius:26px;padding:7px;background:#050506;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.fone img{border-radius:20px;width:100%;height:auto}
+.fone+.fone{margin-top:44px}
+.vis .foto{width:100%;aspect-ratio:16/10;overflow:hidden}
+.vis .foto img{width:100%;height:100%;object-fit:cover;object-position:center top}
+
+/* ainda no app */
+.mais{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--tinta)}
+.mais>div{padding:22px 22px 22px 0;border-bottom:1px solid var(--fio-claro)}
+.mais>div:not(:nth-child(3n+1)){padding-left:22px;border-left:1px solid var(--fio-claro)}
+.mais h3{font-size:27px;margin:6px 0 8px}
+.mais p{font-size:17.5px;color:var(--tinta2)}
+
+/* oferta */
+.oferta{background:radial-gradient(70% 60% at 50% 0%,rgba(201,204,209,.13),rgba(10,10,11,0) 70%),var(--preto)}
+.caixa{max-width:760px;margin:0 auto;border:1px solid var(--prata2);padding:clamp(26px,5vw,48px);background:var(--carvao);position:relative}
+.caixa::before{content:'';position:absolute;inset:8px;border:1px solid var(--fio);pointer-events:none}
+.pilha{list-style:none;margin:0 0 26px;padding:0}
+.pilha li{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--fio)}
+.pilha b{font-weight:500;font-size:20px}
+.pilha small{display:block;font-size:15.5px;color:var(--prata2);font-weight:400}
+.pilha .v{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--prata);white-space:nowrap}
+.preco{text-align:center;position:relative}
+.preco .de{font-size:17px;color:var(--prata2)}
+.preco .valor{font-family:var(--tit);font-size:clamp(84px,17vw,132px);line-height:.95;margin:6px 0 2px}
+.preco .valor small{font-size:.3em;letter-spacing:.02em;color:var(--prata)}
+.preco .dia{font-style:italic;color:var(--prata);font-size:20px;margin-bottom:24px}
+.preco .bt{width:100%}
+
+/* risco */
+.risco{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:center;max-width:860px;margin:0 auto}
+.risco svg{width:clamp(70px,11vw,104px);height:auto;color:var(--tinta)}
+.risco h2{font-size:clamp(34px,5vw,50px);margin-bottom:12px}
+.risco p{color:var(--tinta2)}.risco p+p{margin-top:10px}
+
+/* para quem */
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.duas .cartao h3{font-size:34px;margin:0 0 14px}
+.duas ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.duas li{display:grid;grid-template-columns:24px 1fr;gap:10px;color:var(--prata);font-size:18.5px}
+.sim li::before{content:'✓';color:var(--branco)}
+.nao li::before{content:'✕';color:var(--prata2)}
+
+/* quem conduz */
+.conduz{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,6vw,70px);align-items:center}
+.arco{position:relative;width:300px;height:410px;max-width:100%;margin:0 auto}
+.arco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 18%;filter:grayscale(1) contrast(1.04);clip-path:path('M0 410V183C0 84 72 30 150 0C228 30 300 84 300 183V410Z')}
+.conduz h2{font-size:clamp(40px,6vw,62px);margin:12px 0 6px}
+.conduz .cargo{font-style:italic;color:var(--tinta2);margin-bottom:16px;font-size:21px}
+.conduz p+p{margin-top:12px}
+
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:p}
+.passos .cartao{counter-increment:p}
+.passos .cartao::before{content:counter(p,upper-roman);font-family:var(--tit);font-size:38px;color:var(--prata2)}
+.passos h3{font-size:29px;margin:6px 0 10px}
+
+/* dúvidas */
+.duvidas{max-width:820px;margin:0 auto}
+details{border-bottom:1px solid var(--fio-claro)}
+details:first-of-type{border-top:1px solid var(--tinta)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 22px;gap:16px;align-items:center;padding:20px 2px;font-family:var(--tit);font-size:25px;line-height:1.15}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-family:var(--txt);font-size:28px;line-height:1;text-align:center;color:var(--tinta2)}
+details[open] summary::after{content:'–'}
+details p{padding:0 2px 22px;color:var(--tinta2);max-width:700px}
+
+/* fecho */
+.fecho{position:relative;text-align:center;overflow:hidden;padding-top:0}
+.fecho .fundo{height:min(62vw,470px);background:url(img/porta.webp) center 12%/cover no-repeat;position:relative}
+.fecho .fundo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.2),rgba(10,10,11,.5) 55%,var(--preto))}
+.fecho h2{font-size:clamp(46px,8vw,86px);margin:-40px auto 14px;position:relative}
+.fecho .lead{max-width:600px;margin:0 auto 28px}
+
+footer{border-top:1px solid var(--fio);padding:34px 0 120px;font-size:15.5px;color:var(--prata2);text-align:center}
+footer .marca{display:block;font-size:30px;color:var(--branco);margin-bottom:6px}
+footer p{max-width:760px;margin:10px auto 0}
+
+/* barra fixa no celular */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(10,10,11,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--fio);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:none;align-items:center;justify-content:space-between;gap:14px}
+.barra b{font-family:var(--tit);font-weight:500;font-size:27px;line-height:1}
+.barra small{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--prata2)}
+.barra .bt{min-height:48px;padding:0 20px;font-size:13px;letter-spacing:.2em}
+
+@media (max-width:820px){
+  body{font-size:18px}
+  .tres,.mais,.passos,.quatro,.duas{grid-template-columns:minmax(0,1fr)}
+  .tres>div,.tres>div+div,.mais>div,.mais>div:not(:nth-child(3n+1)){padding:22px 0;border-left:0}
+  .frente,.bonus,.conduz{grid-template-columns:minmax(0,1fr)}
+  .frente.inv .img{order:0}
+  .bonus.inv .vis{order:0}
+  .bonus .vis{margin-top:8px}
+  .risco{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+  .topo .bt{display:none}
+  .bt{font-size:13.5px;letter-spacing:.16em;padding:0 20px;gap:10px}
+  .hero .bt,.fecho .bt{width:100%}
+  .barra{display:flex}
+  .hero .cx{padding-top:52vw}
+  .pilha li{grid-template-columns:1fr}
+  .pilha .v{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bt{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="cx">
+    <a class="marca" href="#topo" aria-label="COB, Curso Online de Bruxaria">COB<small>Coven Strix</small></a>
+    <a class="bt" href="https://pay.kiwify.com.br/gBIjxOd">Entrar · R$ 20/mês</a>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- 1. Abertura: o que a pessoa quer + como chega lá -->
+<section class="hero">
+  <div class="fundo" aria-hidden="true"></div>
+  <div class="cx">
+    <p class="rot">Curso Online de Bruxaria · Coven Strix</p>
+    <h1 class="prata-t">Estude bruxaria com ordem, com fonte e com companhia.</h1>
+    <p class="lead">O COB reúne em um só aplicativo as aulas do Coven Strix, dois apps para aprender Tarot e Lenormand do zero ao avançado, a comunidade e os rituais coletivos da Roda do Ano.</p>
+    <a class="bt" href="https://pay.kiwify.com.br/gBIjxOd">Quero estudar no COB <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <ul class="selos">
+      <li>R$ 20 por mês</li>
+      <li>Sem fidelidade</li>
+      <li>Para maiores de 18 anos</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. O problema, nas palavras de quem estuda sozinha(o) -->
+<section class="papel">
+  <div class="cx">
+    <div class="cab">
+      <p class="rot">Antes do COB</p>
+      <h2>Aprender por conta própria tem um custo.</h2>
+      <p class="lead">Quase nunca falta vontade. O que falta é caminho.</p>
+    </div>
+    <div class="tres">
+      <div><h3>Informação solta</h3><p>Um post diz uma coisa, o vídeo seguinte diz o contrário. Você salva tudo e continua sem saber o que vem primeiro.</p></div>
+      <div><h3>Um curso para cada assunto</h3><p>Um para tarot, outro para Lenormand, outro para ervas. A conta cresce, e nenhum deles conversa com o outro.</p></div>
+      <div><h3>Estudo sem companhia</h3><p>Sem ter a quem perguntar, a dúvida fica parada. E grupo sem regra clara vira ruído.</p></div>
+    </div>
+    <p class="fecho-p">O COB foi montado para resolver essas três coisas de uma vez.</p>
+  </div>
+</section>
+
+<!-- 3. A solução: por que funciona (ordem, fonte, começo rápido, pouco esforço) -->
+<section>
+  <div class="cx">
+    <div class="cab">
+      <p class="rot">Como funciona</p>
+      <h2 class="prata-t">Um programa de estudos, e não uma pilha de conteúdo.</h2>
+    </div>
+    <div class="quatro">
+      <div class="cartao"><span class="n">I</span><h3>Um caminho com ordem</h3><p>Aulas em três frentes, trilhas de leitura em etapas e uma jornada dentro de cada aplicativo. Você sempre sabe qual é o próximo passo.</p></div>
+      <div class="cartao"><span class="n">II</span><h3>Estudo com fonte</h3><p>Fontes históricas, referências verificáveis e pensamento crítico. Fato documentado, crença e experiência pessoal são tratados como coisas diferentes.</p></div>
+      <div class="cartao"><span class="n">III</span><h3>Começa no mesmo dia</h3><p>Com o pagamento confirmado, o acesso abre. A carta do dia e a Lua de hoje já estão lá, esperando por você.</p></div>
+      <div class="cartao"><span class="n">IV</span><h3>Cabe na sua rotina</h3><p>As aulas são gravadas e ficam no app. Ele abre no celular e no computador, com um link enviado ao seu e-mail, sem senha.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. O centro da oferta: as três frentes de aula -->
+<section class="papel" id="aulas">
+  <div class="cx">
+    <div class="cab">
+      <p class="rot">O curso</p>
+      <h2>O que você estuda no COB</h2>
+      <p class="lead">Três frentes que se completam: a prática de casa, as ideias que a sustentam e o culto que dá nome ao Coven.</p>
+    </div>
+
+    <article class="frente">
+      <div class="img"><img src="img/ervas.webp" width="1200" height="640" loading="lazy" decoding="async" alt="Almofariz de pedra, ervas secas, frascos e uma vela acesa sobre a mesa"></div>
+      <div>
+        <p class="rot">Frente I</p>
+        <h3>Bruxaria natural</h3>
+        <p>A base de quem pratica em casa, com o que tem à mão. As ervas e os seus cuidados, as fases da Lua, as velas e a Roda do Ano no calendário do hemisfério sul.</p>
+        <ul><li>Ervas</li><li>Lua</li><li>Velas</li><li>Roda do Ano</li></ul>
+      </div>
+    </article>
+
+    <article class="frente inv">
+      <div class="img"><img src="img/ceu.webp" width="1200" height="420" loading="lazy" decoding="async" alt="Céu noturno com a Via Láctea"></div>
+      <div>
+        <p class="rot">Frente II</p>
+        <h3>Filosofia clássica aplicada à bruxaria</h3>
+        <p>De onde vêm as ideias que sustentam a prática: os filósofos antigos, os Oráculos Caldeus, a Alma do Mundo e a teurgia. Para entender o porquê antes do como.</p>
+        <ul><li>Filósofos antigos</li><li>Oráculos Caldeus</li><li>Teurgia</li></ul>
+      </div>
+    </article>
+
+    <article class="frente">
+      <div class="img"><img src="img/encruzilhada.webp" width="1200" height="600" loading="lazy" decoding="async" alt="Duas tochas acesas em uma encruzilhada, à noite"></div>
+      <div>
+        <p class="rot">Frente III</p>
+        <h3>Bruxaria hekatina</h3>
+        <p>Hekate pelas fontes e pelo culto: os epítetos, as tochas, a chave e a encruzilhada, a Lua escura e a devoção no dia a dia.</p>
+        <ul><li>Epítetos</li><li>Símbolos</li><li>Lua escura</li><li>Devoção</li></ul>
+      </div>
+    </article>
+
+    <p class="obs">As aulas são gravadas e ficam no aplicativo, para assistir no seu ritmo e voltar quando quiser. O Clube do Livro corre junto, lendo uma obra de referência por vez: a primeira é <i>História da Bruxaria</i>, de Jeffrey B. Russell e Brooks Alexander.</p>
+  </div>
+</section>
+
+<!-- 5. Os bônus: cada um resolve o problema seguinte -->
+<section id="bonus">
+  <div class="cx">
+    <div class="cab">
+      <p class="rot">Entra junto</p>
+      <h2 class="prata-t">Quatro bônus que já vêm na assinatura</h2>
+      <p class="lead">Cada um resolve uma coisa que, sozinha, pediria outro curso ou outro grupo.</p>
+    </div>
+
+    <article class="bonus">
+      <div>
+        <span class="sel">Bônus 1</span>
+        <h3>Grimório Arcano</h3>
+        <p class="sub">O app para aprender Tarot do zero ao avançado</p>
+        <p>Para quem quer aprender Tarot sem pagar um curso à parte. Você estuda uma carta por vez, treina e confere o que ficou.</p>
+        <ul class="marcas">
+          <li>Fichas completas das 78 cartas</li>
+          <li>Flashcards com repetição espaçada: o que você erra volta logo, o que acerta volta mais tarde</li>
+          <li>Quiz e tiragens para treinar a leitura</li>
+          <li>Jornada em sete capítulos, dos Arcanos Maiores aos quatro naipes</li>
+        </ul>
+        <p class="antes">Vendido sozinho, o Grimório Arcano custava R$ 29,90 por mês. No COB ele está incluído.</p>
+      </div>
+      <div class="vis">
+        <div class="fone"><img src="img/app-tarot.webp" width="390" height="760" loading="lazy" decoding="async" alt="Tela inicial do Grimório Arcano, com a carta do dia"></div>
+        <div class="fone"><img src="img/app-tarot-cartas.webp" width="390" height="760" loading="lazy" decoding="async" alt="Lista das cartas dos Arcanos Maiores no Grimório Arcano"></div>
+      </div>
+    </article>
+
+    <article class="bonus inv">
+      <div>
+        <span class="sel">Bônus 2</span>
+        <h3>Grimório Lenormand</h3>
+        <p class="sub">O app para aprender Lenormand do zero ao avançado</p>
+        <p>Para quem quer ler o baralho de 36 cartas com método, da carta sozinha à frase inteira.</p>
+        <ul class="marcas">
+          <li>Fichas das 36 cartas, com as áreas da vida</li>
+          <li>Combinações: como duas cartas formam uma frase</li>
+          <li>O tempo nas cartas: velozes, lentas e paradas</li>
+          <li>Flashcards, quiz e dez tiragens, da carta do dia ao quadrado de nove</li>
+        </ul>
+      </div>
+      <div class="vis">
+        <div class="fone"><img src="img/app-lenormand.webp" width="390" height="760" loading="lazy" decoding="async" alt="Tela inicial do Grimório Lenormand, com a carta do dia"></div>
+        <div class="fone"><img src="img/app-lenormand-cartas.webp" width="390" height="760" loading="lazy" decoding="async" alt="As 36 cartas do baralho no Grimório Lenormand"></div>
+      </div>
+    </article>
+
+    <article class="bonus">
+      <div>
+        <span class="sel">Bônus 3</span>
+        <h3>A comunidade do Coven Strix</h3>
+        <p class="sub">Companhia de estudo, com regras claras</p>
+        <p>Para a dúvida não ficar parada. São três grupos, cada um com a sua função, e todo mundo lê e aceita os Preceitos Oficiais antes de entrar.</p>
+        <ul class="marcas">
+          <li>Sala do Coven, para conviver</li>
+          <li>Covil de Estudos, para dúvidas e referências</li>
+          <li>Práticas de Tiragens, para exercitar a leitura</li>
+          <li>Sem propaganda, sem pressão e com sigilo sobre o que é dito nos grupos</li>
+        </ul>
+      </div>
+      <div class="vis"><div class="foto"><img src="img/coruja.webp" width="1200" height="640" loading="lazy" decoding="async" alt="Coruja-das-torres pousada em um galho, à noite"></div></div>
+    </article>
+
+    <article class="bonus inv">
+      <div>
+        <span class="sel">Bônus 4</span>
+        <h3>Rituais coletivos da Roda do Ano</h3>
+        <p class="sub">O Coven reunido nos sabás</p>
+        <p>Para não celebrar a Roda sozinha(o). Nos sabás, o Coven se reúne on-line: cada pessoa faz os mesmos gestos em casa, no próprio altar, junto com o círculo.</p>
+        <ul class="marcas">
+          <li>Apostila de preparo dentro do aplicativo, com materiais e passo a passo</li>
+          <li>Datas no calendário do hemisfério sul</li>
+          <li>Uma versão sem divindade para quem prefere celebrar assim</li>
+        </ul>
+      </div>
+      <div class="vis"><div class="foto"><img src="img/caldeirao.webp" width="1200" height="600" loading="lazy" decoding="async" alt="Caldeirão de ferro com fogo, ervas secas e folhas de louro"></div></div>
+    </article>
+  </div>
+</section>
+
+<!-- 6. O que mais já está no app -->
+<section class="papel">
+  <div class="cx">
+    <div class="cab">
+      <p class="rot">E ainda</p>
+      <h2>O que mais está dentro do app</h2>
+    </div>
+    <div class="mais">
+      <div><p class="rot">Aula gravada</p><h3>Clube do Livro</h3><p>Uma obra de referência por vez, com dúvidas embaixo de cada aula e perguntas para o seu grimório.</p></div>
+      <div><p class="rot">Consulta rápida</p><h3>Biblioteca</h3><p>Ervas com cuidados e toxicidade, cristais, ferramentas do altar, cores e glossário.</p></div>
+      <div><p class="rot">O céu do sul</p><h3>Lua e Roda do Ano</h3><p>As fases exatas da Lua e os oito sabás no calendário do hemisfério sul.</p></div>
+      <div><p class="rot">No app ou no papel</p><h3>Planner 2027</h3><p>O ano inteiro com Luas, sabás, metas e práticas. Use no app ou imprima em A4.</p></div>
+      <div><p class="rot">Passo a passo</p><h3>Trilhas de leitura</h3><p>Quatro caminhos em etapas, cada etapa fechada por uma prática para fazer antes de seguir.</p></div>
+      <div><p class="rot">Todo mês</p><h3>Materiais</h3><p>Kit de boas-vindas para começar bem e um material novo a cada mês.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. A oferta: tudo empilhado, depois o preço e a conta -->
+<section class="oferta" id="oferta">
+  <div class="cx">
+    <div class="cab meio">
+      <p class="rot">A assinatura</p>
+      <h2 class="prata-t">Tudo isso, em uma assinatura só</h2>
+    </div>
+    <div class="caixa">
+      <ul class="pilha">
+        <li><b>Aulas de bruxaria natural<small>Ervas, Lua, velas e a Roda do Ano</small></b><span class="v">Incluído</span></li>
+        <li><b>Aulas de filosofia clássica aplicada à bruxaria<small>O porquê antes do como</small></b><span class="v">Incluído</span></li>
+        <li><b>Aulas de bruxaria hekatina<small>Hekate pelas fontes e pelo culto</small></b><span class="v">Incluído</span></li>
+        <li><b>Bônus 1 · Grimório Arcano<small>Tarot do zero ao avançado. Sozinho, custava R$ 29,90 por mês</small></b><span class="v">Incluído</span></li>
+        <li><b>Bônus 2 · Grimório Lenormand<small>Lenormand do zero ao avançado</small></b><span class="v">Incluído</span></li>
+        <li><b>Bônus 3 · Comunidade do Coven Strix<small>Três grupos de convivência, estudo e prática</small></b><span class="v">Incluído</span></li>
+        <li><b>Bônus 4 · Rituais coletivos da Roda do Ano<small>Com apostila de preparo no aplicativo</small></b><span class="v">Incluído</span></li>
+        <li><b>Clube do Livro, Biblioteca, Lua, Planner 2027 e trilhas<small>Tudo no mesmo app, com o mesmo login</small></b><span class="v">Incluído</span></li>
+      </ul>
+      <div class="preco">
+        <p class="de">Só o app de Tarot custava R$ 29,90 por mês. O COB inteiro sai por</p>
+        <p class="valor prata-t"><small>R$</small> 20<small> /mês</small></p>
+        <p class="dia">Menos de R$ 0,70 por dia.</p>
+        <a class="bt" href="https://pay.kiwify.com.br/gBIjxOd">Entrar para o COB <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="nota">Pagamento pela Kiwify. Para maiores de 18 anos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Risco zero para entrar -->
+<section class="papel">
+  <div class="cx">
+    <div class="risco">
+      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="28" r="15"/><circle cx="50" cy="28" r="5"/><path d="M50 43v46M50 68h14M50 80h10"/></svg>
+      <div>
+        <h2>Sem fidelidade. A chave fica com você.</h2>
+        <p>A assinatura é mensal e você sai quando quiser, sem multa. Se sair, o acesso fica pausado e as suas anotações continuam guardadas: voltando, você encontra tudo na mesma conta.</p>
+        <p>E, como em toda compra feita pela internet, você tem 7 dias para desistir e pedir o valor de volta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Para quem é, e para quem não é -->
+<section>
+  <div class="cx">
+    <div class="cab">
+      <p class="rot">Antes de entrar</p>
+      <h2 class="prata-t">O COB é para você?</h2>
+    </div>
+    <div class="duas">
+      <div class="cartao sim">
+        <h3>É, se você…</h3>
+        <ul>
+          <li>quer estudar com ordem e sem pressa</li>
+          <li>gosta de saber de onde as coisas vêm</li>
+          <li>quer aprender Tarot ou Lenormand com método</li>
+          <li>procura companhia de estudo com regras claras</li>
+          <li>está começando agora, ou estuda há tempo e quer aprofundar</li>
+        </ul>
+      </div>
+      <div class="cartao nao">
+        <h3>Não é, se você…</h3>
+        <ul>
+          <li>procura promessa de resultado com data marcada</li>
+          <li>quer amarração ou prática para prejudicar ou coagir alguém: isso não se ensina aqui</li>
+          <li>busca Magia do Caos ou Thelema, que não fazem parte das aulas</li>
+          <li>tem menos de 18 anos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Quem conduz -->
+<section class="papel">
+  <div class="cx conduz">
+    <div class="arco"><img src="img/strix.webp" width="600" height="804" loading="lazy" decoding="async" alt="Retrato da Sacerdotisa Strix, de véu de renda preta"></div>
+    <div>
+      <p class="rot">Quem conduz</p>
+      <h2>Sacerdotisa Strix</h2>
+      <p class="cargo">Fundadora e Alta Sacerdotisa do Coven Strix</p>
+      <p>Devota e sacerdotisa de Hekate, com quem caminha há mais de vinte anos. No Coven, ela reúne estudo com fonte, método e um lugar seguro para conversar.</p>
+      <p>É a Strix quem define o programa de estudos, com o apoio do Conselho do Coven. A moderação aplica os preceitos e cuida dos grupos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Como entrar -->
+<section>
+  <div class="cx">
+    <div class="cab">
+      <p class="rot">Como entrar</p>
+      <h2 class="prata-t">Três passos até a primeira aula</h2>
+    </div>
+    <div class="passos">
+      <div class="cartao"><h3>Assine</h3><p>A assinatura é mensal, de R$ 20, e o pagamento é feito pela Kiwify.</p></div>
+      <div class="cartao"><h3>Crie a sua conta</h3><p>No aplicativo, use o mesmo e-mail da compra. O cadastro pede nome completo, CPF, e-mail, WhatsApp, data de nascimento e o aceite dos Preceitos.</p></div>
+      <div class="cartao"><h3>Comece</h3><p>Com o pagamento confirmado, o acesso abre sozinho. Os links dos grupos ficam na área de membros.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. Dúvidas -->
+<section class="papel">
+  <div class="cx">
+    <div class="cab meio">
+      <p class="rot">Dúvidas frequentes</p>
+      <h2>Antes de entrar</h2>
+    </div>
+    <div class="duvidas">
+      <details><summary>Preciso ter experiência?</summary><p>Não. O Clube do Livro começa pela história da bruxaria, os dois aplicativos de cartas partem do zero e o kit de boas-vindas traz um guia de primeiros passos.</p></details>
+      <details><summary>O Coven é uma religião?</summary><p>É uma comunidade independente de estudo. Não exige vinculação religiosa nem culto obrigatório, e a sua liberdade de crença é respeitada.</p></details>
+      <details><summary>Os dois aplicativos de cartas estão mesmo incluídos?</summary><p>Estão. O mesmo login abre o COB, o Grimório Arcano e o Grimório Lenormand, sem pagar nada a mais.</p></details>
+      <details><summary>As aulas são ao vivo?</summary><p>As aulas são gravadas e ficam no aplicativo, para você assistir quando puder. Quando há encontro ao vivo, ligar a câmera e o microfone é opcional.</p></details>
+      <details><summary>Funciona no celular?</summary><p>Sim. O aplicativo abre no navegador do celular e do computador e pode ser instalado na tela inicial. A entrada é por um link enviado ao seu e-mail.</p></details>
+      <details><summary>Posso sair quando quiser?</summary><p>Pode, a qualquer momento. Sem a assinatura ativa o acesso fica pausado, e os seus dados e anotações continuam guardados. Se você voltar, encontra tudo na mesma conta.</p></details>
+      <details><summary>O que o COB não ensina?</summary><p>Magia do Caos e Thelema não fazem parte das aulas, por decisão pedagógica. Também não se ensinam amarrações nem práticas para prejudicar ou coagir alguém.</p></details>
+      <details><summary>Por que só maiores de 18 anos?</summary><p>A comunidade é exclusiva para adultos, e o cadastro pede a data de nascimento.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 13. Fecho -->
+<section class="fecho">
+  <div class="fundo" aria-hidden="true"></div>
+  <div class="cx">
+    <h2 class="prata-t">As tochas estão acesas.</h2>
+    <p class="lead">A porta está aberta para quem quer estudar. Aulas, dois apps de cartas, comunidade e rituais coletivos, por R$ 20 por mês.</p>
+    <a class="bt" href="https://pay.kiwify.com.br/gBIjxOd">Quero estudar no COB <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="nota">Sem fidelidade. Saia quando quiser.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cx">
+    <span class="marca">Coven Strix</span>
+    <span>Sacerdotisa Strix · Flamma et Furor</span>
+    <p>O COB é um programa de estudo e de prática espiritual. Não promete resultado e não substitui acompanhamento médico, psicológico, jurídico ou financeiro. Para maiores de 18 anos.</p>
+  </div>
+</footer>
+
+<div class="barra">
+  <div><b>R$ 20 <span style="font-size:.6em">/mês</span></b><small>Sem fidelidade</small></div>
+  <a class="bt" href="https://pay.kiwify.com.br/gBIjxOd">Quero entrar</a>
+</div>
+
+</body>
+</html>
