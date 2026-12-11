@@ -4,7 +4,8 @@
 //   achar: alternativas; cada alternativa é uma lista de trechos que precisam aparecer todos no título (sem acento, minúsculas)
 //   fora:  trechos que NÃO podem aparecer (para não pegar outro livro de nome parecido)
 //   prefere: se houver mais de um título que serve, ganha o que tiver um destes trechos (em geral o sobrenome de quem escreveu)
-//   requer:  id de outra trilha, ou lista de ids; esta só abre para quem concluiu todas (a admin vê sempre)
+//   requer:  id de outra trilha, ou lista de ids; esta só abre para quem concluiu todas (a admin vê sempre).
+//            Hoje nenhuma trilha usa: a pedido da dona, todas ficam abertas e a ordem é só sugestão.
 //   convite: texto do cartão enquanto a trilha não foi começada (padrão: "Comece por aqui")
 //   leque:   ids dos três livros cujas capas aparecem no topo
 // Se a admin trocar o arquivo de um livro na Estante, a trilha continua achando pelo título.
@@ -74,7 +75,7 @@ window.TRILHAS=[
   {
     id:'deuses-gregos',
     selo:'Segunda trilha',
-    requer:'bruxaria-natural',     // só abre para quem concluiu a trilha inicial (livros e práticas)
+    convite:'Aberta: sugerida depois da trilha inicial',     // sem "requer": todas as trilhas ficam abertas; a ordem é só sugestão
     leque:['mitologia-grega','teogonia','circle-hekate'],
     titulo:'Deuses gregos: do mito à devoção',
     resumo:'Nove leituras em três etapas: os mitos nas fontes gregas, os Mistérios e a filosofia que cresceram com eles e, por fim, o estudo de uma divindade com constância e respeito.',
@@ -140,11 +141,11 @@ window.TRILHAS=[
   {
     id:'hekate',
     selo:'Terceira trilha',
-    requer:['bruxaria-natural','deuses-gregos'],     // só abre com as duas trilhas anteriores concluídas
+    convite:'Aberta: sugerida depois dos deuses gregos',
     leque:['hekate-ctonica','caverna-de-hecate','hekates-cauldron'],
     titulo:'Hekate: a tocha, a chave e a encruzilhada',
     resumo:'Oito leituras sobre a Deusa, em português e em inglês, em três etapas: quem ela é pela história, o que ela ensina na escuridão e como se cultua no dia a dia.',
-    porque:'Esta trilha parte do Circle for Hekate, de Sorita d\'Este, que você leu na segunda. Aqui a ordem importa: primeiro a história, depois a sombra, e só então o rito.',
+    porque:'Esta trilha parte do Circle for Hekate, de Sorita d\'Este, que está na trilha dos deuses gregos: se você ainda não leu, vale começar por ele. Aqui a ordem importa: primeiro a história, depois a sombra, e só então o rito.',
     etapas:[
       {
         id:'e1', nome:'Fundamentos',
