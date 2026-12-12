@@ -520,6 +520,7 @@ main.cheia{padding:0;gap:0}
 
 /* trilhas de leitura */
 .tr-sec{display:flex;flex-direction:column;gap:8px}
+.tr-opc{font-size:13.5px;line-height:1.45;color:var(--muted);margin:0 2px 2px}
 .tr-atalho.fechada{opacity:.82}.tr-atalho.fechada .ic{background:var(--line)}
 .tr-trava{gap:10px}.tr-trava .eyebrow{display:flex;align-items:center;gap:6px}.tr-trava .eyebrow svg{width:15px;height:15px}
 .tr-etapas.previa .tr-etapa{opacity:.9}.tr-etapas.previa .ul{margin-top:8px}.tr-etapas.previa .muted{color:var(--muted)}
@@ -578,8 +579,8 @@ main.cheia{padding:0;gap:0}
 <script src="lua.js?v=1"></script>
 <script src="biblioteca.js?v=6"></script>
 <script src="aulas.js?v=2"></script>
-<script src="trilhas.js?v=7"></script>
-<script src="termos.js?v=3"></script>
+<script src="trilhas.js?v=8"></script>
+<script src="termos.js?v=4"></script>
 <script src="config.js"></script>
 <script>
 (function(){
@@ -763,7 +764,7 @@ function erroConta(e){
   const m=String(e&&(e.message||e.error_description||e.error)||e||'');
   return /cob_membros_cpf_key|duplicate key/i.test(m)?'Esse CPF já tem um cadastro por aqui. Entre com o e-mail que você usou nele ou, se precisar, fale com a moderação.'
     :/cpf_invalido/.test(m)?'Não reconheci esse CPF. Confira os números com calma.'
-    :/idade_minima|responsavel_incompleto/.test(m)?'O Coven Strix é uma comunidade para maiores de 18 anos.'
+    :/idade_minima|responsavel_incompleto/.test(m)?'O Coven Physis é uma comunidade para maiores de 18 anos.'
     :/nome_incompleto/.test(m)?'Escreva o seu nome completo, com nome e sobrenome.'
     :/whatsapp_invalido/.test(m)?'Coloque o seu WhatsApp com o DDD, por favor.'
     :/nascimento_invalido/.test(m)?'Dê uma olhada na data de nascimento: algo não bateu.'
@@ -782,7 +783,7 @@ function validarCadastro(f,comEmail){
   if(comEmail&&!emailOk((f.email||'').trim()))return {erro:'Digite um e-mail válido.',campo:'email'};
   if(so(f.whats).length<10)return {erro:'Coloque o seu WhatsApp com o DDD, por favor.',campo:'whats'};
   if(idade===null||idade>110||idade<0)return {erro:'Falta só a sua data de nascimento.',campo:'nasc'};
-  if(idade<18)return {erro:'O Coven Strix é uma comunidade para maiores de 18 anos.',campo:'nasc'};
+  if(idade<18)return {erro:'O Coven Physis é uma comunidade para maiores de 18 anos.',campo:'nasc'};
   const d={nome,cpf:so(f.cpf),whatsapp:so(f.whats),nascimento:f.nasc,aceite:!!f.aceite,aceite_versao:T.VERSAO};
   const ind=(f.ind||'').trim().toUpperCase();
   if(ind){if(!/^[A-Z]{1,8}-[A-Z0-9]{4}$/.test(ind))return {erro:'O código de indicação é assim: NOME-XXXX (por exemplo, ANA-H3SA). Confira com quem te indicou ou deixe em branco.',campo:'ind'};d.indicado_por_codigo=ind;}
@@ -946,7 +947,7 @@ function camposCadastro(comEmail){
       :`<label class="field"><span>E-mail<i class="ob" aria-hidden="true"> *</i></span><input type="email" value="${esc(G.email)}" disabled></label>`}
     <label class="field"><span>WhatsApp<i class="ob" aria-hidden="true"> *</i></span><input required aria-required="true" type="tel" data-f="whats" data-mask="tel" autocomplete="tel-national" inputmode="tel" placeholder="(11) 90000-0000" value="${fv('whats')}"></label>
     <label class="field"><span>Data de nascimento<i class="ob" aria-hidden="true"> *</i></span><input required aria-required="true" type="date" data-f="nasc" autocomplete="bday" max="${new Date().toISOString().slice(0,10)}" value="${fv('nasc')}"></label>
-    <p class="msg erro" id="c-idade" ${i!==null&&i<18&&i>=0?'':'hidden'}>O Coven Strix é uma comunidade para maiores de 18 anos. Quando você completar 18, vai ser um prazer te receber.</p>
+    <p class="msg erro" id="c-idade" ${i!==null&&i<18&&i>=0?'':'hidden'}>O Coven Physis é uma comunidade para maiores de 18 anos. Quando você completar 18, vai ser um prazer te receber.</p>
     <label class="field"><span>Código de quem te indicou (opcional)</span><input type="text" data-f="ind" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex.: ANA-H3SA" value="${esc(G.form.ind||'')}"></label>
     <label class="check"><input required aria-required="true" type="checkbox" data-f="aceite" ${G.form.aceite?'checked':''}><span>Li e concordo com os <button type="button" class="lk" data-go="termos/regras">Preceitos Oficiais e as Regras da comunidade</button>, os <button type="button" class="lk" data-go="termos/uso">Termos de uso</button> e a <button type="button" class="lk" data-go="termos/privacidade">Política de privacidade</button>.<i class="ob" aria-hidden="true"> *</i></span></label>`;
 }
@@ -972,7 +973,7 @@ function telaEntrar(){
   const cad=G.aba==='cadastro';
   return `<div class="auth">${marcaConta}
     <h1 class="h1 c">${cad?'Crie seu perfil':'Entre no COB'}</h1>
-    <p class="c">${cad?'Que bom ter você aqui. O app acompanha quem caminha com o Coven Strix, com 18 anos ou mais e a assinatura em dia. Preencha os seus dados uma única vez; depois você entra pelo link que chega no e-mail, sem senha.':'Que bom te ver de volta. Digite o e-mail do seu cadastro e mandamos um link para você entrar, sem senha.'}</p>
+    <p class="c">${cad?'Que bom ter você aqui. O app acompanha quem caminha com o Coven Physis, com 18 anos ou mais e a assinatura em dia. Preencha os seus dados uma única vez; depois você entra pelo link que chega no e-mail, sem senha.':'Que bom te ver de volta. Digite o e-mail do seu cadastro e mandamos um link para você entrar, sem senha.'}</p>
     <div class="adm-tabs" role="tablist"><button class="pill ${cad?'on':''}" role="tab" aria-selected="${cad}" data-act="conta-aba" data-v="cadastro">Criar conta</button><button class="pill ${!cad?'on':''}" role="tab" aria-selected="${!cad}" data-act="conta-aba" data-v="entrar">Já tenho conta</button></div>
     ${cad?`<form class="auth-form" novalidate onsubmit="return false">${camposCadastro(true)}${msgConta()}
       <button class="btn" data-act="conta-cadastrar" ${G.ocupado?'disabled':''}>${G.ocupado?'Enviando…':'Criar conta e receber o link'}</button></form>`
@@ -1016,7 +1017,7 @@ function telaTermos(r){
   const docs=T.docs.filter(d=>d.id!=='responsavel'||alvo==='responsavel'||G.admin||(G.perfil&&G.perfil.resp_nome));
   if(alvo)setTimeout(()=>{const el=document.getElementById('doc-'+alvo);if(el)el.scrollIntoView({behavior:'instant',block:'start'});},0);
   return `<button class="back" data-act="voltar" data-v="${G.sessao?'hoje':''}">${I.back} Voltar</button>
-  <div><div class="eyebrow">Coven Strix</div><h1 class="h1" style="margin-top:6px">Preceitos, regras e privacidade</h1></div>
+  <div><div class="eyebrow">Coven Physis</div><h1 class="h1" style="margin-top:6px">Preceitos, regras e privacidade</h1></div>
   <div class="pills" style="margin:0;padding:0">${docs.map(d=>`<a class="pill" href="#/termos/${d.id}">${esc(d.titulo)}</a>`).join('')}</div>
   ${docs.map(d=>`<section class="card doc" id="doc-${d.id}"><h2 class="h2">${esc(d.titulo)}</h2>${d.html()}</section>`).join('')}`;
 }
@@ -1803,7 +1804,7 @@ function ligarAudio(){
   el.addEventListener('pause',()=>{if(el.currentTime>0&&!el.ended){S.pod[id]=Math.floor(el.currentTime);salvar();}});
   el.addEventListener('ended',()=>{delete S.pod[id];salvar();});
   el.addEventListener('play',()=>{el.playbackRate=S.podVel||1;
-    if('mediaSession' in navigator&&window.MediaMetadata){try{navigator.mediaSession.metadata=new MediaMetadata({title:el.dataset.titulo,artist:'Coven Strix',album:el.dataset.album,artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});}catch(e){}}});
+    if('mediaSession' in navigator&&window.MediaMetadata){try{navigator.mediaSession.metadata=new MediaMetadata({title:el.dataset.titulo,artist:'Coven Physis',album:el.dataset.album,artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});}catch(e){}}});
   el.addEventListener('error',()=>{const d=$('#pod-dica');if(d&&el.getAttribute('src'))d.textContent=navigator.onLine?'Não consegui tocar o áudio agora. Tente de novo em instantes.':'Você está sem internet. O áudio volta assim que a conexão chegar.';});
   if(!el.getAttribute('src')){  // o link do áudio ainda não veio: busca só o desta aula
     const a=(C.aulas||[]).find(x=>String(x.id)===String(id));
@@ -2492,7 +2493,8 @@ function trFalta(a){const c=trConta(a),l=c.totalLivros-c.livros,p=c.totalPratica
   return [l?`${l} ${l===1?'livro':'livros'}`:'',p?`${p} ${p===1?'prática':'práticas'}`:''].filter(Boolean).join(' e ');}
 const trFaltaFrase=a=>{const c=trConta(a);return (c.totalLivros-c.livros+c.totalPraticas-c.praticas===1?'falta ':'faltam ')+trFalta(a);};
 // a trilha do momento: a primeira aberta que ainda não foi concluída
-const trAtual=()=>TRL.find(t=>!trFechada(t)&&!trCompleta(t))||TRL.filter(t=>!trFechada(t)).pop()||TRL[0];
+// (as do programa do Coven vêm antes dos estudos opcionais)
+const trAtual=()=>TRL.find(t=>!t.opcional&&!trFechada(t)&&!trCompleta(t))||TRL.find(t=>!trFechada(t)&&!trCompleta(t))||TRL.filter(t=>!trFechada(t)&&!t.opcional).pop()||TRL[0];
 function trResumo(t){const c=trConta(t),tudo=c.livros===c.totalLivros&&c.praticas===c.totalPraticas;
   if(trFechada(t)){const pd=trPendentes(t);return pd.length>1?`Abre quando você concluir as ${pd.length} trilhas anteriores`:`Abre quando você concluir ${trNomes(pd)}`;}
   return tudo?'Trilha concluída':!c.livros&&!c.praticas?(t.convite||'Comece por aqui'):`${c.livros} de ${c.totalLivros} livros lidos`;}
@@ -2615,7 +2617,7 @@ function telaEstante(){
   }
   return `
   <div><div class="eyebrow">Para baixar e ler no celular</div><h1 class="h1" style="margin-top:6px">Estante</h1></div>
-  ${TRL.length?`<div class="tr-sec"><div class="eyebrow">Trilhas de leitura</div>${TRL.map(cartaoTrilha).join('')}</div>`:''}
+  ${TRL.length?`<div class="tr-sec"><div class="eyebrow">Trilhas de leitura</div>${TRL.filter(t=>!t.opcional).map(cartaoTrilha).join('')}</div>${TRL.some(t=>t.opcional)?`<div class="tr-sec"><div class="eyebrow">Estudos opcionais</div><p class="tr-opc">O Coven Physis não cultua divindades. Estes estudos ficam abertos para quem quiser conhecer outras tradições.</p>${TRL.filter(t=>t.opcional).map(cartaoTrilha).join('')}</div>`:''}`:''}
   ${adm}
   ${grade}
   <footer class="note">"Ler" abre o livro aqui no app e guarda a página em que você parou. A seta baixa o PDF: no iPhone ele abre na tela e você salva pelo botão de compartilhar; no Android, vai para a pasta Downloads.</footer>`;
@@ -3045,7 +3047,7 @@ function plCal(){
   // sabás de data fixa vêm como meio-dia do aparelho: vale o dia do calendário; os astronômicos, o instante convertido para Brasília
   L.sabas(PL_ANO,hemi).forEach(s=>por(s.astronomico?isoSP(s.data):plIso(s.data.getMonth()+1,s.data.getDate()),{tipo:'saba',id:s.id,data:s.data,astro:!!s.astronomico}));
   feriados(PL_ANO).forEach(([iso,nome,fac])=>por(iso,{tipo:'fer',nome,fac:!!fac}));
-  // véspera de cada Lua nova: a Lua escura (a noite do Deipnon, para quem observa)
+  // véspera de cada Lua nova: a Lua escura
   fases.filter(f=>f.fase==='nova').forEach(f=>por(plSoma(isoSP(f.data),-1),{tipo:'escura',data:f.data}));
   PL_ECLIPSES.forEach(([dia,fase,nome,sub])=>{const alvo=Date.parse(dia+'T12:00:00Z'), f=fases.filter(x=>x.fase===fase).sort((a,b)=>Math.abs(a.data-alvo)-Math.abs(b.data-alvo))[0];
     if(f&&Math.abs(f.data-alvo)<2*864e5)por(isoSP(f.data),{tipo:'eclipse',nome,sub,data:f.data});});
@@ -3060,7 +3062,7 @@ function plAulas(){
 const plEventos=(iso,aulas)=>(plCal().dias[iso]||[]).concat(plRituaisDia(iso),((aulas||{})[iso]||[]).map(a=>({tipo:'aula',aula:a})));
 const plNomeEv=e=>e.tipo==='lua'?B.lua[e.fase].nome:e.tipo==='saba'?B.sabas[e.id].nome:e.tipo==='fer'?e.nome:e.tipo==='escura'?'Lua escura':e.tipo==='eclipse'?e.nome:e.tipo==='ritual'?e.rit.titulo:`Aula ${n2(e.aula.numero)} · ${e.aula.titulo}`;
 const plSubEv=e=>e.tipo==='lua'?`às ${plHora(e.data)}, horário de Brasília`:e.tipo==='saba'?B.sabas[e.id].subtitulo+(e.astro?` · às ${plHora(e.data)}`:''):e.tipo==='fer'?(e.fac?'ponto facultativo':'feriado nacional')
-  :e.tipo==='escura'?'Véspera da Lua nova · Deipnon de Hekate, para quem observa':e.tipo==='eclipse'?`${e.sub} · às ${plHora(e.data)}`:e.tipo==='ritual'?`Ritual coletivo do Coven · às ${rtHora(rtData(e.rit))}`:'Clube do Livro'+(e.aula.paginas?' · '+e.aula.paginas:'');
+  :e.tipo==='escura'?'Véspera da Lua nova · noite de recolher, limpar e encerrar':e.tipo==='eclipse'?`${e.sub} · às ${plHora(e.data)}`:e.tipo==='ritual'?`Ritual coletivo do Coven · às ${rtHora(rtData(e.rit))}`:'Clube do Livro'+(e.aula.paginas?' · '+e.aula.paginas:'');
 const plLua=(fase,tam)=>luaSvg(PL_ILUM[fase],CRESCE.has(fase),tam);
 // fase do dia: a exata, se cair nele; senão a intermediária, contada da última fase exata antes do meio-dia de Brasília
 function plFaseDoDia(iso){

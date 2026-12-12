@@ -8,6 +8,10 @@
 //            Hoje nenhuma trilha usa: a pedido da dona, todas ficam abertas e a ordem é só sugestão.
 //   convite: texto do cartão enquanto a trilha não foi começada (padrão: "Comece por aqui")
 //   leque:   ids dos três livros cujas capas aparecem no topo
+//   opcional: true nos estudos que ficam fora do programa do Coven (outras tradições). Aparecem depois, em "Estudos opcionais",
+//            e não são sugeridos na tela Hoje enquanto houver trilha do programa por fazer.
+// Desde 12/2026 o Coven se chama Coven Physis e não cultua divindades: o programa são as três primeiras trilhas
+// (bruxaria natural, pharmakeia, filosofia clássica e teurgia). Deuses gregos, Hekate e Wicca ficaram como estudo opcional.
 // Se a admin trocar o arquivo de um livro na Estante, a trilha continua achando pelo título.
 // Ao mudar este arquivo, suba o ?v= no index.html e o CACHE no sw.js.
 window.TRILHAS=[
@@ -16,7 +20,7 @@ window.TRILHAS=[
     selo:'Trilha inicial',
     titulo:'Bruxaria natural com ervas, Lua e velas',
     resumo:'Oito livros da Estante, em três etapas, para começar a praticar em casa com ervas, fases da Lua e velas. Cada etapa termina com uma prática simples para o seu grimório.',
-    porque:'É o caminho que o Coven indica para quem está chegando. Siga na ordem e no seu tempo: não há prazo.',
+    porque:'É o caminho que o Coven Physis indica para quem está chegando. Siga na ordem e no seu tempo: não há prazo.',
     etapas:[
       {
         id:'e1', nome:'Fundamentos',
@@ -73,13 +77,122 @@ window.TRILHAS=[
     fim:'Você percorreu a trilha inteira. Releia o seu grimório do primeiro dia até hoje e, se quiser, conte no Covil de Estudos o que descobriu pelo caminho.'
   },
   {
-    id:'deuses-gregos',
+    id:'pharmakeia',
     selo:'Segunda trilha',
-    convite:'Aberta: sugerida depois da trilha inicial',     // sem "requer": todas as trilhas ficam abertas; a ordem é só sugestão
+    convite:'Aberta: sugerida depois da trilha inicial',
+    leque:['ervas-que-curam','floriografia','garrafa-da-bruxa'],
+    titulo:'Pharmakeia: a erva entre o remédio, o veneno e o encanto',
+    resumo:'Seis leituras em três etapas para conhecer as plantas de perto: primeiro observar, depois preparar, e só então trabalhar com elas. Em grego, phármakon quer dizer remédio, veneno e encanto ao mesmo tempo; a trilha ensina a respeitar os três.',
+    porque:'É o ofício mais antigo da bruxaria natural, e o que mais pede cuidado. Aqui se estuda para conhecer, e não para se medicar: nenhuma leitura substitui profissional de saúde, e planta venenosa fica só no papel.',
+    etapas:[
+      {
+        id:'e1', nome:'Fundamentos',
+        objetivo:'Aprender a olhar a planta viva e a ler uma ficha de erva: nome, parte usada, uso tradicional e cuidados.',
+        livros:[
+          {id:'banho-de-floresta', titulo:'Seu Guia para Banho de Floresta', autor:'M. Amos Clifford',
+            nota:'Antes de colher, sentar. O autor ensina o shinrin-yoku, a prática japonesa de caminhar devagar entre as árvores com os sentidos abertos. Serve em praça, quintal ou trilha. A edição da Estante é tradução automática: releve os tropeços e fique com os convites de cada capítulo.',
+            achar:[['banho de floresta']], prefere:['clifford','amos']},
+          {id:'ervas-que-curam', titulo:'Ervas que Curam', autor:'Colleen Codekas',
+            nota:'Um repertório de ervas comuns, com fotos, e o passo a passo de infusões, óleos e pomadas. Leia para conhecer cada planta e os tipos de preparo. O livro traz receitas para beber: no Coven, uso interno só com orientação de profissional de saúde, e nunca no lugar de um tratamento.',
+            achar:[['ervas que curam']], prefere:['codekas','colleen']}
+        ],
+        pratica:{id:'p1',
+          texto:'Escolha uma planta viva perto de você: no vaso, no quintal ou na calçada. Visite-a por sete dias, mais ou menos na mesma hora. Desenhe a folha, anote o cheiro, a textura, quem a visita e como ela responde ao sol e à água. Descubra o nome popular e o nome científico. Não colha e não prove nada: esta semana é só de olhar.',
+          dica:'O nome científico evita confusão: duas plantas diferentes podem ter o mesmo nome popular, e uma delas pode ser tóxica.'}
+      },
+      {
+        id:'e2', nome:'Aprofundamento',
+        objetivo:'Conhecer os preparos de uso externo e a linguagem simbólica das plantas.',
+        livros:[
+          {id:'magia-banhos-ervas', titulo:'A Magia dos Banhos de Ervas', autor:'Amanda Celli',
+            nota:'Autora brasileira, com ervas fáceis de achar por aqui. Explica como escolher, combinar e preparar banhos, do escalda-pés ao banho de corpo inteiro. Ela fala em Mãe Terra e em energia das plantas; fique com a técnica e com as tabelas, e adapte o resto ao seu jeito de praticar.',
+            achar:[['magia dos banhos']], prefere:['celli','amanda']},
+          {id:'floriografia', titulo:'Floriografia: a linguagem das flores', autor:'Jessica Roux',
+            nota:'Um guia ilustrado da linguagem vitoriana das flores: o que cada uma dizia em um buquê e de onde veio esse sentido. Mostra que planta também é símbolo, e que o símbolo tem história. A edição da Estante é tradução automática e o arquivo é pesado.',
+            achar:[['floriografia']], prefere:['roux','jessica']}
+        ],
+        pratica:{id:'p2',
+          texto:'Faça a ficha de phármakon de três plantas da sua cozinha, como alecrim, hortelã e camomila. Em cada uma, anote: nome popular e científico, parte usada, uso tradicional, o lado remédio, o lado veneno (a partir de quando faz mal, e para quem) e o lado encanto (o que ela simboliza). Depois prepare um banho com uma delas, do pescoço para baixo, testando antes em um pedacinho da pele.',
+          dica:'Gestantes, lactantes, crianças, quem tem alergias e quem usa medicação contínua conversam antes com um profissional de saúde. Banho é uso externo: não beba o preparo.'}
+      },
+      {
+        id:'e3', nome:'Prática',
+        objetivo:'Trabalhar com ervas secas por correspondência e estudar, só no papel, as plantas de veneno da tradição.',
+        livros:[
+          {id:'planilha-ervas-magicas', titulo:'Planilha de Ervas Mágicas', autor:'',
+            nota:'Duas páginas de consulta: cada erva com o seu planeta, o seu elemento e o seu atributo tradicional. É a porta de entrada para as correspondências, que a trilha de filosofia explica de onde vêm. A lista inclui plantas venenosas, como a beladona: estar na tabela não é convite ao uso.',
+            achar:[['planilha','ervas']]},
+          {id:'garrafa-da-bruxa', titulo:'Garrafa da Bruxa', autor:'Minerva Siegel',
+            nota:'A história das garrafas de bruxa, do século XVI para cá, e o modo de montar potes de intenção com ervas secas, sal e pequenos objetos. A edição da Estante é tradução automática. Onde a autora sugerir queimar algo ou lacrar com cera, vale o cuidado de sempre com o fogo.',
+            achar:[['garrafa da bruxa']], prefere:['siegel','minerva']}
+        ],
+        pratica:{id:'p3',
+          texto:'Monte uma garrafa de intenção com três ervas secas das suas fichas, escolhidas pela correspondência, e cole uma etiqueta com a data e a fase da Lua. Depois, só no papel, faça a ficha de uma planta de veneno da tradição, como a beladona, o meimendro, a mandrágora ou a datura: onde aparece na história, o que faz dela perigosa e por que as antigas a respeitavam.',
+          dica:'Planta venenosa não se colhe, não se cultiva sem preparo e não se manipula: nesta trilha ela é assunto de estudo. Mantenha as suas garrafas longe de crianças e de animais.'}
+      }
+    ],
+    fim:'Você percorreu a trilha da pharmakeia. As suas fichas são o começo de um herbário para a vida toda: continue acrescentando uma planta por vez, sempre com o nome certo e o cuidado ao lado. Leve as dúvidas ao Covil de Estudos.'
+  },
+  {
+    id:'filosofia-teurgia',
+    selo:'Terceira trilha',
+    convite:'Aberta: sugerida depois da pharmakeia',
+    leque:['teogonia','vidas-de-pitagoras','o-magus'],
+    titulo:'Filosofia clássica e teurgia: a natureza pensada',
+    resumo:'Quatro leituras em três etapas para entender de onde vêm as ideias que sustentam a prática: a pergunta dos gregos pela natureza, a filosofia como modo de vida e a simpatia que liga erva, pedra, astro e alma.',
+    porque:'O Coven Physis não cultua divindades. Aqui os deuses dos poemas são lidos como os filósofos os leram, como forças e imagens da natureza, e a teurgia é estudada em chave filosófica: o trabalho da alma sobre si mesma, com a natureza por escada. A trilha é curta porque a Estante ainda não tem Platão, Plotino nem Jâmblico; ela cresce quando eles chegarem.',
+    etapas:[
+      {
+        id:'e1', nome:'Fundamentos',
+        objetivo:'Ver como os gregos pensaram o nascimento do mundo antes da filosofia, e o que a magia já era em Homero.',
+        livros:[
+          {id:'teogonia', titulo:'Teogonia: a origem dos deuses', autor:'Hesíodo, com estudo e tradução de Jaa Torrano',
+            nota:'O poema mais antigo dos gregos sobre o nascimento do mundo. Leia o começo como uma primeira física: antes de serem personagens, Caos, Terra e Eros são o vazio, o chão e a atração. Foi dessa pergunta, de onde tudo nasce, que partiram os primeiros filósofos, e a palavra deles para o que nasce e cresce por força própria era phýsis.',
+            achar:[['teogonia']], prefere:['hesiodo','torrano']},
+          {id:'homero-tempo-mito-magia', titulo:'Homero: tempo, mito e magia', autor:'Maria Regina Candido',
+            nota:'Artigo curto de uma historiadora brasileira, publicado na revista Phoînix. Mostra como mito e magia andam juntos nos poemas de Homero. Ao ler, lembre dos phármaka da Odisseia: as ervas e misturas que curam, enfeitiçam ou envenenam. É por ali que a pharmakeia entra na literatura.',
+            achar:[['tempo','mito','magia']], prefere:['candido','homero']}
+        ],
+        pratica:{id:'p1',
+          texto:'Abra duas páginas do grimório. Na primeira, desenhe o começo da Teogonia como um mapa de forças, sem rostos: o Caos, a Terra, o Tártaro e Eros; depois a Noite e o Dia; depois o Céu, as Montanhas e o Mar que a Terra gera. Na segunda, desenhe os quatro elementos, que o filósofo Empédocles chamou de raízes de todas as coisas, e escreva onde cada um aparece na sua casa.',
+          dica:'O trecho fica no começo do poema, mais ou menos entre os versos 116 e 132. O estudo de Torrano ajuda a ler.'}
+      },
+      {
+        id:'e2', nome:'Aprofundamento',
+        objetivo:'Conhecer a filosofia como modo de vida: regra, medida e cuidado da alma.',
+        livros:[
+          {id:'vidas-de-pitagoras', titulo:'Vidas de Pitágoras', autor:'David Hernández de la Fuente',
+            nota:'Em espanhol. Reúne e comenta os relatos antigos sobre Pitágoras, escritos séculos depois dele e cheios de lenda. Mostra uma escola em que filosofia era regra de vida: silêncio, medida, música, número e purificação dos hábitos. Leia com senso crítico e comece pelo estudo de abertura.',
+            achar:[['vidas de pitagoras'],['vida de pitagoras']], prefere:['hernandez','fuente']}
+        ],
+        pratica:{id:'p2',
+          texto:'Por sete noites, antes de dormir, faça o exame que a tradição atribui aos pitagóricos. Repasse o dia do começo ao fim e responda, no grimório, a três perguntas: em que eu errei? O que eu fiz? O que eu deixei de fazer? Sem se castigar e sem se elogiar: só ver. No oitavo dia, escolha uma única regra pequena para a semana seguinte.',
+          dica:'As três perguntas vêm dos Versos de Ouro, um poema antigo de conselhos atribuído à escola de Pitágoras.'}
+      },
+      {
+        id:'e3', nome:'Prática',
+        objetivo:'Entender a simpatia, a ideia de que as coisas da natureza se correspondem, e experimentar a contemplação.',
+        livros:[
+          {id:'o-magus', titulo:'O Magus', autor:'Francis Barrett',
+            nota:'Publicado em 1801, reúne o que a Renascença herdou dos antigos sobre magia natural, em boa parte tirado de Agrippa. Leia só a primeira parte do Livro I, a de magia natural: simpatias e antipatias, e as virtudes atribuídas a ervas, pedras e metais. O restante traz magia cerimonial, cabala e conjurações, que não fazem parte do programa do Coven. É leitura de história das ideias, e não um manual: não reproduza as receitas. A tradução da Estante é automática e tropeça bastante.',
+            achar:[['magus']], prefere:['barrett','francis']}
+        ],
+        pratica:{id:'p3',
+          texto:'Monte no grimório a sua escada do Sol: uma planta (girassol, calêndula ou louro), uma pedra, um metal ou uma cor, um dia da semana, uma hora do dia e uma virtude que você liga a ele. Depois, em uma manhã, sente-se ao lado da planta ao nascer do Sol e fique dez minutos em silêncio, reparando como ela e você respondem à luz. Não peça nada: contemplar já é a prática.',
+          dica:'Não olhe direto para o Sol. Proclo, filósofo do século V, usou o heliotrópio, a flor que se vira para o Sol, como imagem de que cada coisa se volta para a sua fonte do jeito que pode.'}
+      }
+    ],
+    fim:'Você percorreu a trilha da filosofia. O que os antigos chamavam de teurgia começa onde esta trilha termina: na atenção, na medida e na escada de correspondências que você mesma(o) montou. Volte às perguntas sempre que a prática ficar automática, e leve ao Covil de Estudos o que encontrou.'
+  },
+  {
+    id:'deuses-gregos',
+    selo:'Estudo opcional',
+    opcional:true,
+    convite:'Estudo opcional: os deuses gregos pelas fontes',     // sem "requer": todas as trilhas ficam abertas
     leque:['mitologia-grega','teogonia','circle-hekate'],
     titulo:'Deuses gregos: do mito à devoção',
     resumo:'Nove leituras em três etapas: os mitos nas fontes gregas, os Mistérios e a filosofia que cresceram com eles e, por fim, o estudo de uma divindade com constância e respeito.',
-    porque:'É o caminho para quem já tem a prática em casa e quer conhecer os deuses pelo que os gregos deixaram escrito. Hekate atravessa a trilha inteira: repare onde ela aparece.',
+    porque:'Estudo opcional, fora do programa do Coven Physis, que não cultua divindades. Fica aqui para quem quer conhecer os deuses pelo que os gregos deixaram escrito. Hekate atravessa a trilha inteira: repare onde ela aparece.',
     etapas:[
       {
         id:'e1', nome:'Fundamentos',
@@ -136,16 +249,17 @@ window.TRILHAS=[
           dica:'Se acender vela, use um pires firme e fique por perto até ela apagar. Para Hekate, a Biblioteca tem o grupo Jardim de Hekate, com as plantas e os epítetos.'}
       }
     ],
-    fim:'Você chegou ao fim da segunda trilha. A devoção continua depois do último livro: mantenha a ficha da sua divindade viva, volte às fontes sempre que surgir uma dúvida e conte no Covil de Estudos o que encontrou.'
+    fim:'Você chegou ao fim deste estudo. A devoção, para quem a escolhe, continua depois do último livro: mantenha a ficha da sua divindade viva, volte às fontes sempre que surgir uma dúvida e conte no Covil de Estudos o que encontrou.'
   },
   {
     id:'hekate',
-    selo:'Terceira trilha',
-    convite:'Aberta: sugerida depois dos deuses gregos',
+    selo:'Estudo opcional',
+    opcional:true,
+    convite:'Estudo opcional: o culto de Hekate pelas fontes',
     leque:['hekate-ctonica','caverna-de-hecate','hekates-cauldron'],
     titulo:'Hekate: a tocha, a chave e a encruzilhada',
     resumo:'Oito leituras sobre a Deusa, em português e em inglês, em três etapas: quem ela é pela história, o que ela ensina na escuridão e como se cultua no dia a dia.',
-    porque:'Esta trilha parte do Circle for Hekate, de Sorita d\'Este, que está na trilha dos deuses gregos: se você ainda não leu, vale começar por ele. Aqui a ordem importa: primeiro a história, depois a sombra, e só então o rito.',
+    porque:'Estudo opcional, fora do programa do Coven Physis, que não cultua divindades. Esta trilha parte do Circle for Hekate, de Sorita d\'Este, que está na trilha dos deuses gregos: se você ainda não leu, vale começar por ele. Aqui a ordem importa: primeiro a história, depois a sombra, e só então o rito.',
     etapas:[
       {
         id:'e1', nome:'Fundamentos',
@@ -199,16 +313,17 @@ window.TRILHAS=[
           dica:'Comece e termine na Lua nova. Ao fim do ciclo, releia no grimório as páginas das três trilhas.'}
       }
     ],
-    fim:'Você atravessou as três trilhas: da erva no quintal aos deuses da Grécia e, deles, à Deusa das tochas. Daqui em diante o caminho é seu. Volte às fontes, cuide da chama e leve ao Coven o que aprendeu. Flamma et Furor.'
+    fim:'Você chegou ao fim deste estudo sobre Hekate. Daqui em diante o caminho é seu: volte às fontes sempre que surgir uma dúvida e leve ao Covil de Estudos o que encontrou.'
   },
   {
     id:'wicca',
-    selo:'Trilha aberta',
-    convite:'Aberta: comece quando quiser',     // sem "requer": não depende das outras trilhas
+    selo:'Estudo opcional',
+    opcional:true,
+    convite:'Estudo opcional: comece quando quiser',     // sem "requer": não depende das outras trilhas
     leque:['misterios-wiccanos','wicca-para-todos','bruxa-solitaria'],
     titulo:'Wicca: do zero ao primeiro ritual',
     resumo:'Oito leituras para entender no que a Wicca acredita, como ela celebra a Deusa, o Deus e a Roda do Ano, e como montar o altar e os primeiros ritos por conta própria.',
-    porque:'A Wicca é uma das religiões da bruxaria moderna, e não a única. Esta trilha fica aberta para quem quiser conhecê-la, em qualquer ponto do caminho.',
+    porque:'A Wicca é uma das religiões da bruxaria moderna, e não a única. É um estudo opcional, fora do programa do Coven Physis, aberto para quem quiser conhecê-la em qualquer ponto do caminho.',
     etapas:[
       {
         id:'e1', nome:'Fundamentos',

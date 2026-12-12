@@ -1,6 +1,6 @@
 // Recebe os avisos (webhooks) da Kiwify e atualiza o Supabase.
 //   Grimório Arcano: tabela assinantes (quem assina o Grimório entra no app do Grimório).
-//   Coven Strix: tabela coven_assinantes, e o cadastro do COB com o mesmo e-mail é liberado ou pausado na hora
+//   Coven Physis (antes Coven Strix): tabela coven_assinantes, e o cadastro do COB com o mesmo e-mail é liberado ou pausado na hora
 //                (função coven_aplicar_assinatura, seção 14 do supabase/cob.sql).
 //
 // Variáveis de ambiente (Netlify → Site configuration → Environment variables):
@@ -9,7 +9,7 @@
 //   KIWIFY_TOKEN               token mostrado pela Kiwify ao criar o webhook
 //   KIWIFY_PRODUCT_ID          (opcional) id do produto Grimório; avisos de outros produtos são ignorados
 //   KIWIFY_TOKEN_COVEN         (opcional) token do webhook do Coven, se ele for um webhook separado na Kiwify
-//   KIWIFY_COVEN_PRODUCT_ID    (opcional) id do produto Coven Strix. Sem ele, o aviso é reconhecido pelo checkout ou pelo nome do produto
+//   KIWIFY_COVEN_PRODUCT_ID    (opcional) id do produto do Coven (Coven Physis, antes Coven Strix). Sem ele, o aviso é reconhecido pelo checkout ou pelo nome do produto
 //   KIWIFY_COVEN_CHECKOUT      (opcional) códigos dos checkouts do Coven, separados por vírgula; padrão gBIjxOd (mensal) e hGoGdyA (anual)
 //   COB_URL                    (opcional) endereço do app do COB; padrão APP_URL + /cob/
 //   BREVO_API_KEY              (opcional) chave de API do Brevo; com ela, a assinante nova recebe o e-mail de boas-vindas
@@ -57,7 +57,7 @@ export function classify(body) {
     produtoNome: produtoNome ? String(produtoNome) : null, checkout: checkout ? String(checkout) : null };
 }
 
-// O aviso é do produto Coven Strix? Vale o id do produto quando ele está configurado e veio no aviso;
+// O aviso é do produto do Coven (Coven Physis, antes Coven Strix)? Vale o id do produto quando ele está configurado e veio no aviso;
 // senão, o código do checkout ou o nome do produto.
 export function ehCoven(c, env = process.env) {
   const id = env.KIWIFY_COVEN_PRODUCT_ID;
@@ -65,7 +65,7 @@ export function ehCoven(c, env = process.env) {
   // dois checkouts do mesmo produto: gBIjxOd (mensal) e hGoGdyA (anual); a variável aceita uma lista separada por vírgula
   const cks = String(env.KIWIFY_COVEN_CHECKOUT || 'gBIjxOd,hGoGdyA').toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
   if (c.checkout && cks.includes(String(c.checkout).toLowerCase().replace(/^.*\//, ''))) return true;
-  return /coven\s*strix/i.test(c.produtoNome || '');
+  return /coven\s*(strix|physis)/i.test(c.produtoNome || '');   // o produto pode estar na Kiwify com o nome antigo ou com o novo
 }
 
 async function sb(path, init) {
@@ -150,21 +150,21 @@ export function emailBoasVindasCoven(nome, email, cobUrl, temCadastro) {
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#F4ECE1"><tr><td align="center" style="padding:28px 16px">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background:#FFFDF9;border:1px solid #E2D3C2;border-radius:16px">
 <tr><td style="background:#2A1619;border-radius:16px 16px 0 0;padding:22px 24px;text-align:center">
-<div style="font-family:Georgia,serif;font-size:13px;letter-spacing:3px;color:#F4B1C8;text-transform:uppercase">Coven Strix</div>
+<div style="font-family:Georgia,serif;font-size:13px;letter-spacing:3px;color:#F4B1C8;text-transform:uppercase">Coven Physis</div>
 <div style="font-family:Georgia,serif;font-size:26px;color:#ECDF90;margin-top:6px">A sua assinatura foi confirmada</div></td></tr>
 <tr><td style="padding:24px;font-size:15px;line-height:1.55">
 <p style="margin:0 0 14px">${escHtml(ola)}</p>
-<p style="margin:0 0 14px">Seja bem-vinda(o) ao Coven Strix. O aplicativo do Coven reúne o Clube do Livro, os cursos em áudio, a Biblioteca, a Lua e a Roda do Ano.</p>
+<p style="margin:0 0 14px">Seja bem-vinda(o) ao Coven Physis. O aplicativo do Coven reúne as trilhas de estudo, o Clube do Livro, a Biblioteca, a Lua e a Roda do Ano.</p>
 <p style="margin:0 0 8px"><b>Para entrar:</b></p>
 <ol style="margin:0 0 18px;padding-left:20px">${passos.map(p => `<li style="margin-bottom:6px">${escHtml(p)}</li>`).join('')}</ol>
 <p style="text-align:center;margin:0 0 22px"><a href="${escHtml(cobUrl)}" style="display:inline-block;background:#431E3D;color:#FFFDF9;text-decoration:none;font-weight:bold;padding:14px 26px;border-radius:12px">Abrir o aplicativo do Coven</a></p>
 <p style="margin:0 0 14px">A entrada é por um link ou código enviado a este e-mail, sem senha.</p>
 <p style="margin:0 0 14px">Se você usar outro e-mail no cadastro, o acesso fica aguardando. Nesse caso, avise a administração do Coven, que ajusta.</p>
-<p style="margin:0">Flamma et Furor.<br>Sacerdotisa Strix</p></td></tr>
+<p style="margin:0">Katà phýsin: segundo a natureza.<br>Raquel Lopes · Coven Physis</p></td></tr>
 <tr><td style="padding:14px 24px;border-top:1px solid #E2D3C2;font-size:12px;color:#7A5A4E;text-align:center">Se o botão não abrir, copie este endereço: ${escHtml(cobUrl)}</td></tr>
 </table></td></tr></table></body></html>`;
-  const text = `${ola}\n\nA sua assinatura do Coven Strix foi confirmada.\n\nPara entrar:\n${passos.map((p, i) => (i + 1) + '. ' + p).join('\n')}\n\nAplicativo: ${cobUrl}\n\nA entrada é por um link ou código enviado a este e-mail, sem senha. Se você usar outro e-mail no cadastro, o acesso fica aguardando: avise a administração do Coven, que ajusta.\n\nFlamma et Furor.\nSacerdotisa Strix`;
-  return { subject: 'Coven Strix: a sua assinatura foi confirmada', html, text };
+  const text = `${ola}\n\nA sua assinatura do Coven Physis foi confirmada.\n\nPara entrar:\n${passos.map((p, i) => (i + 1) + '. ' + p).join('\n')}\n\nAplicativo: ${cobUrl}\n\nA entrada é por um link ou código enviado a este e-mail, sem senha. Se você usar outro e-mail no cadastro, o acesso fica aguardando: avise a administração do Coven, que ajusta.\n\nFlamma et Furor.\nSacerdotisa Strix`;
+  return { subject: 'Coven Physis: a sua assinatura foi confirmada', html, text };
 }
 
 async function enviarBoasVindasCoven(c, temCadastro) {
@@ -173,11 +173,11 @@ async function enviarBoasVindasCoven(c, temCadastro) {
   const cobUrl = process.env.COB_URL || (process.env.APP_URL || 'https://covenstrixcob.netlify.app').replace(/\/$/, '') + '/cob/';
   const m = emailBoasVindasCoven(c.nome, c.email, cobUrl, temCadastro);
   const payload = {
-    sender: { name: 'Coven Strix', email: process.env.EMAIL_REMETENTE || 'nao-responda@raquellopestarot.com.br' },
+    sender: { name: 'Coven Physis', email: process.env.EMAIL_REMETENTE || 'nao-responda@raquellopestarot.com.br' },
     to: [{ email: c.email, name: c.nome || undefined }],
     subject: m.subject, htmlContent: m.html, textContent: m.text, tags: ['boas-vindas-coven']
   };
-  if (process.env.EMAIL_RESPOSTA) payload.replyTo = { email: process.env.EMAIL_RESPOSTA, name: 'Coven Strix' };
+  if (process.env.EMAIL_RESPOSTA) payload.replyTo = { email: process.env.EMAIL_RESPOSTA, name: 'Coven Physis' };
   try {
     const res = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': key, 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(payload) });
     if (!res.ok) return 'falhou (' + res.status + ': ' + (await res.text()).slice(0, 120) + ')';
@@ -185,7 +185,7 @@ async function enviarBoasVindasCoven(c, temCadastro) {
   } catch (e) { return 'falhou (' + e.message + ')'; }
 }
 
-// Aviso do produto Coven Strix: grava a assinatura e libera ou pausa o cadastro do COB com o mesmo e-mail.
+// Aviso do produto do Coven: grava a assinatura e libera ou pausa o cadastro do COB com o mesmo e-mail.
 async function tratarCoven(c, body) {
   if (!c.email || !c.status) { await logEvento(c, 'coven · ignorado: sem e-mail ou evento sem efeito', body); return json(200, { ok: true, produto: 'coven', ignorado: true }); }
   let r;

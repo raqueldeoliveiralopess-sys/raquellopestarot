@@ -2,9 +2,10 @@
 // 24/11/2026: o Documento 1 passou a ser os Preceitos Oficiais do Coven Strix 2.0 (texto da Raquel, na íntegra) + Regras complementares.
 // Os ajustes desta data nos Documentos 1 (regras complementares), 2 e 3 (idade mínima de 18, assinatura, ervas, nome) ainda não passaram pelo advogado.
 // Preencha DADOS com as lacunas que estavam entre [colchetes]. Campo vazio aparece como [a preencher].
+// 12/12/2026: o Coven passou a se chamar Coven Physis. Só o nome mudou nos textos (v4); o restante dos Preceitos é o mesmo.
 // Ao mudar qualquer texto, suba VERSAO: o cadastro grava qual versão cada membro aceitou.
 (function(){
-const VERSAO='2026-11-24-v3';
+const VERSAO='2026-12-12-v4';
 const DADOS={
   nomeCompleto:'Raquel de Oliveira Lopes',          // nome completo da Raquel
   cpf:'394.706.278-81',                   // CPF da mantenedora
@@ -20,8 +21,8 @@ const nome=()=>DADOS.nomeCompleto?`<b>${DADOS.nomeCompleto}</b>`:`Raquel Lopes <
 
 const regras=()=>`
 <p><b>Preceitos Oficiais · Versão 2.0 · 23/11/2026</b><br><b>Regras complementares · Versão 2 · 24/11/2026</b></p>
-<p><b>COVEN STRIX 2.0 · REGIMENTO DE CONVIVÊNCIA</b><br>Conhecimento · Respeito · Disciplina · Compromisso</p>
-<p>O Coven Strix é uma comunidade independente, fundada e dirigida por Raquel Lopes Strix, dedicada ao estudo da bruxaria, das artes ocultas, dos oráculos e das tradições esotéricas, em suas dimensões históricas, filosóficas e espirituais. Não exige vinculação religiosa nem culto obrigatório. A participação pressupõe respeito, discrição, responsabilidade e observância das regras abaixo.</p>
+<p><b>COVEN PHYSIS · REGIMENTO DE CONVIVÊNCIA</b><br>Conhecimento · Respeito · Disciplina · Compromisso</p>
+<p>O Coven Physis (até dezembro de 2026, Coven Strix) é uma comunidade independente, fundada e dirigida por Raquel Lopes Strix, dedicada ao estudo da bruxaria, das artes ocultas, dos oráculos e das tradições esotéricas, em suas dimensões históricas, filosóficas e espirituais. Não exige vinculação religiosa nem culto obrigatório. A participação pressupõe respeito, discrição, responsabilidade e observância das regras abaixo.</p>
 <p><b>Acesso e assinatura.</b> A comunidade é exclusiva para <b>maiores de 18 anos</b>, com assinatura mensal ativa de R$ 20,00. A entrada na nova comunidade ocorre pelo link disponibilizado na área de membros. A administração poderá adotar procedimentos seguros de verificação de maioridade, com respeito à privacidade.</p>
 <h3>I. Do respeito ao sagrado</h3>
 <p>Toda religião, tradição espiritual, divindade e entidade deve ser tratada com respeito e dignidade. Intolerância religiosa, ridicularização, discriminação ou alegações de superioridade espiritual são incompatíveis com o Coven.</p>
@@ -54,9 +55,9 @@ const regras=()=>`
 <h3>X. Da permanência e das medidas disciplinares</h3>
 <p>A moderação poderá remover conteúdos em desacordo com as regras. Na primeira infração, aplica-se advertência formal; a reincidência implica remoção da comunidade. Diante de risco grave a pessoas ou à segurança do grupo, a administração poderá adotar medidas protetivas imediatas.</p>
 <p>A permanência depende de maioridade, assinatura ativa e cumprimento dos presentes preceitos. A adesão à comunidade significa ciência das regras e compromisso com sua observância.</p>
-<p><i>O conhecimento exige humildade. A convivência exige respeito. A responsabilidade exige conduta.</i><br><b>Coven Strix · Raquel Lopes Strix</b>, Fundadora e Alta Sacerdotisa.</p>
+<p><i>O conhecimento exige humildade. A convivência exige respeito. A responsabilidade exige conduta.</i><br><b>Coven Physis · Raquel Lopes Strix</b>, Fundadora e Alta Sacerdotisa.</p>
 <h3>Regras complementares: aulas, materiais e aplicativo</h3>
-<p>Estas regras completam os Preceitos Oficiais e valem para as aulas, os materiais e o aplicativo do Coven Strix, mantidos por ${nome()}. Em caso de dúvida ou de conflito, prevalecem os Preceitos.</p>
+<p>Estas regras completam os Preceitos Oficiais e valem para as aulas, os materiais e o aplicativo do Coven Physis, mantidos por ${nome()}. Em caso de dúvida ou de conflito, prevalecem os Preceitos.</p>
 <p><b>1. Finalidade.</b> As aulas e os materiais têm finalidade educativa, cultural e religiosa, no exercício da liberdade de crença garantida pela Constituição (art. 5º, VI). O Coven não promete resultado, cura nem proteção.</p>
 <p><b>2. Saúde.</b> Nada do que é ensinado substitui atendimento médico, psicológico ou psiquiátrico. O Coven não diagnostica, não trata doenças e não dá orientação individual em assuntos de saúde, jurídicos ou financeiros. Em sofrimento emocional, procure um profissional de saúde; em crise, o CVV atende pelo 188, 24 horas, de graça.</p>
 <p><b>3. Ervas.</b> As ervas fazem parte do estudo e da prática do Coven: em banhos, chás, defumações, sachês e no altar. Toda indicação vem acompanhada do modo de preparo e dos cuidados, e não substitui tratamento de saúde. Use ervas de procedência conhecida. Gestantes, lactantes, pessoas em uso de medicação contínua ou com alergias devem conversar com um profissional de saúde antes de usar. Não se indicam preparos para crianças nem para animais.</p>
@@ -70,7 +71,7 @@ const regras=()=>`
 
 const termosUso=()=>`
 <p><b>Versão 1.1 · 24/11/2026</b></p>
-<p><b>1. O que é.</b> A Biblioteca do Coven (<b>${DADOS.site}</b>) é o aplicativo da comunidade Coven Strix, mantido por ${nome()}${DADOS.cpf?`, CPF <b>${DADOS.cpf}</b>`:` <b class="lacuna">[CPF]</b>`}, que reúne textos, apostilas e gravações das aulas da comunidade. O acesso é restrito a integrantes cadastrados, maiores de 18 anos, com a assinatura do Coven ativa.</p>
+<p><b>1. O que é.</b> A Biblioteca do Coven (<b>${DADOS.site}</b>) é o aplicativo da comunidade Coven Physis, mantido por ${nome()}${DADOS.cpf?`, CPF <b>${DADOS.cpf}</b>`:` <b class="lacuna">[CPF]</b>`}, que reúne textos, apostilas e gravações das aulas da comunidade. O acesso é restrito a integrantes cadastrados, maiores de 18 anos, com a assinatura do Coven ativa.</p>
 <p><b>2. Cadastro.</b> O cadastro pede nome completo, CPF, e-mail, WhatsApp e data de nascimento. O acesso é feito por link enviado ao e-mail, sem senha. Só podem se cadastrar maiores de 18 anos. Informar dados falsos leva ao cancelamento.</p>
 <p><b>3. Finalidade.</b> O conteúdo tem finalidade educativa, cultural e religiosa. Ele não substitui orientação médica, psicológica, jurídica ou de qualquer outro profissional, e não promete resultado, cura, proteção ou benefício de nenhuma natureza. As indicações de ervas seguem as Regras complementares (Documento 1, item 3) e não substituem tratamento de saúde.</p>
 <p><b>4. O que a biblioteca contém.</b> (a) Obras em domínio público, nos termos da Lei 9.610/1998, com indicação da fonte; (b) obras com licença que permita a distribuição, com a licença indicada; (c) materiais produzidos pela comunidade: apostilas, fichas, resumos e gravações das aulas; (d) fichas de livros em catálogo, com resumo e link para compra, <b>sem</b> o arquivo da obra. A mantenedora remove qualquer material a pedido fundamentado de titular de direitos, pelo e-mail ${v('email','e-mail de contato')}.</p>
@@ -84,7 +85,7 @@ const termosUso=()=>`
 
 const privacidade=()=>`
 <p><b>Versão 1.1 · 24/11/2026 · Lei 13.709/2018 (LGPD)</b></p>
-<p><b>1. Quem trata os seus dados.</b> ${nome()}${DADOS.cpf?`, CPF <b>${DADOS.cpf}</b>`:` <b class="lacuna">[CPF]</b>`}, ${v('email','e-mail de contato')}, controladora, responsável pela comunidade Coven Strix e pela Biblioteca do Coven. Contato para assuntos de privacidade (encarregada): ${v('encarregada','nome e e-mail')}.</p>
+<p><b>1. Quem trata os seus dados.</b> ${nome()}${DADOS.cpf?`, CPF <b>${DADOS.cpf}</b>`:` <b class="lacuna">[CPF]</b>`}, ${v('email','e-mail de contato')}, controladora, responsável pela comunidade Coven Physis e pela Biblioteca do Coven. Contato para assuntos de privacidade (encarregada): ${v('encarregada','nome e e-mail')}.</p>
 <p><b>2. Quais dados são coletados.</b></p>
 <ul>
 <li>No cadastro da biblioteca: nome completo, CPF, e-mail, WhatsApp e data de nascimento.</li>
@@ -108,7 +109,7 @@ const privacidade=()=>`
 <p><b>8. Mudanças.</b> Esta política pode mudar; a versão vigente fica na biblioteca, com a data, e mudanças relevantes são avisadas no grupo.</p>`;
 
 const responsavel=()=>`
-<p><b>Desde 24/11/2026 o Coven Strix é exclusivo para maiores de 18 anos e não recebe novos cadastros de menores.</b> Este termo fica aqui como registro para quem se cadastrou com 16 ou 17 anos antes dessa data, no texto que foi aceito na época.</p>
+<p><b>Desde 24/11/2026 o Coven Physis é exclusivo para maiores de 18 anos e não recebe novos cadastros de menores.</b> Este termo fica aqui como registro para quem se cadastrou com 16 ou 17 anos antes dessa data, no texto que foi aceito na época.</p>
 <p><b>Versão 1 · 10/10/2026 · preenchido pelo formulário de cadastro, com data, hora e IP registrados</b></p>
 <p>O responsável legal, identificado no formulário (nome completo, CPF, telefone, e-mail e parentesco), declara, em relação ao adolescente cadastrado:</p>
 <ol>
