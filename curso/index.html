@@ -107,7 +107,8 @@ section{padding:clamp(56px,9vw,104px) 0}
 .bonus .marcas li::before{content:'✦';color:var(--prata2)}
 .bonus .antes{margin-top:18px;font-size:16.5px;color:var(--prata2);border-left:2px solid var(--prata2);padding-left:14px}
 .vis{display:flex;justify-content:center;gap:14px}
-.fone{width:min(46%,220px);border:1px solid #0B0B0B;border-radius:26px;padding:7px;background:#050506;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.fone{width:min(46%,220px);border:1px solid #0B0B0B;border-radius:26px;padding:7px;background:#0B0B0B;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.fone{align-self:flex-start}
 .fone img{border-radius:20px;width:100%;height:auto}
 .fone+.fone{margin-top:44px}
 .vis .foto{width:100%;aspect-ratio:16/10;overflow:hidden;background:var(--carvao)}
@@ -190,8 +191,8 @@ section{padding:clamp(56px,9vw,104px) 0}
 
 /* quem conduz */
 .conduz{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,6vw,70px);align-items:center}
-.arco{position:relative;width:300px;height:410px;max-width:100%;margin:0 auto}
-.arco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 18%;filter:grayscale(1) contrast(1.04);clip-path:path('M0 410V183C0 84 72 30 150 0C228 30 300 84 300 183V410Z')}
+.arco{position:relative;width:300px;height:410px;max-width:100%;margin:0 auto;background:var(--musgo);clip-path:path('M0 410V183C0 84 72 30 150 0C228 30 300 84 300 183V410Z')}
+.arco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 18%;filter:grayscale(1) contrast(1.04);mix-blend-mode:screen}
 .conduz h2{font-size:clamp(40px,6vw,62px);margin:12px 0 6px}
 .conduz .cargo{font-style:italic;color:var(--tinta2);margin-bottom:16px;font-size:21px}
 .conduz p+p{margin-top:12px}
