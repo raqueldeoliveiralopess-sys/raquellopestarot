@@ -6,10 +6,12 @@ Os flashcards seguem o modelo do Anki (SM-2 simplificado): cada carta tem uma da
 
 ## Tema visual
 
-Os três apps (COB, Grimório Arcano e Grimório Lenormand) usam o mesmo tema gótico em preto e branco das artes do @covendehekate, com títulos em Grenze Gotisch. O tema segue o modo do aparelho:
+Os três apps (COB, Grimório Arcano e Grimório Lenormand) usam a mesma paleta da página de vendas do Coven Physis (desde 12/12/2026, pedido da Raquel): **verde-musgo escuro (`#2C3A1F`) e branco, com a escrita em preto**, e títulos em Grenze Gotisch. O tema segue o modo do aparelho:
 
-- **Modo escuro:** fundo preto, texto branco e prata.
-- **Modo claro:** papel claro, tinta preta e os destaques (faixas, botões principais) em preto.
+- **Modo claro:** fundo branco, escrita preta e os preenchimentos (faixas, botões principais, pílulas ativas) em musgo com texto branco.
+- **Modo escuro:** fundo musgo, escrita branca e os botões principais em branco com texto preto.
+
+A variável `--fill` é o preenchimento (musgo no claro, branco no escuro); `--plum` e `--night` também são musgo no claro. Texto nunca usa `--plum`: usa `--ink`. Os ícones e os manifestos (`theme_color`) também estão em musgo. Acerto e erro dos quizzes, avisos de perigo, as amostras de cor das velas e as imagens das cartas continuam nas cores próprias. Antes disso, de 10 a 12/12/2026, o tema era preto e branco; o texto abaixo descreve a montagem, que é a mesma.
 
 Como está montado:
 

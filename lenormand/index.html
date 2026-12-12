@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#F2F2EF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F8F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2C3A1F" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grimório Lenormand</title>
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Grenze+Gotisch:wght@400;500;600&family=Jost:wght@400;500;600&display=swap">
 <style>
-:root{--paper:#F2F2EF;--card:#FFFFFF;--line:#D8D8D4;--ink:#111113;--ink2:#34343A;--muted:#66676D;--plum:#111113;--plum2:#2C2C31;--wood:#1F1F22;--caramel:#8A8D94;--pink:#C9CCD1;--butter:#DADDE1;--sand:#E7E7E3;--night:#0A0A0B;--green:#3F6E4A;--green-bg:#E6F0E6;--red:#8A2F2F;--red-bg:#FBEDED;--amber-bg:#ECECE8}
+:root{--fill:#2C3A1F;--paper:#F6F8F3;--card:#FFFFFF;--line:#D5DCCB;--ink:#0B0B0B;--ink2:#2B2B2B;--muted:#5A5F54;--plum:#2C3A1F;--plum2:#3D4F31;--wood:#0B0B0B;--caramel:#5F7349;--pink:#E3EAD9;--butter:#F3F6EE;--sand:#EEF2E8;--night:#2C3A1F;--green:#3F6E4A;--green-bg:#E6F0E6;--red:#8A2F2F;--red-bg:#FBEDED;--amber-bg:#EEF2E8}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
@@ -30,19 +30,19 @@ main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;oversc
 main>*{flex-shrink:0}
 nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--card);padding:6px 8px calc(10px + env(safe-area-inset-bottom,0px));flex-shrink:0}
 nav[hidden]{display:none}
-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:48px;padding:6px 0;border:none;background:transparent;color:#8B8B8B;font-size:10.5px;font-weight:500}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:48px;padding:6px 0;border:none;background:transparent;color:#8B997D;font-size:10.5px;font-weight:500}
 nav button svg{width:22px;height:22px}
-nav button.on{color:var(--plum);font-weight:600}
+nav button.on{color:var(--ink);font-weight:600}
 :focus-visible{outline:2px solid var(--plum);outline-offset:2px;border-radius:6px}
 .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .h1{font-size:34px}.h2{font-size:25px}
 .muted{color:var(--muted)}.ink2{color:var(--ink2)}
 .stack{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.dark{background:linear-gradient(150deg,var(--plum2),var(--plum) 55%,var(--night));color:#EDEDED;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.dark{background:linear-gradient(150deg,var(--plum2),var(--plum) 55%,var(--night));color:#F5F7F2;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .dark .eyebrow{color:var(--pink)}
-.btn{min-height:50px;border:none;border-radius:14px;background:var(--plum);color:#FFFDF9;font-size:15.5px;font-weight:600;width:100%;padding:0 18px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.btn.ghost{background:var(--card);color:var(--plum);border:1px solid var(--line)}
+.btn{min-height:50px;border:none;border-radius:14px;background:var(--plum);color:#FFFFFF;font-size:15.5px;font-weight:600;width:100%;padding:0 18px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .btn.claro{background:var(--butter);color:var(--night)}
 .btn[disabled]{opacity:.55}
 .btn svg{width:18px;height:18px}
@@ -53,15 +53,15 @@ nav button.on{color:var(--plum);font-weight:600}
 .row .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .row .n{font-size:16px;font-weight:600;line-height:1.25}
 .row .s{font-size:13px;color:var(--muted);line-height:1.35}
-.row .ic{width:42px;height:42px;border-radius:12px;background:var(--sand);display:flex;align-items:center;justify-content:center;color:var(--plum);flex-shrink:0;font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600}
+.row .ic{width:42px;height:42px;border-radius:12px;background:var(--sand);display:flex;align-items:center;justify-content:center;color:var(--ink);flex-shrink:0;font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600}
 .row .ic svg{width:22px;height:22px}
 .row .chev{color:var(--caramel);flex-shrink:0}.row .chev svg{width:18px;height:18px}
 .pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
 .pills::-webkit-scrollbar{display:none}
 .pill{min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:13px;font-weight:500;white-space:nowrap}
-.pill.on{border-color:var(--plum);background:var(--plum);color:#FFFDF9;font-weight:600}
+.pill.on{border-color:var(--plum);background:var(--plum);color:#FFFFFF;font-weight:600}
 .tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;background:var(--sand);color:var(--ink2);font-size:12px;font-weight:500;white-space:nowrap}
-.tag.fav{background:var(--green-bg);color:var(--green)}.tag.des{background:var(--red-bg);color:var(--red)}.tag.neu{background:var(--amber-bg);color:#5F5F5F}
+.tag.fav{background:var(--green-bg);color:var(--green)}.tag.des{background:var(--red-bg);color:var(--red)}.tag.neu{background:var(--amber-bg);color:#5F6A54}
 .bar{height:6px;border-radius:99px;background:var(--sand);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--plum);border-radius:99px}
 .search{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px;font:inherit;font-size:16px;color:var(--ink)}
@@ -76,13 +76,13 @@ input[type=text],input[type=email]{width:100%;min-height:50px;border:1px solid v
 .lc::after{content:"";position:absolute;inset:5%;border:1px solid var(--line);border-radius:6px;pointer-events:none}
 .lc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lc.com-img::after{display:none}
-.lc.com-img{aspect-ratio:520/697;padding:0;background:#E2E2E2;border-color:#A7A7A7}
+.lc.com-img{aspect-ratio:520/697;padding:0;background:#E9F0E4;border-color:#AEC598}
 .lc.com-img .num{display:none}
 .zoomb{border:none;background:none;padding:0;display:block;width:100%;cursor:zoom-in}
-.zoom{position:fixed;inset:0;z-index:30;background:rgba(10,10,11,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));border:none;width:100%;cursor:zoom-out;color:#EDEDED}
+.zoom{position:fixed;inset:0;z-index:30;background:rgba(44,58,31,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));border:none;width:100%;cursor:zoom-out;color:#F5F7F2}
 .zoom img{max-width:min(100%,460px);max-height:calc(100dvh - 90px);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
 .zoom span{font-size:13.5px;opacity:.85}
-.lc .num{position:absolute;top:7%;left:9%;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:15cqw;line-height:1;color:var(--plum)}
+.lc .num{position:absolute;top:7%;left:9%;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:15cqw;line-height:1;color:var(--ink)}
 .lc .npe{position:absolute;top:7%;right:9%;font-size:10cqw;line-height:1.05;font-weight:600;display:flex;flex-direction:column;align-items:center}
 .lc .npe.v{color:#A8323B}.lc .npe.p{color:var(--ink)}
 .lc .nome{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15.5cqw;line-height:1.05;padding:0 2%}
@@ -104,7 +104,7 @@ button.lc{cursor:pointer;font:inherit}
 .metas{display:flex;flex-direction:column}
 .meta{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);border:none;border-top:1px solid var(--line);background:none;text-align:left;width:100%;min-height:52px}
 .meta:first-child{border-top:none}
-.meta .chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--caramel);flex:none;display:flex;align-items:center;justify-content:center;color:#FFFDF9}
+.meta .chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--caramel);flex:none;display:flex;align-items:center;justify-content:center;color:#FFFFFF}
 .meta.ok .chk{background:var(--plum);border-color:var(--plum)}
 .meta .chk svg{width:14px;height:14px}
 .meta b{font-weight:500;font-size:15.5px}.meta.ok b{color:var(--muted)}
@@ -154,7 +154,7 @@ button.lc{cursor:pointer;font:inherit}
 .mesa.m36{gap:3px}.mesa.m36 .lc{border-radius:4px;box-shadow:none}.mesa.m36 .lc::after{display:none}
 /* na Mesa Real a carta fica pequena demais para o nome: vale o número (ou a imagem); o toque mostra o resto */
 .mesa.m36 .lc .nome,.mesa.m36 .lc .cur,.mesa.m36 .lc .orn,.mesa.m36 .lc .npe{display:none}.mesa.m36 .lc:not(.com-img) .num{position:static;font-size:46cqw}
-.mesa.m36 .lc.com-img .num{display:block;position:absolute;inset:0 0 auto 0;background:rgba(10,10,11,.82);color:#EDEDED;font-family:'Jost',sans-serif;font-weight:600;font-size:27cqw;line-height:1.5;text-align:center}
+.mesa.m36 .lc.com-img .num{display:block;position:absolute;inset:0 0 auto 0;background:rgba(44,58,31,.82);color:#F5F7F2;font-family:'Jost',sans-serif;font-weight:600;font-size:27cqw;line-height:1.5;text-align:center}
 .mesa .lc.tema{outline:3px solid var(--caramel);outline-offset:1px}
 .mesa .lc.sel{outline:3px solid var(--plum);outline-offset:1px}
 .mesa .rl{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-top:4px}
@@ -163,7 +163,7 @@ button.lc{cursor:pointer;font:inherit}
 .row .s.au{color:var(--caramel);font-size:12px;letter-spacing:.04em}
 button.chip{border:none;cursor:pointer;font:inherit;font-size:12.5px;min-height:32px}
 .esq{display:grid;gap:5px;margin:4px auto;width:min(100%,300px)}
-.esq i{aspect-ratio:5/8;border-radius:5px;background:var(--sand);border:1px solid var(--caramel);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;color:var(--plum)}
+.esq i{aspect-ratio:5/8;border-radius:5px;background:var(--sand);border:1px solid var(--caramel);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;color:var(--ink)}
 .esq.m36{gap:2px}.esq.m36 i{font-size:8.5px;border-radius:2px}
 .pos{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .pos:first-child{border-top:none}
@@ -185,16 +185,16 @@ ol.passos{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px;line-he
 .gate{max-width:440px;width:100%;margin:auto;display:flex;flex-direction:column;gap:16px}
 .gate .marca{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .gate .marca img{width:76px;height:76px;border-radius:18px}
-.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--night);color:#EDEDED;padding:10px 16px;border-radius:99px;font-size:14px;z-index:20;box-shadow:0 8px 20px rgba(0,0,0,.3);max-width:86vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--night);color:#F5F7F2;padding:10px 16px;border-radius:99px;font-size:14px;z-index:20;box-shadow:0 8px 20px rgba(0,0,0,.3);max-width:86vw;text-align:center}
 @media (min-width:600px){.grade{grid-template-columns:repeat(4,minmax(0,1fr))}.h1{font-size:40px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 /* Modo escuro: o tema gótico em fundo preto */
 @media (prefers-color-scheme:dark){
-:root{--paper:#0A0A0B;--card:#151517;--line:#2E2E33;--ink:#F2F2EF;--ink2:#D5D6D9;--muted:#9A9EA6;--plum:#F2F2EF;--plum2:#FFFFFF;--wood:#E4E6EA;--caramel:#A9ADB4;--sand:#1F1F23;--night:#050506;--green:#8FD3A0;--green-bg:#1E2E22;--red:#E59A9A;--red-bg:#3A1F1F;--amber-bg:#26262A}
-.dark{background:linear-gradient(150deg,#202024,#111113 55%,#050506);border:1px solid var(--line)}
-.lc.verso{background:linear-gradient(150deg,#2A2A2F,#131315 60%,#050506);border-color:var(--line)}
-.btn,.pill.on{color:#0A0A0B}
-.meta.ok .chk{color:#0A0A0B}
+:root{--fill:#FFFFFF;--paper:#2C3A1F;--card:#35462A;--line:#4C5E3C;--ink:#FFFFFF;--ink2:#E9EEE2;--muted:#B9C6AA;--plum:#FFFFFF;--plum2:#FFFFFF;--wood:#F3F6EE;--caramel:#B9C6AA;--sand:#3D4F31;--night:#222E17;--green:#8FD3A0;--green-bg:#1E2E22;--red:#E59A9A;--red-bg:#3A1F1F;--amber-bg:#3D4F31}
+.dark{background:linear-gradient(150deg,#445930,#344425 55%,#28341C);border:1px solid var(--line)}
+.lc.verso{background:linear-gradient(150deg,#4E6737,#364726 60%,#28341C);border-color:var(--line)}
+.btn,.pill.on{color:#0B0B0B}
+.meta.ok .chk{color:#0B0B0B}
 .toast{border:1px solid var(--line)}
 .lc .npe.v{color:#E5808A}
 .notas4 .e{border-color:#6E3B3B}.notas4 .f{border-color:#3C5E44}
@@ -346,11 +346,11 @@ function telaHoje(){
   const vistas=C.filter(x=>S.vistas[x.n]).length;
   return `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
     <div><div class="eyebrow">Grimório Lenormand</div><h1 class="h1" style="margin-top:6px">${saud}${nome}.</h1></div>
-    <button class="back" data-go="conta" aria-label="Sua conta" style="align-self:center;color:var(--plum)">${I.conta}</button></div>
+    <button class="back" data-go="conta" aria-label="Sua conta" style="align-self:center;color:var(--ink)">${I.conta}</button></div>
   <div class="dark">
     <div class="eyebrow">A carta do dia</div>
     <div class="hoje-carta">${face(c,'','g')}
-      <div class="stack" style="gap:8px"><h2 class="h2" style="color:#FFFDF9">${c.n} · ${esc(c.nome)}</h2><p style="font-size:14.5px;line-height:1.5;opacity:.92">${esc(c.palavras.slice(0,3).join(' · '))}</p><p style="font-size:14px;line-height:1.5;opacity:.85">${esc(c.conselho)}</p></div>
+      <div class="stack" style="gap:8px"><h2 class="h2" style="color:#FFFFFF">${c.n} · ${esc(c.nome)}</h2><p style="font-size:14.5px;line-height:1.5;opacity:.92">${esc(c.palavras.slice(0,3).join(' · '))}</p><p style="font-size:14px;line-height:1.5;opacity:.85">${esc(c.conselho)}</p></div>
     </div>
     <button class="btn claro" data-go="carta/${c.n}">Abrir a ficha</button>
   </div>
@@ -462,7 +462,7 @@ function telaQuiz(){
   const Q=V.quiz;
   if(Q.i>=Q.q.length){
     return `<button class="back" data-go="estudar">${I.back} Estudar</button>
-    <div class="dark" style="text-align:center;align-items:center"><div class="eyebrow">Resultado</div><h1 class="h1" style="color:#FFFDF9;font-size:46px">${Q.acertos} de ${Q.q.length}</h1><p style="opacity:.9">${Q.acertos===Q.q.length?'Leitura afiada. Todas certas.':Q.acertos>=7?'Bom caminho. As que escaparam voltam nos flashcards.':'Tudo bem errar aqui. As cartas que escaparam voltam nos flashcards de hoje.'}</p></div>
+    <div class="dark" style="text-align:center;align-items:center"><div class="eyebrow">Resultado</div><h1 class="h1" style="color:#FFFFFF;font-size:46px">${Q.acertos} de ${Q.q.length}</h1><p style="opacity:.9">${Q.acertos===Q.q.length?'Leitura afiada. Todas certas.':Q.acertos>=7?'Bom caminho. As que escaparam voltam nos flashcards.':'Tudo bem errar aqui. As cartas que escaparam voltam nos flashcards de hoje.'}</p></div>
     ${Q.erradas.length?`<div class="card"><div class="eyebrow">Para rever</div>${[...new Set(Q.erradas)].map(n=>{const c=carta(n);return `<button class="row" data-go="carta/${n}" style="min-height:52px"><span class="ic">${n}</span><span class="t"><span class="n">${esc(c.nome)}</span><span class="s">${esc(c.palavras.slice(0,3).join(' · '))}</span></span><span class="chev">${I.chev}</span></button>`;}).join('')}</div>`:''}
     <button class="btn" data-act="quiz-novo">Fazer outro quiz</button>`;
   }
