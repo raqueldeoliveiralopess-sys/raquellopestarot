@@ -40,7 +40,7 @@ function h(tag, props, ...filhos) {
 }
 
 const dinheiro = (n) => "R$ " + Number(n).toLocaleString("pt-BR", Number.isInteger(Number(n)) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const frenteCurta = (k) => (plano.frentes[k] || k).split(" ")[0];
+const frenteCurta = (k) => plano.frentesCurtas?.[k] || (plano.frentes[k] || k).split(" ")[0];
 const frenteLonga = (k) => (plano.frentes[k] || k).split(" (")[0];
 const rotuloGps = (tipo) => plano.tiposGps[tipo].rotulo;
 const marca = (tipo) => h("i", { class: `marca g-${tipo}`, "aria-hidden": "true" });
@@ -262,7 +262,7 @@ function telaMes(mes) {
       h("div", { class: "metas" },
         h("div", null, h("b", null, dinheiro(info.meta.total)), h("span", null, "no mês, ao todo")),
         h("div", null, h("b", null, info.meta.integrantes), h("span", null, "integrantes no Coven")),
-        h("div", null, h("b", null, dinheiro(info.meta.botica)), h("span", null, "da Botica")),
+        h("div", null, h("b", null, dinheiro(info.meta.botica)), h("span", null, "da " + frenteCurta("botica"))),
         h("div", null, h("b", null, dinheiro(info.meta.mercado)), h("span", null, "do Mercado")),
       ),
       h("p", { class: "suave pequeno" }, plano.metaDoAno.nota),
@@ -331,14 +331,14 @@ function barra(c) {
 
 const CAMPOS_NUMEROS = [
   ["coven", "Integrantes do Coven", "inteiro"],
-  ["pedidos", "Pedidos da Botica", "inteiro"],
+  ["pedidos", "Pedidos de produto", "inteiro"],
   ["kits", "Quantos pedidos foram kit", "inteiro"],
   ["sobraDireto", "Quanto sobrou por pedido, na venda direta (R$)", "reais"],
   ["sobraShopee", "Quanto sobrou por pedido, na Shopee (R$)", "reais"],
   ["rMercado", "Comissão do Mercado no mês (R$)", "reais"],
   ["seguidores", "Seguidores no Instagram", "inteiro"],
   ["rCoven", "Quanto entrou do Coven no mês, com as oficinas (R$)", "reais"],
-  ["rBotica", "Quanto entrou da Botica no mês (R$)", "reais"],
+  ["rBotica", "Quanto entrou dos produtos no mês (R$)", "reais"],
 ];
 
 function lerNumero(texto) {
@@ -469,7 +469,7 @@ function telaNumeros() {
       grafico(),
       h("p", { class: "legenda" },
         h("span", null, h("i", { class: "amostra", style: "background:#d6c0ee" }), "Coven"),
-        h("span", null, h("i", { class: "amostra", style: "background:#f4b1c8" }), "Botica"),
+        h("span", null, h("i", { class: "amostra", style: "background:#f4b1c8" }), frenteCurta("botica")),
         h("span", null, h("i", { class: "amostra", style: "background:#e0b398" }), "Mercado"),
         h("span", null, h("i", { class: "amostra", style: "background:#fbf1ee" }), "Total sem divisão"),
         h("span", null, h("i", { class: "amostra", style: "background:#ecdf90;height:.2rem" }), "Meta"),
@@ -491,7 +491,7 @@ function telaNumeros() {
       info.meta ? h("p", { class: "suave pequeno" }, `Meta de ${info.nome}: ${dinheiro(info.meta.total)} no mês e ${info.meta.integrantes} integrantes no Coven. ${plano.metaDoAno.nota}`) : null,
       mes === junho ? h("p", { class: "suave pequeno" }, plano.pontoDeConferencia.regra) : null,
       h("div", { class: "grade-campos" }, CAMPOS_NUMEROS.map(([chave, rotulo, tipo]) => campo(chave, rotulo, tipo))),
-      campo("total", "Total que entrou no mês (R$)", "reais", "Se ficar em branco, vale a soma de Coven, Botica e Mercado."),
+      campo("total", "Total que entrou no mês (R$)", "reais", "Se ficar em branco, vale a soma de Coven, produtos e Mercado."),
       aviso, salvo,
       h("button", { type: "submit", class: "botao principal largo" }, "Guardar números"),
     ),

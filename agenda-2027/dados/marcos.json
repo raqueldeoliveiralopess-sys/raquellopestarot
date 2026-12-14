@@ -7,9 +7,9 @@
     }
   ],
   "marcos": [
-    { "passo": "mar-lancar", "rotulo": "Lançamento do Kit Meu Ritual de Glamour" },
+    { "passo": "mar-lancar", "rotulo": "Lançamento do Lip Combo Glamour Kit" },
     { "passo": "mar-aula", "rotulo": "Primeira aula aberta" },
-    { "passo": "abr-shopee", "rotulo": "Loja da Botica na Shopee" },
+    { "passo": "abr-shopee", "rotulo": "Loja da Rachel Beauty na Shopee" },
     { "passo": "mai-oficina", "rotulo": "Primeira oficina paga" },
     { "passo": "jun-aula", "rotulo": "Segunda aula aberta" },
     { "passo": "jul-aula", "rotulo": "Terceira aula aberta" },

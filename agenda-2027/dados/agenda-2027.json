@@ -1,12 +1,12 @@
 {
-  "versao": 2,
+  "versao": 3,
   "geradoEm": "2026-12-14",
   "dona": "Raquel Lopes (@raquellopesdaily)",
   "fonte": "Plano de marca pessoal 2027, versão 9, e calendário do GPS da Carreira (Clarissa Cavalcanti), de 17/12/2026 a 10/12/2027. Os passos marcados como \"Do seu GPS\" vêm do seu mapa de carreira",
   "aviso": "Os ids das tarefas são estáveis: as marcações de feito ficam guardadas por id. Não troque um id ao editar o texto ou a data.",
   "frentes": {
     "coven": "Coven Physis (ensino de bruxaria natural)",
-    "botica": "Botica Physis (velas e sais de banho feitos à mão)",
+    "botica": "Rachel Beauty (cosméticos naturais feitos à mão)",
     "mercado": "Mercado Holístico (grupos de ofertas, afiliada)",
     "marca": "Marca pessoal (Instagram, números, decisões)"
   },
@@ -51,7 +51,7 @@
   },
   "cincoNumerosDoMes": [
     "Integrantes do Coven",
-    "Pedidos da Botica, e quantos foram kit",
+    "Pedidos da Rachel Beauty, e quantos foram kit",
     "Quanto sobrou por pedido, direto e na Shopee",
     "Comissão do Mercado Holístico",
     "Seguidores no Instagram"
@@ -61,11 +61,11 @@
     "regra": "Se junho ficar abaixo de R$ 5.000 no mês, a meta de dezembro não fecha neste desenho: empurrar para 2028 ou acrescentar uma fonte."
   },
   "primeiroLancamento": {
-    "nome": "Kit Meu Ritual de Glamour",
-    "oQueE": "kit de velas com sais de banho, primeiro produto da Botica Physis",
+    "nome": "Lip Combo Glamour Kit",
+    "oQueE": "trio de lip balm com cor natural, lip tint natural e gloss labial natural, primeiro produto da Rachel Beauty",
     "data": "2027-03-08",
-    "precoDePartida": 79,
-    "nota": "Data confirmada por ela em 13/12/2026. Composição e preço final ela fecha em janeiro."
+    "precoDePartida": null,
+    "nota": "Nome e marca definidos por ela em 14/12/2026. Cores, receitas e preço ela fecha em janeiro. Falta confirmar com a Vigilância Sanitária se produto de lábio pode ser vendido como artesanal."
   },
   "rotinaSemanal": [
     {
@@ -78,7 +78,7 @@
     },
     {
       "quando": "Na semana",
-      "oQue": "Três stories mostrando a Botica sendo feita"
+      "oQue": "Três stories mostrando a Rachel Beauty sendo feita"
     },
     {
       "quando": "Todo dia",
@@ -118,7 +118,7 @@
           "id": "d26-fornecedor",
           "data": "2026-12-17",
           "frente": "botica",
-          "texto": "Pedir preço de cera, pavio, potes, sal e ervas a dois fornecedores.",
+          "texto": "Pedir preço de ceras, manteigas, óleos, pigmentos naturais e embalagens de lip balm, lip tint e gloss a dois fornecedores.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -127,7 +127,7 @@
           "id": "d26-kit",
           "data": "2026-12-28",
           "frente": "botica",
-          "texto": "Começar o Kit Meu Ritual de Glamour: decidir o que vai dentro (quantas velas, quantos sais), o aroma e as ervas.",
+          "texto": "Começar o Lip Combo Glamour Kit: decidir as cores, as receitas e as embalagens do lip balm, do lip tint e do gloss.",
           "gps": "comecar",
           "aDecidir": false,
           "comClaude": false
@@ -136,7 +136,7 @@
           "id": "d26-story",
           "data": "2026-12-29",
           "frente": "marca",
-          "texto": "Gravar um story contando que a Botica Physis vem aí.",
+          "texto": "Gravar um story contando que a Rachel Beauty vem aí.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -145,7 +145,7 @@
           "id": "gps-conversa1",
           "data": "2026-12-29",
           "frente": "botica",
-          "texto": "Do seu GPS: conversar 10 minutos com alguém que tem marca própria de velas ou cosméticos feitos à mão. Três perguntas: como é o dia a dia de verdade, quanto se ganha no começo e por onde começaria hoje.",
+          "texto": "Do seu GPS: conversar 10 minutos com alguém que tem marca própria de cosméticos feitos à mão. Três perguntas: como é o dia a dia de verdade, quanto se ganha no começo e por onde começaria hoje.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false,
@@ -164,7 +164,7 @@
           "id": "d26-inpi",
           "data": null,
           "frente": "botica",
-          "texto": "Conferir no INPI se o nome Botica Physis está livre e reservar o nome no Instagram e na Shopee.",
+          "texto": "Conferir no INPI se o nome Rachel Beauty está livre e reservar o nome no Instagram e na Shopee.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -210,7 +210,7 @@
           "id": "gps-metodo",
           "data": null,
           "frente": "botica",
-          "texto": "Do seu GPS: escrever o seu método em 5 passos, do jeito que você faz uma vela ou um banho de ervas. Serve de base para as oficinas e para o texto do kit.",
+          "texto": "Do seu GPS: escrever o seu método em 5 passos, do jeito que você faz um lip balm ou um gloss. Serve de base para as oficinas e para o texto do kit.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -282,7 +282,7 @@
           "id": "jan-visa",
           "data": "2027-01-19",
           "frente": "botica",
-          "texto": "Conversar com a Vigilância Sanitária da cidade sobre rótulo e local de produção.",
+          "texto": "Conversar com a Vigilância Sanitária da cidade: lip balm, lip tint e gloss podem ser vendidos como artesanais, ou precisam de regularização na Anvisa? Perguntar também de rótulo e local de produção.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -320,7 +320,7 @@
           "id": "jan-preco",
           "data": "2027-01-23",
           "frente": "botica",
-          "texto": "Fechar o preço do kit com os custos de verdade. R$ 79 é a conta de partida.",
+          "texto": "Fechar o preço do kit com os custos de verdade.",
           "gps": "dinheiro",
           "aDecidir": false,
           "comClaude": false
@@ -329,7 +329,7 @@
           "id": "numeros-2027-01",
           "data": "2027-01-31",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -339,7 +339,7 @@
           "id": "jan-compra",
           "data": null,
           "frente": "botica",
-          "texto": "Comprar o material do primeiro lote: 12 velas e 20 potes de sais de banho.",
+          "texto": "Comprar o material do primeiro lote, pequeno e de teste: lip balm com cor, lip tint e gloss.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -357,7 +357,7 @@
           "id": "jan-piloto",
           "data": null,
           "frente": "botica",
-          "texto": "Montar 6 kits-piloto do Meu Ritual de Glamour e fotografar.",
+          "texto": "Montar 6 kits-piloto do Lip Combo Glamour Kit e fotografar.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -498,7 +498,7 @@
           "id": "numeros-2027-02",
           "data": "2027-02-28",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -581,7 +581,7 @@
           "id": "mar-lancar",
           "data": "2027-03-08",
           "frente": "botica",
-          "texto": "Lançar o Kit Meu Ritual de Glamour, em venda direta: Instagram, Coven e grupos.",
+          "texto": "Lançar o Lip Combo Glamour Kit, em venda direta: Instagram, Coven e grupos.",
           "gps": "comecar",
           "aDecidir": false,
           "comClaude": false
@@ -617,7 +617,7 @@
           "id": "numeros-2027-03",
           "data": "2027-03-31",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -735,7 +735,7 @@
           "id": "abr-video",
           "data": "2027-04-18",
           "frente": "marca",
-          "texto": "Gravar o vídeo de apresentação da Botica.",
+          "texto": "Gravar o vídeo de apresentação da Rachel Beauty.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -744,7 +744,7 @@
           "id": "abr-shopee",
           "data": "2027-04-26",
           "frente": "botica",
-          "texto": "Abrir a loja da Botica na Shopee, se a regra permitir, e lançar a primeira vela caneca. O dia 27 também serve.",
+          "texto": "Abrir a loja da Rachel Beauty na Shopee, se a regra permitir, e lançar a primeira vela caneca. O dia 27 também serve.",
           "gps": "comecar",
           "aDecidir": false,
           "comClaude": false
@@ -753,7 +753,7 @@
           "id": "numeros-2027-04",
           "data": "2027-04-30",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -772,7 +772,7 @@
           "id": "abr-grupos",
           "data": null,
           "frente": "mercado",
-          "texto": "Pôr as peças da Botica nos grupos do Mercado como oferta.",
+          "texto": "Pôr as peças da Rachel Beauty nos grupos do Mercado como oferta.",
           "gps": null,
           "aDecidir": false,
           "comClaude": true
@@ -859,7 +859,7 @@
           "id": "mai-aula",
           "data": "2027-05-18",
           "frente": "coven",
-          "texto": "Aula de bruxaria natural do Coven com as peças da Botica.",
+          "texto": "Aula de bruxaria natural do Coven com as peças da Rachel Beauty.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -886,7 +886,7 @@
           "id": "numeros-2027-05",
           "data": "2027-05-31",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -1001,7 +1001,7 @@
           "id": "numeros-2027-06",
           "data": "2027-06-30",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -1102,7 +1102,7 @@
           "id": "numeros-2027-07",
           "data": "2027-07-31",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -1248,7 +1248,7 @@
           "id": "numeros-2027-08",
           "data": "2027-08-31",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -1337,7 +1337,7 @@
           "id": "numeros-2027-09",
           "data": "2027-09-30",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -1437,7 +1437,7 @@
           "id": "numeros-2027-10",
           "data": "2027-10-31",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -1532,7 +1532,7 @@
           "id": "nov-bf",
           "data": "2027-11-26",
           "frente": "mercado",
-          "texto": "Black Friday: kits da Botica, anuidade do Coven e achadinhos nos grupos.",
+          "texto": "Black Friday: kits da Rachel Beauty, anuidade do Coven e achadinhos nos grupos.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -1559,7 +1559,7 @@
           "id": "numeros-2027-11",
           "data": "2027-11-30",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -1671,7 +1671,7 @@
           "id": "numeros-2027-12",
           "data": "2027-12-31",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -1723,5 +1723,11 @@
         }
       ]
     }
-  ]
+  ],
+  "frentesCurtas": {
+    "coven": "Coven",
+    "botica": "Rachel Beauty",
+    "mercado": "Mercado",
+    "marca": "Marca"
+  }
 }
