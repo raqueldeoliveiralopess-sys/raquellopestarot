@@ -264,7 +264,9 @@ function telaMes(mes) {
         h("div", null, h("b", null, info.meta.integrantes), h("span", null, "integrantes no Coven")),
         h("div", null, h("b", null, dinheiro(info.meta.botica)), h("span", null, "da " + frenteCurta("botica"))),
         h("div", null, h("b", null, dinheiro(info.meta.mercado)), h("span", null, "do Mercado")),
+        info.meta.kits ? h("div", null, h("b", null, "cerca de " + info.meta.kits), h("span", null, plano.primeiroLancamento.nome + " no mês")) : null,
       ),
+      info.meta.kits && plano.metaDoAno.notaKits ? h("p", { class: "suave pequeno" }, plano.metaDoAno.notaKits) : null,
       h("p", { class: "suave pequeno" }, plano.metaDoAno.nota),
     ) : null,
 
