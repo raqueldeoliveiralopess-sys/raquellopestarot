@@ -1,0 +1,12 @@
+{
+  "name": "agenda-2027",
+  "private": true,
+  "type": "module",
+  "description": "Agenda 2027 da Raquel Lopes: passos do ano, dias do GPS e números do mês.",
+  "scripts": {
+    "test": "node --test testes/*.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}
