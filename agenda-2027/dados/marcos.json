@@ -3,19 +3,81 @@
     {
       "id": "kit-glamour",
       "passoFinal": "mar-lancar",
-      "passos": ["d26-kit", "jan-compra", "jan-lote", "jan-piloto", "jan-processo", "jan-preco", "fev-lote2", "fev-rotulo", "fev-fotos", "fev-revisar", "fev-texto", "fev-aquecer", "fev-estoque", "mar-lancar"]
+      "passos": [
+        "d26-kit",
+        "jan-compra",
+        "jan-lote",
+        "jan-piloto",
+        "jan-processo",
+        "jan-preco",
+        "fev-lote2",
+        "fev-rotulo",
+        "fev-fotos",
+        "fev-revisar",
+        "fev-texto",
+        "fev-aquecer",
+        "fev-estoque",
+        "mar-lancar"
+      ]
+    },
+    {
+      "id": "avulsos",
+      "nome": "Gloss e lip tint avulsos",
+      "oQueE": "o gloss labial (R$ 47) e o lip tint (R$ 67) vendidos sozinhos, como porta de entrada para o Glamour Kit",
+      "nota": "",
+      "passoFinal": "avulso-abrir",
+      "passos": [
+        "avulso-cores",
+        "avulso-conta",
+        "avulso-estoque",
+        "avulso-fotos",
+        "avulso-abrir",
+        "avulso-conferir",
+        "avulso-completar",
+        "avulso-shopee"
+      ]
     }
   ],
   "marcos": [
-    { "passo": "mar-lancar", "rotulo": "Lançamento do Glamour Kit" },
-    { "passo": "mar-aula", "rotulo": "Primeira aula aberta" },
-    { "passo": "abr-shopee", "rotulo": "Loja da Rachel Beauty na Shopee" },
-    { "passo": "mai-oficina", "rotulo": "Primeira oficina paga" },
-    { "passo": "jun-aula", "rotulo": "Segunda aula aberta" },
-    { "passo": "jul-aula", "rotulo": "Terceira aula aberta" },
-    { "passo": "ago-oficina", "rotulo": "Segunda oficina paga" },
-    { "passo": "out-aula", "rotulo": "Quarta aula aberta" },
-    { "passo": "nov-oficina", "rotulo": "Terceira oficina paga" },
-    { "passo": "nov-bf", "rotulo": "Black Friday" }
+    {
+      "passo": "mar-lancar",
+      "rotulo": "Lançamento do Glamour Kit"
+    },
+    {
+      "passo": "mar-aula",
+      "rotulo": "Primeira aula aberta"
+    },
+    {
+      "passo": "abr-shopee",
+      "rotulo": "Loja da Rachel Beauty na Shopee"
+    },
+    {
+      "passo": "mai-oficina",
+      "rotulo": "Primeira oficina paga"
+    },
+    {
+      "passo": "jun-aula",
+      "rotulo": "Segunda aula aberta"
+    },
+    {
+      "passo": "jul-aula",
+      "rotulo": "Terceira aula aberta"
+    },
+    {
+      "passo": "ago-oficina",
+      "rotulo": "Segunda oficina paga"
+    },
+    {
+      "passo": "out-aula",
+      "rotulo": "Quarta aula aberta"
+    },
+    {
+      "passo": "nov-oficina",
+      "rotulo": "Terceira oficina paga"
+    },
+    {
+      "passo": "nov-bf",
+      "rotulo": "Black Friday"
+    }
   ]
 }

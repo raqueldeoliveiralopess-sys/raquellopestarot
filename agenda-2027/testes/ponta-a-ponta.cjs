@@ -77,18 +77,18 @@ const foto = (page, nome) => page.screenshot({ path: `${fotos}/${nome}.png`, ful
     janela += await A.page.locator(".calendario .dia.janela").count();
     total += Number((await A.page.textContent("#contagem-mes")).match(/de (\d+)/)[1]);
   }
-  assert.deepEqual({ marcas, dias, janela, total }, { marcas: 56, dias: 52, janela: 22 + 24 + 21, total: 128 });
+  assert.deepEqual({ marcas, dias, janela, total }, { marcas: 56, dias: 52, janela: 22 + 24 + 21, total: 136 });
   await A.page.goto(base + "/#mes/2027-01");
   assert.equal(await A.page.locator('li.passo:has-text("aulas de segunda") .aula').count(), 4);
   await A.page.click('.filtros button:has-text("Coven")');
   assert.equal(await A.page.locator("#lista-com-data > li").count(), 1);
   await A.page.click('.filtros button:has-text("Tudo")');
   await A.page.goto(base + "/#ano");
-  assert.match(await A.page.textContent("#contagem-ano"), /0 de 128 passos/);
+  assert.match(await A.page.textContent("#contagem-ano"), /0 de 136 passos/);
   assert.equal(await A.page.locator(".mes-ano").count(), 13);
   assert.equal(await A.page.locator(".linha-tempo li").count(), 10);
   await foto(A.page, "3-ano");
-  passo("Mês e Ano: 11 em dezembro, 128 no ano, 56 marcações em 52 dias, 3 janelas, aulas uma por segunda");
+  passo("Mês e Ano: 11 em dezembro, 136 no ano, 56 marcações em 52 dias, 3 janelas, aulas uma por segunda");
 
   // ---- dois aparelhos
   const B = await abrir(browser, { viewport: { width: 1280, height: 800 } }, "computador");
@@ -160,7 +160,7 @@ const foto = (page, nome) => page.screenshot({ path: `${fotos}/${nome}.png`, ful
   await A.page.click("#folha .fechar");
   await A.page.goto(base + "/#mes/2027-01");
   assert.match(await A.page.locator('li.passo:has-text("Comprar fita")').textContent(), /15\/01[\s\S]*Meu passo[\s\S]*papelaria/);
-  assert.match(await A.page.textContent("#contagem-mes"), /de 16 passos/);
+  assert.match(await A.page.textContent("#contagem-mes"), /de 18 passos/);
   await sincronizado(A.page);
   await B.page.goto(base + "/#mes/2027-01");
   await B.page.reload();

@@ -1,5 +1,5 @@
 {
-  "versao": 5,
+  "versao": 6,
   "geradoEm": "2026-12-14",
   "dona": "Raquel Lopes (@raquellopesdaily)",
   "fonte": "Plano de marca pessoal 2027, versão 9, e calendário do GPS da Carreira (Clarissa Cavalcanti), de 17/12/2026 a 10/12/2027. Os passos marcados como \"Do seu GPS\" vêm do seu mapa de carreira",
@@ -327,6 +327,15 @@
           "comClaude": false
         },
         {
+          "id": "avulso-conta",
+          "data": "2027-01-23",
+          "frente": "botica",
+          "texto": "Avulsos: calcular quanto sobra no gloss (R$ 47) e no lip tint (R$ 67) vendidos sozinhos, com embalagem e frete.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
           "id": "numeros-2027-01",
           "data": "2027-01-31",
           "frente": "marca",
@@ -387,6 +396,15 @@
             "2027-01-18",
             "2027-01-25"
           ]
+        },
+        {
+          "id": "avulso-cores",
+          "data": null,
+          "frente": "botica",
+          "texto": "Avulsos: decidir as cores do gloss e do lip tint que vão ser vendidos sozinhos, e a embalagem de cada um.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
         }
       ]
     },
@@ -496,6 +514,15 @@
           "comClaude": false
         },
         {
+          "id": "avulso-estoque",
+          "data": "2027-02-25",
+          "frente": "botica",
+          "texto": "Avulsos: produzir o estoque de gloss e de lip tint para vender sozinhos, além dos que vão nos kits.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
           "id": "numeros-2027-02",
           "data": "2027-02-28",
           "frente": "marca",
@@ -538,6 +565,15 @@
             "2027-02-15",
             "2027-02-22"
           ]
+        },
+        {
+          "id": "avulso-fotos",
+          "data": null,
+          "frente": "botica",
+          "texto": "Avulsos: fotografar o gloss e o lip tint sozinhos, cor por cor, na boca e na embalagem.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
         }
       ]
     },
@@ -589,10 +625,28 @@
           "comClaude": false
         },
         {
+          "id": "avulso-abrir",
+          "data": "2027-03-08",
+          "frente": "botica",
+          "texto": "Avulsos: abrir a venda do gloss e do lip tint sozinhos, no mesmo dia do Glamour Kit. Se preferir lançar só o kit primeiro, o próximo dia de começar é 27/04.",
+          "gps": "comecar",
+          "aDecidir": true,
+          "comClaude": false
+        },
+        {
           "id": "mar-sobra",
           "data": "2027-03-15",
           "frente": "botica",
           "texto": "Conferir quanto sobrou por kit e ajustar o preço, se precisar.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "avulso-conferir",
+          "data": "2027-03-15",
+          "frente": "botica",
+          "texto": "Avulsos: conferir quantos gloss e lip tints saíram sozinhos, quantos kits, e quanto sobrou em cada um.",
           "gps": "dinheiro",
           "aDecidir": false,
           "comClaude": false
@@ -679,6 +733,15 @@
           "aDecidir": false,
           "comClaude": false,
           "doGps": true
+        },
+        {
+          "id": "avulso-completar",
+          "data": null,
+          "frente": "botica",
+          "texto": "Avulsos: mandar mensagem a quem comprou gloss ou lip tint sozinho, mostrando o Glamour Kit.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
         }
       ]
     },
@@ -747,6 +810,15 @@
           "data": "2027-04-26",
           "frente": "botica",
           "texto": "Abrir a loja da Rachel Beauty na Shopee, se a regra permitir. O dia 27 também serve.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "avulso-shopee",
+          "data": "2027-04-27",
+          "frente": "botica",
+          "texto": "Avulsos: pôr o gloss e o lip tint na loja da Shopee, se a regra permitir.",
           "gps": "comecar",
           "aDecidir": false,
           "comClaude": false

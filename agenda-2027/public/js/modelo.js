@@ -186,7 +186,7 @@ export function criarModelo(plano, estado) {
         });
         l.feitos = l.passos.filter((p) => p.feito).length;
       }
-      return lista.sort((a, b) => ((a.data || "9999") < (b.data || "9999") ? -1 : 1));
+      return lista.sort((a, b) => { const x = a.data || "9999", y = b.data || "9999"; return x < y ? -1 : x > y ? 1 : 0; });
     },
 
     /** A linha do tempo do ano: marcos do plano e os lançamentos criados no app. */

@@ -6,10 +6,10 @@ import { json, semSessao, senhaDefinida, temSessao } from "../lib/sessao.mts";
 export default async (req: Request) => {
   if (!temSessao(req)) return semSessao();
   const lancamentos = extras.lancamentos.map((l) => ({
-    ...l,
     nome: plano.primeiroLancamento.nome,
     oQueE: plano.primeiroLancamento.oQueE,
     nota: plano.primeiroLancamento.nota,
+    ...l,
   }));
   return json({ ...plano, lancamentos, marcos: extras.marcos, semSenha: !senhaDefinida() });
 };
