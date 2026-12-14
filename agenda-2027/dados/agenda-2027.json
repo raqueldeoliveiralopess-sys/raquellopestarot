@@ -1,1559 +1,1727 @@
 {
- "versao": 1,
- "geradoEm": "2026-12-13",
- "dona": "Raquel Lopes (@raquellopesdaily)",
- "fonte": "Plano de marca pessoal 2027, versão 9, e calendário do GPS da Carreira (Clarissa Cavalcanti), de 17/12/2026 a 10/12/2027",
- "aviso": "Os ids das tarefas são estáveis: as marcações de feito ficam guardadas por id. Não troque um id ao editar o texto ou a data.",
- "frentes": {
-  "coven": "Coven Physis (ensino de bruxaria natural)",
-  "botica": "Botica Physis (velas e sais de banho feitos à mão)",
-  "mercado": "Mercado Holístico (grupos de ofertas, afiliada)",
-  "marca": "Marca pessoal (Instagram, números, decisões)"
- },
- "tiposGps": {
-  "dinheiro": {
-   "rotulo": "Dia de falar de dinheiro",
-   "noGps": "Pedir aumento ou fechar contrato",
-   "uso": "preço, reajuste, fechar contrato, conferir contas"
+  "versao": 2,
+  "geradoEm": "2026-12-14",
+  "dona": "Raquel Lopes (@raquellopesdaily)",
+  "fonte": "Plano de marca pessoal 2027, versão 9, e calendário do GPS da Carreira (Clarissa Cavalcanti), de 17/12/2026 a 10/12/2027. Os passos marcados como \"Do seu GPS\" vêm do seu mapa de carreira",
+  "aviso": "Os ids das tarefas são estáveis: as marcações de feito ficam guardadas por id. Não troque um id ao editar o texto ou a data.",
+  "frentes": {
+    "coven": "Coven Physis (ensino de bruxaria natural)",
+    "botica": "Botica Physis (velas e sais de banho feitos à mão)",
+    "mercado": "Mercado Holístico (grupos de ofertas, afiliada)",
+    "marca": "Marca pessoal (Instagram, números, decisões)"
   },
-  "conversa": {
-   "rotulo": "Dia de conversa",
-   "noGps": "Entrevista ou conversa difícil",
-   "uso": "aula aberta, vídeo, conversa com fornecedor ou órgão, convite"
-  },
-  "comecar": {
-   "rotulo": "Dia de começar",
-   "noGps": "Decidir ou começar algo seu",
-   "uso": "lançamento, abrir inscrição, começar lote, decidir"
-  }
- },
- "janelasRevisao": [
-  {
-   "de": "2027-02-10",
-   "ate": "2027-03-03",
-   "regra": "Revisar antes de assinar ou decidir. Bom para terminar e corrigir; ruim para começar contrato."
-  },
-  {
-   "de": "2027-06-11",
-   "ate": "2027-07-04",
-   "regra": "Revisar antes de assinar ou decidir. Bom para terminar e corrigir; ruim para começar contrato."
-  },
-  {
-   "de": "2027-10-08",
-   "ate": "2027-10-28",
-   "regra": "Revisar antes de assinar ou decidir. Bom para terminar e corrigir; ruim para começar contrato."
-  }
- ],
- "metaDoAno": {
-  "valor": 15040,
-  "quando": "2027-12",
-  "nota": "É o que precisa acontecer para fechar R$ 15 mil por mês em dezembro. Não é previsão."
- },
- "cincoNumerosDoMes": [
-  "Integrantes do Coven",
-  "Pedidos da Botica, e quantos foram kit",
-  "Quanto sobrou por pedido, direto e na Shopee",
-  "Comissão do Mercado Holístico",
-  "Seguidores no Instagram"
- ],
- "pontoDeConferencia": {
-  "quando": "2027-06-30",
-  "regra": "Se junho ficar abaixo de R$ 5.000 no mês, a meta de dezembro não fecha neste desenho: empurrar para 2028 ou acrescentar uma fonte."
- },
- "primeiroLancamento": {
-  "nome": "Kit Meu Ritual de Glamour",
-  "oQueE": "kit de velas com sais de banho, primeiro produto da Botica Physis",
-  "data": "2027-03-08",
-  "precoDePartida": 79,
-  "nota": "Data confirmada por ela em 13/12/2026. Composição e preço final ela fecha em janeiro."
- },
- "rotinaSemanal": [
-  {
-   "quando": "Segunda, à noite",
-   "oQue": "Aula gravada do Coven"
-  },
-  {
-   "quando": "Na semana",
-   "oQue": "Um post de estudo no Instagram, tirado da aula"
-  },
-  {
-   "quando": "Na semana",
-   "oQue": "Três stories mostrando a Botica sendo feita"
-  },
-  {
-   "quando": "Todo dia",
-   "oQue": "Postar o carrossel do Mercado Holístico"
-  }
- ],
- "meses": [
-  {
-   "chave": "2026-12",
-   "ano": 2026,
-   "mes": 12,
-   "nome": "dezembro",
-   "tema": "Mês de decisão",
-   "gps": {
-    "dinheiro": [],
-    "conversa": [
-     "2026-12-17",
-     "2026-12-29"
-    ],
-    "comecar": [
-     "2026-12-25",
-     "2026-12-28"
-    ]
-   },
-   "janelaRevisao": false,
-   "meta": null,
-   "tarefas": [
-    {
-     "id": "d26-fornecedor",
-     "data": "2026-12-17",
-     "frente": "botica",
-     "texto": "Pedir preço de cera, pavio, potes, sal e ervas a dois fornecedores.",
-     "gps": "conversa",
-     "aDecidir": false,
-     "comClaude": false
+  "tiposGps": {
+    "dinheiro": {
+      "rotulo": "Dia de falar de dinheiro",
+      "noGps": "Pedir aumento ou fechar contrato",
+      "uso": "preço, reajuste, fechar contrato, conferir contas"
     },
-    {
-     "id": "d26-kit",
-     "data": "2026-12-28",
-     "frente": "botica",
-     "texto": "Começar o Kit Meu Ritual de Glamour: decidir o que vai dentro (quantas velas, quantos sais), o aroma e as ervas.",
-     "gps": "comecar",
-     "aDecidir": false,
-     "comClaude": false
+    "conversa": {
+      "rotulo": "Dia de conversa",
+      "noGps": "Entrevista ou conversa difícil",
+      "uso": "aula aberta, vídeo, conversa com fornecedor ou órgão, convite"
     },
-    {
-     "id": "d26-story",
-     "data": "2026-12-29",
-     "frente": "marca",
-     "texto": "Gravar um story contando que a Botica Physis vem aí.",
-     "gps": "conversa",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "d26-bio",
-     "data": null,
-     "frente": "marca",
-     "texto": "Trocar a bio no Instagram pela nova, que você já aprovou, e decidir o campo Nome.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "d26-inpi",
-     "data": null,
-     "frente": "botica",
-     "texto": "Conferir no INPI se o nome Botica Physis está livre e reservar o nome no Instagram e na Shopee.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "d26-convite",
-     "data": null,
-     "frente": "coven",
-     "texto": "Criar a imagem do convite do Coven e mandar para o Claude pôr no envio diário.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": true
-    },
-    {
-     "id": "d26-premio",
-     "data": null,
-     "frente": "mercado",
-     "texto": "Separar o prêmio do sorteio de 01/01: o Old Style Lenormand.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "d26-teste50",
-     "data": null,
-     "frente": "mercado",
-     "texto": "Depois de 24/12, avaliar o teste de 50 ofertas por dia.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": true
+    "comecar": {
+      "rotulo": "Dia de começar",
+      "noGps": "Decidir ou começar algo seu",
+      "uso": "lançamento, abrir inscrição, começar lote, decidir"
     }
-   ]
   },
-  {
-   "chave": "2027-01",
-   "ano": 2027,
-   "mes": 1,
-   "nome": "janeiro",
-   "tema": "Mês de conversa",
-   "gps": {
-    "dinheiro": [
-     "2027-01-21",
-     "2027-01-23"
-    ],
-    "conversa": [
-     "2027-01-10",
-     "2027-01-19",
-     "2027-01-23"
-    ],
-    "comecar": []
-   },
-   "janelaRevisao": false,
-   "meta": null,
-   "tarefas": [
+  "janelasRevisao": [
     {
-     "id": "sorteio-2027-01",
-     "data": "2027-01-01",
-     "frente": "mercado",
-     "texto": "Sorteio do mês nos 6 grupos, na data repetida. Prêmio: o Old Style Lenormand, com \"por Raquel Lopes\" na frente.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
+      "de": "2027-02-10",
+      "ate": "2027-03-03",
+      "regra": "Revisar antes de assinar ou decidir. Bom para terminar e corrigir; ruim para começar contrato."
     },
     {
-     "id": "jan-processo",
-     "data": "2027-01-10",
-     "frente": "marca",
-     "texto": "Mostrar o processo nos stories e abrir a lista de interesse do kit.",
-     "gps": "conversa",
-     "aDecidir": false,
-     "comClaude": false
+      "de": "2027-06-11",
+      "ate": "2027-07-04",
+      "regra": "Revisar antes de assinar ou decidir. Bom para terminar e corrigir; ruim para começar contrato."
     },
     {
-     "id": "jan-visa",
-     "data": "2027-01-19",
-     "frente": "botica",
-     "texto": "Conversar com a Vigilância Sanitária da cidade sobre rótulo e local de produção.",
-     "gps": "conversa",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "jan-aviso",
-     "data": "2027-01-21",
-     "frente": "coven",
-     "texto": "Avisar o preço novo do Coven, que vale a partir de 06/02.",
-     "gps": "dinheiro",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "jan-preco",
-     "data": "2027-01-23",
-     "frente": "botica",
-     "texto": "Fechar o preço do kit com os custos de verdade. R$ 79 é a conta de partida.",
-     "gps": "dinheiro",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "numeros-2027-01",
-     "data": "2027-01-31",
-     "frente": "marca",
-     "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "jan-compra",
-     "data": null,
-     "frente": "botica",
-     "texto": "Comprar o material do primeiro lote: 12 velas e 20 potes de sais de banho.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "jan-lote",
-     "data": null,
-     "frente": "botica",
-     "texto": "Fazer o primeiro lote, cronometrando. Anotar o custo e o tempo de cada peça.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "jan-piloto",
-     "data": null,
-     "frente": "botica",
-     "texto": "Montar 6 kits-piloto do Meu Ritual de Glamour e fotografar.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "jan-venda",
-     "data": null,
-     "frente": "botica",
-     "texto": "Oferecer o primeiro lote ao Coven e no Instagram, em venda direta.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "aulas-2027-01",
-     "data": null,
-     "frente": "coven",
-     "texto": "Gravar as 4 aulas de segunda e publicar um post de estudo de cada.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "semanal",
-     "datas": [
-      "2027-01-04",
-      "2027-01-11",
-      "2027-01-18",
-      "2027-01-25"
-     ]
+      "de": "2027-10-08",
+      "ate": "2027-10-28",
+      "regra": "Revisar antes de assinar ou decidir. Bom para terminar e corrigir; ruim para começar contrato."
     }
-   ]
+  ],
+  "metaDoAno": {
+    "valor": 15040,
+    "quando": "2027-12",
+    "nota": "É o que precisa acontecer para fechar R$ 15 mil por mês em dezembro. Não é previsão."
   },
-  {
-   "chave": "2027-02",
-   "ano": 2027,
-   "mes": 2,
-   "nome": "fevereiro",
-   "tema": "Mês de decisão",
-   "gps": {
-    "dinheiro": [
-     "2027-02-06"
-    ],
-    "conversa": [],
-    "comecar": [
-     "2027-02-04",
-     "2027-02-13",
-     "2027-02-22",
-     "2027-02-25"
-    ]
-   },
-   "janelaRevisao": true,
-   "meta": null,
-   "tarefas": [
-    {
-     "id": "sorteio-2027-02",
-     "data": "2027-02-02",
-     "frente": "mercado",
-     "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "fev-lote2",
-     "data": "2027-02-04",
-     "frente": "botica",
-     "texto": "Começar o segundo lote, já no formato do kit.",
-     "gps": "comecar",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "fev-coven",
-     "data": "2027-02-06",
-     "frente": "coven",
-     "texto": "O preço novo do Coven entra: R$ 29,90 por mês ou R$ 197 por ano. Pedir ao Claude para trocar a linha do preço no convite dos grupos.",
-     "gps": "dinheiro",
-     "aDecidir": false,
-     "comClaude": true
-    },
-    {
-     "id": "fev-rotulo",
-     "data": "2027-02-09",
-     "frente": "botica",
-     "texto": "Último dia antes da janela de revisão: encomendar rótulos e embalagem do kit.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "fev-fotos",
-     "data": "2027-02-13",
-     "frente": "marca",
-     "texto": "Fotografar e filmar o kit pronto.",
-     "gps": "comecar",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "fev-aquecer",
-     "data": "2027-02-22",
-     "frente": "marca",
-     "texto": "Começar a contagem para 08/03 nos stories.",
-     "gps": "comecar",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "fev-estoque",
-     "data": "2027-02-25",
-     "frente": "botica",
-     "texto": "Produzir o estoque do lançamento. Vinte kits é a estimativa; a lista de interesse diz o número certo.",
-     "gps": "comecar",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "numeros-2027-02",
-     "data": "2027-02-28",
-     "frente": "marca",
-     "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "fev-revisar",
-     "data": null,
-     "frente": "botica",
-     "texto": "Na janela de revisão: conferir o rótulo (ingredientes, data de fabricação, validade, nenhuma promessa de efeito) e o texto de venda.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "fev-texto",
-     "data": null,
-     "frente": "botica",
-     "texto": "Escrever a mensagem de lançamento para o Instagram, o Coven e os grupos.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": true
-    },
-    {
-     "id": "aulas-2027-02",
-     "data": null,
-     "frente": "coven",
-     "texto": "Gravar as 4 aulas de segunda e publicar um post de estudo de cada.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "semanal",
-     "datas": [
-      "2027-02-01",
-      "2027-02-08",
-      "2027-02-15",
-      "2027-02-22"
-     ]
-    }
-   ]
+  "cincoNumerosDoMes": [
+    "Integrantes do Coven",
+    "Pedidos da Botica, e quantos foram kit",
+    "Quanto sobrou por pedido, direto e na Shopee",
+    "Comissão do Mercado Holístico",
+    "Seguidores no Instagram"
+  ],
+  "pontoDeConferencia": {
+    "quando": "2027-06-30",
+    "regra": "Se junho ficar abaixo de R$ 5.000 no mês, a meta de dezembro não fecha neste desenho: empurrar para 2028 ou acrescentar uma fonte."
   },
-  {
-   "chave": "2027-03",
-   "ano": 2027,
-   "mes": 3,
-   "nome": "março",
-   "tema": "Mês de dinheiro",
-   "gps": {
-    "dinheiro": [
-     "2027-03-15"
-    ],
-    "conversa": [
-     "2027-03-23"
-    ],
-    "comecar": [
-     "2027-03-08"
-    ]
-   },
-   "janelaRevisao": true,
-   "meta": {
-    "total": 3620,
-    "coven": 720,
-    "integrantes": 40,
-    "oficinas": 0,
-    "botica": 900,
-    "mercado": 2000
-   },
-   "tarefas": [
-    {
-     "id": "sorteio-2027-03",
-     "data": "2027-03-03",
-     "frente": "mercado",
-     "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "mar-lancar",
-     "data": "2027-03-08",
-     "frente": "botica",
-     "texto": "Lançar o Kit Meu Ritual de Glamour, em venda direta: Instagram, Coven e grupos.",
-     "gps": "comecar",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "mar-sobra",
-     "data": "2027-03-15",
-     "frente": "botica",
-     "texto": "Conferir quanto sobrou por kit e ajustar o preço, se precisar.",
-     "gps": "dinheiro",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "mar-aula",
-     "data": "2027-03-23",
-     "frente": "coven",
-     "texto": "Primeira aula aberta, de graça, para os grupos e o Instagram, com convite para o Coven no fim.",
-     "gps": "conversa",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "mar-conf",
-     "data": "2027-03-31",
-     "frente": "marca",
-     "texto": "Conferência do trimestre: comparar os números com a meta de março.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "numeros-2027-03",
-     "data": "2027-03-31",
-     "frente": "marca",
-     "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "mar-semana",
-     "data": null,
-     "frente": "botica",
-     "texto": "Na semana do lançamento: embalar e postar os pedidos, anotando o tempo de cada um.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "mar-depo",
-     "data": null,
-     "frente": "marca",
-     "texto": "Pedir depoimento e foto a quem recebeu o kit.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "aulas-2027-03",
-     "data": null,
-     "frente": "coven",
-     "texto": "Gravar as 5 aulas de segunda e publicar um post de estudo de cada.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "semanal",
-     "datas": [
-      "2027-03-01",
-      "2027-03-08",
-      "2027-03-15",
-      "2027-03-22",
-      "2027-03-29"
-     ]
-    }
-   ]
+  "primeiroLancamento": {
+    "nome": "Kit Meu Ritual de Glamour",
+    "oQueE": "kit de velas com sais de banho, primeiro produto da Botica Physis",
+    "data": "2027-03-08",
+    "precoDePartida": 79,
+    "nota": "Data confirmada por ela em 13/12/2026. Composição e preço final ela fecha em janeiro."
   },
-  {
-   "chave": "2027-04",
-   "ano": 2027,
-   "mes": 4,
-   "nome": "abril",
-   "tema": "Mês de conversa",
-   "gps": {
-    "dinheiro": [
-     "2027-04-07"
-    ],
-    "conversa": [
-     "2027-04-15",
-     "2027-04-18",
-     "2027-04-27"
-    ],
-    "comecar": [
-     "2027-04-26",
-     "2027-04-27"
-    ]
-   },
-   "janelaRevisao": false,
-   "meta": null,
-   "tarefas": [
+  "rotinaSemanal": [
     {
-     "id": "sorteio-2027-04",
-     "data": "2027-04-04",
-     "frente": "mercado",
-     "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
+      "quando": "Segunda, à noite",
+      "oQue": "Aula gravada do Coven"
     },
     {
-     "id": "abr-oficina",
-     "data": "2027-04-07",
-     "frente": "coven",
-     "texto": "Decidir se as oficinas pagas entram e por quanto. R$ 97 é sugestão.",
-     "gps": "dinheiro",
-     "aDecidir": true,
-     "comClaude": false
+      "quando": "Na semana",
+      "oQue": "Um post de estudo no Instagram, tirado da aula"
     },
     {
-     "id": "abr-regra",
-     "data": "2027-04-15",
-     "frente": "botica",
-     "texto": "Confirmar com a Vigilância Sanitária e com a Shopee se a regra artesanal permite loja em marketplace.",
-     "gps": "conversa",
-     "aDecidir": false,
-     "comClaude": false
+      "quando": "Na semana",
+      "oQue": "Três stories mostrando a Botica sendo feita"
     },
     {
-     "id": "abr-video",
-     "data": "2027-04-18",
-     "frente": "marca",
-     "texto": "Gravar o vídeo de apresentação da Botica.",
-     "gps": "conversa",
-     "aDecidir": false,
-     "comClaude": false
+      "quando": "Todo dia",
+      "oQue": "Postar o carrossel do Mercado Holístico"
     },
     {
-     "id": "abr-shopee",
-     "data": "2027-04-26",
-     "frente": "botica",
-     "texto": "Abrir a loja da Botica na Shopee, se a regra permitir, e lançar a primeira vela caneca. O dia 27 também serve.",
-     "gps": "comecar",
-     "aDecidir": false,
-     "comClaude": false
+      "quando": "Todo dia, no fim do dia",
+      "oQue": "Anotar numa linha o que mais cansou e o que passou voando"
     },
     {
-     "id": "numeros-2027-04",
-     "data": "2027-04-30",
-     "frente": "marca",
-     "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "abr-caneca",
-     "data": null,
-     "frente": "botica",
-     "texto": "Desenhar a primeira vela caneca, com desenho seu, e fazer 5 de teste.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "abr-grupos",
-     "data": null,
-     "frente": "mercado",
-     "texto": "Pôr as peças da Botica nos grupos do Mercado como oferta.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": true
-    },
-    {
-     "id": "abr-lote",
-     "data": null,
-     "frente": "botica",
-     "texto": "Lote do mês: repor o estoque de kits.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "aulas-2027-04",
-     "data": null,
-     "frente": "coven",
-     "texto": "Gravar as 4 aulas de segunda e publicar um post de estudo de cada.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "semanal",
-     "datas": [
-      "2027-04-05",
-      "2027-04-12",
-      "2027-04-19",
-      "2027-04-26"
-     ]
+      "quando": "Quarta",
+      "oQue": "Proteger um bloco de 2 horas sem interrupção, e o almoço"
     }
-   ]
-  },
-  {
-   "chave": "2027-05",
-   "ano": 2027,
-   "mes": 5,
-   "nome": "maio",
-   "tema": "Mês de conversa",
-   "gps": {
-    "dinheiro": [
-     "2027-05-04"
-    ],
-    "conversa": [
-     "2027-05-06",
-     "2027-05-14",
-     "2027-05-18"
-    ],
-    "comecar": [
-     "2027-05-22",
-     "2027-05-29"
-    ]
-   },
-   "janelaRevisao": false,
-   "meta": null,
-   "tarefas": [
+  ],
+  "meses": [
     {
-     "id": "mai-inscricao",
-     "data": "2027-05-04",
-     "frente": "coven",
-     "texto": "Abrir as inscrições da primeira oficina paga, se as oficinas entrarem.",
-     "gps": "dinheiro",
-     "aDecidir": true,
-     "comClaude": false
+      "chave": "2026-12",
+      "ano": 2026,
+      "mes": 12,
+      "nome": "dezembro",
+      "tema": "Mês de decisão",
+      "gps": {
+        "dinheiro": [],
+        "conversa": [
+          "2026-12-17",
+          "2026-12-29"
+        ],
+        "comecar": [
+          "2026-12-25",
+          "2026-12-28"
+        ]
+      },
+      "janelaRevisao": false,
+      "meta": null,
+      "tarefas": [
+        {
+          "id": "d26-fornecedor",
+          "data": "2026-12-17",
+          "frente": "botica",
+          "texto": "Pedir preço de cera, pavio, potes, sal e ervas a dois fornecedores.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "d26-kit",
+          "data": "2026-12-28",
+          "frente": "botica",
+          "texto": "Começar o Kit Meu Ritual de Glamour: decidir o que vai dentro (quantas velas, quantos sais), o aroma e as ervas.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "d26-story",
+          "data": "2026-12-29",
+          "frente": "marca",
+          "texto": "Gravar um story contando que a Botica Physis vem aí.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "gps-conversa1",
+          "data": "2026-12-29",
+          "frente": "botica",
+          "texto": "Do seu GPS: conversar 10 minutos com alguém que tem marca própria de velas ou cosméticos feitos à mão. Três perguntas: como é o dia a dia de verdade, quanto se ganha no começo e por onde começaria hoje.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false,
+          "doGps": true
+        },
+        {
+          "id": "d26-bio",
+          "data": null,
+          "frente": "marca",
+          "texto": "Trocar a bio no Instagram pela nova, que você já aprovou, e decidir o campo Nome.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "d26-inpi",
+          "data": null,
+          "frente": "botica",
+          "texto": "Conferir no INPI se o nome Botica Physis está livre e reservar o nome no Instagram e na Shopee.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "d26-convite",
+          "data": null,
+          "frente": "coven",
+          "texto": "Criar a imagem do convite do Coven e mandar para o Claude pôr no envio diário.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": true
+        },
+        {
+          "id": "d26-premio",
+          "data": null,
+          "frente": "mercado",
+          "texto": "Separar o prêmio do sorteio de 01/01: o Old Style Lenormand.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "d26-teste50",
+          "data": null,
+          "frente": "mercado",
+          "texto": "Depois de 24/12, avaliar o teste de 50 ofertas por dia.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": true
+        },
+        {
+          "id": "gps-meta",
+          "data": null,
+          "frente": "marca",
+          "texto": "Do seu GPS: escrever quanto você quer ganhar daqui a 12 meses e qual é o primeiro passo. No plano: R$ 15 mil por mês em dezembro de 2027, e o primeiro passo é começar o kit em 28/12.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "doGps": true
+        },
+        {
+          "id": "gps-metodo",
+          "data": null,
+          "frente": "botica",
+          "texto": "Do seu GPS: escrever o seu método em 5 passos, do jeito que você faz uma vela ou um banho de ervas. Serve de base para as oficinas e para o texto do kit.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "doGps": true
+        }
+      ]
     },
     {
-     "id": "sorteio-2027-05",
-     "data": "2027-05-05",
-     "frente": "mercado",
-     "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
+      "chave": "2027-01",
+      "ano": 2027,
+      "mes": 1,
+      "nome": "janeiro",
+      "tema": "Mês de conversa",
+      "gps": {
+        "dinheiro": [
+          "2027-01-21",
+          "2027-01-23"
+        ],
+        "conversa": [
+          "2027-01-10",
+          "2027-01-19",
+          "2027-01-23"
+        ],
+        "comecar": []
+      },
+      "janelaRevisao": false,
+      "meta": null,
+      "tarefas": [
+        {
+          "id": "sorteio-2027-01",
+          "data": "2027-01-01",
+          "frente": "mercado",
+          "texto": "Sorteio do mês nos 6 grupos, na data repetida. Prêmio: o Old Style Lenormand, com \"por Raquel Lopes\" na frente.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "jan-processo",
+          "data": "2027-01-10",
+          "frente": "marca",
+          "texto": "Mostrar o processo nos stories e abrir a lista de interesse do kit.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "gps-conversa2",
+          "data": "2027-01-10",
+          "frente": "botica",
+          "texto": "Do seu GPS: conversar 10 minutos com alguém de arquitetura ou design de interiores, o segundo caminho do seu mapa. Perguntar como vela e aroma entram num ambiente.",
+          "gps": "conversa",
+          "aDecidir": true,
+          "comClaude": false,
+          "doGps": true
+        },
+        {
+          "id": "gps-30dias",
+          "data": "2027-01-13",
+          "frente": "marca",
+          "texto": "Do seu GPS: 30 dias depois, voltar ao seu mapa e ver o que já marcou.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "doGps": true
+        },
+        {
+          "id": "jan-visa",
+          "data": "2027-01-19",
+          "frente": "botica",
+          "texto": "Conversar com a Vigilância Sanitária da cidade sobre rótulo e local de produção.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "gps-opiniao",
+          "data": "2027-01-19",
+          "frente": "botica",
+          "texto": "Do seu GPS: mostrar um kit-piloto a 3 pessoas de confiança, contar o que ficou bom e pedir uma opinião sincera.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false,
+          "doGps": true
+        },
+        {
+          "id": "jan-aviso",
+          "data": "2027-01-21",
+          "frente": "coven",
+          "texto": "Avisar o preço novo do Coven, que vale a partir de 06/02.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "gps-conta",
+          "data": "2027-01-21",
+          "frente": "marca",
+          "texto": "Do seu GPS: fazer a conta do quanto cobrar. Quanto quer ganhar por mês, quantas horas por semana quer trabalhar e quanto gasta para trabalhar.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": false,
+          "doGps": true
+        },
+        {
+          "id": "jan-preco",
+          "data": "2027-01-23",
+          "frente": "botica",
+          "texto": "Fechar o preço do kit com os custos de verdade. R$ 79 é a conta de partida.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "numeros-2027-01",
+          "data": "2027-01-31",
+          "frente": "marca",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "jan-compra",
+          "data": null,
+          "frente": "botica",
+          "texto": "Comprar o material do primeiro lote: 12 velas e 20 potes de sais de banho.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "jan-lote",
+          "data": null,
+          "frente": "botica",
+          "texto": "Fazer o primeiro lote, cronometrando. Anotar o custo e o tempo de cada peça.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "jan-piloto",
+          "data": null,
+          "frente": "botica",
+          "texto": "Montar 6 kits-piloto do Meu Ritual de Glamour e fotografar.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "jan-venda",
+          "data": null,
+          "frente": "botica",
+          "texto": "Oferecer o primeiro lote ao Coven e no Instagram, em venda direta.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "aulas-2027-01",
+          "data": null,
+          "frente": "coven",
+          "texto": "Gravar as 4 aulas de segunda e publicar um post de estudo de cada.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "semanal",
+          "datas": [
+            "2027-01-04",
+            "2027-01-11",
+            "2027-01-18",
+            "2027-01-25"
+          ]
+        }
+      ]
     },
     {
-     "id": "mai-convite",
-     "data": "2027-05-06",
-     "frente": "coven",
-     "texto": "Convidar para a oficina nos stories. O dia 14 serve para repetir.",
-     "gps": "conversa",
-     "aDecidir": false,
-     "comClaude": false
+      "chave": "2027-02",
+      "ano": 2027,
+      "mes": 2,
+      "nome": "fevereiro",
+      "tema": "Mês de decisão",
+      "gps": {
+        "dinheiro": [
+          "2027-02-06"
+        ],
+        "conversa": [],
+        "comecar": [
+          "2027-02-04",
+          "2027-02-13",
+          "2027-02-22",
+          "2027-02-25"
+        ]
+      },
+      "janelaRevisao": true,
+      "meta": null,
+      "tarefas": [
+        {
+          "id": "sorteio-2027-02",
+          "data": "2027-02-02",
+          "frente": "mercado",
+          "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "fev-lote2",
+          "data": "2027-02-04",
+          "frente": "botica",
+          "texto": "Começar o segundo lote, já no formato do kit.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "gps-caminho",
+          "data": "2027-02-04",
+          "frente": "marca",
+          "texto": "Do seu GPS: rever as 3 decisões do mapa e escolher um caminho só para os próximos 90 dias. Sugestão: lançar o kit em 08/03.",
+          "gps": "comecar",
+          "aDecidir": true,
+          "comClaude": false,
+          "doGps": true
+        },
+        {
+          "id": "fev-coven",
+          "data": "2027-02-06",
+          "frente": "coven",
+          "texto": "O preço novo do Coven entra: R$ 29,90 por mês ou R$ 197 por ano. Pedir ao Claude para trocar a linha do preço no convite dos grupos.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": true
+        },
+        {
+          "id": "gps-reserva",
+          "data": "2027-02-06",
+          "frente": "marca",
+          "texto": "Do seu GPS: somar 3 meses de contas e começar a reserva. É o cuidado para o seu ponto cego: segurar o que já não serve por medo de faltar dinheiro.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": false,
+          "doGps": true
+        },
+        {
+          "id": "fev-rotulo",
+          "data": "2027-02-09",
+          "frente": "botica",
+          "texto": "Último dia antes da janela de revisão: encomendar rótulos e embalagem do kit.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "fev-fotos",
+          "data": "2027-02-13",
+          "frente": "marca",
+          "texto": "Fotografar e filmar o kit pronto.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "fev-aquecer",
+          "data": "2027-02-22",
+          "frente": "marca",
+          "texto": "Começar a contagem para 08/03 nos stories.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "fev-estoque",
+          "data": "2027-02-25",
+          "frente": "botica",
+          "texto": "Produzir o estoque do lançamento. Vinte kits é a estimativa; a lista de interesse diz o número certo.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "numeros-2027-02",
+          "data": "2027-02-28",
+          "frente": "marca",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "fev-revisar",
+          "data": null,
+          "frente": "botica",
+          "texto": "Na janela de revisão: conferir o rótulo (ingredientes, data de fabricação, validade, nenhuma promessa de efeito) e o texto de venda.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "fev-texto",
+          "data": null,
+          "frente": "botica",
+          "texto": "Escrever a mensagem de lançamento para o Instagram, o Coven e os grupos.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": true
+        },
+        {
+          "id": "aulas-2027-02",
+          "data": null,
+          "frente": "coven",
+          "texto": "Gravar as 4 aulas de segunda e publicar um post de estudo de cada.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "semanal",
+          "datas": [
+            "2027-02-01",
+            "2027-02-08",
+            "2027-02-15",
+            "2027-02-22"
+          ]
+        }
+      ]
     },
     {
-     "id": "mai-aula",
-     "data": "2027-05-18",
-     "frente": "coven",
-     "texto": "Aula de bruxaria natural do Coven com as peças da Botica.",
-     "gps": "conversa",
-     "aDecidir": false,
-     "comClaude": false
+      "chave": "2027-03",
+      "ano": 2027,
+      "mes": 3,
+      "nome": "março",
+      "tema": "Mês de dinheiro",
+      "gps": {
+        "dinheiro": [
+          "2027-03-15"
+        ],
+        "conversa": [
+          "2027-03-23"
+        ],
+        "comecar": [
+          "2027-03-08"
+        ]
+      },
+      "janelaRevisao": true,
+      "meta": {
+        "total": 3620,
+        "coven": 720,
+        "integrantes": 40,
+        "oficinas": 0,
+        "botica": 900,
+        "mercado": 2000
+      },
+      "tarefas": [
+        {
+          "id": "sorteio-2027-03",
+          "data": "2027-03-03",
+          "frente": "mercado",
+          "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "mar-lancar",
+          "data": "2027-03-08",
+          "frente": "botica",
+          "texto": "Lançar o Kit Meu Ritual de Glamour, em venda direta: Instagram, Coven e grupos.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "mar-sobra",
+          "data": "2027-03-15",
+          "frente": "botica",
+          "texto": "Conferir quanto sobrou por kit e ajustar o preço, se precisar.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "mar-aula",
+          "data": "2027-03-23",
+          "frente": "coven",
+          "texto": "Primeira aula aberta, de graça, para os grupos e o Instagram, com convite para o Coven no fim.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "mar-conf",
+          "data": "2027-03-31",
+          "frente": "marca",
+          "texto": "Conferência do trimestre: comparar os números com a meta de março.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "numeros-2027-03",
+          "data": "2027-03-31",
+          "frente": "marca",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "gps-sinais-2027-03",
+          "data": "2027-03-31",
+          "frente": "marca",
+          "texto": "Conferir os 3 sinais do seu GPS no trabalho: prioridades que não mudam a cada hora, pagamento em dia e um resultado para ver no fim da semana. Com 2 ou 3, seguir e pedir o que falta. Com 0 ou 1, replanejar com calma.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "doGps": true
+        },
+        {
+          "id": "mar-semana",
+          "data": null,
+          "frente": "botica",
+          "texto": "Na semana do lançamento: embalar e postar os pedidos, anotando o tempo de cada um.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "mar-depo",
+          "data": null,
+          "frente": "marca",
+          "texto": "Pedir depoimento e foto a quem recebeu o kit.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "aulas-2027-03",
+          "data": null,
+          "frente": "coven",
+          "texto": "Gravar as 5 aulas de segunda e publicar um post de estudo de cada.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "semanal",
+          "datas": [
+            "2027-03-01",
+            "2027-03-08",
+            "2027-03-15",
+            "2027-03-22",
+            "2027-03-29"
+          ]
+        },
+        {
+          "id": "gps-indicacao",
+          "data": null,
+          "frente": "botica",
+          "texto": "Do seu GPS: pedir indicação a quem gostou do kit.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "doGps": true
+        }
+      ]
     },
     {
-     "id": "mai-oficina",
-     "data": "2027-05-22",
-     "frente": "coven",
-     "texto": "Primeira oficina paga, ao vivo.",
-     "gps": "comecar",
-     "aDecidir": true,
-     "comClaude": false
+      "chave": "2027-04",
+      "ano": 2027,
+      "mes": 4,
+      "nome": "abril",
+      "tema": "Mês de conversa",
+      "gps": {
+        "dinheiro": [
+          "2027-04-07"
+        ],
+        "conversa": [
+          "2027-04-15",
+          "2027-04-18",
+          "2027-04-27"
+        ],
+        "comecar": [
+          "2027-04-26",
+          "2027-04-27"
+        ]
+      },
+      "janelaRevisao": false,
+      "meta": null,
+      "tarefas": [
+        {
+          "id": "sorteio-2027-04",
+          "data": "2027-04-04",
+          "frente": "mercado",
+          "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "abr-oficina",
+          "data": "2027-04-07",
+          "frente": "coven",
+          "texto": "Decidir se as oficinas pagas entram e por quanto. R$ 97 é sugestão.",
+          "gps": "dinheiro",
+          "aDecidir": true,
+          "comClaude": false
+        },
+        {
+          "id": "abr-regra",
+          "data": "2027-04-15",
+          "frente": "botica",
+          "texto": "Confirmar com a Vigilância Sanitária e com a Shopee se a regra artesanal permite loja em marketplace.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "abr-video",
+          "data": "2027-04-18",
+          "frente": "marca",
+          "texto": "Gravar o vídeo de apresentação da Botica.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "abr-shopee",
+          "data": "2027-04-26",
+          "frente": "botica",
+          "texto": "Abrir a loja da Botica na Shopee, se a regra permitir, e lançar a primeira vela caneca. O dia 27 também serve.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "numeros-2027-04",
+          "data": "2027-04-30",
+          "frente": "marca",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "abr-caneca",
+          "data": null,
+          "frente": "botica",
+          "texto": "Desenhar a primeira vela caneca, com desenho seu, e fazer 5 de teste.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "abr-grupos",
+          "data": null,
+          "frente": "mercado",
+          "texto": "Pôr as peças da Botica nos grupos do Mercado como oferta.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": true
+        },
+        {
+          "id": "abr-lote",
+          "data": null,
+          "frente": "botica",
+          "texto": "Lote do mês: repor o estoque de kits.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "aulas-2027-04",
+          "data": null,
+          "frente": "coven",
+          "texto": "Gravar as 4 aulas de segunda e publicar um post de estudo de cada.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "semanal",
+          "datas": [
+            "2027-04-05",
+            "2027-04-12",
+            "2027-04-19",
+            "2027-04-26"
+          ]
+        }
+      ]
     },
     {
-     "id": "mai-anunciantes",
-     "data": "2027-05-29",
-     "frente": "mercado",
-     "texto": "Começar a lista de anunciantes: mandar o mídia kit para 10 marcas.",
-     "gps": "comecar",
-     "aDecidir": false,
-     "comClaude": false
+      "chave": "2027-05",
+      "ano": 2027,
+      "mes": 5,
+      "nome": "maio",
+      "tema": "Mês de conversa",
+      "gps": {
+        "dinheiro": [
+          "2027-05-04"
+        ],
+        "conversa": [
+          "2027-05-06",
+          "2027-05-14",
+          "2027-05-18"
+        ],
+        "comecar": [
+          "2027-05-22",
+          "2027-05-29"
+        ]
+      },
+      "janelaRevisao": false,
+      "meta": null,
+      "tarefas": [
+        {
+          "id": "mai-inscricao",
+          "data": "2027-05-04",
+          "frente": "coven",
+          "texto": "Abrir as inscrições da primeira oficina paga, se as oficinas entrarem.",
+          "gps": "dinheiro",
+          "aDecidir": true,
+          "comClaude": false
+        },
+        {
+          "id": "sorteio-2027-05",
+          "data": "2027-05-05",
+          "frente": "mercado",
+          "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "mai-convite",
+          "data": "2027-05-06",
+          "frente": "coven",
+          "texto": "Convidar para a oficina nos stories. O dia 14 serve para repetir.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "mai-aula",
+          "data": "2027-05-18",
+          "frente": "coven",
+          "texto": "Aula de bruxaria natural do Coven com as peças da Botica.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "mai-oficina",
+          "data": "2027-05-22",
+          "frente": "coven",
+          "texto": "Primeira oficina paga, ao vivo.",
+          "gps": "comecar",
+          "aDecidir": true,
+          "comClaude": false
+        },
+        {
+          "id": "mai-anunciantes",
+          "data": "2027-05-29",
+          "frente": "mercado",
+          "texto": "Começar a lista de anunciantes: mandar o mídia kit para 10 marcas.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "numeros-2027-05",
+          "data": "2027-05-31",
+          "frente": "marca",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "mai-lote",
+          "data": null,
+          "frente": "botica",
+          "texto": "Lote do mês: repor o estoque de kits.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "aulas-2027-05",
+          "data": null,
+          "frente": "coven",
+          "texto": "Gravar as 5 aulas de segunda e publicar um post de estudo de cada.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "semanal",
+          "datas": [
+            "2027-05-03",
+            "2027-05-10",
+            "2027-05-17",
+            "2027-05-24",
+            "2027-05-31"
+          ]
+        }
+      ]
     },
     {
-     "id": "numeros-2027-05",
-     "data": "2027-05-31",
-     "frente": "marca",
-     "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
+      "chave": "2027-06",
+      "ano": 2027,
+      "mes": 6,
+      "nome": "junho",
+      "tema": "Mês de dinheiro",
+      "gps": {
+        "dinheiro": [
+          "2027-06-08",
+          "2027-06-22",
+          "2027-06-28"
+        ],
+        "conversa": [
+          "2027-06-09"
+        ],
+        "comecar": [
+          "2027-06-25",
+          "2027-06-28"
+        ]
+      },
+      "janelaRevisao": true,
+      "meta": {
+        "total": 7590,
+        "coven": 1900,
+        "integrantes": 100,
+        "oficinas": 1290,
+        "botica": 2100,
+        "mercado": 2300
+      },
+      "tarefas": [
+        {
+          "id": "sorteio-2027-06",
+          "data": "2027-06-06",
+          "frente": "mercado",
+          "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "jun-anunciantes",
+          "data": "2027-06-08",
+          "frente": "mercado",
+          "texto": "Fechar os 3 anunciantes dos grupos.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "gps-reserva-conf",
+          "data": "2027-06-08",
+          "frente": "marca",
+          "texto": "Do seu GPS: conferir como está a reserva de 3 meses de contas.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": false,
+          "doGps": true
+        },
+        {
+          "id": "jun-aula",
+          "data": "2027-06-09",
+          "frente": "coven",
+          "texto": "Segunda aula aberta, de graça.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "jun-conf",
+          "data": "2027-06-30",
+          "frente": "marca",
+          "texto": "Conferência do semestre. Passou de R$ 5.000 no mês? Se não, escolher: empurrar os R$ 15 mil para 2028 ou acrescentar uma fonte.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "numeros-2027-06",
+          "data": "2027-06-30",
+          "frente": "marca",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "gps-sinais-2027-06",
+          "data": "2027-06-30",
+          "frente": "marca",
+          "texto": "Conferir os 3 sinais do seu GPS no trabalho: prioridades que não mudam a cada hora, pagamento em dia e um resultado para ver no fim da semana. Com 2 ou 3, seguir e pedir o que falta. Com 0 ou 1, replanejar com calma.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "doGps": true
+        },
+        {
+          "id": "jun-revisar",
+          "data": null,
+          "frente": "botica",
+          "texto": "Na janela de revisão: rever preços, receitas e o que mais vendeu. Nada de assinar coisa nova.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "jun-lote",
+          "data": null,
+          "frente": "botica",
+          "texto": "Lote do mês: repor o estoque de kits.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "aulas-2027-06",
+          "data": null,
+          "frente": "coven",
+          "texto": "Gravar as 4 aulas de segunda e publicar um post de estudo de cada.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "semanal",
+          "datas": [
+            "2027-06-07",
+            "2027-06-14",
+            "2027-06-21",
+            "2027-06-28"
+          ]
+        }
+      ]
     },
     {
-     "id": "mai-lote",
-     "data": null,
-     "frente": "botica",
-     "texto": "Lote do mês: repor o estoque de kits.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
+      "chave": "2027-07",
+      "ano": 2027,
+      "mes": 7,
+      "nome": "julho",
+      "tema": "Mês de conversa",
+      "gps": {
+        "dinheiro": [],
+        "conversa": [
+          "2027-07-19",
+          "2027-07-31"
+        ],
+        "comecar": []
+      },
+      "janelaRevisao": true,
+      "meta": null,
+      "tarefas": [
+        {
+          "id": "sorteio-2027-07",
+          "data": "2027-07-07",
+          "frente": "mercado",
+          "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "jul-depo",
+          "data": "2027-07-19",
+          "frente": "marca",
+          "texto": "Gravar depoimentos de alunas e organizar as fotos de quem recebeu as peças.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "jul-aula",
+          "data": "2027-07-31",
+          "frente": "coven",
+          "texto": "Terceira aula aberta, de graça.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "numeros-2027-07",
+          "data": "2027-07-31",
+          "frente": "marca",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "jul-pagina",
+          "data": null,
+          "frente": "marca",
+          "texto": "Montar a página única, com o seu nome e as três frentes.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": true
+        },
+        {
+          "id": "jul-dna",
+          "data": null,
+          "frente": "marca",
+          "texto": "Atualizar o DNA da marca com as três frentes.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": true
+        },
+        {
+          "id": "jul-lote",
+          "data": null,
+          "frente": "botica",
+          "texto": "Lote do mês: repor o estoque de kits.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "aulas-2027-07",
+          "data": null,
+          "frente": "coven",
+          "texto": "Gravar as 4 aulas de segunda e publicar um post de estudo de cada.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "semanal",
+          "datas": [
+            "2027-07-05",
+            "2027-07-12",
+            "2027-07-19",
+            "2027-07-26"
+          ]
+        },
+        {
+          "id": "gps-reconhecimento",
+          "data": null,
+          "frente": "marca",
+          "texto": "Do seu GPS: o seu ano de reconhecimento vai de novembro de 2026 a julho de 2027. Juntar o que apareceu (convites, menções, resultados) para usar na página e no mídia kit.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "doGps": true
+        }
+      ]
     },
     {
-     "id": "aulas-2027-05",
-     "data": null,
-     "frente": "coven",
-     "texto": "Gravar as 5 aulas de segunda e publicar um post de estudo de cada.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "semanal",
-     "datas": [
-      "2027-05-03",
-      "2027-05-10",
-      "2027-05-17",
-      "2027-05-24",
-      "2027-05-31"
-     ]
+      "chave": "2027-08",
+      "ano": 2027,
+      "mes": 8,
+      "nome": "agosto",
+      "tema": "Mês de decisão",
+      "gps": {
+        "dinheiro": [
+          "2027-08-10"
+        ],
+        "conversa": [
+          "2027-08-07",
+          "2027-08-10",
+          "2027-08-20",
+          "2027-08-31"
+        ],
+        "comecar": [
+          "2027-08-17",
+          "2027-08-24",
+          "2027-08-26",
+          "2027-08-29"
+        ]
+      },
+      "janelaRevisao": false,
+      "meta": null,
+      "tarefas": [
+        {
+          "id": "sorteio-2027-08",
+          "data": "2027-08-08",
+          "frente": "mercado",
+          "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "ago-preco",
+          "data": "2027-08-10",
+          "frente": "coven",
+          "texto": "Decidir o segundo degrau de preço do Coven: R$ 39,90 por mês ou R$ 297 por ano.",
+          "gps": "dinheiro",
+          "aDecidir": true,
+          "comClaude": false
+        },
+        {
+          "id": "ago-inscricao",
+          "data": "2027-08-17",
+          "frente": "coven",
+          "texto": "Abrir as inscrições da segunda oficina paga.",
+          "gps": "comecar",
+          "aDecidir": true,
+          "comClaude": false
+        },
+        {
+          "id": "ago-convite",
+          "data": "2027-08-20",
+          "frente": "coven",
+          "texto": "Convidar para a oficina nos stories.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "ago-sabonete",
+          "data": "2027-08-24",
+          "frente": "botica",
+          "texto": "Começar os testes do sabonete em barra de ervas, se o kit estiver vendendo.",
+          "gps": "comecar",
+          "aDecidir": true,
+          "comClaude": false
+        },
+        {
+          "id": "ago-oficina",
+          "data": "2027-08-29",
+          "frente": "coven",
+          "texto": "Segunda oficina paga, ao vivo.",
+          "gps": "comecar",
+          "aDecidir": true,
+          "comClaude": false
+        },
+        {
+          "id": "numeros-2027-08",
+          "data": "2027-08-31",
+          "frente": "marca",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "ago-lote",
+          "data": null,
+          "frente": "botica",
+          "texto": "Lote do mês: repor o estoque de kits.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "aulas-2027-08",
+          "data": null,
+          "frente": "coven",
+          "texto": "Gravar as 5 aulas de segunda e publicar um post de estudo de cada.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "semanal",
+          "datas": [
+            "2027-08-02",
+            "2027-08-09",
+            "2027-08-16",
+            "2027-08-23",
+            "2027-08-30"
+          ]
+        }
+      ]
+    },
+    {
+      "chave": "2027-09",
+      "ano": 2027,
+      "mes": 9,
+      "nome": "setembro",
+      "tema": "Mês de decisão",
+      "gps": {
+        "dinheiro": [],
+        "conversa": [],
+        "comecar": [
+          "2027-09-07"
+        ]
+      },
+      "janelaRevisao": false,
+      "meta": {
+        "total": 11415,
+        "coven": 3325,
+        "integrantes": 175,
+        "oficinas": 1290,
+        "botica": 4100,
+        "mercado": 2700
+      },
+      "tarefas": [
+        {
+          "id": "set-presente",
+          "data": "2027-09-07",
+          "frente": "botica",
+          "texto": "Começar a produção dos kits de presente de fim de ano.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "sorteio-2027-09",
+          "data": "2027-09-09",
+          "frente": "mercado",
+          "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "set-conf",
+          "data": "2027-09-30",
+          "frente": "marca",
+          "texto": "Conferência do trimestre: comparar os números com a meta de setembro.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "numeros-2027-09",
+          "data": "2027-09-30",
+          "frente": "marca",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "gps-sinais-2027-09",
+          "data": "2027-09-30",
+          "frente": "marca",
+          "texto": "Conferir os 3 sinais do seu GPS no trabalho: prioridades que não mudam a cada hora, pagamento em dia e um resultado para ver no fim da semana. Com 2 ou 3, seguir e pedir o que falta. Com 0 ou 1, replanejar com calma.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "doGps": true
+        },
+        {
+          "id": "set-bf",
+          "data": null,
+          "frente": "marca",
+          "texto": "Planejar a Black Friday: quantos kits, a que preço, e a anuidade do Coven.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "set-lote",
+          "data": null,
+          "frente": "botica",
+          "texto": "Lote do mês: repor o estoque de kits.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "aulas-2027-09",
+          "data": null,
+          "frente": "coven",
+          "texto": "Gravar as 4 aulas de segunda e publicar um post de estudo de cada.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "semanal",
+          "datas": [
+            "2027-09-06",
+            "2027-09-13",
+            "2027-09-20",
+            "2027-09-27"
+          ]
+        }
+      ]
+    },
+    {
+      "chave": "2027-10",
+      "ano": 2027,
+      "mes": 10,
+      "nome": "outubro",
+      "tema": "Mês de decisão",
+      "gps": {
+        "dinheiro": [],
+        "conversa": [],
+        "comecar": [
+          "2027-10-26"
+        ]
+      },
+      "janelaRevisao": true,
+      "meta": null,
+      "tarefas": [
+        {
+          "id": "out-material",
+          "data": "2027-10-07",
+          "frente": "botica",
+          "texto": "Último dia antes da janela de revisão: encomendar embalagens e material da Black Friday.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "sorteio-2027-10",
+          "data": "2027-10-10",
+          "frente": "mercado",
+          "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "out-aquecer",
+          "data": "2027-10-26",
+          "frente": "marca",
+          "texto": "Começar o aquecimento da Black Friday, depois de revisar tudo. O dia cai dentro da janela.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "numeros-2027-10",
+          "data": "2027-10-31",
+          "frente": "marca",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "out-revisar",
+          "data": null,
+          "frente": "marca",
+          "texto": "Na janela de revisão: rever preços, textos e estoque da Black Friday.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "out-estoque",
+          "data": null,
+          "frente": "botica",
+          "texto": "Fazer o estoque de kits de presente.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "out-aula",
+          "data": null,
+          "frente": "coven",
+          "texto": "Quarta aula aberta, de graça, numa segunda do mês.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "aulas-2027-10",
+          "data": null,
+          "frente": "coven",
+          "texto": "Gravar as 4 aulas de segunda e publicar um post de estudo de cada.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "semanal",
+          "datas": [
+            "2027-10-04",
+            "2027-10-11",
+            "2027-10-18",
+            "2027-10-25"
+          ]
+        }
+      ]
+    },
+    {
+      "chave": "2027-11",
+      "ano": 2027,
+      "mes": 11,
+      "nome": "novembro",
+      "tema": "Mês de dinheiro",
+      "gps": {
+        "dinheiro": [
+          "2027-11-15",
+          "2027-11-28"
+        ],
+        "conversa": [
+          "2027-11-26"
+        ],
+        "comecar": [
+          "2027-11-30"
+        ]
+      },
+      "janelaRevisao": false,
+      "meta": null,
+      "tarefas": [
+        {
+          "id": "sorteio-2027-11",
+          "data": "2027-11-11",
+          "frente": "mercado",
+          "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "nov-prevenda",
+          "data": "2027-11-15",
+          "frente": "botica",
+          "texto": "Abrir a pré-venda dos kits de presente e a anuidade do Coven de Black Friday.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "nov-bf",
+          "data": "2027-11-26",
+          "frente": "mercado",
+          "texto": "Black Friday: kits da Botica, anuidade do Coven e achadinhos nos grupos.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "nov-contas",
+          "data": "2027-11-28",
+          "frente": "marca",
+          "texto": "Fechar as contas da Black Friday.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "nov-caneca",
+          "data": "2027-11-30",
+          "frente": "botica",
+          "texto": "Lançar a vela caneca de fim de ano.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "numeros-2027-11",
+          "data": "2027-11-30",
+          "frente": "marca",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "nov-oficina",
+          "data": null,
+          "frente": "coven",
+          "texto": "Terceira oficina paga, na primeira quinzena.",
+          "gps": null,
+          "aDecidir": true,
+          "comClaude": false
+        },
+        {
+          "id": "aulas-2027-11",
+          "data": null,
+          "frente": "coven",
+          "texto": "Gravar as 5 aulas de segunda e publicar um post de estudo de cada.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "semanal",
+          "datas": [
+            "2027-11-01",
+            "2027-11-08",
+            "2027-11-15",
+            "2027-11-22",
+            "2027-11-29"
+          ]
+        }
+      ]
+    },
+    {
+      "chave": "2027-12",
+      "ano": 2027,
+      "mes": 12,
+      "nome": "dezembro",
+      "tema": "Fechamento do ano",
+      "gps": {
+        "dinheiro": [
+          "2027-12-09"
+        ],
+        "conversa": [
+          "2027-12-06",
+          "2027-12-10"
+        ],
+        "comecar": [
+          "2027-12-03"
+        ]
+      },
+      "janelaRevisao": false,
+      "meta": {
+        "total": 15040,
+        "coven": 4750,
+        "integrantes": 250,
+        "oficinas": 1290,
+        "botica": 6300,
+        "mercado": 2700
+      },
+      "tarefas": [
+        {
+          "id": "dez-prazo",
+          "data": "2027-12-03",
+          "frente": "botica",
+          "texto": "Definir e avisar a data-limite de pedido para chegar antes do Natal.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "dez-retro",
+          "data": "2027-12-06",
+          "frente": "marca",
+          "texto": "Gravar a retrospectiva do ano para o Instagram. O dia 10 também serve.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "dez-precos",
+          "data": "2027-12-09",
+          "frente": "marca",
+          "texto": "Fechar as contas do ano e decidir os preços de 2028.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "sorteio-2027-12",
+          "data": "2027-12-12",
+          "frente": "mercado",
+          "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "dez-conf",
+          "data": "2027-12-31",
+          "frente": "marca",
+          "texto": "Conferência do ano: comparar os números com a meta de dezembro.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "numeros-2027-12",
+          "data": "2027-12-31",
+          "frente": "marca",
+          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "gps-sinais-2027-12",
+          "data": "2027-12-31",
+          "frente": "marca",
+          "texto": "Conferir os 3 sinais do seu GPS no trabalho: prioridades que não mudam a cada hora, pagamento em dia e um resultado para ver no fim da semana. Com 2 ou 3, seguir e pedir o que falta. Com 0 ou 1, replanejar com calma.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "doGps": true
+        },
+        {
+          "id": "dez-envios",
+          "data": null,
+          "frente": "botica",
+          "texto": "Embalar e postar os pedidos de presente.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "dez-2028",
+          "data": null,
+          "frente": "marca",
+          "texto": "Fazer o balanço e desenhar a meta de 2028.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": true
+        },
+        {
+          "id": "aulas-2027-12",
+          "data": null,
+          "frente": "coven",
+          "texto": "Gravar as 4 aulas de segunda e publicar um post de estudo de cada.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "semanal",
+          "datas": [
+            "2027-12-06",
+            "2027-12-13",
+            "2027-12-20",
+            "2027-12-27"
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "chave": "2027-06",
-   "ano": 2027,
-   "mes": 6,
-   "nome": "junho",
-   "tema": "Mês de dinheiro",
-   "gps": {
-    "dinheiro": [
-     "2027-06-08",
-     "2027-06-22",
-     "2027-06-28"
-    ],
-    "conversa": [
-     "2027-06-09"
-    ],
-    "comecar": [
-     "2027-06-25",
-     "2027-06-28"
-    ]
-   },
-   "janelaRevisao": true,
-   "meta": {
-    "total": 7590,
-    "coven": 1900,
-    "integrantes": 100,
-    "oficinas": 1290,
-    "botica": 2100,
-    "mercado": 2300
-   },
-   "tarefas": [
-    {
-     "id": "sorteio-2027-06",
-     "data": "2027-06-06",
-     "frente": "mercado",
-     "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "jun-anunciantes",
-     "data": "2027-06-08",
-     "frente": "mercado",
-     "texto": "Fechar os 3 anunciantes dos grupos.",
-     "gps": "dinheiro",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "jun-aula",
-     "data": "2027-06-09",
-     "frente": "coven",
-     "texto": "Segunda aula aberta, de graça.",
-     "gps": "conversa",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "jun-conf",
-     "data": "2027-06-30",
-     "frente": "marca",
-     "texto": "Conferência do semestre. Passou de R$ 5.000 no mês? Se não, escolher: empurrar os R$ 15 mil para 2028 ou acrescentar uma fonte.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "numeros-2027-06",
-     "data": "2027-06-30",
-     "frente": "marca",
-     "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "jun-revisar",
-     "data": null,
-     "frente": "botica",
-     "texto": "Na janela de revisão: rever preços, receitas e o que mais vendeu. Nada de assinar coisa nova.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "jun-lote",
-     "data": null,
-     "frente": "botica",
-     "texto": "Lote do mês: repor o estoque de kits.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "aulas-2027-06",
-     "data": null,
-     "frente": "coven",
-     "texto": "Gravar as 4 aulas de segunda e publicar um post de estudo de cada.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "semanal",
-     "datas": [
-      "2027-06-07",
-      "2027-06-14",
-      "2027-06-21",
-      "2027-06-28"
-     ]
-    }
-   ]
-  },
-  {
-   "chave": "2027-07",
-   "ano": 2027,
-   "mes": 7,
-   "nome": "julho",
-   "tema": "Mês de conversa",
-   "gps": {
-    "dinheiro": [],
-    "conversa": [
-     "2027-07-19",
-     "2027-07-31"
-    ],
-    "comecar": []
-   },
-   "janelaRevisao": true,
-   "meta": null,
-   "tarefas": [
-    {
-     "id": "sorteio-2027-07",
-     "data": "2027-07-07",
-     "frente": "mercado",
-     "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "jul-depo",
-     "data": "2027-07-19",
-     "frente": "marca",
-     "texto": "Gravar depoimentos de alunas e organizar as fotos de quem recebeu as peças.",
-     "gps": "conversa",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "jul-aula",
-     "data": "2027-07-31",
-     "frente": "coven",
-     "texto": "Terceira aula aberta, de graça.",
-     "gps": "conversa",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "numeros-2027-07",
-     "data": "2027-07-31",
-     "frente": "marca",
-     "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "jul-pagina",
-     "data": null,
-     "frente": "marca",
-     "texto": "Montar a página única, com o seu nome e as três frentes.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": true
-    },
-    {
-     "id": "jul-dna",
-     "data": null,
-     "frente": "marca",
-     "texto": "Atualizar o DNA da marca com as três frentes.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": true
-    },
-    {
-     "id": "jul-lote",
-     "data": null,
-     "frente": "botica",
-     "texto": "Lote do mês: repor o estoque de kits.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "aulas-2027-07",
-     "data": null,
-     "frente": "coven",
-     "texto": "Gravar as 4 aulas de segunda e publicar um post de estudo de cada.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "semanal",
-     "datas": [
-      "2027-07-05",
-      "2027-07-12",
-      "2027-07-19",
-      "2027-07-26"
-     ]
-    }
-   ]
-  },
-  {
-   "chave": "2027-08",
-   "ano": 2027,
-   "mes": 8,
-   "nome": "agosto",
-   "tema": "Mês de decisão",
-   "gps": {
-    "dinheiro": [
-     "2027-08-10"
-    ],
-    "conversa": [
-     "2027-08-07",
-     "2027-08-10",
-     "2027-08-20",
-     "2027-08-31"
-    ],
-    "comecar": [
-     "2027-08-17",
-     "2027-08-24",
-     "2027-08-26",
-     "2027-08-29"
-    ]
-   },
-   "janelaRevisao": false,
-   "meta": null,
-   "tarefas": [
-    {
-     "id": "sorteio-2027-08",
-     "data": "2027-08-08",
-     "frente": "mercado",
-     "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "ago-preco",
-     "data": "2027-08-10",
-     "frente": "coven",
-     "texto": "Decidir o segundo degrau de preço do Coven: R$ 39,90 por mês ou R$ 297 por ano.",
-     "gps": "dinheiro",
-     "aDecidir": true,
-     "comClaude": false
-    },
-    {
-     "id": "ago-inscricao",
-     "data": "2027-08-17",
-     "frente": "coven",
-     "texto": "Abrir as inscrições da segunda oficina paga.",
-     "gps": "comecar",
-     "aDecidir": true,
-     "comClaude": false
-    },
-    {
-     "id": "ago-convite",
-     "data": "2027-08-20",
-     "frente": "coven",
-     "texto": "Convidar para a oficina nos stories.",
-     "gps": "conversa",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "ago-sabonete",
-     "data": "2027-08-24",
-     "frente": "botica",
-     "texto": "Começar os testes do sabonete em barra de ervas, se o kit estiver vendendo.",
-     "gps": "comecar",
-     "aDecidir": true,
-     "comClaude": false
-    },
-    {
-     "id": "ago-oficina",
-     "data": "2027-08-29",
-     "frente": "coven",
-     "texto": "Segunda oficina paga, ao vivo.",
-     "gps": "comecar",
-     "aDecidir": true,
-     "comClaude": false
-    },
-    {
-     "id": "numeros-2027-08",
-     "data": "2027-08-31",
-     "frente": "marca",
-     "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "ago-lote",
-     "data": null,
-     "frente": "botica",
-     "texto": "Lote do mês: repor o estoque de kits.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "aulas-2027-08",
-     "data": null,
-     "frente": "coven",
-     "texto": "Gravar as 5 aulas de segunda e publicar um post de estudo de cada.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "semanal",
-     "datas": [
-      "2027-08-02",
-      "2027-08-09",
-      "2027-08-16",
-      "2027-08-23",
-      "2027-08-30"
-     ]
-    }
-   ]
-  },
-  {
-   "chave": "2027-09",
-   "ano": 2027,
-   "mes": 9,
-   "nome": "setembro",
-   "tema": "Mês de decisão",
-   "gps": {
-    "dinheiro": [],
-    "conversa": [],
-    "comecar": [
-     "2027-09-07"
-    ]
-   },
-   "janelaRevisao": false,
-   "meta": {
-    "total": 11415,
-    "coven": 3325,
-    "integrantes": 175,
-    "oficinas": 1290,
-    "botica": 4100,
-    "mercado": 2700
-   },
-   "tarefas": [
-    {
-     "id": "set-presente",
-     "data": "2027-09-07",
-     "frente": "botica",
-     "texto": "Começar a produção dos kits de presente de fim de ano.",
-     "gps": "comecar",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "sorteio-2027-09",
-     "data": "2027-09-09",
-     "frente": "mercado",
-     "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "set-conf",
-     "data": "2027-09-30",
-     "frente": "marca",
-     "texto": "Conferência do trimestre: comparar os números com a meta de setembro.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "numeros-2027-09",
-     "data": "2027-09-30",
-     "frente": "marca",
-     "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "set-bf",
-     "data": null,
-     "frente": "marca",
-     "texto": "Planejar a Black Friday: quantos kits, a que preço, e a anuidade do Coven.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "set-lote",
-     "data": null,
-     "frente": "botica",
-     "texto": "Lote do mês: repor o estoque de kits.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "aulas-2027-09",
-     "data": null,
-     "frente": "coven",
-     "texto": "Gravar as 4 aulas de segunda e publicar um post de estudo de cada.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "semanal",
-     "datas": [
-      "2027-09-06",
-      "2027-09-13",
-      "2027-09-20",
-      "2027-09-27"
-     ]
-    }
-   ]
-  },
-  {
-   "chave": "2027-10",
-   "ano": 2027,
-   "mes": 10,
-   "nome": "outubro",
-   "tema": "Mês de decisão",
-   "gps": {
-    "dinheiro": [],
-    "conversa": [],
-    "comecar": [
-     "2027-10-26"
-    ]
-   },
-   "janelaRevisao": true,
-   "meta": null,
-   "tarefas": [
-    {
-     "id": "out-material",
-     "data": "2027-10-07",
-     "frente": "botica",
-     "texto": "Último dia antes da janela de revisão: encomendar embalagens e material da Black Friday.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "sorteio-2027-10",
-     "data": "2027-10-10",
-     "frente": "mercado",
-     "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "out-aquecer",
-     "data": "2027-10-26",
-     "frente": "marca",
-     "texto": "Começar o aquecimento da Black Friday, depois de revisar tudo. O dia cai dentro da janela.",
-     "gps": "comecar",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "numeros-2027-10",
-     "data": "2027-10-31",
-     "frente": "marca",
-     "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "out-revisar",
-     "data": null,
-     "frente": "marca",
-     "texto": "Na janela de revisão: rever preços, textos e estoque da Black Friday.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "out-estoque",
-     "data": null,
-     "frente": "botica",
-     "texto": "Fazer o estoque de kits de presente.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "out-aula",
-     "data": null,
-     "frente": "coven",
-     "texto": "Quarta aula aberta, de graça, numa segunda do mês.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "aulas-2027-10",
-     "data": null,
-     "frente": "coven",
-     "texto": "Gravar as 4 aulas de segunda e publicar um post de estudo de cada.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "semanal",
-     "datas": [
-      "2027-10-04",
-      "2027-10-11",
-      "2027-10-18",
-      "2027-10-25"
-     ]
-    }
-   ]
-  },
-  {
-   "chave": "2027-11",
-   "ano": 2027,
-   "mes": 11,
-   "nome": "novembro",
-   "tema": "Mês de dinheiro",
-   "gps": {
-    "dinheiro": [
-     "2027-11-15",
-     "2027-11-28"
-    ],
-    "conversa": [
-     "2027-11-26"
-    ],
-    "comecar": [
-     "2027-11-30"
-    ]
-   },
-   "janelaRevisao": false,
-   "meta": null,
-   "tarefas": [
-    {
-     "id": "sorteio-2027-11",
-     "data": "2027-11-11",
-     "frente": "mercado",
-     "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "nov-prevenda",
-     "data": "2027-11-15",
-     "frente": "botica",
-     "texto": "Abrir a pré-venda dos kits de presente e a anuidade do Coven de Black Friday.",
-     "gps": "dinheiro",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "nov-bf",
-     "data": "2027-11-26",
-     "frente": "mercado",
-     "texto": "Black Friday: kits da Botica, anuidade do Coven e achadinhos nos grupos.",
-     "gps": "conversa",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "nov-contas",
-     "data": "2027-11-28",
-     "frente": "marca",
-     "texto": "Fechar as contas da Black Friday.",
-     "gps": "dinheiro",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "nov-caneca",
-     "data": "2027-11-30",
-     "frente": "botica",
-     "texto": "Lançar a vela caneca de fim de ano.",
-     "gps": "comecar",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "numeros-2027-11",
-     "data": "2027-11-30",
-     "frente": "marca",
-     "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "nov-oficina",
-     "data": null,
-     "frente": "coven",
-     "texto": "Terceira oficina paga, na primeira quinzena.",
-     "gps": null,
-     "aDecidir": true,
-     "comClaude": false
-    },
-    {
-     "id": "aulas-2027-11",
-     "data": null,
-     "frente": "coven",
-     "texto": "Gravar as 5 aulas de segunda e publicar um post de estudo de cada.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "semanal",
-     "datas": [
-      "2027-11-01",
-      "2027-11-08",
-      "2027-11-15",
-      "2027-11-22",
-      "2027-11-29"
-     ]
-    }
-   ]
-  },
-  {
-   "chave": "2027-12",
-   "ano": 2027,
-   "mes": 12,
-   "nome": "dezembro",
-   "tema": "Fechamento do ano",
-   "gps": {
-    "dinheiro": [
-     "2027-12-09"
-    ],
-    "conversa": [
-     "2027-12-06",
-     "2027-12-10"
-    ],
-    "comecar": [
-     "2027-12-03"
-    ]
-   },
-   "janelaRevisao": false,
-   "meta": {
-    "total": 15040,
-    "coven": 4750,
-    "integrantes": 250,
-    "oficinas": 1290,
-    "botica": 6300,
-    "mercado": 2700
-   },
-   "tarefas": [
-    {
-     "id": "dez-prazo",
-     "data": "2027-12-03",
-     "frente": "botica",
-     "texto": "Definir e avisar a data-limite de pedido para chegar antes do Natal.",
-     "gps": "comecar",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "dez-retro",
-     "data": "2027-12-06",
-     "frente": "marca",
-     "texto": "Gravar a retrospectiva do ano para o Instagram. O dia 10 também serve.",
-     "gps": "conversa",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "dez-precos",
-     "data": "2027-12-09",
-     "frente": "marca",
-     "texto": "Fechar as contas do ano e decidir os preços de 2028.",
-     "gps": "dinheiro",
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "sorteio-2027-12",
-     "data": "2027-12-12",
-     "frente": "mercado",
-     "texto": "Sorteio do mês nos 6 grupos, na data repetida.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "dez-conf",
-     "data": "2027-12-31",
-     "frente": "marca",
-     "texto": "Conferência do ano: comparar os números com a meta de dezembro.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "numeros-2027-12",
-     "data": "2027-12-31",
-     "frente": "marca",
-     "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Botica (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "mensal"
-    },
-    {
-     "id": "dez-envios",
-     "data": null,
-     "frente": "botica",
-     "texto": "Embalar e postar os pedidos de presente.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false
-    },
-    {
-     "id": "dez-2028",
-     "data": null,
-     "frente": "marca",
-     "texto": "Fazer o balanço e desenhar a meta de 2028.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": true
-    },
-    {
-     "id": "aulas-2027-12",
-     "data": null,
-     "frente": "coven",
-     "texto": "Gravar as 4 aulas de segunda e publicar um post de estudo de cada.",
-     "gps": null,
-     "aDecidir": false,
-     "comClaude": false,
-     "repete": "semanal",
-     "datas": [
-      "2027-12-06",
-      "2027-12-13",
-      "2027-12-20",
-      "2027-12-27"
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }

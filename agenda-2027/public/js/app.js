@@ -68,6 +68,7 @@ function etiquetas(p, { comData = null, mostrarMes = false, aula = false } = {})
   if (p.janela && !aula) e.append(h("span", { class: "etq janela" }, "Janela de revisão"));
   if (p.aDecidir) e.append(h("span", { class: "etq decidir" }, "A decidir"));
   if (p.comClaude) e.append(h("span", { class: "etq" }, "Com o Claude"));
+  if (p.doGps) e.append(h("span", { class: "etq mapa" }, "Do seu GPS"));
   if (p.origem === "meu") e.append(h("span", { class: "etq" }, "Meu passo"));
   if (p.dataTrocada) e.append(h("span", { class: "etq" }, "Data trocada"));
   return e;
@@ -654,7 +655,7 @@ function telaMais() {
       h("p", { class: "suave", id: "situacao-longa" }, textoSituacao()),
       h("div", { class: "botoes coluna" },
         h("button", { type: "button", class: "botao", onclick: () => G.sincronizar() }, "Sincronizar agora"),
-        h("button", { type: "button", class: "botao perigo", id: "sair", onclick: async () => {
+        plano.semSenha ? null : h("button", { type: "button", class: "botao perigo", id: "sair", onclick: async () => {
           const { pendente } = G.getSituacao();
           const pergunta = pendente
             ? "Há marcações que ainda não foram para os outros aparelhos. Se sair agora, elas se perdem. Sair mesmo assim?"

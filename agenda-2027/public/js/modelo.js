@@ -85,7 +85,7 @@ export function criarModelo(plano, estado) {
       const data = !t.datas && isoValida(troca) ? troca : t.data;
       passos.push(montar({
         id: t.id, origem: "plano", texto: t.texto, frente: t.frente, gps: t.gps || null,
-        aDecidir: !!t.aDecidir, comClaude: !!t.comClaude, repete: t.repete || null,
+        aDecidir: !!t.aDecidir, comClaude: !!t.comClaude, doGps: !!t.doGps, repete: t.repete || null,
         datas: t.datas || null, dataPlano: t.data, mesBase: mes.chave, data,
         dataTrocada: data !== t.data, lancamento: null,
       }));
@@ -100,7 +100,7 @@ export function criarModelo(plano, estado) {
     const mesBase = data ? chaveMes(data) : mesValido(m.mes) && mesesValidos.has(m.mes) ? m.mes : primeiroMes(plano);
     passos.push(montar({
       id: chave.slice(4), origem: "meu", texto: m.texto, frente: plano.frentes[m.frente] ? m.frente : "marca",
-      gps: null, aDecidir: false, comClaude: false, repete: null, datas: null,
+      gps: null, aDecidir: false, comClaude: false, doGps: false, repete: null, datas: null,
       dataPlano: null, mesBase, data, dataTrocada: false,
       lancamento: typeof m.lancamento === "string" ? m.lancamento : null, criado: e[1],
     }));

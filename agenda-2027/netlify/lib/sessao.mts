@@ -37,7 +37,8 @@ export function biscoitoDeSaida(): string {
 
 export function temSessao(req: Request): boolean {
   const senha = senhaDefinida();
-  if (!senha) return false;
+  // Sem a variável AGENDA_SENHA, a agenda fica aberta: quem tem o endereço entra.
+  if (!senha) return true;
   const bruto = req.headers.get("cookie") ?? "";
   const achado = bruto.split(";").map((p) => p.trim()).find((p) => p.startsWith(`${BISCOITO}=`));
   if (!achado) return false;

@@ -11,7 +11,8 @@ A agenda de trabalho da Raquel Lopes para 2027: os passos de cada mês, os dias 
 
 ## Senha
 
-A senha fica na variável de ambiente `AGENDA_SENHA`, no painel da Netlify (Project configuration > Environment variables). Nunca em arquivo.
+A agenda está aberta: quem tem o endereço entra e pode mexer. Para voltar a ter senha, crie a variável
+`AGENDA_SENHA`. A senha fica na variável de ambiente `AGENDA_SENHA`, no painel da Netlify (Project configuration > Environment variables). Nunca em arquivo.
 Depois de criar ou trocar a variável, é preciso publicar de novo (Deploys > Trigger deploy).
 
 ## Testes

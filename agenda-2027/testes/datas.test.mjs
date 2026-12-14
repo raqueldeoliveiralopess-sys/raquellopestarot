@@ -71,15 +71,16 @@ test("janelas de revisão: as pontas contam", () => {
   assert.ok(D.naJanela("2027-10-26", j));
 });
 
-test("o plano: 13 meses, 115 passos, 8 em dezembro de 2026, ids sem repetição", () => {
+test("o plano: 13 meses, 131 passos, 11 em dezembro de 2026, ids sem repetição", () => {
   const m = criarModelo(plano, vazio());
   assert.equal(plano.meses.length, 13);
-  assert.equal(m.contagem().total, 115);
-  assert.equal(m.contagem("2026-12").total, 8);
-  assert.equal(new Set(m.passos.map((p) => p.id)).size, 115);
+  assert.equal(m.contagem().total, 131);
+  assert.equal(m.contagem("2026-12").total, 11);
+  assert.equal(new Set(m.passos.map((p) => p.id)).size, 131);
+  assert.equal(m.passos.filter((p) => p.doGps).length, 16);
   let soma = 0;
   for (const mes of plano.meses) soma += m.contagem(mes.chave).total;
-  assert.equal(soma, 115);
+  assert.equal(soma, 131);
 });
 
 test("o GPS: 56 marcações, em 52 dias, e 3 janelas, iguais ao calendário original", () => {
@@ -148,8 +149,8 @@ test("o que a Raquel faz fica por cima do plano", () => {
   assert.equal(visa.dataTrocada, true);
   assert.equal(visa.gpsNoDia, false); // 12/02 não é dia de conversa: a etiqueta some
   assert.ok(visa.janela);
-  assert.equal(m.contagem("2026-12").total, 7); // um escondido
-  assert.equal(m.contagem().total, 115); // 115 - 1 escondido + 1 meu
+  assert.equal(m.contagem("2026-12").total, 10); // um escondido
+  assert.equal(m.contagem().total, 131); // 131 - 1 escondido + 1 meu
   assert.equal(m.passo("mabc").origem, "meu");
   assert.equal(m.passo("mdel"), null);
   const aulas = m.passo("aulas-2027-01");

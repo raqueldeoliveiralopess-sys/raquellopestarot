@@ -124,6 +124,7 @@ textarea { min-height: 5.5rem; resize: vertical; }
 .etq.f-marca { color: var(--f-marca); border-color: var(--suave); }
 .etq.gps { background: var(--escuro); color: var(--texto); border-color: transparent; }
 .etq.decidir { color: var(--manteiga); border-style: dashed; border-color: var(--manteiga); }
+.etq.mapa { color: var(--manteiga); border-color: var(--manteiga); }
 .etq.atraso { color: var(--erro); border-color: var(--erro); }
 .etq.janela { color: var(--texto); border-style: dashed; border-color: var(--suave); }
 .data { font-weight: 700; font-size: .88rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
