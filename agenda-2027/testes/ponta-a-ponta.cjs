@@ -77,18 +77,18 @@ const foto = (page, nome) => page.screenshot({ path: `${fotos}/${nome}.png`, ful
     janela += await A.page.locator(".calendario .dia.janela").count();
     total += Number((await A.page.textContent("#contagem-mes")).match(/de (\d+)/)[1]);
   }
-  assert.deepEqual({ marcas, dias, janela, total }, { marcas: 56, dias: 52, janela: 22 + 24 + 21, total: 131 });
+  assert.deepEqual({ marcas, dias, janela, total }, { marcas: 56, dias: 52, janela: 22 + 24 + 21, total: 128 });
   await A.page.goto(base + "/#mes/2027-01");
   assert.equal(await A.page.locator('li.passo:has-text("aulas de segunda") .aula').count(), 4);
   await A.page.click('.filtros button:has-text("Coven")');
   assert.equal(await A.page.locator("#lista-com-data > li").count(), 1);
   await A.page.click('.filtros button:has-text("Tudo")');
   await A.page.goto(base + "/#ano");
-  assert.match(await A.page.textContent("#contagem-ano"), /0 de 131 passos/);
+  assert.match(await A.page.textContent("#contagem-ano"), /0 de 128 passos/);
   assert.equal(await A.page.locator(".mes-ano").count(), 13);
   assert.equal(await A.page.locator(".linha-tempo li").count(), 10);
   await foto(A.page, "3-ano");
-  passo("Mês e Ano: 11 em dezembro, 131 no ano, 56 marcações em 52 dias, 3 janelas, aulas uma por segunda");
+  passo("Mês e Ano: 11 em dezembro, 128 no ano, 56 marcações em 52 dias, 3 janelas, aulas uma por segunda");
 
   // ---- dois aparelhos
   const B = await abrir(browser, { viewport: { width: 1280, height: 800 } }, "computador");
@@ -203,7 +203,7 @@ const foto = (page, nome) => page.screenshot({ path: `${fotos}/${nome}.png`, ful
 
   // ---- lançamentos
   await A.page.goto(base + "/#lancamento/kit-glamour");
-  await A.page.waitForSelector('h1:has-text("Lip Combo Glamour Kit")');
+  await A.page.waitForSelector('h1:has-text("Glamour Kit")');
   assert.equal(await A.page.locator(".lista > li").count(), 14);
   assert.match(await A.page.textContent("#tela"), /14 passos por fazer, de 14/);
   await foto(A.page, "7-lancamento");
@@ -288,7 +288,7 @@ const foto = (page, nome) => page.screenshot({ path: `${fotos}/${nome}.png`, ful
   await foto(C.page, "9-janela");
   await C.page.clock.setFixedTime(new Date("2027-03-08T23:30:00-03:00")); // já é dia 9 em Tóquio
   await C.page.reload();
-  assert.match(await C.page.textContent("#tela"), /Segunda-feira, 8 de março de 2027[\s\S]*Dia de começar[\s\S]*É hoje[\s\S]*Lançar o Lip Combo/);
+  assert.match(await C.page.textContent("#tela"), /Segunda-feira, 8 de março de 2027[\s\S]*Dia de começar[\s\S]*É hoje[\s\S]*Lançar o Glamour Kit/);
   await C.page.clock.setFixedTime(new Date("2026-12-31T23:59:00-03:00"));
   await C.page.reload();
   assert.match(await C.page.textContent("#tela"), /Quinta-feira, 31 de dezembro de 2026[\s\S]*Próximos 7 dias[\s\S]*01\/01 · sex[\s\S]*04\/01 · seg/);

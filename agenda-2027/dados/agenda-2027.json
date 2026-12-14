@@ -1,5 +1,5 @@
 {
-  "versao": 3,
+  "versao": 4,
   "geradoEm": "2026-12-14",
   "dona": "Raquel Lopes (@raquellopesdaily)",
   "fonte": "Plano de marca pessoal 2027, versão 9, e calendário do GPS da Carreira (Clarissa Cavalcanti), de 17/12/2026 a 10/12/2027. Os passos marcados como \"Do seu GPS\" vêm do seu mapa de carreira",
@@ -61,8 +61,8 @@
     "regra": "Se junho ficar abaixo de R$ 5.000 no mês, a meta de dezembro não fecha neste desenho: empurrar para 2028 ou acrescentar uma fonte."
   },
   "primeiroLancamento": {
-    "nome": "Lip Combo Glamour Kit",
-    "oQueE": "trio de lip balm com cor natural, lip tint natural e gloss labial natural, primeiro produto da Rachel Beauty",
+    "nome": "Glamour Kit",
+    "oQueE": "trio com Balm 3 em 1 (boca, bochechas e olhos), lip tint com cor e gloss labial com brilho, primeiro produto da Rachel Beauty",
     "data": "2027-03-08",
     "precoDePartida": null,
     "nota": "Nome e marca definidos por ela em 14/12/2026. Cores, receitas e preço ela fecha em janeiro. Falta confirmar com a Vigilância Sanitária se produto de lábio pode ser vendido como artesanal."
@@ -118,7 +118,7 @@
           "id": "d26-fornecedor",
           "data": "2026-12-17",
           "frente": "botica",
-          "texto": "Pedir preço de ceras, manteigas, óleos, pigmentos naturais e embalagens de lip balm, lip tint e gloss a dois fornecedores.",
+          "texto": "Pedir preço de ceras, manteigas, óleos, pigmentos naturais e embalagens de balm, lip tint e gloss a dois fornecedores.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -127,7 +127,7 @@
           "id": "d26-kit",
           "data": "2026-12-28",
           "frente": "botica",
-          "texto": "Começar o Lip Combo Glamour Kit: decidir as cores, as receitas e as embalagens do lip balm, do lip tint e do gloss.",
+          "texto": "Começar o Glamour Kit: decidir as cores, as receitas e as embalagens do Balm 3 em 1 (boca, bochechas e olhos), do lip tint com cor e do gloss labial com brilho.",
           "gps": "comecar",
           "aDecidir": false,
           "comClaude": false
@@ -210,7 +210,7 @@
           "id": "gps-metodo",
           "data": null,
           "frente": "botica",
-          "texto": "Do seu GPS: escrever o seu método em 5 passos, do jeito que você faz um lip balm ou um gloss. Serve de base para as oficinas e para o texto do kit.",
+          "texto": "Do seu GPS: escrever o seu método em 5 passos, do jeito que você faz um balm ou um gloss. Serve de base para as oficinas e para o texto do kit.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -262,7 +262,7 @@
           "id": "gps-conversa2",
           "data": "2027-01-10",
           "frente": "botica",
-          "texto": "Do seu GPS: conversar 10 minutos com alguém de arquitetura ou design de interiores, o segundo caminho do seu mapa. Perguntar como vela e aroma entram num ambiente.",
+          "texto": "Do seu GPS: conversar 10 minutos com alguém de arquitetura ou design de interiores, o segundo caminho do seu mapa. As mesmas três perguntas: o dia a dia, quanto se ganha no começo e por onde começaria hoje.",
           "gps": "conversa",
           "aDecidir": true,
           "comClaude": false,
@@ -282,7 +282,7 @@
           "id": "jan-visa",
           "data": "2027-01-19",
           "frente": "botica",
-          "texto": "Conversar com a Vigilância Sanitária da cidade: lip balm, lip tint e gloss podem ser vendidos como artesanais, ou precisam de regularização na Anvisa? Perguntar também de rótulo e local de produção.",
+          "texto": "Conversar com a Vigilância Sanitária da cidade: o Balm 3 em 1 (boca, bochechas e olhos), o lip tint e o gloss podem ser vendidos como artesanais, ou precisam de regularização na Anvisa? Perguntar também de rótulo e local de produção.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -339,7 +339,7 @@
           "id": "jan-compra",
           "data": null,
           "frente": "botica",
-          "texto": "Comprar o material do primeiro lote, pequeno e de teste: lip balm com cor, lip tint e gloss.",
+          "texto": "Comprar o material do primeiro lote, pequeno e de teste: Balm 3 em 1, lip tint com cor e gloss labial com brilho.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -357,7 +357,7 @@
           "id": "jan-piloto",
           "data": null,
           "frente": "botica",
-          "texto": "Montar 6 kits-piloto do Lip Combo Glamour Kit e fotografar.",
+          "texto": "Montar 6 kits-piloto do Glamour Kit e fotografar.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -581,7 +581,7 @@
           "id": "mar-lancar",
           "data": "2027-03-08",
           "frente": "botica",
-          "texto": "Lançar o Lip Combo Glamour Kit, em venda direta: Instagram, Coven e grupos.",
+          "texto": "Lançar o Glamour Kit, em venda direta: Instagram, Coven e grupos.",
           "gps": "comecar",
           "aDecidir": false,
           "comClaude": false
@@ -744,7 +744,7 @@
           "id": "abr-shopee",
           "data": "2027-04-26",
           "frente": "botica",
-          "texto": "Abrir a loja da Rachel Beauty na Shopee, se a regra permitir, e lançar a primeira vela caneca. O dia 27 também serve.",
+          "texto": "Abrir a loja da Rachel Beauty na Shopee, se a regra permitir. O dia 27 também serve.",
           "gps": "comecar",
           "aDecidir": false,
           "comClaude": false
@@ -758,15 +758,6 @@
           "aDecidir": false,
           "comClaude": false,
           "repete": "mensal"
-        },
-        {
-          "id": "abr-caneca",
-          "data": null,
-          "frente": "botica",
-          "texto": "Desenhar a primeira vela caneca, com desenho seu, e fazer 5 de teste.",
-          "gps": null,
-          "aDecidir": false,
-          "comClaude": false
         },
         {
           "id": "abr-grupos",
@@ -1227,15 +1218,6 @@
           "comClaude": false
         },
         {
-          "id": "ago-sabonete",
-          "data": "2027-08-24",
-          "frente": "botica",
-          "texto": "Começar os testes do sabonete em barra de ervas, se o kit estiver vendendo.",
-          "gps": "comecar",
-          "aDecidir": true,
-          "comClaude": false
-        },
-        {
           "id": "ago-oficina",
           "data": "2027-08-29",
           "frente": "coven",
@@ -1543,15 +1525,6 @@
           "frente": "marca",
           "texto": "Fechar as contas da Black Friday.",
           "gps": "dinheiro",
-          "aDecidir": false,
-          "comClaude": false
-        },
-        {
-          "id": "nov-caneca",
-          "data": "2027-11-30",
-          "frente": "botica",
-          "texto": "Lançar a vela caneca de fim de ano.",
-          "gps": "comecar",
           "aDecidir": false,
           "comClaude": false
         },
