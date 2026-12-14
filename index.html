@@ -2,161 +2,297 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Atendimento Oráculo Radiônico | Raquel Lopes</title>
-<meta name="description" content="Atendimento Oráculo Radiônico com Raquel Lopes: 1h de atendimento por WhatsApp ou videochamada, mais trabalho radiônico com velas personalizado. 12x de R$30,72 ou R$297 à vista.">
+<meta name="description" content="1 hora de atendimento individual com oráculo, por WhatsApp ou videochamada, e um trabalho radiônico com velas personalizado. 12x de R$30,72 ou R$297 à vista.">
 <meta property="og:title" content="Atendimento Oráculo Radiônico | Raquel Lopes">
-<meta property="og:description" content="1h de atendimento por WhatsApp ou videochamada no Meet, mais trabalho radiônico com velas personalizado. 12x de R$30,72 ou R$297 à vista.">
+<meta property="og:description" content="1 hora de atendimento individual e um trabalho radiônico com velas personalizado. 12x de R$30,72 ou R$297 à vista.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a0a0a">
+<script>document.documentElement.classList.add("js");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --preto: #0a0a0a;
-    --carvao: #141414;
+    --carvao: #131313;
+    --grafite: #1c1c1c;
     --vermelho: #c1121f;
-    --vermelho-claro: #ff3b47;
-    --sangue: #2a0508;
+    --vermelho-claro: #ff4350;
+    --sangue: #1d0406;
     --branco: #ffffff;
-    --fundo: var(--preto);
-    --texto: #ffffff;
-    --texto-suave: #c9c9c9;
-    --linha: rgba(255, 255, 255, .16);
-    --titulo: "Apple Garamond", "EB Garamond", Garamond, "Times New Roman", serif;
-    --corpo: "Garet", "Avenir Next", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    --texto: #f5f5f5;
+    --texto-suave: #bdbdbd;
+    --linha: rgba(255, 255, 255, .13);
+    --titulo: "Cormorant Garamond", "Apple Garamond", Garamond, "Times New Roman", serif;
+    --corpo: "Inter", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    --ease: cubic-bezier(.2, .7, .2, 1);
   }
 
-  * { box-sizing: border-box; margin: 0; }
-  html { scroll-behavior: smooth; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     font-family: var(--corpo);
     font-size: 1.0625rem;
-    line-height: 1.65;
+    line-height: 1.7;
     color: var(--texto);
-    background: var(--fundo);
+    background: var(--preto);
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
-  h1, h2, h3 { font-family: var(--titulo); font-weight: 400; line-height: 1.12; text-wrap: balance; }
+  h1, h2, h3, .preco, .num, .valor strong { font-variant-numeric: lining-nums; }
+  h1, h2, h3 { font-family: var(--titulo); font-weight: 500; line-height: 1.1; text-wrap: balance; }
   p { text-wrap: pretty; }
   a { color: inherit; }
+  ::selection { background: var(--vermelho); color: var(--branco); }
 
-  .wrap { width: min(100% - 2.5rem, 44rem); margin-inline: auto; }
-  section { padding: 4.5rem 0; }
+  .wrap { width: min(100% - 2.75rem, 46rem); margin-inline: auto; }
+  .wrap-larga { width: min(100% - 2.75rem, 66rem); margin-inline: auto; }
+  section { padding: clamp(4rem, 10vw, 7rem) 0; position: relative; }
 
   .eyebrow {
-    font-size: .78rem;
-    letter-spacing: .22em;
-    text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: .75rem;
+    font-size: .74rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase;
     color: var(--vermelho-claro);
   }
+  .eyebrow::before { content: ""; width: 1.75rem; height: 1px; background: currentColor; }
+  .centro { text-align: center; }
+  .centro .eyebrow::after, .hero .eyebrow::after, .final .eyebrow::after { content: ""; width: 1.75rem; height: 1px; background: currentColor; }
+
+  h2 { font-size: clamp(2.1rem, 7.5vw, 3.4rem); margin: 1rem 0 1.5rem; }
+  h2 em, h1 em { font-style: italic; color: var(--vermelho-claro); }
+  .lead { color: var(--texto-suave); font-size: 1.125rem; }
+  .texto p { color: var(--texto-suave); }
+  .texto p + p { margin-top: 1.1rem; }
+  .texto strong { color: var(--branco); font-weight: 600; }
+
+  /* Botão */
+  .btn {
+    position: relative; overflow: hidden;
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    min-height: 3.5rem; padding: .95rem 2.1rem;
+    border-radius: 999px;
+    background: var(--vermelho); color: var(--branco);
+    font-weight: 600; font-size: 1rem; text-decoration: none; letter-spacing: .01em;
+    transition: transform .25s var(--ease), background .25s, box-shadow .35s;
+  }
+  .btn::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%);
+    transform: translateX(-120%);
+    animation: brilho 4.5s var(--ease) infinite;
+  }
+  .btn svg { flex: none; width: 1.05rem; height: 1.05rem; transition: transform .25s var(--ease); }
+  .btn:hover { background: #d81524; transform: translateY(-2px); box-shadow: 0 .9rem 2.2rem -.6rem rgba(193, 18, 31, .75); }
+  .btn:hover svg { transform: translateX(4px); }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .btn:focus-visible { outline: 3px solid var(--branco); outline-offset: 3px; }
+  @keyframes brilho { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+  .btn-nota { display: block; margin-top: 1rem; font-size: .88rem; color: var(--texto-suave); }
 
   /* Hero */
   .hero {
-    padding: 5rem 0 4.5rem;
+    position: relative;
+    min-height: 100svh;
+    display: grid; align-items: center;
+    padding: 5rem 0 5.5rem;
     text-align: center;
-    background:
-      radial-gradient(60rem 30rem at 50% -10%, rgba(193, 18, 31, .38), transparent 70%),
-      var(--preto);
+    overflow: hidden;
     border-bottom: 1px solid var(--linha);
   }
-  .hero svg { width: 4.5rem; height: 4.5rem; margin-bottom: 1.5rem; color: var(--vermelho-claro); }
-  .hero h1 {
-    font-size: clamp(2.7rem, 11vw, 4.6rem);
-    margin: 1rem 0 1.25rem;
-    color: var(--texto);
+  .hero::before {
+    content: ""; position: absolute; left: 50%; top: -18rem;
+    width: 60rem; height: 44rem; translate: -50% 0;
+    background: radial-gradient(closest-side, rgba(193, 18, 31, .42), transparent 72%);
+    animation: chama 7s ease-in-out infinite;
+    pointer-events: none;
   }
-  .hero h1 em { color: var(--vermelho-claro); font-style: italic; }
-  .hero .lead { max-width: 34rem; margin-inline: auto; color: var(--texto-suave); font-size: 1.125rem; }
-  .hero .meta {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.5rem;
-    margin: 2rem 0; padding: 0; list-style: none;
-    font-size: .95rem; color: var(--texto);
+  @keyframes chama {
+    0%, 100% { opacity: .75; scale: 1; }
+    40% { opacity: 1; scale: 1.06; }
+    60% { opacity: .85; scale: .98; }
   }
-  .hero .meta li::before { content: "✦"; color: var(--vermelho-claro); margin-right: .5rem; font-size: .8em; }
+  .hero .wrap { position: relative; }
+  .sigilo { width: 5.5rem; height: 5.5rem; margin: 0 auto 2rem; color: var(--vermelho-claro); }
+  .sigilo svg { width: 100%; height: 100%; display: block; }
+  .sigilo .gira { transform-origin: 50% 50%; animation: gira 60s linear infinite; }
+  .sigilo .gira-inv { transform-origin: 50% 50%; animation: gira 40s linear infinite reverse; }
+  @keyframes gira { to { transform: rotate(360deg); } }
 
-  .btn {
-    display: inline-block;
-    padding: 1rem 2rem;
-    border-radius: 999px;
-    background: var(--vermelho);
-    color: var(--branco);
-    font-weight: 600;
-    text-decoration: none;
-    letter-spacing: .01em;
-    transition: transform .15s ease, background .15s ease;
+  .hero h1 { font-size: clamp(2.7rem, 11.5vw, 5.2rem); margin: 1.25rem 0 1.5rem; letter-spacing: -.01em; }
+  .hero .lead { max-width: 36rem; margin-inline: auto; }
+  .selos {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem;
+    margin: 2.25rem 0; padding: 0; list-style: none;
   }
-  .btn:hover { background: #e01a28; transform: translateY(-2px); }
-  .btn:focus-visible { outline: 3px solid var(--branco); outline-offset: 3px; }
-  .btn-nota { display: block; margin-top: .9rem; font-size: .88rem; color: var(--texto-suave); }
+  .selos li {
+    padding: .5rem 1rem; border: 1px solid var(--linha); border-radius: 999px;
+    font-size: .86rem; color: var(--texto); background: rgba(255, 255, 255, .03);
+  }
+  .rolar {
+    position: absolute; left: 50%; bottom: 1.25rem;
+    width: 1px; height: 2.5rem; background: linear-gradient(var(--vermelho-claro), transparent);
+    animation: rolar 2.4s var(--ease) infinite; transform-origin: top;
+  }
+  @keyframes rolar { 0% { transform: scaleY(0); opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 
-  /* Blocos */
-  h2 { font-size: clamp(2rem, 7vw, 2.9rem); margin: .75rem 0 1.5rem; }
-  h2 em { color: var(--vermelho-claro); font-style: italic; }
-  .texto p + p { margin-top: 1rem; }
-  .texto p { color: var(--texto-suave); }
-  .texto strong { color: var(--texto); font-weight: 600; }
+  /* Entrada do hero */
+  .js .hero .entra { opacity: 0; transform: translateY(1.25rem); animation: entra .9s var(--ease) forwards; }
+  .js .hero .entra:nth-child(2) { animation-delay: .12s; }
+  .js .hero .entra:nth-child(3) { animation-delay: .24s; }
+  .js .hero .entra:nth-child(4) { animation-delay: .36s; }
+  .js .hero .entra:nth-child(5) { animation-delay: .48s; }
+  .js .hero .entra:nth-child(6) { animation-delay: .6s; }
+  @keyframes entra { to { opacity: 1; transform: none; } }
 
+  /* Revelar ao rolar */
+  .js .revela { opacity: 0; transform: translateY(1.75rem); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+  .js .revela.visivel { opacity: 1; transform: none; }
+
+  /* Faixas */
   .faixa { background: var(--carvao); border-block: 1px solid var(--linha); }
-  .faixa-roxa { background: var(--sangue); border-block: 1px solid var(--linha); }
+  .faixa-sangue { background: linear-gradient(180deg, var(--sangue), var(--preto)); border-top: 1px solid var(--linha); }
 
-  .cards { display: grid; gap: 1.25rem; margin-top: 2rem; }
-  @media (min-width: 40rem) { .cards { grid-template-columns: 1fr 1fr; } }
-  .card {
-    padding: 1.75rem;
-    border: 1px solid var(--linha);
-    border-radius: 1rem;
-    background: rgba(0, 0, 0, .55);
+  /* Dor */
+  .dores { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: .75rem; }
+  .dores li {
+    display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start;
+    padding: 1.1rem 1.25rem; border: 1px solid var(--linha); border-radius: .9rem;
+    background: rgba(255, 255, 255, .025); color: var(--texto);
   }
-  .card h3 { font-size: 1.6rem; margin-bottom: .6rem; color: var(--vermelho-claro); }
-  .card p { color: var(--texto-suave); font-size: 1rem; }
+  .dores li::before { content: ""; width: .5rem; height: .5rem; margin-top: .6rem; border-radius: 50%; background: var(--vermelho-claro); box-shadow: 0 0 .9rem var(--vermelho); }
+  .fecho { font-family: var(--titulo); font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.25; color: var(--branco); font-style: italic; }
 
-  .passos { list-style: none; padding: 0; margin-top: 2rem; counter-reset: passo; }
-  .passos li {
-    counter-increment: passo;
-    display: grid; grid-template-columns: 3rem 1fr; gap: 1rem;
-    padding: 1.4rem 0;
-    border-top: 1px solid var(--linha);
+  /* Entrega */
+  .entrega { display: grid; gap: 1.25rem; margin-top: 2.75rem; }
+  @media (min-width: 56rem) { .entrega { grid-template-columns: repeat(3, 1fr); } }
+  .item {
+    padding: 2rem 1.6rem 1.8rem;
+    border: 1px solid var(--linha); border-radius: 1.1rem;
+    background: linear-gradient(180deg, var(--grafite), var(--carvao));
   }
-  .passos li:last-child { border-bottom: 1px solid var(--linha); }
+  .js .item.revela { transition: opacity .9s var(--ease), transform .5s var(--ease), border-color .4s; }
+  .item:hover { border-color: rgba(255, 67, 80, .55); }
+  .js .item.revela.visivel:hover { transform: translateY(-4px); }
+  .item .num { font-family: var(--titulo); font-size: 3rem; line-height: 1; color: var(--vermelho-claro); font-style: italic; }
+  .item h3 { font-size: 1.7rem; margin: .9rem 0 .7rem; }
+  .item p { color: var(--texto-suave); font-size: .98rem; }
+  .item dl { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--linha); font-size: .92rem; }
+  .item dt { color: var(--vermelho-claro); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; }
+  .item dd { margin: .15rem 0 .8rem; color: var(--texto); }
+  .item dd:last-child { margin-bottom: 0; }
+
+  /* Formatos */
+  .formatos { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+  @media (min-width: 44rem) { .formatos { grid-template-columns: 1fr 1fr; } }
+  .formato { padding: 1.9rem 1.6rem; border: 1px solid var(--linha); border-radius: 1.1rem; background: rgba(0, 0, 0, .45); }
+  .formato svg { width: 2rem; height: 2rem; color: var(--vermelho-claro); }
+  .formato h3 { font-size: 1.65rem; margin: .9rem 0 .5rem; }
+  .formato p { color: var(--texto-suave); font-size: .98rem; }
+
+  /* Passos */
+  .passos { list-style: none; padding: 0; margin-top: 3.5rem; counter-reset: passo; position: relative; }
+  .passos::before { content: ""; position: absolute; left: 1.35rem; top: 1rem; bottom: 1rem; width: 1px; background: linear-gradient(var(--vermelho), transparent); }
+  .passos li { counter-increment: passo; position: relative; padding: 0 0 2.25rem 4.25rem; }
+  .passos li:last-child { padding-bottom: 0; }
   .passos li::before {
-    content: counter(passo, upper-roman);
-    font-family: var(--titulo); font-size: 1.7rem; line-height: 1.2; color: var(--vermelho-claro);
+    content: counter(passo);
+    position: absolute; left: 0; top: -.15rem;
+    width: 2.75rem; height: 2.75rem; display: grid; place-items: center;
+    border: 1px solid var(--vermelho); border-radius: 50%;
+    background: var(--carvao); color: var(--branco);
+    font-family: var(--titulo); font-size: 1.35rem;
   }
-  .passos h3 { font-size: 1.45rem; margin-bottom: .3rem; }
+  .passos h3 { font-size: 1.6rem; margin-bottom: .35rem; }
   .passos p { color: var(--texto-suave); font-size: 1rem; }
 
-  .lista { list-style: none; padding: 0; margin-top: 1.5rem; }
-  .lista li { padding: .55rem 0 .55rem 1.75rem; position: relative; color: var(--texto-suave); }
-  .lista li::before { content: "✦"; position: absolute; left: 0; color: var(--vermelho-claro); }
-  .lista.nao li::before { content: "✕"; color: var(--vermelho-claro); }
+  /* Compromisso */
+  .compromisso { display: grid; gap: 1rem; margin-top: 2.5rem; }
+  @media (min-width: 44rem) { .compromisso { grid-template-columns: 1fr 1fr; } }
+  .compromisso div { padding: 1.5rem; border-left: 2px solid var(--vermelho); background: rgba(255, 255, 255, .03); border-radius: 0 .8rem .8rem 0; }
+  .compromisso h3 { font-size: 1.4rem; margin-bottom: .35rem; }
+  .compromisso p { color: var(--texto-suave); font-size: .96rem; }
 
-  /* Preço */
-  .oferta { text-align: center; }
-  .preco-box {
-    margin: 2rem auto 0; max-width: 30rem; padding: 2.5rem 1.75rem;
-    border: 1px solid var(--vermelho); border-radius: 1.25rem;
-    background: var(--carvao);
+  /* Oferta */
+  .oferta-box {
+    margin: 2.5rem auto 0; max-width: 34rem; padding: 2.75rem 1.6rem 2.5rem;
+    border-radius: 1.4rem; background: var(--carvao); text-align: center;
+    border: 1px solid rgba(255, 67, 80, .45);
+    box-shadow: 0 0 6rem -2rem rgba(193, 18, 31, .7);
   }
-  .preco { font-family: var(--titulo); font-size: 4.2rem; line-height: 1; color: var(--branco); margin: .75rem 0 .5rem; }
-  .preco .x { font-size: .45em; color: var(--vermelho-claro); margin-right: .2em; }
-  .avista { color: var(--texto-suave); }
+  .oferta-box h3 { font-size: 1.9rem; }
+  .pilha { list-style: none; padding: 0; margin: 1.75rem 0; text-align: left; }
+  .pilha li { display: grid; grid-template-columns: auto 1fr; gap: .85rem; padding: .8rem 0; border-bottom: 1px solid var(--linha); color: var(--texto); font-size: .98rem; }
+  .pilha li:first-child { border-top: 1px solid var(--linha); }
+  .pilha svg { width: 1.15rem; height: 1.15rem; margin-top: .3rem; color: var(--vermelho-claro); }
+  .preco { font-family: var(--titulo); font-size: clamp(3.6rem, 17vw, 5rem); line-height: 1; color: var(--branco); margin: .5rem 0 .6rem; }
+  .preco .x { font-size: .4em; font-style: italic; color: var(--vermelho-claro); margin-right: .2em; }
+  .preco small { font-size: .38em; vertical-align: .95em; margin-right: .12em; }
+  .avista { color: var(--texto-suave); margin-bottom: 1.75rem; }
   .avista strong { color: var(--branco); }
-  .preco small { font-size: .4em; vertical-align: .9em; margin-right: .15em; }
-  .preco-box .lista { text-align: left; margin-bottom: 2rem; }
+  .oferta-box .btn { width: 100%; }
 
-  footer {
-    padding: 2.5rem 0 3rem; text-align: center;
-    font-size: .88rem; color: var(--texto-suave);
-    border-top: 1px solid var(--linha);
+  /* FAQ */
+  .faq { margin-top: 2rem; border-top: 1px solid var(--linha); }
+  .faq details { border-bottom: 1px solid var(--linha); }
+  .faq summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 1.25rem;
+    padding: 1.35rem 0; cursor: pointer; list-style: none;
+    font-family: var(--titulo); font-size: 1.4rem; line-height: 1.25; color: var(--branco);
   }
-  footer .nome { font-family: var(--titulo); font-size: 1.5rem; color: var(--texto); display: block; margin-bottom: .35rem; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: ""; flex: none; width: .7rem; height: .7rem; margin-right: .3rem;
+    border-right: 1.5px solid var(--vermelho-claro); border-bottom: 1.5px solid var(--vermelho-claro);
+    transform: rotate(45deg); transition: transform .35s var(--ease);
+  }
+  .faq details[open] summary::after { transform: rotate(-135deg); }
+  .faq summary:focus-visible { outline: 2px solid var(--branco); outline-offset: 4px; }
+  .faq details p { padding: 0 0 1.5rem; color: var(--texto-suave); animation: abre .45s var(--ease); }
+  @keyframes abre { from { opacity: 0; transform: translateY(-.4rem); } }
+
+  /* Final */
+  .final { text-align: center; overflow: hidden; }
+  .final h2 { font-size: clamp(2.3rem, 9vw, 4rem); }
+  .final .lead { max-width: 32rem; margin: 0 auto 2.25rem; }
+
+  footer { padding: 2.5rem 0 3rem; text-align: center; font-size: .86rem; color: var(--texto-suave); }
+  footer .nome { font-family: var(--titulo); font-size: 1.6rem; color: var(--branco); display: block; margin-bottom: .25rem; }
   footer a { color: var(--vermelho-claro); }
+  footer p { margin-top: 1rem; max-width: 34rem; margin-inline: auto; }
+
+  /* Barra fixa (celular) */
+  .barra {
+    position: fixed; inset: auto 0 0 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: .7rem 1.1rem calc(.7rem + env(safe-area-inset-bottom));
+    background: rgba(10, 10, 10, .88);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--linha);
+    transform: translateY(110%); transition: transform .45s var(--ease);
+  }
+  .barra.ativa { transform: none; }
+  .barra .valor { font-size: .8rem; line-height: 1.3; color: var(--texto-suave); }
+  .barra .valor strong { display: block; font-family: var(--titulo); font-size: 1.35rem; font-weight: 500; color: var(--branco); }
+  .barra .btn { min-height: 3rem; padding: .7rem 1.5rem; font-size: .95rem; }
+  .barra .btn::after { animation: none; }
+  @media (max-width: 30rem) {
+    .hero { padding: 2.5rem 0 4.5rem; }
+    .sigilo { width: 4rem; height: 4rem; margin-bottom: 1.25rem; }
+    .hero h1 { margin: .9rem 0 1rem; }
+    .hero .lead { font-size: 1rem; line-height: 1.6; }
+    .selos { margin: 1.4rem 0; gap: .45rem; }
+    .selos li { padding: .35rem .8rem; font-size: .8rem; }
+    .hero .btn { width: 100%; }
+  }
+  @media (min-width: 56rem) { .barra { display: none; } }
+  @media (max-width: 55.99rem) { footer { padding-bottom: 7rem; } }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .btn { transition: none; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .revela, .js .hero .entra { opacity: 1; transform: none; }
   }
 </style>
 </head>
@@ -164,99 +300,220 @@
 
 <header class="hero">
   <div class="wrap">
-    <svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
-      <circle cx="36" cy="36" r="34"/>
-      <circle cx="36" cy="36" r="22"/>
-      <circle cx="36" cy="36" r="9"/>
-      <path d="M36 2v68M2 36h68M12 12l48 48M60 12 12 60"/>
-    </svg>
-    <p class="eyebrow">Raquel Lopes · Oraculista</p>
-    <h1>Atendimento <em>Oráculo Radiônico</em></h1>
-    <p class="lead">Uma hora só sua, pra olhar o padrão que está se repetindo. Depois, um trabalho radiônico com velas montado em cima do que a gente conversou.</p>
-    <ul class="meta">
-      <li>1h de atendimento</li>
+    <div class="sigilo entra" aria-hidden="true">
+      <svg viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1">
+        <g class="gira">
+          <circle cx="44" cy="44" r="42"/>
+          <path d="M44 2v10M44 76v10M2 44h10M76 44h10M14.3 14.3l7 7M66.7 66.7l7 7M73.7 14.3l-7 7M21.3 66.7l-7 7"/>
+        </g>
+        <g class="gira-inv">
+          <circle cx="44" cy="44" r="28"/>
+          <path d="M44 16 68.2 58H19.8Z"/>
+          <path d="M44 72 19.8 30h48.4Z"/>
+        </g>
+        <circle cx="44" cy="44" r="5" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <p class="eyebrow entra">Oráculo Radiônico</p>
+    <h1 class="entra">Clareza para o que está <em>pesando em você</em></h1>
+    <p class="lead entra">Uma hora de atendimento individual com o oráculo, no seu ritmo e sem julgamentos. Depois, preparo um trabalho radiônico com velas pensado para os temas que surgirem no nosso encontro.</p>
+    <ul class="selos entra">
+      <li>1h de atendimento individual</li>
       <li>WhatsApp ou Google Meet</li>
       <li>Trabalho radiônico com velas</li>
     </ul>
-    <a class="btn" data-agendar href="https://pay.kiwify.com.br/lVIGqFl">Agendar por 12x R$30,72</a>
-    <span class="btn-nota">ou R$297 à vista</span>
+    <div class="entra">
+      <a class="btn" href="https://pay.kiwify.com.br/lVIGqFl">Quero agendar meu atendimento
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </a>
+      <span class="btn-nota">12x de R$30,72 ou R$297 à vista</span>
+    </div>
   </div>
+  <span class="rolar" aria-hidden="true"></span>
 </header>
 
 <main>
 
+  <!-- Problema -->
   <section>
-    <div class="wrap texto">
-      <p class="eyebrow">O atendimento</p>
-      <h2>Um método só. <em>Sem cardápio.</em></h2>
-      <p>Cara, eu atendo de um jeito só, e é esse aqui. Você não precisa escolher entre dez tiragens com nome bonito, entendeu?</p>
-      <p>Você traz o tema. Eu abro o oráculo e a gente passa <strong>uma hora</strong> olhando pra ele com calma: o que está se repetindo, o que você já sabia e não queria ver, o que cabe a você decidir.</p>
-      <p>Quando a conversa termina, eu monto um <strong>trabalho radiônico com velas, personalizado pros temas que apareceram no seu atendimento</strong>. Ele não é igual pra todo mundo, porque sai do que foi tratado com você.</p>
+    <div class="wrap">
+      <p class="eyebrow revela">Talvez você se reconheça</p>
+      <h2 class="revela">Há coisas difíceis de <em>enxergar por conta própria</em></h2>
+      <ul class="dores">
+        <li class="revela">Uma situação que se repete, e você ainda não entendeu por quê.</li>
+        <li class="revela" style="--d:.08s">Uma decisão importante que você vem adiando há tempo demais.</li>
+        <li class="revela" style="--d:.16s">A cabeça cheia, e ninguém com quem falar sem medo de julgamento.</li>
+        <li class="revela" style="--d:.24s">A sensação de que é hora de parar e se escutar com mais cuidado.</li>
+      </ul>
+      <p class="fecho revela">Você não precisa atravessar isso sem companhia.</p>
     </div>
   </section>
 
+  <!-- Solução -->
   <section class="faixa">
-    <div class="wrap">
-      <p class="eyebrow">Como acontece</p>
-      <h2>Você escolhe <em>o formato</em></h2>
-      <div class="cards">
-        <div class="card">
-          <h3>Pelo WhatsApp</h3>
-          <p>Eu te mando as fotos das cartas e vou explicando por áudio, e você responde no seu tempo dentro da nossa hora. Fica tudo salvo pra você ouvir de novo depois.</p>
-        </div>
-        <div class="card">
-          <h3>Por videochamada</h3>
-          <p>A gente se encontra ao vivo no Google Meet. Você vê a mesa, acompanha as cartas saindo e a conversa acontece cara a cara.</p>
-        </div>
+    <div class="wrap texto">
+      <p class="eyebrow revela">O atendimento</p>
+      <h2 class="revela">Um encontro só seu, <em>do começo ao fim</em></h2>
+      <p class="revela">O Atendimento Oráculo Radiônico é o único formato em que atendo. Não há pacotes para comparar nem escolhas difíceis: existe <strong>uma hora dedicada inteiramente a você</strong> e ao tema que você quiser trazer.</p>
+      <p class="revela">Durante o atendimento, abrimos o oráculo e olhamos com calma para o seu momento. Você fala, pergunta e recebe escuta com respeito.</p>
+      <p class="revela">Quando o encontro termina, o cuidado continua: eu preparo um <strong>trabalho radiônico com velas personalizado</strong>, feito a partir dos temas que tratamos.</p>
+    </div>
+  </section>
+
+  <!-- Pilha de valor -->
+  <section>
+    <div class="wrap-larga">
+      <div class="centro">
+        <p class="eyebrow revela">O que você recebe</p>
+        <h2 class="revela">Tudo o que está <em>incluído</em></h2>
+      </div>
+      <div class="entrega">
+        <article class="item revela">
+          <span class="num">01</span>
+          <h3>1 hora de atendimento individual</h3>
+          <p>Um tempo reservado só para você, com atenção inteira ao que você trouxer.</p>
+          <dl>
+            <dt>Por que importa</dt>
+            <dd>Dá espaço para olhar com calma, sem pressa e sem respostas prontas.</dd>
+            <dt>O que você leva</dt>
+            <dd>A leitura do oráculo sobre o seu momento e as suas perguntas.</dd>
+          </dl>
+        </article>
+        <article class="item revela" style="--d:.1s">
+          <span class="num">02</span>
+          <h3>O formato que for melhor para você</h3>
+          <p>Fotos e áudio pelo WhatsApp ou videochamada pelo Google Meet. Você escolhe.</p>
+          <dl>
+            <dt>Por que importa</dt>
+            <dd>O atendimento chega até você, onde estiver e do jeito mais confortável.</dd>
+            <dt>O que você leva</dt>
+            <dd>No WhatsApp, as fotos e os áudios ficam com você para rever quando quiser.</dd>
+          </dl>
+        </article>
+        <article class="item revela" style="--d:.2s">
+          <span class="num">03</span>
+          <h3>Trabalho radiônico com velas</h3>
+          <p>Preparado por mim depois do atendimento, a partir do que conversamos.</p>
+          <dl>
+            <dt>Por que importa</dt>
+            <dd>O cuidado não termina quando a nossa hora acaba.</dd>
+            <dt>O que você leva</dt>
+            <dd>Um trabalho personalizado para os temas tratados no seu atendimento.</dd>
+          </dl>
+        </article>
       </div>
     </div>
   </section>
 
-  <section>
+  <!-- Formatos e passos -->
+  <section class="faixa">
     <div class="wrap">
-      <p class="eyebrow">Passo a passo</p>
-      <h2>Do agendamento <em>à vela acesa</em></h2>
+      <p class="eyebrow revela">Como acontece</p>
+      <h2 class="revela">Do jeito que for <em>mais confortável</em></h2>
+      <div class="formatos">
+        <div class="formato revela">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 27l1.8-5.4A11 11 0 1 1 11 25.6Z"/><path d="M12 13h8M12 17h5"/></svg>
+          <h3>Pelo WhatsApp</h3>
+          <p>Envio as fotos das cartas e explico tudo por áudio. Você responde com tranquilidade dentro da nossa hora, e o registro fica guardado na conversa.</p>
+        </div>
+        <div class="formato revela" style="--d:.1s">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="16" rx="3"/><path d="M21 14l8-4v12l-8-4"/></svg>
+          <h3>Por videochamada</h3>
+          <p>Nos encontramos ao vivo pelo Google Meet. Você acompanha as cartas na mesa e conversamos frente a frente, com proximidade.</p>
+        </div>
+      </div>
+
       <ol class="passos">
-        <li><div><h3>Você garante o seu horário</h3><p>Faz o pagamento pela Kiwify. Depois eu te chamo no WhatsApp pra gente combinar dia, horário e se o atendimento vai ser por lá ou pelo Meet.</p></div></li>
-        <li><div><h3>A gente se encontra por 1h</h3><p>Você traz o que quer olhar. Eu leio o oráculo com você, sem pressa e sem resposta pronta.</p></div></li>
-        <li><div><h3>Eu monto o trabalho radiônico</h3><p>Com velas, feito sob medida pros temas que a gente tratou no atendimento.</p></div></li>
+        <li class="revela"><h3>Você garante o seu horário</h3><p>Faz o pagamento pela Kiwify, em até 12x ou à vista.</p></li>
+        <li class="revela"><h3>Combinamos tudo pelo WhatsApp</h3><p>Depois do pagamento, o contato é pelo WhatsApp: definimos o dia, o horário e o formato do seu atendimento.</p></li>
+        <li class="revela"><h3>Vivemos a sua hora de atendimento</h3><p>Você traz o que deseja olhar, e eu conduzo a leitura do oráculo com você.</p></li>
+        <li class="revela"><h3>Eu preparo o seu trabalho radiônico</h3><p>Com velas, personalizado para os temas que apareceram no atendimento.</p></li>
       </ol>
     </div>
   </section>
 
-  <section class="faixa-roxa">
-    <div class="wrap texto">
-      <p class="eyebrow">Antes de agendar</p>
-      <h2>O que eu faço. <em>E o que eu não faço.</em></h2>
-      <p>Prefiro te avisar antes, meu anjo, do que te vender uma coisa que eu não entrego.</p>
-      <ul class="lista">
-        <li>Leio o seu padrão, o seu momento, as suas escolhas.</li>
-        <li>Falo o que apareceu, mesmo quando não é o que você queria ouvir.</li>
-        <li>Quem decide o que fazer com isso é você.</li>
-      </ul>
-      <ul class="lista nao">
-        <li>Não leio outra pessoa. Se a pergunta é sobre ele, ela volta pra você.</li>
-        <li>Não prometo volta de ex, dinheiro certo nem prazo pra nada.</li>
-        <li>Vela não resolve a vida de ninguém sozinha, e eu não vou te dizer que resolve.</li>
-      </ul>
+  <!-- Compromisso -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow revela">Meu compromisso com você</p>
+      <h2 class="revela">Um espaço <em>seguro e honesto</em></h2>
+      <p class="lead revela">Quero que você chegue sabendo exatamente o que vai encontrar.</p>
+      <div class="compromisso">
+        <div class="revela"><h3>Acolhimento</h3><p>Você encontra respeito, escuta e nenhum julgamento, no seu tempo.</p></div>
+        <div class="revela" style="--d:.08s"><h3>Sinceridade com cuidado</h3><p>Eu digo o que a leitura mostra, sempre com delicadeza.</p></div>
+        <div class="revela" style="--d:.16s"><h3>As decisões são suas</h3><p>O atendimento traz clareza. O que fazer com ela, quem escolhe é você.</p></div>
+        <div class="revela" style="--d:.24s"><h3>Sem promessas vazias</h3><p>Não garanto resultados nem prazos. O atendimento é centrado em você e no seu momento.</p></div>
+      </div>
     </div>
   </section>
 
-  <section class="oferta" id="agendar">
-    <div class="wrap">
-      <p class="eyebrow">Investimento</p>
-      <h2>Atendimento <em>Oráculo Radiônico</em></h2>
-      <div class="preco-box">
-        <p class="eyebrow">Valor</p>
+  <!-- Oferta -->
+  <section class="faixa-sangue" id="agendar">
+    <div class="wrap centro">
+      <p class="eyebrow revela">Investimento</p>
+      <h2 class="revela">Atendimento <em>Oráculo Radiônico</em></h2>
+      <div class="oferta-box revela">
+        <h3>Tudo isto em um único valor</h3>
+        <ul class="pilha">
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>1 hora de atendimento individual com o oráculo</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Fotos e áudio no WhatsApp ou videochamada no Meet</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Trabalho radiônico com velas personalizado para os temas do seu atendimento</li>
+        </ul>
         <p class="preco"><span class="x">12x</span><small>R$</small>30,72</p>
         <p class="avista">ou <strong>R$297 à vista</strong></p>
-        <ul class="lista">
-          <li>1h de atendimento</li>
-          <li>Por fotos e áudio no WhatsApp ou videochamada no Meet</li>
-          <li>Trabalho radiônico com velas personalizado pros temas do seu atendimento</li>
-        </ul>
-        <a class="btn" data-agendar href="https://pay.kiwify.com.br/lVIGqFl">Quero agendar</a>
+        <a class="btn" href="https://pay.kiwify.com.br/lVIGqFl">Quero agendar meu atendimento
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </a>
         <span class="btn-nota">Pagamento seguro pela Kiwify. Depois do pagamento, o contato é pelo WhatsApp.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dúvidas -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow revela">Dúvidas frequentes</p>
+      <h2 class="revela">Antes de <em>agendar</em></h2>
+      <div class="faq revela">
+        <details>
+          <summary>Como agendo o meu horário?</summary>
+          <p>Você faz o pagamento pela Kiwify e, em seguida, o contato acontece pelo WhatsApp. Por lá combinamos o dia, o horário e o formato do atendimento.</p>
+        </details>
+        <details>
+          <summary>Como funciona o atendimento pelo WhatsApp?</summary>
+          <p>Durante a nossa hora, envio as fotos das cartas e explico a leitura por áudio. Você pode perguntar e comentar à vontade, e tudo fica registrado na conversa.</p>
+        </details>
+        <details>
+          <summary>E por videochamada?</summary>
+          <p>Nos encontramos ao vivo pelo Google Meet, pelo tempo de uma hora. Você acompanha as cartas e conversamos em tempo real.</p>
+        </details>
+        <details>
+          <summary>O que é o trabalho radiônico com velas?</summary>
+          <p>É um trabalho que eu preparo depois do atendimento, com velas, personalizado para os temas que tratamos. Ele faz parte do atendimento e já está incluído no valor.</p>
+        </details>
+        <details>
+          <summary>Quais são as formas de pagamento?</summary>
+          <p>Você pode pagar em 12x de R$30,72 ou R$297 à vista. O pagamento é feito pela Kiwify.</p>
+        </details>
+        <details>
+          <summary>O atendimento garante algum resultado?</summary>
+          <p>Não. O atendimento é uma prática de autoconhecimento: ele oferece clareza e acolhimento, mas não promete resultados nem prazos, e não substitui acompanhamento médico, psicológico, jurídico ou financeiro.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="faixa final">
+    <div class="wrap">
+      <p class="eyebrow revela">Quando você sentir que é a hora</p>
+      <h2 class="revela">Estou aqui para <em>te receber</em></h2>
+      <p class="lead revela">Uma hora de atendimento individual e um trabalho radiônico com velas feito para você.</p>
+      <div class="revela">
+        <a class="btn" href="https://pay.kiwify.com.br/lVIGqFl">Quero agendar meu atendimento
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </a>
+        <span class="btn-nota">12x de R$30,72 ou R$297 à vista</span>
       </div>
     </div>
   </section>
@@ -267,9 +524,40 @@
   <div class="wrap">
     <span class="nome">Raquel Lopes</span>
     Oraculista · <a href="https://instagram.com/raquellopestarot">@raquellopestarot</a>
-    <p style="margin-top:1rem">O atendimento é uma prática de autoconhecimento e não substitui acompanhamento médico, psicológico, jurídico ou financeiro.</p>
+    <p>O atendimento é uma prática de autoconhecimento e não substitui acompanhamento médico, psicológico, jurídico ou financeiro.</p>
   </div>
 </footer>
 
+<div class="barra" id="barra">
+  <span class="valor"><strong>12x R$30,72</strong>ou R$297 à vista</span>
+  <a class="btn" href="https://pay.kiwify.com.br/lVIGqFl">Agendar</a>
+</div>
+
+<script>
+  (function () {
+    var itens = document.querySelectorAll(".revela");
+    var barra = document.getElementById("barra");
+    if (!("IntersectionObserver" in window)) {
+      itens.forEach(function (el) { el.classList.add("visivel"); });
+      barra.classList.add("ativa");
+      return;
+    }
+    var revelar = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("visivel"); revelar.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    itens.forEach(function (el) { revelar.observe(el); });
+
+    // Barra fixa: aparece depois do topo e some quando a oferta ou o CTA final estão na tela
+    var visiveis = new Set();
+    var alvos = [document.querySelector(".hero"), document.getElementById("agendar"), document.querySelector(".final")];
+    var fixa = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target); });
+      barra.classList.toggle("ativa", visiveis.size === 0);
+    }, { threshold: 0.15 });
+    alvos.forEach(function (el) { fixa.observe(el); });
+  })();
+</script>
 </body>
 </html>
