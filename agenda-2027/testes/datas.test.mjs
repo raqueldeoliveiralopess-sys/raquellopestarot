@@ -71,16 +71,16 @@ test("janelas de revisão: as pontas contam", () => {
   assert.ok(D.naJanela("2027-10-26", j));
 });
 
-test("o plano: 13 meses, 136 passos, 11 em dezembro de 2026, ids sem repetição", () => {
+test("o plano: 13 meses, 171 passos, 15 em dezembro de 2026, ids sem repetição", () => {
   const m = criarModelo(plano, vazio());
   assert.equal(plano.meses.length, 13);
-  assert.equal(m.contagem().total, 136);
-  assert.equal(m.contagem("2026-12").total, 11);
-  assert.equal(new Set(m.passos.map((p) => p.id)).size, 136);
+  assert.equal(m.contagem().total, 171);
+  assert.equal(m.contagem("2026-12").total, 15);
+  assert.equal(new Set(m.passos.map((p) => p.id)).size, 171);
   assert.equal(m.passos.filter((p) => p.doGps).length, 16);
   let soma = 0;
   for (const mes of plano.meses) soma += m.contagem(mes.chave).total;
-  assert.equal(soma, 136);
+  assert.equal(soma, 171);
 });
 
 test("o GPS: 56 marcações, em 52 dias, e 3 janelas, iguais ao calendário original", () => {
@@ -122,13 +122,19 @@ test("todo passo com tipo de GPS está num dia daquele tipo", () => {
 test("marcos e lançamento do kit apontam para passos que existem", () => {
   const m = criarModelo(plano, vazio());
   for (const marco of plano.marcos) assert.ok(m.passo(marco.passo), marco.passo);
-  const kit = m.lancamentos()[0];
+  const kit = m.lancamentos().find((l) => l.id === "kit-glamour");
+  const baralho = m.lancamentos().find((l) => l.id === "destiny");
+  assert.equal(baralho.data, "2027-03-15");
+  assert.equal(baralho.passos.length, 8);
+  assert.equal(baralho.passos[0].data, "2026-12-17");
+  assert.equal(m.lancamentos().find((l) => l.id === "consulta-volta").data, "2026-12-28");
   assert.equal(kit.data, "2027-03-08");
   assert.equal(kit.passos.length, 14);
   assert.equal(kit.passos[0].data, "2026-12-28");
   assert.equal(kit.passos.at(-1).id, "mar-lancar");
-  assert.equal(m.proximoMarco("2026-12-14").data, "2027-03-08");
-  assert.equal(m.proximoMarco("2027-03-09").rotulo, "Primeira aula aberta");
+  assert.equal(m.proximoMarco("2026-12-14").data, "2026-12-28");
+  assert.equal(m.proximoMarco("2027-01-24").data, "2027-03-08");
+  assert.equal(m.proximoMarco("2027-03-09").rotulo, "Venda normal do Destiny.exe");
 });
 
 test("o que a Raquel faz fica por cima do plano", () => {
@@ -149,8 +155,8 @@ test("o que a Raquel faz fica por cima do plano", () => {
   assert.equal(visa.dataTrocada, true);
   assert.equal(visa.gpsNoDia, false); // 12/02 não é dia de conversa: a etiqueta some
   assert.ok(visa.janela);
-  assert.equal(m.contagem("2026-12").total, 10); // um escondido
-  assert.equal(m.contagem().total, 136); // 136 - 1 escondido + 1 meu
+  assert.equal(m.contagem("2026-12").total, 14); // um escondido
+  assert.equal(m.contagem().total, 171); // 171 - 1 escondido + 1 meu
   assert.equal(m.passo("mabc").origem, "meu");
   assert.equal(m.passo("mdel"), null);
   const aulas = m.passo("aulas-2027-01");

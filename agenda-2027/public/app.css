@@ -20,8 +20,10 @@
   --erro: #ffc2b5;
 
   /* Cada frente e cada tipo de dia tem a sua cor, a mesma em todas as telas. */
+  --f-consulta: #a9c8f0;
   --f-coven: #d6c0ee;
   --f-botica: #f4b1c8;
+  --f-baralho: #bfe094;
   --f-mercado: #e0b398;
   --f-marca: #fbf1ee;
   --g-dinheiro: #ecdf90;
@@ -118,6 +120,8 @@ textarea { min-height: 5.5rem; resize: vertical; }
 /* ---------- etiquetas ---------- */
 .etiquetas { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
 .etq { font-size: .78rem; font-weight: 600; border-radius: 99px; padding: .12rem .6rem; border: 1px solid var(--linha); color: var(--suave); white-space: nowrap; display: inline-flex; align-items: center; gap: .35rem; }
+.etq.f-consulta { color: var(--f-consulta); border-color: var(--f-consulta); }
+.etq.f-baralho { color: var(--f-baralho); border-color: var(--f-baralho); }
 .etq.f-coven { color: var(--f-coven); border-color: var(--f-coven); }
 .etq.f-botica { color: var(--f-botica); border-color: var(--f-botica); }
 .etq.f-mercado { color: var(--f-mercado); border-color: var(--caramelo); }

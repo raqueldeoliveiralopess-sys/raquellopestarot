@@ -225,10 +225,10 @@ export function criarModelo(plano, estado) {
   return modelo;
 }
 
-/** Soma o que entrou nas três frentes, quando o total não foi escrito. */
+/** Soma o que entrou nas frentes, quando o total não foi escrito. */
 export function totalDoMes(n) {
   if (!n) return null;
   if (typeof n.total === "number") return n.total;
-  const partes = [n.rCoven, n.rBotica, n.rMercado].filter((x) => typeof x === "number");
+  const partes = [n.rConsulta, n.rCoven, n.rBotica, n.rBaralho, n.rMercado].filter((x) => typeof x === "number");
   return partes.length ? partes.reduce((a, b) => a + b, 0) : null;
 }

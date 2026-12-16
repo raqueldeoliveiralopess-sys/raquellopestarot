@@ -62,9 +62,9 @@ const foto = (page, nome) => page.screenshot({ path: `${fotos}/${nome}.png`, ful
 
   // ---- Mês e Ano: 8 passos em dezembro, 115 no ano, 56 marcações em 52 dias, 3 janelas
   await A.page.goto(base + "/#mes/2026-12");
-  assert.match(await A.page.textContent("#contagem-mes"), /de 11 passos/);
-  assert.equal(await A.page.locator("#lista-com-data > li").count(), 4);
-  assert.equal(await A.page.locator("#lista-durante > li").count(), 7);
+  assert.match(await A.page.textContent("#contagem-mes"), /de 15 passos/);
+  assert.equal(await A.page.locator("#lista-com-data > li").count(), 6);
+  assert.equal(await A.page.locator("#lista-durante > li").count(), 9);
   await A.page.click('[data-dia="2026-12-17"]');
   assert.match(await A.page.textContent("#painel-dia"), /Dia de conversa[\s\S]*fornecedores/);
   await foto(A.page, "2-mes");
@@ -77,18 +77,18 @@ const foto = (page, nome) => page.screenshot({ path: `${fotos}/${nome}.png`, ful
     janela += await A.page.locator(".calendario .dia.janela").count();
     total += Number((await A.page.textContent("#contagem-mes")).match(/de (\d+)/)[1]);
   }
-  assert.deepEqual({ marcas, dias, janela, total }, { marcas: 56, dias: 52, janela: 22 + 24 + 21, total: 136 });
+  assert.deepEqual({ marcas, dias, janela, total }, { marcas: 56, dias: 52, janela: 22 + 24 + 21, total: 171 });
   await A.page.goto(base + "/#mes/2027-01");
   assert.equal(await A.page.locator('li.passo:has-text("aulas de segunda") .aula').count(), 4);
   await A.page.click('.filtros button:has-text("Coven")');
   assert.equal(await A.page.locator("#lista-com-data > li").count(), 1);
   await A.page.click('.filtros button:has-text("Tudo")');
   await A.page.goto(base + "/#ano");
-  assert.match(await A.page.textContent("#contagem-ano"), /0 de 136 passos/);
+  assert.match(await A.page.textContent("#contagem-ano"), /0 de 171 passos/);
   assert.equal(await A.page.locator(".mes-ano").count(), 13);
   assert.equal(await A.page.locator(".linha-tempo li").count(), 10);
   await foto(A.page, "3-ano");
-  passo("Mês e Ano: 11 em dezembro, 136 no ano, 56 marcações em 52 dias, 3 janelas, aulas uma por segunda");
+  passo("Mês e Ano: 15 em dezembro, 171 no ano, 56 marcações em 52 dias, 3 janelas, aulas uma por segunda");
 
   // ---- dois aparelhos
   const B = await abrir(browser, { viewport: { width: 1280, height: 800 } }, "computador");
@@ -160,7 +160,7 @@ const foto = (page, nome) => page.screenshot({ path: `${fotos}/${nome}.png`, ful
   await A.page.click("#folha .fechar");
   await A.page.goto(base + "/#mes/2027-01");
   assert.match(await A.page.locator('li.passo:has-text("Comprar fita")').textContent(), /15\/01[\s\S]*Meu passo[\s\S]*papelaria/);
-  assert.match(await A.page.textContent("#contagem-mes"), /de 18 passos/);
+  assert.match(await A.page.textContent("#contagem-mes"), /de 23 passos/);
   await sincronizado(A.page);
   await B.page.goto(base + "/#mes/2027-01");
   await B.page.reload();
@@ -172,11 +172,11 @@ const foto = (page, nome) => page.screenshot({ path: `${fotos}/${nome}.png`, ful
   await A.page.click('li.passo:has-text("teste de 50 ofertas") .passo-corpo');
   assert.equal(await A.page.locator("#p-apagar").count(), 0);
   await A.page.click("#p-esconder");
-  assert.match(await A.page.textContent("#contagem-mes"), /de 10 passos/);
+  assert.match(await A.page.textContent("#contagem-mes"), /de 14 passos/);
   await A.page.goto(base + "/#mais");
   await A.page.click('button:has-text("Mostrar de novo")');
   await A.page.goto(base + "/#mes/2026-12");
-  assert.match(await A.page.textContent("#contagem-mes"), /de 11 passos/);
+  assert.match(await A.page.textContent("#contagem-mes"), /de 15 passos/);
   passo("passo do plano esconde e volta; não tem botão de apagar");
 
   // ---- números
@@ -188,7 +188,7 @@ const foto = (page, nome) => page.screenshot({ path: `${fotos}/${nome}.png`, ful
   await A.page.fill("#n-rMercado", "1300");
   await A.page.click("#form-numeros button[type=submit]");
   await A.page.waitForSelector("#aviso-junho");
-  assert.match(await A.page.textContent("#aviso-junho"), /4\.000,5[\s\S]*abaixo de R\$ 5\.000/);
+  assert.match(await A.page.textContent("#aviso-junho"), /4\.000,5[\s\S]*abaixo de R\$ 6\.500/);
   assert.equal(await A.page.locator(".grafico rect").count(), 3);
   await A.page.selectOption("#n-mes", "2027-03");
   await A.page.fill("#n-total", "3700");
@@ -199,7 +199,7 @@ const foto = (page, nome) => page.screenshot({ path: `${fotos}/${nome}.png`, ful
   assert.match(await A.page.textContent("#form-numeros .erro"), /não é um número/);
   await A.page.fill("#n-total", "3700");
   await foto(A.page, "6-numeros");
-  passo("números: guarda, desenha o gráfico contra a meta e avisa de junho abaixo de R$ 5.000");
+  passo("números: guarda, desenha o gráfico contra a meta e avisa de junho abaixo de R$ 6.500");
 
   // ---- lançamentos
   await A.page.goto(base + "/#lancamento/kit-glamour");

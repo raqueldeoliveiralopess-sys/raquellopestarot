@@ -261,8 +261,10 @@ function telaMes(mes) {
       h("h2", null, "Meta de " + info.nome),
       h("div", { class: "metas" },
         h("div", null, h("b", null, dinheiro(info.meta.total)), h("span", null, "no mês, ao todo")),
+        info.meta.consultas ? h("div", null, h("b", null, info.meta.consultas), h("span", null, "consultas no mês")) : null,
         h("div", null, h("b", null, info.meta.integrantes), h("span", null, "integrantes no Coven")),
         h("div", null, h("b", null, dinheiro(info.meta.botica)), h("span", null, "da " + frenteCurta("botica"))),
+        info.meta.baralho ? h("div", null, h("b", null, dinheiro(info.meta.baralho)), h("span", null, "do baralho")) : null,
         h("div", null, h("b", null, dinheiro(info.meta.mercado)), h("span", null, "do Mercado")),
         info.meta.kits ? h("div", null, h("b", null, "cerca de " + info.meta.kits), h("span", null, plano.primeiroLancamento.nome + " no mês")) : null,
       ),
@@ -332,15 +334,19 @@ function barra(c) {
 /* ---------- Números ---------- */
 
 const CAMPOS_NUMEROS = [
+  ["consultas", "Consultas feitas", "inteiro"],
   ["coven", "Integrantes do Coven", "inteiro"],
   ["pedidos", "Pedidos de produto", "inteiro"],
   ["kits", "Quantos pedidos foram kit", "inteiro"],
+  ["baralhos", "Baralhos vendidos", "inteiro"],
   ["sobraDireto", "Quanto sobrou por pedido, na venda direta (R$)", "reais"],
   ["sobraShopee", "Quanto sobrou por pedido, na Shopee (R$)", "reais"],
   ["rMercado", "Comissão do Mercado no mês (R$)", "reais"],
   ["seguidores", "Seguidores no Instagram", "inteiro"],
+  ["rConsulta", "Quanto entrou das consultas no mês (R$)", "reais"],
   ["rCoven", "Quanto entrou do Coven no mês, com as oficinas (R$)", "reais"],
   ["rBotica", "Quanto entrou dos produtos no mês (R$)", "reais"],
+  ["rBaralho", "Quanto entrou do baralho no mês (R$)", "reais"],
 ];
 
 function lerNumero(texto) {
@@ -380,7 +386,7 @@ function grafico() {
     svg.append(s("polyline", { points: pontos, fill: "none", stroke: "#ecdf90", "stroke-width": 1, "stroke-dasharray": "3 4", opacity: 0.6 }));
   }
 
-  const cores = { rCoven: "#d6c0ee", rBotica: "#f4b1c8", rMercado: "#e0b398" };
+  const cores = { rConsulta: "#a9c8f0", rCoven: "#d6c0ee", rBotica: "#f4b1c8", rBaralho: "#bfe094", rMercado: "#e0b398" };
   meses.forEach((m, i) => {
     const x = esq + larg * i + larg * 0.18, w = larg * 0.64;
     const n = modelo.numeros(m.chave);
@@ -461,7 +467,7 @@ function telaNumeros() {
   return [
     h("header", { class: "cabeca" }, h("h1", null, "Números do mês"), h("p", { class: "suave" }, "Uma vez por mês, anote como foi.")),
 
-    totalJunho !== null && totalJunho < 5000 ? h("section", { class: "cartao alerta", id: "aviso-junho" },
+    totalJunho !== null && totalJunho < (plano.pontoDeConferencia.minimo || 6500) ? h("section", { class: "cartao alerta", id: "aviso-junho" },
       h("h2", null, "Conferência de junho"),
       h("p", null, `Junho fechou em ${dinheiro(totalJunho)}. ${plano.pontoDeConferencia.regra}`),
     ) : null,
@@ -470,8 +476,10 @@ function telaNumeros() {
       h("h2", null, "O que entrou, contra a meta"),
       grafico(),
       h("p", { class: "legenda" },
+        h("span", null, h("i", { class: "amostra", style: "background:#a9c8f0" }), "Consulta"),
         h("span", null, h("i", { class: "amostra", style: "background:#d6c0ee" }), "Coven"),
         h("span", null, h("i", { class: "amostra", style: "background:#f4b1c8" }), frenteCurta("botica")),
+        h("span", null, h("i", { class: "amostra", style: "background:#bfe094" }), "Baralho"),
         h("span", null, h("i", { class: "amostra", style: "background:#e0b398" }), "Mercado"),
         h("span", null, h("i", { class: "amostra", style: "background:#fbf1ee" }), "Total sem divisão"),
         h("span", null, h("i", { class: "amostra", style: "background:#ecdf90;height:.2rem" }), "Meta"),
@@ -490,10 +498,10 @@ function telaNumeros() {
         h("select", { id: "n-mes", onchange: (ev) => { mesDosNumeros = ev.target.value; desenhar(true); } },
           plano.meses.map((m) => h("option", { value: m.chave, selected: m.chave === mes }, D.maiuscula(D.nomeMes(m.chave)) + (modelo.numeros(m.chave) ? " (anotado)" : "")))),
       ),
-      info.meta ? h("p", { class: "suave pequeno" }, `Meta de ${info.nome}: ${dinheiro(info.meta.total)} no mês e ${info.meta.integrantes} integrantes no Coven. ${plano.metaDoAno.nota}`) : null,
+      info.meta ? h("p", { class: "suave pequeno" }, `Meta de ${info.nome}: ${dinheiro(info.meta.total)} no mês e ${info.meta.consultas} consultas e ${info.meta.integrantes} integrantes no Coven. ${plano.metaDoAno.nota}`) : null,
       mes === junho ? h("p", { class: "suave pequeno" }, plano.pontoDeConferencia.regra) : null,
       h("div", { class: "grade-campos" }, CAMPOS_NUMEROS.map(([chave, rotulo, tipo]) => campo(chave, rotulo, tipo))),
-      campo("total", "Total que entrou no mês (R$)", "reais", "Se ficar em branco, vale a soma de Coven, produtos e Mercado."),
+      campo("total", "Total que entrou no mês (R$)", "reais", "Se ficar em branco, vale a soma de consultas, Coven, produtos, baralho e Mercado."),
       aviso, salvo,
       h("button", { type: "submit", class: "botao principal largo" }, "Guardar números"),
     ),

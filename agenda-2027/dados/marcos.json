@@ -1,6 +1,35 @@
 {
   "lancamentos": [
     {
+      "id": "consulta-volta",
+      "nome": "Volta do Oráculo Radiônico",
+      "oQueE": "a sua consulta de oráculo, de 1 hora, a R$ 297. Duas vagas por semana é o ponto de partida",
+      "nota": "A radiônica é prática complementar, não substitui médico nem psicólogo e não promete resultado.",
+      "passoFinal": "d26-consulta-abrir",
+      "passos": [
+        "d26-consulta-vagas",
+        "d26-consulta-pagina",
+        "d26-consulta-abrir"
+      ]
+    },
+    {
+      "id": "destiny",
+      "nome": "Destiny.exe",
+      "oQueE": "o seu baralho cigano de 38 cartas, de 6 por 10 cm, com caixa, impresso em gráfica",
+      "nota": "Preço e quantidade são sugestão, você ainda não confirmou: R$ 119 na pré-venda e R$ 129 depois. Lote de 100 se a pré-venda passar de 43 encomendas, senão 50.",
+      "passoFinal": "mar-baralho-venda",
+      "passos": [
+        "d26-grafica",
+        "jan-baralho-piloto",
+        "jan-baralho-stories",
+        "jan-baralho-prevenda",
+        "fev-baralho-lote",
+        "fev-baralho-preparo",
+        "mar-baralho-envio",
+        "mar-baralho-venda"
+      ]
+    },
+    {
       "id": "kit-glamour",
       "passoFinal": "mar-lancar",
       "passos": [
@@ -40,8 +69,20 @@
   ],
   "marcos": [
     {
+      "passo": "d26-consulta-abrir",
+      "rotulo": "Abertura da agenda de consultas"
+    },
+    {
+      "passo": "jan-baralho-prevenda",
+      "rotulo": "Pré-venda do Destiny.exe"
+    },
+    {
       "passo": "mar-lancar",
       "rotulo": "Lançamento do Glamour Kit"
+    },
+    {
+      "passo": "mar-baralho-venda",
+      "rotulo": "Venda normal do Destiny.exe"
     },
     {
       "passo": "mar-aula",
@@ -49,11 +90,7 @@
     },
     {
       "passo": "abr-shopee",
-      "rotulo": "Loja da Rachel Beauty na Shopee"
-    },
-    {
-      "passo": "mai-oficina",
-      "rotulo": "Primeira oficina paga"
+      "rotulo": "Loja da Rachel Beauty Rituals na Shopee"
     },
     {
       "passo": "jun-aula",
@@ -64,16 +101,8 @@
       "rotulo": "Terceira aula aberta"
     },
     {
-      "passo": "ago-oficina",
-      "rotulo": "Segunda oficina paga"
-    },
-    {
       "passo": "out-aula",
       "rotulo": "Quarta aula aberta"
-    },
-    {
-      "passo": "nov-oficina",
-      "rotulo": "Terceira oficina paga"
     },
     {
       "passo": "nov-bf",

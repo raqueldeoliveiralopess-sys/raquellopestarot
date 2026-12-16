@@ -1,12 +1,14 @@
 {
-  "versao": 6,
-  "geradoEm": "2026-12-14",
+  "versao": 7,
+  "geradoEm": "2026-12-16",
   "dona": "Raquel Lopes (@raquellopesdaily)",
-  "fonte": "Plano de marca pessoal 2027, versão 9, e calendário do GPS da Carreira (Clarissa Cavalcanti), de 17/12/2026 a 10/12/2027. Os passos marcados como \"Do seu GPS\" vêm do seu mapa de carreira",
+  "fonte": "Plano de marca pessoal 2027, versão 10 (16/12/2026), e calendário do GPS da Carreira (Clarissa Cavalcanti), de 17/12/2026 a 10/12/2027. Os passos marcados como \"Do seu GPS\" vêm do seu mapa de carreira. A marca Rachel Beauty Rituals e a coleção Luna vêm do brandbook de dezembro de 2026",
   "aviso": "Os ids das tarefas são estáveis: as marcações de feito ficam guardadas por id. Não troque um id ao editar o texto ou a data.",
   "frentes": {
+    "consulta": "Oráculo Radiônico (consulta de 1 hora, R$ 297)",
     "coven": "Coven Physis (ensino de bruxaria natural)",
-    "botica": "Rachel Beauty (cosméticos naturais feitos à mão)",
+    "botica": "Rachel Beauty Rituals (cosméticos naturais feitos à mão)",
+    "baralho": "Destiny.exe (baralho cigano autoral, impresso em gráfica)",
     "mercado": "Mercado Holístico (grupos de ofertas, afiliada)",
     "marca": "Marca pessoal (Instagram, números, decisões)"
   },
@@ -45,25 +47,19 @@
     }
   ],
   "metaDoAno": {
-    "valor": 15040,
+    "valor": 15320,
     "quando": "2027-12",
     "nota": "É o que precisa acontecer para fechar R$ 15 mil por mês em dezembro. Não é previsão.",
     "notaKits": "Conta com o kit a R$ 197 em venda direta e custo de material estimado em R$ 45 por kit. O primeiro lote dá o número de verdade."
   },
-  "cincoNumerosDoMes": [
-    "Integrantes do Coven",
-    "Pedidos da Rachel Beauty, e quantos foram kit",
-    "Quanto sobrou por pedido, direto e na Shopee",
-    "Comissão do Mercado Holístico",
-    "Seguidores no Instagram"
-  ],
   "pontoDeConferencia": {
     "quando": "2027-06-30",
-    "regra": "Se junho ficar abaixo de R$ 5.000 no mês, a meta de dezembro não fecha neste desenho: empurrar para 2028 ou acrescentar uma fonte."
+    "regra": "Se junho ficar abaixo de R$ 6.500 no mês, a meta de dezembro não fecha neste desenho: empurrar para 2028 ou acrescentar uma fonte.",
+    "minimo": 6500
   },
   "primeiroLancamento": {
     "nome": "Glamour Kit",
-    "oQueE": "trio com Bastão 3 em 1 (blush, batom e sombra), lip tint e gloss labial, a maquiagem do dia a dia em versão natural, primeiro produto da Rachel Beauty",
+    "oQueE": "trio com Bastão 3 em 1 (blush, batom e sombra), lip tint e gloss labial, a maquiagem do dia a dia em versão natural, primeiro produto da Rachel Beauty Rituals",
     "data": "2027-03-08",
     "precoDePartida": 197,
     "nota": "Preços de partida, de 14/12/2026: kit R$ 197, bastão R$ 97, lip tint R$ 67 e gloss R$ 47. O custo do material ainda é estimativa. Falta confirmar com a Vigilância Sanitária se maquiagem pode ser vendida como artesanal."
@@ -79,7 +75,7 @@
     },
     {
       "quando": "Na semana",
-      "oQue": "Três stories mostrando a Rachel Beauty sendo feita"
+      "oQue": "Três stories mostrando a Rachel Beauty Rituals sendo feita"
     },
     {
       "quando": "Todo dia",
@@ -92,8 +88,62 @@
     {
       "quando": "Quarta",
       "oQue": "Proteger um bloco de 2 horas sem interrupção, e o almoço"
+    },
+    {
+      "quando": "Na semana",
+      "oQue": "Atender as consultas marcadas e avisar das vagas num story"
     }
   ],
+  "frentesCurtas": {
+    "consulta": "Consulta",
+    "coven": "Coven",
+    "botica": "Beauty Rituals",
+    "baralho": "Baralho",
+    "mercado": "Mercado",
+    "marca": "Marca"
+  },
+  "numerosDoMes": [
+    "Consultas feitas",
+    "Integrantes do Coven",
+    "Pedidos da Beauty Rituals, e quantos foram kit",
+    "Baralhos vendidos",
+    "Quanto sobrou por pedido, direto e na Shopee",
+    "Comissão do Mercado Holístico",
+    "Seguidores no Instagram"
+  ],
+  "consulta": {
+    "nome": "Oráculo Radiônico",
+    "duracao": "1 hora",
+    "preco": 297,
+    "sobraPorConsulta": 282,
+    "voltouEm": "2026-12-16",
+    "vagasDePartida": "2 por semana (sugestão)",
+    "aviso": "A radiônica é prática complementar, não substitui médico nem psicólogo e não promete resultado."
+  },
+  "baralho": {
+    "nome": "Destiny.exe",
+    "oQueE": "baralho cigano de 38 cartas, 6 x 10 cm, com caixa",
+    "grafica": "Vision Up | Arqprint, orçamento de 16/12/2026",
+    "piloto": 280,
+    "lotes": [
+      {
+        "unidades": 50,
+        "total": 2988
+      },
+      {
+        "unidades": 100,
+        "total": 4776
+      }
+    ],
+    "precoSugerido": {
+      "preVenda": 119,
+      "normal": 129
+    },
+    "preVenda": "2027-01-23",
+    "fecharLote": "2027-02-04",
+    "vendaNormal": "2027-03-15",
+    "nota": "Preço e quantidade são sugestão; ela ainda não confirmou. Lote de 100 se a pré-venda passar de 43 encomendas, senão 50."
+  },
   "meses": [
     {
       "chave": "2026-12",
@@ -125,6 +175,15 @@
           "comClaude": false
         },
         {
+          "id": "d26-grafica",
+          "data": "2026-12-17",
+          "frente": "baralho",
+          "texto": "Responder à gráfica: pedir o piloto do Destiny.exe (R$ 280) e perguntar o preço do canto arredondado, do frete e de um cartão para ir na caixa.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
           "id": "d26-kit",
           "data": "2026-12-28",
           "frente": "botica",
@@ -134,10 +193,19 @@
           "comClaude": false
         },
         {
+          "id": "d26-consulta-abrir",
+          "data": "2026-12-28",
+          "frente": "consulta",
+          "texto": "Abrir a agenda de janeiro do Oráculo Radiônico e contar nos stories que o atendimento voltou.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
           "id": "d26-story",
           "data": "2026-12-29",
           "frente": "marca",
-          "texto": "Gravar um story contando que a Rachel Beauty vem aí.",
+          "texto": "Gravar um story contando que a Rachel Beauty Rituals vem aí.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -156,7 +224,7 @@
           "id": "d26-bio",
           "data": null,
           "frente": "marca",
-          "texto": "Trocar a bio no Instagram pela nova, que você já aprovou, e decidir o campo Nome.",
+          "texto": "Trocar a bio no Instagram e decidir o campo Nome. Com a consulta de volta, a bio precisa de \"Consultas\" de novo: a sugestão está no plano.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -165,7 +233,7 @@
           "id": "d26-inpi",
           "data": null,
           "frente": "botica",
-          "texto": "Conferir no INPI se o nome Rachel Beauty está livre e reservar o nome no Instagram e na Shopee.",
+          "texto": "Conferir no INPI se o nome Rachel Beauty Rituals está livre e reservar o nome no Instagram e na Shopee. Existe uma marca holandesa de cosméticos chamada Rituals; por isso vale conferir antes de gastar com rótulo.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -201,7 +269,7 @@
           "id": "gps-meta",
           "data": null,
           "frente": "marca",
-          "texto": "Do seu GPS: escrever quanto você quer ganhar daqui a 12 meses e qual é o primeiro passo. No plano: R$ 15 mil por mês em dezembro de 2027, e o primeiro passo é começar o kit em 28/12.",
+          "texto": "Do seu GPS: escrever quanto você quer ganhar daqui a 12 meses e qual é o primeiro passo. No plano: R$ 15 mil por mês em dezembro de 2027. Os primeiros passos são pedir o piloto do baralho em 17/12 e, em 28/12, abrir a agenda de consultas e começar o kit.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -210,12 +278,30 @@
         {
           "id": "gps-metodo",
           "data": null,
-          "frente": "botica",
-          "texto": "Do seu GPS: escrever o seu método em 5 passos, do jeito que você faz a sua maquiagem do dia a dia com o bastão, o lip tint e o gloss. Serve de base para as oficinas e para o texto do kit.",
+          "frente": "marca",
+          "texto": "Do seu GPS: escrever o seu método em 5 passos. O da consulta você já confirmou: a pergunta, a tiragem, a cena, o trabalho radiônico e o fechamento. Falta escrever o da maquiagem do dia a dia, com o bastão, o lip tint e o gloss, que serve de base para o texto do kit.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
           "doGps": true
+        },
+        {
+          "id": "d26-consulta-vagas",
+          "data": null,
+          "frente": "consulta",
+          "texto": "Decidir quantas vagas de consulta abrir por semana e em que dias. Duas por semana é o ponto de partida.",
+          "gps": null,
+          "aDecidir": true,
+          "comClaude": false
+        },
+        {
+          "id": "d26-consulta-pagina",
+          "data": null,
+          "frente": "consulta",
+          "texto": "Montar a página ou o link de marcar o Oráculo Radiônico: R$ 297 a hora, o que acontece na consulta, como pagar e o aviso de que a radiônica é prática complementar e não promete resultado.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": true
         }
       ]
     },
@@ -270,6 +356,15 @@
           "doGps": true
         },
         {
+          "id": "jan-baralho-stories",
+          "data": "2027-01-10",
+          "frente": "baralho",
+          "texto": "Mostrar o piloto do Destiny.exe nos stories e abrir a lista de interesse.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
           "id": "gps-30dias",
           "data": "2027-01-13",
           "frente": "marca",
@@ -283,7 +378,7 @@
           "id": "jan-visa",
           "data": "2027-01-19",
           "frente": "botica",
-          "texto": "Conversar com a Vigilância Sanitária da cidade: o Bastão 3 em 1 (blush, batom e sombra), o lip tint e o gloss podem ser vendidos como artesanais, ou precisam de regularização na Anvisa? Perguntar também de rótulo e local de produção.",
+          "texto": "Conversar com a Vigilância Sanitária da cidade: o Bastão 3 em 1 (blush, batom e sombra), o lip tint e o gloss podem ser vendidos como artesanais, ou precisam de regularização na Anvisa? Perguntar também de rótulo e local de produção. Levar também a lista da coleção Luna.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -311,7 +406,7 @@
           "id": "gps-conta",
           "data": "2027-01-21",
           "frente": "marca",
-          "texto": "Do seu GPS: fazer a conta do quanto cobrar. Quanto quer ganhar por mês, quantas horas por semana quer trabalhar e quanto gasta para trabalhar.",
+          "texto": "Do seu GPS: fazer a conta do quanto cobrar. Quanto quer ganhar por mês, quantas horas por semana quer trabalhar e quanto gasta para trabalhar. No plano, a sua hora vale R$ 172 pela meta, e a consulta a R$ 297 paga essa hora com folga.",
           "gps": "dinheiro",
           "aDecidir": false,
           "comClaude": false,
@@ -336,10 +431,19 @@
           "comClaude": false
         },
         {
+          "id": "jan-baralho-prevenda",
+          "data": "2027-01-23",
+          "frente": "baralho",
+          "texto": "Abrir a pré-venda do Destiny.exe, por Pix ou link de pagamento. R$ 119 na pré-venda e R$ 129 depois é sugestão.",
+          "gps": "dinheiro",
+          "aDecidir": true,
+          "comClaude": false
+        },
+        {
           "id": "numeros-2027-01",
           "data": "2027-01-31",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os sete números do mês: consultas feitas, integrantes do Coven, pedidos da Beauty Rituals (e quantos foram kit), baralhos vendidos, quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -405,6 +509,34 @@
           "gps": null,
           "aDecidir": false,
           "comClaude": false
+        },
+        {
+          "id": "jan-baralho-piloto",
+          "data": null,
+          "frente": "baralho",
+          "texto": "Conferir o piloto do Destiny.exe: cores, corte, laminação e se as 38 cartas cabem na caixa. Fotografar e filmar.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "jan-consulta-depo",
+          "data": null,
+          "frente": "consulta",
+          "texto": "Pedir um depoimento a cada pessoa atendida, com autorização para publicar.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "consultas-2027-01",
+          "data": null,
+          "frente": "consulta",
+          "texto": "Abrir as vagas de consulta do mês e avisar nos stories, uma vez por semana.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
         }
       ]
     },
@@ -452,11 +584,20 @@
           "id": "gps-caminho",
           "data": "2027-02-04",
           "frente": "marca",
-          "texto": "Do seu GPS: rever as 3 decisões do mapa e escolher um caminho só para os próximos 90 dias. Sugestão: lançar o kit em 08/03.",
+          "texto": "Do seu GPS: rever as 3 decisões do mapa e escolher o que vem primeiro nos próximos 90 dias. O trimestre ficou cheio, com consulta, baralho e kit. Pelo plano, se apertar, o que pode esperar é o baralho.",
           "gps": "comecar",
           "aDecidir": true,
           "comClaude": false,
           "doGps": true
+        },
+        {
+          "id": "fev-baralho-lote",
+          "data": "2027-02-04",
+          "frente": "baralho",
+          "texto": "Fechar a pré-venda e o lote do Destiny.exe com a gráfica, antes da janela de revisão: 100 se passou de 43 encomendas, 50 se ficou abaixo. Pagar a entrada de 50%.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
         },
         {
           "id": "fev-coven",
@@ -526,7 +667,7 @@
           "id": "numeros-2027-02",
           "data": "2027-02-28",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os sete números do mês: consultas feitas, integrantes do Coven, pedidos da Beauty Rituals (e quantos foram kit), baralhos vendidos, quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -574,6 +715,25 @@
           "gps": null,
           "aDecidir": false,
           "comClaude": false
+        },
+        {
+          "id": "fev-baralho-preparo",
+          "data": null,
+          "frente": "baralho",
+          "texto": "Enquanto a gráfica imprime: comprar a embalagem de envio e escrever o cartão que vai na caixa.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "consultas-2027-02",
+          "data": null,
+          "frente": "consulta",
+          "texto": "Abrir as vagas de consulta do mês e avisar nos stories, uma vez por semana.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
         }
       ]
     },
@@ -596,13 +756,15 @@
       },
       "janelaRevisao": true,
       "meta": {
-        "total": 3620,
+        "total": 6950,
+        "consulta": 2260,
+        "consultas": 8,
         "coven": 720,
         "integrantes": 40,
-        "oficinas": 0,
-        "botica": 900,
+        "botica": 660,
+        "baralho": 1310,
         "mercado": 2000,
-        "kits": 7
+        "kits": 5
       },
       "tarefas": [
         {
@@ -652,6 +814,15 @@
           "comClaude": false
         },
         {
+          "id": "mar-baralho-venda",
+          "data": "2027-03-15",
+          "frente": "baralho",
+          "texto": "Abrir a venda normal do Destiny.exe, a R$ 129, e conferir quanto sobrou por baralho.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
           "id": "mar-aula",
           "data": "2027-03-23",
           "frente": "coven",
@@ -673,7 +844,7 @@
           "id": "numeros-2027-03",
           "data": "2027-03-31",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os sete números do mês: consultas feitas, integrantes do Coven, pedidos da Beauty Rituals (e quantos foram kit), baralhos vendidos, quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -728,7 +899,7 @@
           "id": "gps-indicacao",
           "data": null,
           "frente": "botica",
-          "texto": "Do seu GPS: pedir indicação a quem gostou do kit.",
+          "texto": "Do seu GPS: pedir indicação a quem gostou do kit e a quem fez consulta.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -742,6 +913,25 @@
           "gps": null,
           "aDecidir": false,
           "comClaude": false
+        },
+        {
+          "id": "mar-baralho-envio",
+          "data": null,
+          "frente": "baralho",
+          "texto": "Na primeira semana: receber o lote do Destiny.exe, conferir, embalar e postar as encomendas da pré-venda, antes da semana do kit.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "consultas-2027-03",
+          "data": null,
+          "frente": "consulta",
+          "texto": "Abrir as vagas de consulta do mês e avisar nos stories, uma vez por semana.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
         }
       ]
     },
@@ -788,6 +978,15 @@
           "comClaude": false
         },
         {
+          "id": "abr-consulta-conf",
+          "data": "2027-04-07",
+          "frente": "consulta",
+          "texto": "Conferir a agenda de consultas: se fechou três semanas seguidas, abrir mais uma vaga por semana.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
           "id": "abr-regra",
           "data": "2027-04-15",
           "frente": "botica",
@@ -800,7 +999,7 @@
           "id": "abr-video",
           "data": "2027-04-18",
           "frente": "marca",
-          "texto": "Gravar o vídeo de apresentação da Rachel Beauty.",
+          "texto": "Gravar o vídeo de apresentação da Rachel Beauty Rituals.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -809,7 +1008,7 @@
           "id": "abr-shopee",
           "data": "2027-04-26",
           "frente": "botica",
-          "texto": "Abrir a loja da Rachel Beauty na Shopee, se a regra permitir. O dia 27 também serve.",
+          "texto": "Abrir a loja da Rachel Beauty Rituals na Shopee, se a regra permitir. O dia 27 também serve.",
           "gps": "comecar",
           "aDecidir": false,
           "comClaude": false
@@ -827,7 +1026,7 @@
           "id": "numeros-2027-04",
           "data": "2027-04-30",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os sete números do mês: consultas feitas, integrantes do Coven, pedidos da Beauty Rituals (e quantos foram kit), baralhos vendidos, quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -837,7 +1036,7 @@
           "id": "abr-grupos",
           "data": null,
           "frente": "mercado",
-          "texto": "Pôr as peças da Rachel Beauty nos grupos do Mercado como oferta.",
+          "texto": "Pôr as peças da Rachel Beauty Rituals nos grupos do Mercado como oferta.",
           "gps": null,
           "aDecidir": false,
           "comClaude": true
@@ -866,6 +1065,43 @@
             "2027-04-19",
             "2027-04-26"
           ]
+        },
+        {
+          "id": "abr-baralho-aula",
+          "data": null,
+          "frente": "baralho",
+          "texto": "Dar uma aula do Destiny.exe no Coven e pedir fotos a quem recebeu o baralho.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "consultas-2027-04",
+          "data": null,
+          "frente": "consulta",
+          "texto": "Abrir as vagas de consulta do mês e avisar nos stories, uma vez por semana.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "luna-decidir",
+          "data": null,
+          "frente": "botica",
+          "texto": "Coleção Luna: decidir quais dos oito produtos do brandbook vêm primeiro e em que mês. Ela ainda não tem data no calendário.",
+          "gps": null,
+          "aDecidir": true,
+          "comClaude": false
+        },
+        {
+          "id": "luna-regra",
+          "data": null,
+          "frente": "botica",
+          "texto": "Coleção Luna: na conversa de 15/04 com a Vigilância Sanitária, perguntar o enquadramento de cada produto, a começar pelo banho de ervas, pelo body splash e pelo perfume.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
         }
       ]
     },
@@ -924,7 +1160,7 @@
           "id": "mai-aula",
           "data": "2027-05-18",
           "frente": "coven",
-          "texto": "Aula de bruxaria natural do Coven com as peças da Rachel Beauty.",
+          "texto": "Aula de bruxaria natural do Coven com as peças da Rachel Beauty Rituals.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -951,7 +1187,7 @@
           "id": "numeros-2027-05",
           "data": "2027-05-31",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os sete números do mês: consultas feitas, integrantes do Coven, pedidos da Beauty Rituals (e quantos foram kit), baralhos vendidos, quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -982,6 +1218,34 @@
             "2027-05-24",
             "2027-05-31"
           ]
+        },
+        {
+          "id": "consultas-2027-05",
+          "data": null,
+          "frente": "consulta",
+          "texto": "Abrir as vagas de consulta do mês e avisar nos stories, uma vez por semana.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "luna-fragrancia",
+          "data": null,
+          "frente": "botica",
+          "texto": "Coleção Luna: comparar amostras da fragrância (floral branco e musk), pedir a documentação ao fornecedor e testar em cada base.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "luna-embalagem",
+          "data": null,
+          "frente": "botica",
+          "texto": "Coleção Luna: pedir provas físicas das embalagens, para ver cor, leitura do rótulo e material.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
         }
       ]
     },
@@ -1007,13 +1271,15 @@
       },
       "janelaRevisao": true,
       "meta": {
-        "total": 7590,
-        "coven": 1900,
-        "integrantes": 100,
-        "oficinas": 1290,
-        "botica": 2100,
+        "total": 9440,
+        "consulta": 3950,
+        "consultas": 14,
+        "coven": 1210,
+        "integrantes": 70,
+        "botica": 1540,
+        "baralho": 440,
         "mercado": 2300,
-        "kits": 15
+        "kits": 11
       },
       "tarefas": [
         {
@@ -1058,7 +1324,7 @@
           "id": "jun-conf",
           "data": "2027-06-30",
           "frente": "marca",
-          "texto": "Conferência do semestre. Passou de R$ 5.000 no mês? Se não, escolher: empurrar os R$ 15 mil para 2028 ou acrescentar uma fonte.",
+          "texto": "Conferência do semestre. Passou de R$ 6.500 no mês? Se não, escolher: empurrar os R$ 15 mil para 2028 ou acrescentar uma fonte.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -1067,7 +1333,7 @@
           "id": "numeros-2027-06",
           "data": "2027-06-30",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os sete números do mês: consultas feitas, integrantes do Coven, pedidos da Beauty Rituals (e quantos foram kit), baralhos vendidos, quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -1116,6 +1382,34 @@
             "2027-06-21",
             "2027-06-28"
           ]
+        },
+        {
+          "id": "jun-consulta-rever",
+          "data": null,
+          "frente": "consulta",
+          "texto": "Na janela de revisão: rever a página da consulta, os horários e o que as pessoas mais perguntam.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "jun-baralho-estoque",
+          "data": null,
+          "frente": "baralho",
+          "texto": "Contar o estoque do Destiny.exe. Se faltar menos de 15, pedir orçamento da segunda tiragem e assinar só depois de 04/07.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "consultas-2027-06",
+          "data": null,
+          "frente": "consulta",
+          "texto": "Abrir as vagas de consulta do mês e avisar nos stories, uma vez por semana.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
         }
       ]
     },
@@ -1150,7 +1444,7 @@
           "id": "jul-depo",
           "data": "2027-07-19",
           "frente": "marca",
-          "texto": "Gravar depoimentos de alunas e organizar as fotos de quem recebeu as peças.",
+          "texto": "Gravar depoimentos de alunas e de consulta, e organizar as fotos de quem recebeu as peças e o baralho.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -1168,7 +1462,7 @@
           "id": "numeros-2027-07",
           "data": "2027-07-31",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os sete números do mês: consultas feitas, integrantes do Coven, pedidos da Beauty Rituals (e quantos foram kit), baralhos vendidos, quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -1178,7 +1472,7 @@
           "id": "jul-pagina",
           "data": null,
           "frente": "marca",
-          "texto": "Montar a página única, com o seu nome e as três frentes.",
+          "texto": "Montar a página única, com o seu nome e tudo o que você faz: consulta, Coven, Beauty Rituals, baralho e Mercado.",
           "gps": null,
           "aDecidir": false,
           "comClaude": true
@@ -1187,7 +1481,7 @@
           "id": "jul-dna",
           "data": null,
           "frente": "marca",
-          "texto": "Atualizar o DNA da marca com as três frentes.",
+          "texto": "Atualizar o DNA da marca com as frentes de 2027.",
           "gps": null,
           "aDecidir": false,
           "comClaude": true
@@ -1226,6 +1520,25 @@
           "aDecidir": false,
           "comClaude": false,
           "doGps": true
+        },
+        {
+          "id": "consultas-2027-07",
+          "data": null,
+          "frente": "consulta",
+          "texto": "Abrir as vagas de consulta do mês e avisar nos stories, uma vez por semana.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
+        },
+        {
+          "id": "luna-custos",
+          "data": null,
+          "frente": "botica",
+          "texto": "Coleção Luna: fechar custos, fornecedores, preço e cronograma, depois da janela de revisão.",
+          "gps": null,
+          "aDecidir": true,
+          "comClaude": false
         }
       ]
     },
@@ -1275,6 +1588,15 @@
           "comClaude": false
         },
         {
+          "id": "ago-consulta-preco",
+          "data": "2027-08-10",
+          "frente": "consulta",
+          "texto": "Se a agenda estiver cheia há um mês, decidir se a consulta abre mais vagas ou sobe de preço.",
+          "gps": "dinheiro",
+          "aDecidir": true,
+          "comClaude": false
+        },
+        {
           "id": "ago-inscricao",
           "data": "2027-08-17",
           "frente": "coven",
@@ -1305,7 +1627,7 @@
           "id": "numeros-2027-08",
           "data": "2027-08-31",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os sete números do mês: consultas feitas, integrantes do Coven, pedidos da Beauty Rituals (e quantos foram kit), baralhos vendidos, quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -1336,6 +1658,16 @@
             "2027-08-23",
             "2027-08-30"
           ]
+        },
+        {
+          "id": "consultas-2027-08",
+          "data": null,
+          "frente": "consulta",
+          "texto": "Abrir as vagas de consulta do mês e avisar nos stories, uma vez por semana.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
         }
       ]
     },
@@ -1354,13 +1686,15 @@
       },
       "janelaRevisao": false,
       "meta": {
-        "total": 11415,
-        "coven": 3325,
-        "integrantes": 175,
-        "oficinas": 1290,
-        "botica": 4100,
+        "total": 12680,
+        "consulta": 5640,
+        "consultas": 20,
+        "coven": 1700,
+        "integrantes": 100,
+        "botica": 2200,
+        "baralho": 440,
         "mercado": 2700,
-        "kits": 29
+        "kits": 16
       },
       "tarefas": [
         {
@@ -1395,7 +1729,7 @@
           "id": "numeros-2027-09",
           "data": "2027-09-30",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os sete números do mês: consultas feitas, integrantes do Coven, pedidos da Beauty Rituals (e quantos foram kit), baralhos vendidos, quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -1444,6 +1778,25 @@
             "2027-09-20",
             "2027-09-27"
           ]
+        },
+        {
+          "id": "set-baralho-fim",
+          "data": null,
+          "frente": "baralho",
+          "texto": "Decidir a tiragem do Destiny.exe para o fim do ano e encomendar antes de 07/10, quando começa a janela de revisão.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "consultas-2027-09",
+          "data": null,
+          "frente": "consulta",
+          "texto": "Abrir as vagas de consulta do mês e avisar nos stories, uma vez por semana.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
         }
       ]
     },
@@ -1495,7 +1848,7 @@
           "id": "numeros-2027-10",
           "data": "2027-10-31",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os sete números do mês: consultas feitas, integrantes do Coven, pedidos da Beauty Rituals (e quantos foram kit), baralhos vendidos, quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -1543,6 +1896,16 @@
             "2027-10-18",
             "2027-10-25"
           ]
+        },
+        {
+          "id": "consultas-2027-10",
+          "data": null,
+          "frente": "consulta",
+          "texto": "Abrir as vagas de consulta do mês e avisar nos stories, uma vez por semana.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
         }
       ]
     },
@@ -1590,7 +1953,7 @@
           "id": "nov-bf",
           "data": "2027-11-26",
           "frente": "mercado",
-          "texto": "Black Friday: kits da Rachel Beauty, anuidade do Coven e achadinhos nos grupos.",
+          "texto": "Black Friday: kits da Beauty Rituals, anuidade do Coven, o Destiny.exe e achadinhos nos grupos.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -1608,7 +1971,7 @@
           "id": "numeros-2027-11",
           "data": "2027-11-30",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os sete números do mês: consultas feitas, integrantes do Coven, pedidos da Beauty Rituals (e quantos foram kit), baralhos vendidos, quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -1639,6 +2002,16 @@
             "2027-11-22",
             "2027-11-29"
           ]
+        },
+        {
+          "id": "consultas-2027-11",
+          "data": null,
+          "frente": "consulta",
+          "texto": "Abrir as vagas de consulta do mês e avisar nos stories, uma vez por semana.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
         }
       ]
     },
@@ -1662,13 +2035,15 @@
       },
       "janelaRevisao": false,
       "meta": {
-        "total": 15040,
-        "coven": 4750,
-        "integrantes": 250,
-        "oficinas": 1290,
-        "botica": 6300,
+        "total": 15320,
+        "consulta": 7340,
+        "consultas": 26,
+        "coven": 2200,
+        "integrantes": 130,
+        "botica": 2640,
+        "baralho": 440,
         "mercado": 2700,
-        "kits": 45
+        "kits": 19
       },
       "tarefas": [
         {
@@ -1721,7 +2096,7 @@
           "id": "numeros-2027-12",
           "data": "2027-12-31",
           "frente": "marca",
-          "texto": "Anotar os cinco números do mês: integrantes do Coven, pedidos da Rachel Beauty (e quantos foram kit), quanto sobrou por pedido, comissão do Mercado e seguidores.",
+          "texto": "Anotar os sete números do mês: consultas feitas, integrantes do Coven, pedidos da Beauty Rituals (e quantos foram kit), baralhos vendidos, quanto sobrou por pedido, comissão do Mercado e seguidores.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -1770,14 +2145,18 @@
             "2027-12-20",
             "2027-12-27"
           ]
+        },
+        {
+          "id": "consultas-2027-12",
+          "data": null,
+          "frente": "consulta",
+          "texto": "Abrir as vagas de consulta do mês e avisar nos stories, uma vez por semana.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false,
+          "repete": "mensal"
         }
       ]
     }
-  ],
-  "frentesCurtas": {
-    "coven": "Coven",
-    "botica": "Rachel Beauty",
-    "mercado": "Mercado",
-    "marca": "Marca"
-  }
+  ]
 }
