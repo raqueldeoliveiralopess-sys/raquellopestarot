@@ -390,7 +390,7 @@ nav button.on{color:#1E1524;background:#C9C5D2;box-shadow:inset 1px 1px 3px rgba
 }
 @media (prefers-reduced-motion:reduce){.btn:active,.cform button:active{transform:none}}
 </style>
-<!-- TEMAS: início (Y2K dia, Frutiger Aero dia e noite, e a troca de tema) -->
+<!-- TEMAS: início (versões de dia e de noite dos três temas e a troca de tema) -->
 <style id="tema-y2k-dia" media="(prefers-color-scheme: light)">
 /* TEMA Y2K, versão DIA: entra por cima do Y2K (que é a versão noite) quando o aparelho está no modo claro.
    Muda só a área de trabalho, que fica lilás-prateada, e a escrita que fica direto sobre ela, que passa a ser escura.
@@ -599,6 +599,138 @@ nav button.on{color:#fff;background:linear-gradient(180deg,#3478BE,#1E5596);box-
 }
 [style*="color:#59476B"],[style*="color:#6B5680"],[style*="color:#6F5A84"],[style*="color:#756986"]{color:#9CCBF5!important}
 </style>
+<style id="tema-classico" media="not all">
+/* TEMA CLÁSSICO, versão DIA (12/2026): a opção neutra, para quem não quer a estética dos outros dois temas.
+   Fundo de papel claro, blocos brancos de borda fina, escrita grafite, botões escuros lisos e títulos em serifa
+   tradicional. Sem barras de título, sem brilho e sem enfeites no fundo. Entra por cima do Y2K. */
+:root{--fill:#2B2926;--paper:#F6F3EE;--card:#FFFFFF;--ink:#1F1D1A;--ink2:#3D3A35;--muted:#6B665F;--wood:#1F1D1A;--caramel:#5C5346;--line:#DDD7CD;--sand:#ECE7DE;--pink:#3D3A35;--butter:#EFEAE0;--green:#3E6B45;--green-bg:#E4EFE3;--red:#8A2F2F;--red-bg:#F8E9E7;--jan-borda:#DDD7CD;--botao:#2B2926;--claro:#FFFFFF}
+html,body{background:#F6F3EE}
+body{background:#F6F3EE;font-family:'Jost',system-ui,sans-serif}
+#topbar{background:rgba(246,243,238,.94)}
+main{scrollbar-color:#B9B2A6 #ECE7DE}
+main::-webkit-scrollbar-track{background:#ECE7DE}
+main::-webkit-scrollbar-thumb{background:#B9B2A6;border:1px solid #ECE7DE;border-radius:6px}
+h1,h2,.gt,.serif{font-family:'Cormorant Garamond','Iowan Old Style','Palatino Linotype',Georgia,serif;font-style:normal;font-weight:600;letter-spacing:.005em}
+h1,h2,.gt{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;padding:0;filter:none;text-shadow:none;color:var(--ink)}
+.eyebrow,.box .h{font-family:'Jost',system-ui,sans-serif;font-size:11.5px;font-weight:500;letter-spacing:.16em}
+.avatar{font-family:'Cormorant Garamond',Georgia,serif;font-style:normal}
+.box:not(.dark),.row,.tile,.mod,.notes,.post,.flash:not(.back),.opt,.mode:not(.on),.pill:not(.on),.btn.ghost,.iconbtn,.cap,.ccol,.irmas button,.conq>div:not(.on),.pos,.wheel,.mb.a,.pmenu,.cmts,.toast,.field input,.field textarea,.cform input{
+  --ink:#1F1D1A;--ink2:#3D3A35;--muted:#6B665F;--wood:#1F1D1A;--caramel:#5C5346;--line:#DDD7CD;--sand:#ECE7DE;--pink:#3D3A35;color:var(--ink)}
+.dark,.box.dark,.flash.back,.conq>div.on,.mode.on{--paper:#F6F3EE;--ink:#F1EEE8;--ink2:#DAD6CE;--muted:#B5AFA5;--wood:#F1EEE8;--caramel:#D9CDB8;--pink:#DAD6CE;--line:rgba(255,255,255,.22);--sand:rgba(255,255,255,.1);color:#F1EEE8}
+:is(.dark,.flash.back,.conq>div.on,.mode.on) :is(h1,h2,.gt){background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;padding:0;filter:none;text-shadow:none;color:#F7F4EE}
+
+/* blocos lisos, sem barra de título */
+.box,.post,.notes,.dark:not(.box){border:1px solid var(--line);border-radius:16px;background:#FFFFFF;padding:16px 14px 14px;box-shadow:0 1px 2px rgba(31,29,26,.04),0 6px 18px rgba(31,29,26,.05)}
+.box::before,.post::before,.notes::before,.dark:not(.box)::before,.box[data-win]::after,.post[data-win]::after,.notes[data-win]::after,.dark[data-win]:not(.box)::after{display:none}
+.box:not([style*="border:none"]),.post,.notes,.dark:not(.box){padding-top:16px!important}
+.box[style*="border:none"]{border-radius:12px;background:#FBF9F5;box-shadow:inset 0 0 0 1px #E4DED4}
+.notes{background:#FFFFFF}
+.box.dark,.dark{background:#23211E}
+.box.dark{border-color:#23211E;box-shadow:0 6px 18px rgba(31,29,26,.12)}
+.dark:not(.box){background:#23211E;border:1px solid #23211E;border-radius:16px;padding:18px 16px 16px;box-shadow:0 6px 18px rgba(31,29,26,.12)}
+.box.dark[style*="border:none"]{background:#23211E;box-shadow:none}
+.flash.back,.conq>div.on{background:#23211E;border-color:#23211E}
+
+.row,.tile,.mod,.cap,.ccol,.irmas button,.conq>div:not(.on),.flash:not(.back),.opt,.mode:not(.on),.post .pf{border-radius:14px}
+.row,.tile,.mod,.cap,.ccol,.irmas button,.conq>div:not(.on),.opt,.mode:not(.on){background:#FFFFFF;border:1px solid var(--line);box-shadow:0 1px 2px rgba(31,29,26,.04)}
+.flash:not(.back){background:#FFFFFF;border:1px solid var(--line);box-shadow:0 1px 2px rgba(31,29,26,.04),0 6px 18px rgba(31,29,26,.06)}
+.mod .g{background:#FBF9F5;border:1px solid #E4DED4}
+.pos{border-color:#D2CBBF}.wheel{border-color:#D2CBBF}
+.opt.muted{color:#8D877D}
+.mode.on{background:#2B2926;border:1px solid #2B2926;box-shadow:none;color:#fff}
+
+.btn,.cform button{background:#2B2926;color:#fff;border:1px solid #2B2926;border-radius:12px;box-shadow:none;text-shadow:none;letter-spacing:.01em;font-weight:500}
+.btn:active,.cform button:active{transform:none;box-shadow:none;opacity:.85}
+.btn.ghost,.iconbtn{background:#FFFFFF;color:#1F1D1A;border:1px solid #C9C2B6;border-radius:12px;box-shadow:none;text-shadow:none}
+.btn:disabled{filter:none;opacity:.5}
+.pill{border-radius:999px;background:#FFFFFF;border:1px solid #D2CBBF;box-shadow:none}
+.pill.on{background:#2B2926;color:#fff;border-color:#2B2926;box-shadow:none;text-shadow:none}
+.chip,.selo,.fixtag,.pos .num,.step b{background:#2B2926;color:#F1EEE8}
+.gfacil{background:#45413C;color:#fff}
+.mb.q{background:#2B2926;color:#fff;border:1px solid #2B2926}
+.mb.a{background:#FFFFFF;border-color:var(--line)}
+.bar{height:8px!important;border:none;border-radius:999px;background:#E7E1D7;padding:0;box-shadow:none}
+.bar i{border-radius:999px;background:#2B2926}
+.dark .bar{background:rgba(255,255,255,.18);border:none}
+.dark .bar i{background:#F1EEE8}
+.field input,.field textarea,.notes textarea,.cform input{background:#FFFFFF;border:1px solid #CFC8BC;border-radius:10px;box-shadow:none;color:#1F1D1A}
+.pmenu button{background:#FFFFFF;color:#1F1D1A}.cmts{background:#FFFFFF;border:1px solid var(--line)}
+.avatar.sm,.avatar.xs,.avatar.lg{border-color:#D2CBBF}
+.err{border:1px solid #DDB0A8}
+
+nav{border-top:1px solid var(--line);background:rgba(255,255,255,.97);box-shadow:none;--ink:#1F1D1A}
+nav button{color:#7A746B;border-radius:10px;text-shadow:none}
+nav button.on{color:#1F1D1A;background:#F1EDE5;box-shadow:none}
+.toast{background:#23211E;color:#F1EEE8;border:none;border-radius:12px;box-shadow:0 10px 26px rgba(31,29,26,.25)}
+.toast b{color:#D9CDB8}
+
+[style*="color:#2F5A33"],[style*="color:#5E8C61"]{color:#2F5A33!important}
+[style*="color:#9B3B3B"]{color:#8A2F2F!important}
+:is(.dark,.flash.back,.conq>div.on,.mode.on) [style*="color:#2F5A33"],:is(.dark,.flash.back,.conq>div.on,.mode.on) [style*="color:#5E8C61"]{color:#A8D5AE!important}
+:is(.dark,.flash.back,.conq>div.on,.mode.on) [style*="color:#9B3B3B"]{color:#EBB0A8!important}
+[style*="color:#59476B"],[style*="color:#6B5680"],[style*="color:#6F5A84"],[style*="color:#756986"]{color:#5C5346!important}
+
+@media (min-width:1024px){
+  nav{border-top:none;border-right:1px solid var(--line);background:#FFFFFF;box-shadow:none}
+  nav::before{font-family:'Cormorant Garamond',Georgia,serif;font-style:normal;font-weight:600;color:#1F1D1A;border-bottom-color:#E4DED4;text-shadow:none}
+  nav button,nav[style*="--tabs: 6"] button{color:#5C5852}
+  nav button:hover{background:#F6F3EE;color:#1F1D1A}
+  nav button.on{background:#2B2926;color:#fff;box-shadow:none}
+  .row:hover,.mod:hover,.tile:hover{border-color:#8D877D;background:#FFFFFF}
+}
+</style>
+<style id="tema-classico-noite" media="not all">
+/* TEMA CLÁSSICO, versão NOITE: entra por cima da versão dia quando o aparelho está no modo escuro.
+   Fundo grafite, blocos um tom acima, escrita clara e botões claros. */
+:root{--fill:#45413C;--paper:#ECE9E4;--card:#1F1E1C;--ink:#ECE9E4;--ink2:#CFCBC4;--muted:#A19C94;--wood:#ECE9E4;--caramel:#D9CDB8;--line:#3A3733;--sand:#2A2826;--pink:#CFCBC4;--green:#A8D5AE;--green-bg:#1F2E21;--red:#EBB0A8;--red-bg:#3A2220;--jan-borda:#3A3733;--claro:#1F1E1C}
+html,body{background:#151413}
+body{background:#151413}
+#topbar{background:rgba(21,20,19,.94)}
+main{scrollbar-color:#55514B #1F1E1C}
+main::-webkit-scrollbar-track{background:#1F1E1C}
+main::-webkit-scrollbar-thumb{background:#55514B;border-color:#1F1E1C}
+.box:not(.dark),.row,.tile,.mod,.notes,.post,.flash:not(.back),.opt,.mode:not(.on),.pill:not(.on),.btn.ghost,.iconbtn,.cap,.ccol,.irmas button,.conq>div:not(.on),.pos,.wheel,.mb.a,.pmenu,.cmts,.toast,.field input,.field textarea,.cform input{
+  --ink:#ECE9E4;--ink2:#CFCBC4;--muted:#A19C94;--wood:#ECE9E4;--caramel:#D9CDB8;--line:#3A3733;--sand:#2A2826;--pink:#CFCBC4;color:var(--ink)}
+.box,.post,.notes{background:#1F1E1C;box-shadow:none}
+.box[style*="border:none"]{background:#262422;box-shadow:inset 0 0 0 1px #3A3733}
+.box.dark,.dark,.dark:not(.box),.box.dark[style*="border:none"],.flash.back,.conq>div.on{background:#2B2926;border-color:#45413C;box-shadow:none}
+.row,.tile,.mod,.cap,.ccol,.irmas button,.conq>div:not(.on),.opt,.mode:not(.on){background:#1F1E1C;box-shadow:none}
+.flash:not(.back){background:#1F1E1C;box-shadow:none}
+.mod .g{background:#191817;border-color:#3A3733}
+.pos{border-color:#45413C}.wheel{border-color:#45413C}
+.opt.muted{color:#8A857D}
+.mode.on{background:#3A3733;border-color:#8D877D;color:#F1EEE8}
+.btn,.cform button{background:#ECE9E4;color:#1A1917;border-color:#ECE9E4}
+.btn.ghost,.iconbtn{background:transparent;color:#ECE9E4;border-color:#55514B}
+.pill{background:#1F1E1C;border-color:#45413C}
+.pill.on{background:#ECE9E4;color:#1A1917;border-color:#ECE9E4}
+.chip,.selo,.fixtag,.pos .num,.step b{background:#ECE9E4;color:#1A1917}
+.gfacil{background:#55514B;color:#fff}
+.mb.q{background:#3A3733;color:#F1EEE8;border-color:#55514B}
+.mb.a{background:#1F1E1C;border-color:#3A3733}
+.bar{background:#3A3733}
+.bar i{background:#ECE9E4}
+.field input,.field textarea,.notes textarea,.cform input{background:#191817;border-color:#45413C;color:#ECE9E4;color-scheme:dark}
+.field input::placeholder,.field textarea::placeholder,.notes textarea::placeholder,.cform input::placeholder{color:#8A857D}
+.pmenu button{background:#1F1E1C;color:#ECE9E4}.cmts{background:#191817;border-color:#3A3733}
+.avatar.sm,.avatar.xs,.avatar.lg{border-color:#45413C}
+nav{border-top-color:#3A3733;background:rgba(26,25,23,.97);--ink:#ECE9E4}
+nav button{color:#8F8A82}
+nav button.on{color:#ECE9E4;background:#2A2826}
+.toast{background:#ECE9E4;color:#1A1917}
+.toast b{color:#5C5346}
+[style*="color:#2F5A33"],[style*="color:#5E8C61"]{color:#A8D5AE!important}
+[style*="color:#9B3B3B"]{color:#EBB0A8!important}
+[style*="color:#59476B"],[style*="color:#6B5680"],[style*="color:#6F5A84"],[style*="color:#756986"]{color:#BDB6AB!important}
+@media (min-width:1024px){
+  nav{border-right-color:#3A3733;background:#1A1917}
+  nav::before{color:#ECE9E4;border-bottom-color:#3A3733}
+  nav button,nav[style*="--tabs: 6"] button{color:#B5AFA5}
+  nav button:hover{background:#262422;color:#ECE9E4}
+  nav button.on{background:#ECE9E4;color:#1A1917}
+  .row:hover,.mod:hover,.tile:hover{border-color:#8D877D;background:#1F1E1C}
+}
+</style>
 <style id="tema-base">
 /* seletor de tema (igual nos três apps) */
 .tema-sel{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left}
@@ -608,31 +740,33 @@ nav button.on{color:#fff;background:linear-gradient(180deg,#3478BE,#1E5596);box-
 .tema-sel .tema-n{font-size:12.5px;line-height:1.45;color:var(--muted)}
 </style>
 <script>
-// Tema escolhido pelo membro: "y2k" (padrão) ou "aero". A escolha fica neste aparelho e vale para o COB, o Grimório
-// Arcano e o Grimório Lenormand (mesma chave no localStorage). Cada tema tem versão dia e noite, que segue o aparelho:
-// os blocos <style id="tema-..."> acima são ligados e desligados aqui, pelo atributo media.
+// Tema escolhido pelo membro: "y2k" (padrão), "aero" ou "classico". A escolha fica neste aparelho e vale para o COB,
+// o Grimório Arcano e o Grimório Lenormand (mesma chave no localStorage). Cada tema tem versão dia e noite, que segue
+// o aparelho: os blocos <style id="tema-..."> acima são ligados e desligados aqui, pelo atributo media.
 (function(){
-  var CH='tema-app',d=document,FONTES='https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,600;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap';
-  var CORES={y2k:['#CFC9DD','#17101D'],aero:['#77C8FB','#081C3A']};
-  function ler(){try{return localStorage.getItem(CH)==='aero'?'aero':'y2k';}catch(e){return 'y2k';}}
-  function escuro(){try{return matchMedia('(prefers-color-scheme: dark)').matches;}catch(e){return false;}}
+  var CH='tema-app',d=document,CLARO='(prefers-color-scheme: light)',ESCURO='(prefers-color-scheme: dark)';
+  var TEMAS={y2k:{nome:'Y2K',cores:['#CFC9DD','#17101D']},
+    aero:{nome:'Frutiger Aero',cores:['#77C8FB','#081C3A'],fontes:'https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,600;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap'},
+    classico:{nome:'Clássico',cores:['#F6F3EE','#151413'],fontes:'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap'}};
+  function ler(){try{var v=localStorage.getItem(CH);return TEMAS.hasOwnProperty(v)?v:'y2k';}catch(e){return 'y2k';}}
+  function escuro(){try{return matchMedia(ESCURO).matches;}catch(e){return false;}}
   function liga(id,m){var e=d.getElementById(id);if(e)e.media=m;}
   function aplicar(){
-    var t=ler(),aero=t==='aero';d.documentElement.setAttribute('data-tema',t);
-    liga('tema-y2k-dia',aero?'not all':'(prefers-color-scheme: light)');
-    liga('tema-aero',aero?'all':'not all');
-    liga('tema-aero-noite',aero?'(prefers-color-scheme: dark)':'not all');
-    if(aero&&!d.getElementById('fontes-aero')){var l=d.createElement('link');l.id='fontes-aero';l.rel='stylesheet';l.href=FONTES;d.head.appendChild(l);}
-    var m=d.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',CORES[t][escuro()?1:0]);
+    var t=ler();d.documentElement.setAttribute('data-tema',t);
+    liga('tema-y2k-dia',t==='y2k'?CLARO:'not all');
+    liga('tema-aero',t==='aero'?'all':'not all');liga('tema-aero-noite',t==='aero'?ESCURO:'not all');
+    liga('tema-classico',t==='classico'?'all':'not all');liga('tema-classico-noite',t==='classico'?ESCURO:'not all');
+    var f=TEMAS[t].fontes;if(f&&!d.getElementById('fontes-'+t)){var l=d.createElement('link');l.id='fontes-'+t;l.rel='stylesheet';l.href=f;d.head.appendChild(l);}
+    var m=d.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',TEMAS[t].cores[escuro()?1:0]);
     var bs=d.querySelectorAll('[data-tema-op]');for(var i=0;i<bs.length;i++){var on=bs[i].getAttribute('data-tema-op')===t;bs[i].classList.toggle('on',on);bs[i].setAttribute('aria-pressed',on?'true':'false');}
   }
-  function op(v,nome){var on=ler()===v;return '<button type="button" class="pill'+(on?' on':'')+'" data-tema-op="'+v+'" aria-pressed="'+on+'">'+nome+'</button>';}
+  function op(v){var on=ler()===v;return '<button type="button" class="pill'+(on?' on':'')+'" data-tema-op="'+v+'" aria-pressed="'+on+'">'+TEMAS[v].nome+'</button>';}
   window.temaApp={ler:ler,aplicar:aplicar,
-    trocar:function(t){try{localStorage.setItem(CH,t==='aero'?'aero':'y2k');}catch(e){}aplicar();},
-    seletor:function(){return '<div class="tema-sel" role="group" aria-label="Tema do app"><span class="tema-t">Tema do app</span><span class="tema-b">'+op('y2k','Y2K')+op('aero','Frutiger Aero')+'</span><small class="tema-n">A escolha vale para o COB e os dois Grimórios neste aparelho. O modo claro ou escuro acompanha o seu aparelho.</small></div>';}};
+    trocar:function(t){try{localStorage.setItem(CH,TEMAS.hasOwnProperty(t)?t:'y2k');}catch(e){}aplicar();},
+    seletor:function(){return '<div class="tema-sel" role="group" aria-label="Tema do app"><span class="tema-t">Tema do app</span><span class="tema-b">'+op('y2k')+op('aero')+op('classico')+'</span><small class="tema-n">A escolha vale para o COB e os dois Grimórios neste aparelho. O modo claro ou escuro acompanha o seu aparelho.</small></div>';}};
   aplicar();
   d.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-tema-op]');if(b){e.preventDefault();window.temaApp.trocar(b.getAttribute('data-tema-op'));}});
-  try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',aplicar);}catch(e){}
+  try{matchMedia(ESCURO).addEventListener('change',aplicar);}catch(e){}
   window.addEventListener('storage',function(e){if(e.key===CH)aplicar();});
 })();
 </script>

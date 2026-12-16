@@ -15,7 +15,7 @@ Os flashcards seguem o modelo do Anki (SM-2 simplificado): cada carta tem uma da
 > - O tema fica num bloco no fim do `<style>` de cada arquivo, marcado `TEMA Y2K`. Fora das janelas a escrita é clara (variáveis de `:root`); dentro delas é escura (as mesmas variáveis são redefinidas na lista de janelas). Bloco novo de fundo claro precisa entrar nessa lista. No COB e no Lenormand, acerto e erro usam `--ok` e `--no`, que mudam conforme o fundo.
 > - Este Y2K (área de trabalho ameixa) é a versão **noite** do tema; desde 16/12/2026 há também a versão dia e um segundo tema à escolha do membro (ver "Temas dos apps" abaixo). Os blocos antigos de modo escuro dos apps continuam desligados (`@media not all`).
 > - Nos apps, um trecho no fim do script dá a cada janela um nome de arquivo na barra de título, tirado do rótulo dela ("carta-do-dia.exe"), e deixa sem cromado os títulos que têm emoji. É só enfeite.
-> - Ícones e manifestos dos três apps em ameixa e prata; caches `tarot-estudo-v44`, `cob-v39` e `lenormand-v11`.
+> - Ícones e manifestos dos três apps em ameixa e prata; caches `tarot-estudo-v45`, `cob-v40` e `lenormand-v12`.
 > - **A página `vendas/` (Grimório Arcano sozinho) continua fora do ar** (o `netlify.toml` redireciona `/vendas`): ela vende o Grimório por R$ 29,90 no checkout antigo, e desde 30/11/2026 o Grimório só é vendido dentro do Coven. O webhook não libera acesso para compra feita nesse checkout. Reativar é decisão da Raquel.
 > - O texto abaixo descreve os temas anteriores (preto e branco, depois verde-musgo); a montagem por variáveis é a mesma.
 
@@ -70,21 +70,22 @@ Fica em `vendas/index.html` e é publicada junto com o app em `https://covenstri
 O Pixel da Meta (id 2279176922944295) está no fim do `<head>`, com o evento PageView; o código original está em `tools/vendas/pixel.html`. Todos os botões levam ao checkout da Kiwify. No celular, a barra fixa de compra só aparece depois que a pessoa passa do topo.
 
 
-## Temas dos apps (Y2K e Frutiger Aero, dia e noite)
+## Temas dos apps (Y2K, Frutiger Aero e Clássico, dia e noite)
 
-Nos três apps (COB, Grimório Arcano e Grimório Lenormand) o membro escolhe entre dois temas, e cada tema tem versão dia e noite, que acompanha o modo claro ou escuro do aparelho:
+Nos três apps (COB, Grimório Arcano e Grimório Lenormand) o membro escolhe entre três temas, e cada tema tem versão dia e noite, que acompanha o modo claro ou escuro do aparelho:
 
 | | Aparelho no claro | Aparelho no escuro |
 |---|---|---|
 | **Y2K** (padrão) | área de trabalho lilás-prateada, janelas cinza | área de trabalho ameixa, janelas cinza (o visual de antes) |
 | **Frutiger Aero** | céu azul com nuvens, relva e bolhas, janelas de vidro claro | céu noturno com brilho verde no horizonte, janelas de vidro azul-escuro |
+| **Clássico** (o neutro) | fundo de papel claro, blocos brancos de borda fina, escrita grafite | fundo grafite, blocos um tom acima, escrita clara |
 
 - **Onde se escolhe:** no COB, no rodapé da tela Hoje (junto de "Termos e privacidade" e "Sair"); no Lenormand, na tela da conta; no Arcano, em Meu perfil → Editar perfil. O seletor é o mesmo nos três (`temaApp.seletor()`).
-- **Onde fica guardado:** `localStorage['tema-app']` (`y2k` ou `aero`). Como os três apps estão no mesmo endereço, a escolha feita em um vale nos outros dois, **neste aparelho**. Não vai para a conta: em outro celular a pessoa escolhe de novo.
-- **Como funciona:** logo depois da folha de estilo principal de cada `index.html`, entre os marcadores `<!-- TEMAS: início -->` e `<!-- TEMAS: fim -->`, há três blocos `<style>` (`tema-y2k-dia`, `tema-aero`, `tema-aero-noite`) e um script curto. O script liga e desliga os blocos pelo atributo `media`, carrega as fontes do Aero (Lora e Open Sans) só quando ele é escolhido e acerta a cor da barra do navegador. O Y2K da folha principal é a base (versão noite); cada bloco entra por cima dela, e o `tema-aero-noite` por cima do `tema-aero`.
-- **Regra das cores:** em cada bloco, a "lista de janelas" (os elementos de fundo próprio) redefine as variáveis de escrita. No Y2K as janelas são claras nas duas versões; no Aero dia tudo é claro com escrita escura; no Aero noite tudo é escuro com escrita clara, menos os avisos e etiquetas do COB que têm fundo claro escrito direto no estilo (lista "claros"). Bloco novo de fundo claro precisa entrar na lista de janelas do Y2K; os outros blocos repetem a mesma lista.
+- **Onde fica guardado:** `localStorage['tema-app']` (`y2k`, `aero` ou `classico`). Como os três apps estão no mesmo endereço, a escolha feita em um vale nos outros dois, **neste aparelho**. Não vai para a conta: em outro celular a pessoa escolhe de novo.
+- **Como funciona:** logo depois da folha de estilo principal de cada `index.html`, entre os marcadores `<!-- TEMAS: início -->` e `<!-- TEMAS: fim -->`, há cinco blocos `<style>` (`tema-y2k-dia`, `tema-aero`, `tema-aero-noite`, `tema-classico`, `tema-classico-noite`) e um script curto. O script liga e desliga os blocos pelo atributo `media`, carrega as fontes de cada tema só quando ele é escolhido (Lora e Open Sans no Aero, Cormorant Garamond no Clássico) e acerta a cor da barra do navegador. O Y2K da folha principal é a base (versão noite); cada bloco entra por cima dela, e cada bloco de noite por cima do bloco de dia do mesmo tema. O Clássico esconde as barras de título das janelas (os nomes "….exe" continuam no HTML, só não aparecem).
+- **Regra das cores:** em cada bloco, a "lista de janelas" (os elementos de fundo próprio) redefine as variáveis de escrita. No Y2K as janelas são claras nas duas versões; no Aero dia tudo é claro com escrita escura; no Aero noite e no Clássico noite tudo é escuro com escrita clara, menos os avisos e etiquetas do COB que têm fundo claro escrito direto no estilo (lista "claros"). Bloco novo de fundo claro precisa entrar na lista de janelas do Y2K; os outros blocos repetem a mesma lista.
 - **O que não muda com o tema:** o ícone do app instalado e a tela de abertura (continuam em ameixa e prata), as imagens das cartas, as amostras de cor das velas e as páginas impressas do Planner.
-- Desenho próprio nos dois temas: sem logotipo, papel de parede ou ícones de nenhum sistema.
+- Desenho próprio nos três temas: sem logotipo, papel de parede ou ícones de nenhum sistema.
 
 ## App do COB (Curso Online de Bruxaria)
 

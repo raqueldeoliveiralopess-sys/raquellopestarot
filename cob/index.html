@@ -635,7 +635,7 @@ nav button.on{color:#1E1524;background:#C9C5D2;box-shadow:inset 1px 1px 3px rgba
 :is(.card,.row,.pill:not(.on),.search,textarea,select,input:not([type=checkbox]):not([type=radio]):not([type=range]),.cal button:not(.sel),.calhead button,.radio label,.stats div,.mb,.lbar,.lbar button,.lbar a,.gl details,.book,.lote .li,.cl-cont,.cl-aula,.pod,.pod-ctl button,.yt-abrir,.pl-cal button,.pl-mini,.pl-dia-nav button,.pl-top,.btn.ghost,.warn.perigo,.lacuna,.lpaginas,.msg.erro,.cl-st.rascunho,.cl-st.duv,.cl-st.programada,.yt-erro a,.tag.ac-on,.tag.ac-off,.cm-aviso,.cm-tag.duv,.cm-tag.ok,nav) [style*="color:#7E2C2C"],:is(.card,.row,.pill:not(.on),.search,textarea,select,input:not([type=checkbox]):not([type=radio]):not([type=range]),.cal button:not(.sel),.calhead button,.radio label,.stats div,.mb,.lbar,.lbar button,.lbar a,.gl details,.book,.lote .li,.cl-cont,.cl-aula,.pod,.pod-ctl button,.yt-abrir,.pl-cal button,.pl-mini,.pl-dia-nav button,.pl-top,.btn.ghost,.warn.perigo,.lacuna,.lpaginas,.msg.erro,.cl-st.rascunho,.cl-st.duv,.cl-st.programada,.yt-erro a,.tag.ac-on,.tag.ac-off,.cm-aviso,.cm-tag.duv,.cm-tag.ok,nav) [style*="color:#9B3B3B"]{color:#7E2C2C!important}
 @media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
 </style>
-<!-- TEMAS: início (Y2K dia, Frutiger Aero dia e noite, e a troca de tema) -->
+<!-- TEMAS: início (versões de dia e de noite dos três temas e a troca de tema) -->
 <style id="tema-y2k-dia" media="(prefers-color-scheme: light)">
 /* TEMA Y2K, versão DIA: entra por cima do Y2K (que é a versão noite) quando o aparelho está no modo claro.
    Muda só a área de trabalho, que fica lilás-prateada, e a escrita que fica direto sobre ela, que passa a ser escura.
@@ -785,6 +785,87 @@ nav button.on{color:#fff;background:linear-gradient(180deg,#3478BE,#1E5596);box-
 [style*="color:#7E2C2C"],[style*="color:#9B3B3B"]{color:#FFB3A8!important}
 :is(.warn.perigo,.lacuna,.lpaginas,.msg.erro,.cl-st.rascunho,.cl-st.duv,.cl-st.programada,.yt-erro a,.tag.ac-off,.cm-aviso,.cm-tag.duv,.cm-tag.ok) [style*="color:#7E2C2C"],:is(.warn.perigo,.lacuna,.lpaginas,.msg.erro,.cl-st.rascunho,.cl-st.duv,.cl-st.programada,.yt-erro a,.tag.ac-off,.cm-aviso,.cm-tag.duv,.cm-tag.ok) [style*="color:#9B3B3B"]{color:#8A2F2F!important}
 </style>
+<style id="tema-classico" media="not all">
+/* TEMA CLÁSSICO, versão DIA (12/2026): a opção neutra, para quem não quer a estética dos outros dois temas.
+   Fundo de papel claro, blocos brancos de borda fina, escrita grafite, botões escuros lisos e títulos em serifa
+   tradicional. Sem barras de título, sem brilho e sem enfeites no fundo. Entra por cima do Y2K. */
+:root{--fill:#2B2926;--paper:#F6F3EE;--card:#FFFFFF;--ink:#1F1D1A;--ink2:#3D3A35;--muted:#6B665F;--wood:#1F1D1A;--caramel:#5C5346;--line:#DDD7CD;--sand:#ECE7DE;--pink:#3D3A35;--amber-bg:#ECE7DE;--green:#3E6B45;--green-bg:#E4EFE3;--red:#8A2F2F;--red-bg:#F8E9E7;--ok:#2F5A39;--no:#7E2C2C;--plum:#2B2926;--plum2:#45413C;--butter:#EFEAE0;--night:#23211E;--moonlit:#F7F4EE;--moondark:#8D877D;--jan-borda:#DDD7CD;--botao:#2B2926;--claro:#FFFFFF}
+html,body{background:#F6F3EE}
+body{background:#F6F3EE;color:var(--ink);font-family:'Jost',system-ui,sans-serif}
+h1,h2,h3,.gt,.serif{font-family:'Cormorant Garamond','Iowan Old Style','Palatino Linotype',Georgia,serif;font-style:normal;font-weight:600;letter-spacing:.005em}
+h1,h2,.gt{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;padding:0;filter:none;text-shadow:none;color:var(--ink)}
+.eyebrow{font-family:'Jost',system-ui,sans-serif;font-size:11.5px;font-weight:500;letter-spacing:.16em}
+.card,.row,.pill:not(.on),.search,textarea,select,input:not([type=checkbox]):not([type=radio]):not([type=range]),.cal button:not(.sel),.calhead button,.radio label,.stats div,.mb,.lbar,.lbar button,.lbar a,.gl details,.book,.lote .li,.cl-cont,.cl-aula,.pod,.pod-ctl button,.yt-abrir,.pl-cal button,.pl-mini,.pl-dia-nav button,.pl-top,.btn.ghost,.warn.perigo,.lacuna,.lpaginas,.msg.erro,.cl-st.rascunho,.cl-st.duv,.cl-st.programada,.yt-erro a,.tag.ac-on,.tag.ac-off,.cm-aviso,.cm-tag.duv,.cm-tag.ok,nav{--ink:#1F1D1A;--ink2:#3D3A35;--muted:#6B665F;--wood:#1F1D1A;--caramel:#5C5346;--line:#DDD7CD;--sand:#ECE7DE;--pink:#3D3A35;--amber-bg:#ECE7DE;--green:#3E6B45;--green-bg:#E4EFE3;--red:#8A2F2F;--red-bg:#F8E9E7;--ok:#2F5A39;--no:#7E2C2C;color:var(--ink)}
+.night{--ink:#F1EEE8;--ink2:#DAD6CE;--muted:#B5AFA5;--wood:#F1EEE8;--caramel:#D9CDB8;--pink:#DAD6CE;--line:rgba(255,255,255,.22);--sand:rgba(255,255,255,.1);--green:#A8D5AE;--red:#EBB0A8;--ok:#A8D5AE;--no:#EBB0A8;color:#F1EEE8}
+.night :is(h1,h2,.gt){background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;padding:0;filter:none;text-shadow:none;color:#F7F4EE}
+
+/* blocos lisos, sem barra de título */
+.card,.night{border:1px solid var(--line);border-radius:16px;padding-top:18px!important;box-shadow:0 1px 2px rgba(31,29,26,.04),0 6px 18px rgba(31,29,26,.05)}
+.card{background:#FFFFFF}
+.card::before,.night::before,.card[data-win]::after,.night[data-win]::after{display:none}
+.card .card{border:1px solid var(--line);border-radius:12px;padding-top:16px!important;background:#FBF9F5;box-shadow:none}
+.night{background:#23211E;border-color:#23211E;padding-top:20px!important;box-shadow:0 6px 18px rgba(31,29,26,.12)}
+
+.row{background:#FFFFFF;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(31,29,26,.04)}
+.btn{background:#2B2926;color:#fff;border:1px solid #2B2926;border-radius:12px;box-shadow:none;text-shadow:none;letter-spacing:.01em;font-weight:500}
+.btn:active{transform:none;box-shadow:none;opacity:.85}
+.btn.ghost{background:#FFFFFF;color:#1F1D1A;border:1px solid #C9C2B6;box-shadow:none}
+.btn:disabled{filter:none;opacity:.5}
+.pill{border-radius:999px;background:#FFFFFF;border:1px solid #D2CBBF;box-shadow:none}
+.pill.on{background:#2B2926;color:#fff;border-color:#2B2926;box-shadow:none;text-shadow:none}
+.search,textarea,select,input[type=text],input[type=email],input[type=tel],input[type=date],input[type=time],input[type=number]{background:#FFFFFF;border:1px solid #CFC8BC;border-radius:10px;box-shadow:none;color:#1F1D1A}
+.bar{height:8px!important;border:none;border-radius:999px;background:#E7E1D7;padding:0;box-shadow:none}
+.bar i{border-radius:999px;background:#2B2926}
+.night .bar{background:rgba(255,255,255,.18);border:none}
+.night .bar i{background:#F1EEE8}
+.tag{border-radius:999px}
+
+nav{border-top:1px solid var(--line);background:rgba(255,255,255,.97);box-shadow:none}
+nav button{color:#7A746B;border-radius:10px}
+nav button.on{color:#1F1D1A;background:#F1EDE5;box-shadow:none}
+
+[style*="color:#7E2C2C"],[style*="color:#9B3B3B"]{color:#7E2C2C!important}
+.night [style*="color:#7E2C2C"],.night [style*="color:#9B3B3B"]{color:#EBB0A8!important}
+/* destaques que eram ameixa (Clube do Livro, Planner, atalhos dos Grimórios), capas sem imagem e marcas */
+.cl-hero,.cl-head,.cl-livro,.cl-gri{background:#23211E;background-image:none;color:#F1EEE8;border:none;box-shadow:0 6px 18px rgba(31,29,26,.12)}
+:is(.cl-hero,.cl-head,.cl-livro,.cl-gri) :is(h1,h2,h3,.gt){background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;padding:0;filter:none;text-shadow:none;color:#F7F4EE}
+.cover,.tr-capa{background:#3A3733;color:#F1EEE8;box-shadow:0 4px 12px rgba(31,29,26,.16)}
+.pl-m.escura{background:#2B2926;box-shadow:inset 0 0 0 1px #8D877D}
+.pl-top{border-radius:12px}
+.bn-atalho .ic,.pl-atalho .ic{background:#2B2926;color:#F1EEE8}
+.cl-th,.cl-th b,.yt-erro,.cm-tag.adm{background-color:#2B2926;color:#F1EEE8}
+</style>
+<style id="tema-classico-noite" media="not all">
+/* TEMA CLÁSSICO, versão NOITE: entra por cima da versão dia quando o aparelho está no modo escuro.
+   Fundo grafite, blocos um tom acima, escrita clara e botões claros. */
+:root{--fill:#D8D3CA;--paper:#151413;--card:#1F1E1C;--ink:#ECE9E4;--ink2:#CFCBC4;--muted:#A19C94;--wood:#ECE9E4;--caramel:#D9CDB8;--line:#3A3733;--sand:#2A2826;--pink:#CFCBC4;--amber-bg:#2A2826;--green:#A8D5AE;--green-bg:#1F2E21;--red:#EBB0A8;--red-bg:#3A2220;--ok:#A8D5AE;--no:#EBB0A8;--plum:#45413C;--plum2:#55514B;--night:#0E0D0C;--moondark:#55514B;--jan-borda:#3A3733;--claro:#1F1E1C}
+html,body{background:#151413}
+body{background:#151413;color:var(--ink)}
+.card,.row,.pill:not(.on),.search,textarea,select,input:not([type=checkbox]):not([type=radio]):not([type=range]),.cal button:not(.sel),.calhead button,.radio label,.stats div,.mb,.lbar,.lbar button,.lbar a,.gl details,.book,.lote .li,.cl-cont,.cl-aula,.pod,.pod-ctl button,.yt-abrir,.pl-cal button,.pl-mini,.pl-dia-nav button,.pl-top,.btn.ghost,.warn.perigo,.lacuna,.lpaginas,.msg.erro,.cl-st.rascunho,.cl-st.duv,.cl-st.programada,.yt-erro a,.tag.ac-on,.tag.ac-off,.cm-aviso,.cm-tag.duv,.cm-tag.ok,nav{--ink:#ECE9E4;--ink2:#CFCBC4;--muted:#A19C94;--wood:#ECE9E4;--caramel:#D9CDB8;--line:#3A3733;--sand:#2A2826;--pink:#CFCBC4;--amber-bg:#2A2826;--green:#A8D5AE;--green-bg:#1F2E21;--red:#EBB0A8;--red-bg:#3A2220;--ok:#A8D5AE;--no:#EBB0A8;color:var(--ink)}
+.warn.perigo,.lacuna,.lpaginas,.msg.erro,.cl-st.rascunho,.cl-st.duv,.cl-st.programada,.yt-erro a,.tag.ac-off,.cm-aviso,.cm-tag.duv,.cm-tag.ok{--ink:#1F1D1A;--ink2:#3D3A35;--muted:#6B665F;--wood:#1F1D1A;--caramel:#5C5346;--line:#DDD7CD;--sand:#ECE7DE;--pink:#3D3A35;--amber-bg:#ECE7DE;--green:#3E6B45;--green-bg:#E4EFE3;--red:#8A2F2F;--red-bg:#F8E9E7;--ok:#2F5A39;--no:#7E2C2C;color:var(--ink)}
+
+.card,.night{box-shadow:none}
+.card{background:#1F1E1C}
+.card .card{background:#262422;border-color:#3A3733}
+.night{background:#2B2926;border-color:#45413C}
+.row{background:#1F1E1C;box-shadow:none}
+.btn{background:#ECE9E4;color:#1A1917;border-color:#ECE9E4}
+.btn.ghost{background:transparent;color:#ECE9E4;border-color:#55514B}
+.pill{background:#1F1E1C;border-color:#45413C}
+.pill.on{background:#ECE9E4;color:#1A1917;border-color:#ECE9E4}
+.search,textarea,select,input[type=text],input[type=email],input[type=tel],input[type=date],input[type=time],input[type=number]{background:#191817;border-color:#45413C;color:#ECE9E4;color-scheme:dark}
+.search::placeholder,textarea::placeholder,input::placeholder{color:#8A857D}
+.bar{background:#3A3733}
+.bar i{background:#ECE9E4}
+nav{border-top-color:#3A3733;background:rgba(26,25,23,.97)}
+nav button{color:#8F8A82}
+nav button.on{color:#ECE9E4;background:#2A2826}
+[style*="color:#7E2C2C"],[style*="color:#9B3B3B"]{color:#EBB0A8!important}
+:is(.warn.perigo,.lacuna,.lpaginas,.msg.erro,.cl-st.rascunho,.cl-st.duv,.cl-st.programada,.yt-erro a,.tag.ac-off,.cm-aviso,.cm-tag.duv,.cm-tag.ok) [style*="color:#7E2C2C"],:is(.warn.perigo,.lacuna,.lpaginas,.msg.erro,.cl-st.rascunho,.cl-st.duv,.cl-st.programada,.yt-erro a,.tag.ac-off,.cm-aviso,.cm-tag.duv,.cm-tag.ok) [style*="color:#9B3B3B"]{color:#7E2C2C!important}
+.cl-hero,.cl-head,.cl-livro,.cl-gri{background:#2B2926;border:1px solid #45413C;box-shadow:none}
+.pl-m.escura{background:#0E0D0C;box-shadow:inset 0 0 0 1px #8D877D}
+.bn-atalho .ic,.pl-atalho .ic{background:#ECE9E4;color:#1A1917}
+</style>
 <style id="tema-base">
 /* seletor de tema (igual nos três apps) */
 .tema-sel{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left}
@@ -794,31 +875,33 @@ nav button.on{color:#fff;background:linear-gradient(180deg,#3478BE,#1E5596);box-
 .tema-sel .tema-n{font-size:12.5px;line-height:1.45;color:var(--muted)}
 </style>
 <script>
-// Tema escolhido pelo membro: "y2k" (padrão) ou "aero". A escolha fica neste aparelho e vale para o COB, o Grimório
-// Arcano e o Grimório Lenormand (mesma chave no localStorage). Cada tema tem versão dia e noite, que segue o aparelho:
-// os blocos <style id="tema-..."> acima são ligados e desligados aqui, pelo atributo media.
+// Tema escolhido pelo membro: "y2k" (padrão), "aero" ou "classico". A escolha fica neste aparelho e vale para o COB,
+// o Grimório Arcano e o Grimório Lenormand (mesma chave no localStorage). Cada tema tem versão dia e noite, que segue
+// o aparelho: os blocos <style id="tema-..."> acima são ligados e desligados aqui, pelo atributo media.
 (function(){
-  var CH='tema-app',d=document,FONTES='https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,600;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap';
-  var CORES={y2k:['#CFC9DD','#17101D'],aero:['#77C8FB','#081C3A']};
-  function ler(){try{return localStorage.getItem(CH)==='aero'?'aero':'y2k';}catch(e){return 'y2k';}}
-  function escuro(){try{return matchMedia('(prefers-color-scheme: dark)').matches;}catch(e){return false;}}
+  var CH='tema-app',d=document,CLARO='(prefers-color-scheme: light)',ESCURO='(prefers-color-scheme: dark)';
+  var TEMAS={y2k:{nome:'Y2K',cores:['#CFC9DD','#17101D']},
+    aero:{nome:'Frutiger Aero',cores:['#77C8FB','#081C3A'],fontes:'https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,600;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap'},
+    classico:{nome:'Clássico',cores:['#F6F3EE','#151413'],fontes:'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap'}};
+  function ler(){try{var v=localStorage.getItem(CH);return TEMAS.hasOwnProperty(v)?v:'y2k';}catch(e){return 'y2k';}}
+  function escuro(){try{return matchMedia(ESCURO).matches;}catch(e){return false;}}
   function liga(id,m){var e=d.getElementById(id);if(e)e.media=m;}
   function aplicar(){
-    var t=ler(),aero=t==='aero';d.documentElement.setAttribute('data-tema',t);
-    liga('tema-y2k-dia',aero?'not all':'(prefers-color-scheme: light)');
-    liga('tema-aero',aero?'all':'not all');
-    liga('tema-aero-noite',aero?'(prefers-color-scheme: dark)':'not all');
-    if(aero&&!d.getElementById('fontes-aero')){var l=d.createElement('link');l.id='fontes-aero';l.rel='stylesheet';l.href=FONTES;d.head.appendChild(l);}
-    var m=d.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',CORES[t][escuro()?1:0]);
+    var t=ler();d.documentElement.setAttribute('data-tema',t);
+    liga('tema-y2k-dia',t==='y2k'?CLARO:'not all');
+    liga('tema-aero',t==='aero'?'all':'not all');liga('tema-aero-noite',t==='aero'?ESCURO:'not all');
+    liga('tema-classico',t==='classico'?'all':'not all');liga('tema-classico-noite',t==='classico'?ESCURO:'not all');
+    var f=TEMAS[t].fontes;if(f&&!d.getElementById('fontes-'+t)){var l=d.createElement('link');l.id='fontes-'+t;l.rel='stylesheet';l.href=f;d.head.appendChild(l);}
+    var m=d.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',TEMAS[t].cores[escuro()?1:0]);
     var bs=d.querySelectorAll('[data-tema-op]');for(var i=0;i<bs.length;i++){var on=bs[i].getAttribute('data-tema-op')===t;bs[i].classList.toggle('on',on);bs[i].setAttribute('aria-pressed',on?'true':'false');}
   }
-  function op(v,nome){var on=ler()===v;return '<button type="button" class="pill'+(on?' on':'')+'" data-tema-op="'+v+'" aria-pressed="'+on+'">'+nome+'</button>';}
+  function op(v){var on=ler()===v;return '<button type="button" class="pill'+(on?' on':'')+'" data-tema-op="'+v+'" aria-pressed="'+on+'">'+TEMAS[v].nome+'</button>';}
   window.temaApp={ler:ler,aplicar:aplicar,
-    trocar:function(t){try{localStorage.setItem(CH,t==='aero'?'aero':'y2k');}catch(e){}aplicar();},
-    seletor:function(){return '<div class="tema-sel" role="group" aria-label="Tema do app"><span class="tema-t">Tema do app</span><span class="tema-b">'+op('y2k','Y2K')+op('aero','Frutiger Aero')+'</span><small class="tema-n">A escolha vale para o COB e os dois Grimórios neste aparelho. O modo claro ou escuro acompanha o seu aparelho.</small></div>';}};
+    trocar:function(t){try{localStorage.setItem(CH,TEMAS.hasOwnProperty(t)?t:'y2k');}catch(e){}aplicar();},
+    seletor:function(){return '<div class="tema-sel" role="group" aria-label="Tema do app"><span class="tema-t">Tema do app</span><span class="tema-b">'+op('y2k')+op('aero')+op('classico')+'</span><small class="tema-n">A escolha vale para o COB e os dois Grimórios neste aparelho. O modo claro ou escuro acompanha o seu aparelho.</small></div>';}};
   aplicar();
   d.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-tema-op]');if(b){e.preventDefault();window.temaApp.trocar(b.getAttribute('data-tema-op'));}});
-  try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',aplicar);}catch(e){}
+  try{matchMedia(ESCURO).addEventListener('change',aplicar);}catch(e){}
   window.addEventListener('storage',function(e){if(e.key===CH)aplicar();});
 })();
 </script>
