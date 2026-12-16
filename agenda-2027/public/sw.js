@@ -1,6 +1,6 @@
 // Deixa a agenda abrir sem internet. Guarda só a casca do app (telas, letras e ícones).
 // Os passos e os números nunca passam por aqui: eles ficam no aparelho depois da senha.
-const VERSAO = "agenda-2027-v7";
+const VERSAO = "agenda-2027-v8";
 const CASCA = [
   "/", "/app.css", "/manifest.webmanifest",
   "/js/app.js", "/js/datas.js", "/js/guarda.js", "/js/ics.js", "/js/mescla.js", "/js/modelo.js",

@@ -1,5 +1,5 @@
 {
-  "versao": 7,
+  "versao": 8,
   "geradoEm": "2026-12-16",
   "dona": "Raquel Lopes (@raquellopesdaily)",
   "fonte": "Plano de marca pessoal 2027, versão 10 (16/12/2026), e calendário do GPS da Carreira (Clarissa Cavalcanti), de 17/12/2026 a 10/12/2027. Os passos marcados como \"Do seu GPS\" vêm do seu mapa de carreira. A marca Rachel Beauty Rituals e a coleção Luna vêm do brandbook de dezembro de 2026",
@@ -50,7 +50,7 @@
     "valor": 15320,
     "quando": "2027-12",
     "nota": "É o que precisa acontecer para fechar R$ 15 mil por mês em dezembro. Não é previsão.",
-    "notaKits": "Conta com o kit a R$ 197 em venda direta e custo de material estimado em R$ 45 por kit. O primeiro lote dá o número de verdade."
+    "notaPecas": "Conta do plano, com R$ 22 de sobra por peça. O custo de verdade das peças da Luna sai do primeiro lote."
   },
   "pontoDeConferencia": {
     "quando": "2027-06-30",
@@ -58,11 +58,11 @@
     "minimo": 6500
   },
   "primeiroLancamento": {
-    "nome": "Glamour Kit",
-    "oQueE": "trio com Bastão 3 em 1 (blush, batom e sombra), lip tint e gloss labial, a maquiagem do dia a dia em versão natural, primeiro produto da Rachel Beauty Rituals",
+    "nome": "Coleção Luna",
+    "oQueE": "a coleção inaugural da Rachel Beauty Rituals: oito produtos de banho, perfume e toque, com fragrância floral branca e musk",
     "data": "2027-03-08",
-    "precoDePartida": 197,
-    "nota": "Preços de partida, de 14/12/2026: kit R$ 197, bastão R$ 97, lip tint R$ 67 e gloss R$ 47. O custo do material ainda é estimativa. Falta confirmar com a Vigilância Sanitária se maquiagem pode ser vendida como artesanal."
+    "precoDePartida": null,
+    "nota": "Fórmulas, formatos, preços e enquadramento sanitário ainda precisam de validação, como diz o brandbook. Quais dos oito produtos saem em 08/03 você decide em 28/12."
   },
   "rotinaSemanal": [
     {
@@ -169,7 +169,7 @@
           "id": "d26-fornecedor",
           "data": "2026-12-17",
           "frente": "botica",
-          "texto": "Pedir preço de ceras, manteigas, óleos, pigmentos naturais e embalagens de bastão, lip tint e gloss a dois fornecedores.",
+          "texto": "Pedir preço a dois fornecedores: bases e matérias-primas da coleção Luna, amostras da fragrância (floral branco e musk) e embalagens.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -187,7 +187,7 @@
           "id": "d26-kit",
           "data": "2026-12-28",
           "frente": "botica",
-          "texto": "Começar o Glamour Kit: decidir as cores, as receitas e as embalagens do Bastão 3 em 1 (blush, batom e sombra), do lip tint e do gloss labial.",
+          "texto": "Começar a coleção Luna: decidir quais dos oito produtos do brandbook saem em 08/03 e quais ficam para depois.",
           "gps": "comecar",
           "aDecidir": false,
           "comClaude": false
@@ -269,7 +269,7 @@
           "id": "gps-meta",
           "data": null,
           "frente": "marca",
-          "texto": "Do seu GPS: escrever quanto você quer ganhar daqui a 12 meses e qual é o primeiro passo. No plano: R$ 15 mil por mês em dezembro de 2027. Os primeiros passos são pedir o piloto do baralho em 17/12 e, em 28/12, abrir a agenda de consultas e começar o kit.",
+          "texto": "Do seu GPS: escrever quanto você quer ganhar daqui a 12 meses e qual é o primeiro passo. No plano: R$ 15 mil por mês em dezembro de 2027. Os primeiros passos são pedir o piloto do baralho em 17/12 e, em 28/12, abrir a agenda de consultas e começar a coleção Luna.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -279,7 +279,7 @@
           "id": "gps-metodo",
           "data": null,
           "frente": "marca",
-          "texto": "Do seu GPS: escrever o seu método em 5 passos. O da consulta você já confirmou: a pergunta, a tiragem, a cena, o trabalho radiônico e o fechamento. Falta escrever o da maquiagem do dia a dia, com o bastão, o lip tint e o gloss, que serve de base para o texto do kit.",
+          "texto": "Do seu GPS: escrever o seu método em 5 passos. O da consulta você já confirmou: a pergunta, a tiragem, a cena, o trabalho radiônico e o fechamento. Falta escrever o do seu ritual de autocuidado com a coleção Luna, que serve de base para a carta de ritual de cada produto.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
@@ -340,7 +340,7 @@
           "id": "jan-processo",
           "data": "2027-01-10",
           "frente": "marca",
-          "texto": "Mostrar o processo nos stories e abrir a lista de interesse do kit.",
+          "texto": "Mostrar o processo nos stories e abrir a lista de interesse da coleção Luna.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -378,7 +378,7 @@
           "id": "jan-visa",
           "data": "2027-01-19",
           "frente": "botica",
-          "texto": "Conversar com a Vigilância Sanitária da cidade: o Bastão 3 em 1 (blush, batom e sombra), o lip tint e o gloss podem ser vendidos como artesanais, ou precisam de regularização na Anvisa? Perguntar também de rótulo e local de produção. Levar também a lista da coleção Luna.",
+          "texto": "Conversar com a Vigilância Sanitária da cidade: os produtos da coleção Luna podem ser vendidos como artesanais, ou precisam de regularização na Anvisa? Começar pelo banho de ervas, pelo body splash e pelo perfume. Perguntar também de rótulo e local de produção.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -387,7 +387,7 @@
           "id": "gps-opiniao",
           "data": "2027-01-19",
           "frente": "botica",
-          "texto": "Do seu GPS: mostrar um kit-piloto a 3 pessoas de confiança, contar o que ficou bom e pedir uma opinião sincera.",
+          "texto": "Do seu GPS: mostrar as primeiras peças da Luna a 3 pessoas de confiança, contar o que ficou bom e pedir uma opinião sincera.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false,
@@ -416,16 +416,7 @@
           "id": "jan-preco",
           "data": "2027-01-23",
           "frente": "botica",
-          "texto": "Fechar o preço com os custos de verdade. Preços de partida: Glamour Kit R$ 197, Bastão 3 em 1 R$ 97, lip tint R$ 67 e gloss labial R$ 47.",
-          "gps": "dinheiro",
-          "aDecidir": false,
-          "comClaude": false
-        },
-        {
-          "id": "avulso-conta",
-          "data": "2027-01-23",
-          "frente": "botica",
-          "texto": "Avulsos: calcular quanto sobra no gloss (R$ 47) e no lip tint (R$ 67) vendidos sozinhos, com embalagem e frete.",
+          "texto": "Fechar o preço de cada peça da Luna com os custos de verdade: material, embalagem, fornecedor e o seu tempo.",
           "gps": "dinheiro",
           "aDecidir": false,
           "comClaude": false
@@ -453,7 +444,7 @@
           "id": "jan-compra",
           "data": null,
           "frente": "botica",
-          "texto": "Comprar o material do primeiro lote, pequeno e de teste: Bastão 3 em 1, lip tint e gloss labial.",
+          "texto": "Comprar o material do primeiro lote, pequeno e de teste, das peças da Luna escolhidas.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -471,7 +462,7 @@
           "id": "jan-piloto",
           "data": null,
           "frente": "botica",
-          "texto": "Montar 6 kits-piloto do Glamour Kit e fotografar.",
+          "texto": "Montar 6 conjuntos-piloto da coleção Luna e fotografar.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -502,15 +493,6 @@
           ]
         },
         {
-          "id": "avulso-cores",
-          "data": null,
-          "frente": "botica",
-          "texto": "Avulsos: decidir as cores do gloss e do lip tint que vão ser vendidos sozinhos, e a embalagem de cada um.",
-          "gps": null,
-          "aDecidir": false,
-          "comClaude": false
-        },
-        {
           "id": "jan-baralho-piloto",
           "data": null,
           "frente": "baralho",
@@ -537,6 +519,24 @@
           "aDecidir": false,
           "comClaude": false,
           "repete": "mensal"
+        },
+        {
+          "id": "luna-fragrancia",
+          "data": null,
+          "frente": "botica",
+          "texto": "Comparar as amostras da fragrância da Luna (floral branco e musk), pedir a documentação ao fornecedor e testar em cada base.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "luna-embalagem",
+          "data": null,
+          "frente": "botica",
+          "texto": "Pedir provas físicas das embalagens da Luna, para ver cor, leitura do rótulo e material, antes de encomendar em 09/02.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
         }
       ]
     },
@@ -575,7 +575,7 @@
           "id": "fev-lote2",
           "data": "2027-02-04",
           "frente": "botica",
-          "texto": "Começar o segundo lote, já no formato do kit.",
+          "texto": "Começar o segundo lote, já com a embalagem da Luna.",
           "gps": "comecar",
           "aDecidir": false,
           "comClaude": false
@@ -584,7 +584,7 @@
           "id": "gps-caminho",
           "data": "2027-02-04",
           "frente": "marca",
-          "texto": "Do seu GPS: rever as 3 decisões do mapa e escolher o que vem primeiro nos próximos 90 dias. O trimestre ficou cheio, com consulta, baralho e kit. Pelo plano, se apertar, o que pode esperar é o baralho.",
+          "texto": "Do seu GPS: rever as 3 decisões do mapa e escolher o que vem primeiro nos próximos 90 dias. O trimestre ficou cheio, com consulta, baralho e coleção Luna. Pelo plano, se apertar, o que pode esperar é o baralho.",
           "gps": "comecar",
           "aDecidir": true,
           "comClaude": false,
@@ -622,7 +622,7 @@
           "id": "fev-rotulo",
           "data": "2027-02-09",
           "frente": "botica",
-          "texto": "Último dia antes da janela de revisão: encomendar rótulos e embalagem do kit.",
+          "texto": "Último dia antes da janela de revisão: encomendar rótulos e embalagem da coleção Luna.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -631,7 +631,7 @@
           "id": "fev-fotos",
           "data": "2027-02-13",
           "frente": "marca",
-          "texto": "Fotografar e filmar o kit pronto.",
+          "texto": "Fotografar e filmar a coleção pronta.",
           "gps": "comecar",
           "aDecidir": false,
           "comClaude": false
@@ -649,16 +649,7 @@
           "id": "fev-estoque",
           "data": "2027-02-25",
           "frente": "botica",
-          "texto": "Produzir o estoque do lançamento. Vinte kits é a estimativa; a lista de interesse diz o número certo.",
-          "gps": "comecar",
-          "aDecidir": false,
-          "comClaude": false
-        },
-        {
-          "id": "avulso-estoque",
-          "data": "2027-02-25",
-          "frente": "botica",
-          "texto": "Avulsos: produzir o estoque de gloss e de lip tint para vender sozinhos, além dos que vão nos kits.",
+          "texto": "Produzir o estoque do lançamento. A lista de interesse diz quanto fazer de cada peça.",
           "gps": "comecar",
           "aDecidir": false,
           "comClaude": false
@@ -708,15 +699,6 @@
           ]
         },
         {
-          "id": "avulso-fotos",
-          "data": null,
-          "frente": "botica",
-          "texto": "Avulsos: fotografar o gloss e o lip tint sozinhos, cor por cor, na boca e na embalagem.",
-          "gps": null,
-          "aDecidir": false,
-          "comClaude": false
-        },
-        {
           "id": "fev-baralho-preparo",
           "data": null,
           "frente": "baralho",
@@ -764,7 +746,7 @@
         "botica": 660,
         "baralho": 1310,
         "mercado": 2000,
-        "kits": 5
+        "pecas": 30
       },
       "tarefas": [
         {
@@ -781,34 +763,16 @@
           "id": "mar-lancar",
           "data": "2027-03-08",
           "frente": "botica",
-          "texto": "Lançar o Glamour Kit, em venda direta: Instagram, Coven e grupos.",
+          "texto": "Lançar a coleção Luna, em venda direta: Instagram, Coven e grupos.",
           "gps": "comecar",
           "aDecidir": false,
-          "comClaude": false
-        },
-        {
-          "id": "avulso-abrir",
-          "data": "2027-03-08",
-          "frente": "botica",
-          "texto": "Avulsos: abrir a venda do gloss e do lip tint sozinhos, no mesmo dia do Glamour Kit. Se preferir lançar só o kit primeiro, o próximo dia de começar é 27/04.",
-          "gps": "comecar",
-          "aDecidir": true,
           "comClaude": false
         },
         {
           "id": "mar-sobra",
           "data": "2027-03-15",
           "frente": "botica",
-          "texto": "Conferir quanto sobrou por kit e ajustar o preço, se precisar.",
-          "gps": "dinheiro",
-          "aDecidir": false,
-          "comClaude": false
-        },
-        {
-          "id": "avulso-conferir",
-          "data": "2027-03-15",
-          "frente": "botica",
-          "texto": "Avulsos: conferir quantos gloss e lip tints saíram sozinhos, quantos kits, e quanto sobrou em cada um.",
+          "texto": "Conferir quanto sobrou por peça e ajustar o preço, se precisar.",
           "gps": "dinheiro",
           "aDecidir": false,
           "comClaude": false
@@ -873,7 +837,7 @@
           "id": "mar-depo",
           "data": null,
           "frente": "marca",
-          "texto": "Pedir depoimento e foto a quem recebeu o kit.",
+          "texto": "Pedir depoimento e foto a quem recebeu a Luna.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -899,26 +863,17 @@
           "id": "gps-indicacao",
           "data": null,
           "frente": "botica",
-          "texto": "Do seu GPS: pedir indicação a quem gostou do kit e a quem fez consulta.",
+          "texto": "Do seu GPS: pedir indicação a quem gostou da Luna e a quem fez consulta.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false,
           "doGps": true
         },
         {
-          "id": "avulso-completar",
-          "data": null,
-          "frente": "botica",
-          "texto": "Avulsos: mandar mensagem a quem comprou gloss ou lip tint sozinho, mostrando o Glamour Kit.",
-          "gps": null,
-          "aDecidir": false,
-          "comClaude": false
-        },
-        {
           "id": "mar-baralho-envio",
           "data": null,
           "frente": "baralho",
-          "texto": "Na primeira semana: receber o lote do Destiny.exe, conferir, embalar e postar as encomendas da pré-venda, antes da semana do kit.",
+          "texto": "Na primeira semana: receber o lote do Destiny.exe, conferir, embalar e postar as encomendas da pré-venda, antes da semana da Luna.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -1014,15 +969,6 @@
           "comClaude": false
         },
         {
-          "id": "avulso-shopee",
-          "data": "2027-04-27",
-          "frente": "botica",
-          "texto": "Avulsos: pôr o gloss e o lip tint na loja da Shopee, se a regra permitir.",
-          "gps": "comecar",
-          "aDecidir": false,
-          "comClaude": false
-        },
-        {
           "id": "numeros-2027-04",
           "data": "2027-04-30",
           "frente": "marca",
@@ -1045,7 +991,7 @@
           "id": "abr-lote",
           "data": null,
           "frente": "botica",
-          "texto": "Lote do mês: repor o estoque de kits.",
+          "texto": "Lote do mês: repor o estoque da Luna.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -1084,24 +1030,6 @@
           "aDecidir": false,
           "comClaude": false,
           "repete": "mensal"
-        },
-        {
-          "id": "luna-decidir",
-          "data": null,
-          "frente": "botica",
-          "texto": "Coleção Luna: decidir quais dos oito produtos do brandbook vêm primeiro e em que mês. Ela ainda não tem data no calendário.",
-          "gps": null,
-          "aDecidir": true,
-          "comClaude": false
-        },
-        {
-          "id": "luna-regra",
-          "data": null,
-          "frente": "botica",
-          "texto": "Coleção Luna: na conversa de 15/04 com a Vigilância Sanitária, perguntar o enquadramento de cada produto, a começar pelo banho de ervas, pelo body splash e pelo perfume.",
-          "gps": null,
-          "aDecidir": false,
-          "comClaude": false
         }
       ]
     },
@@ -1197,7 +1125,7 @@
           "id": "mai-lote",
           "data": null,
           "frente": "botica",
-          "texto": "Lote do mês: repor o estoque de kits.",
+          "texto": "Lote do mês: repor o estoque da Luna.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -1228,24 +1156,6 @@
           "aDecidir": false,
           "comClaude": false,
           "repete": "mensal"
-        },
-        {
-          "id": "luna-fragrancia",
-          "data": null,
-          "frente": "botica",
-          "texto": "Coleção Luna: comparar amostras da fragrância (floral branco e musk), pedir a documentação ao fornecedor e testar em cada base.",
-          "gps": null,
-          "aDecidir": false,
-          "comClaude": false
-        },
-        {
-          "id": "luna-embalagem",
-          "data": null,
-          "frente": "botica",
-          "texto": "Coleção Luna: pedir provas físicas das embalagens, para ver cor, leitura do rótulo e material.",
-          "gps": null,
-          "aDecidir": false,
-          "comClaude": false
         }
       ]
     },
@@ -1279,7 +1189,7 @@
         "botica": 1540,
         "baralho": 440,
         "mercado": 2300,
-        "kits": 11
+        "pecas": 70
       },
       "tarefas": [
         {
@@ -1362,7 +1272,7 @@
           "id": "jun-lote",
           "data": null,
           "frente": "botica",
-          "texto": "Lote do mês: repor o estoque de kits.",
+          "texto": "Lote do mês: repor o estoque da Luna.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -1490,7 +1400,7 @@
           "id": "jul-lote",
           "data": null,
           "frente": "botica",
-          "texto": "Lote do mês: repor o estoque de kits.",
+          "texto": "Lote do mês: repor o estoque da Luna.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -1530,15 +1440,6 @@
           "aDecidir": false,
           "comClaude": false,
           "repete": "mensal"
-        },
-        {
-          "id": "luna-custos",
-          "data": null,
-          "frente": "botica",
-          "texto": "Coleção Luna: fechar custos, fornecedores, preço e cronograma, depois da janela de revisão.",
-          "gps": null,
-          "aDecidir": true,
-          "comClaude": false
         }
       ]
     },
@@ -1637,7 +1538,7 @@
           "id": "ago-lote",
           "data": null,
           "frente": "botica",
-          "texto": "Lote do mês: repor o estoque de kits.",
+          "texto": "Lote do mês: repor o estoque da Luna.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -1694,7 +1595,7 @@
         "botica": 2200,
         "baralho": 440,
         "mercado": 2700,
-        "kits": 16
+        "pecas": 100
       },
       "tarefas": [
         {
@@ -1758,7 +1659,7 @@
           "id": "set-lote",
           "data": null,
           "frente": "botica",
-          "texto": "Lote do mês: repor o estoque de kits.",
+          "texto": "Lote do mês: repor o estoque da Luna.",
           "gps": null,
           "aDecidir": false,
           "comClaude": false
@@ -2043,7 +1944,7 @@
         "botica": 2640,
         "baralho": 440,
         "mercado": 2700,
-        "kits": 19
+        "pecas": 120
       },
       "tarefas": [
         {

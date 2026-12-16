@@ -46,24 +46,9 @@
         "fev-texto",
         "fev-aquecer",
         "fev-estoque",
-        "mar-lancar"
-      ]
-    },
-    {
-      "id": "avulsos",
-      "nome": "Gloss e lip tint avulsos",
-      "oQueE": "o gloss labial (R$ 47) e o lip tint (R$ 67) vendidos sozinhos, como porta de entrada para o Glamour Kit",
-      "nota": "",
-      "passoFinal": "avulso-abrir",
-      "passos": [
-        "avulso-cores",
-        "avulso-conta",
-        "avulso-estoque",
-        "avulso-fotos",
-        "avulso-abrir",
-        "avulso-conferir",
-        "avulso-completar",
-        "avulso-shopee"
+        "mar-lancar",
+        "luna-fragrancia",
+        "luna-embalagem"
       ]
     }
   ],
@@ -78,7 +63,7 @@
     },
     {
       "passo": "mar-lancar",
-      "rotulo": "Lançamento do Glamour Kit"
+      "rotulo": "Lançamento da coleção Luna"
     },
     {
       "passo": "mar-baralho-venda",
