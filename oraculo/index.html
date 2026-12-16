@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Atendimento Oráculo Radiônico | Raquel Lopes</title>
-<meta name="description" content="1 hora de atendimento individual com oráculo, por WhatsApp ou videochamada, e um trabalho radiônico com velas personalizado. 12x de R$30,72 ou R$297 à vista.">
-<meta property="og:title" content="Atendimento Oráculo Radiônico | Raquel Lopes">
-<meta property="og:description" content="1 hora de atendimento individual e um trabalho radiônico com velas personalizado. 12x de R$30,72 ou R$297 à vista.">
+<title>Oráculo Radiônico | Raquel Lopes</title>
+<meta name="description" content="Leitura individual com o oráculo, entregue no seu WhatsApp em fotos e áudios, em até 24 horas. R$97 à vista ou 12x de R$10,03. Com o trabalho radiônico com velas, R$297 ou 12x de R$30,72.">
+<meta property="og:title" content="Oráculo Radiônico | Raquel Lopes">
+<meta property="og:description" content="Leitura individual com o oráculo no seu WhatsApp, em fotos e áudios, em até 24 horas. A partir de R$97 ou 12x de R$10,03.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#170C1A">
 <script>document.documentElement.classList.add("js");</script>
@@ -351,6 +351,21 @@
   .barra .valor{color:#FFDDF0}.barra .valor strong{color:#fff;font-style:italic}
   .barra .btn{background:var(--claro);color:#4A1247;border-color:#A14A94;text-shadow:none;box-shadow:inset 0 1px 0 #fff,0 3px 0 #3C0F3D}
 
+
+/* duas opções de investimento: a leitura e a leitura com o trabalho */
+.opcoes{display:grid;gap:2.4rem;margin-top:2.5rem}
+.opcoes .oferta-box{margin:0 auto;width:100%}
+@media (min-width:900px){.opcoes{grid-template-columns:1fr 1fr;align-items:start;gap:1.8rem}}
+.oferta-box.simples::after{content:"oraculo.exe"}
+.oferta-box.dest::after{content:"oraculo-e-trabalho.exe"}
+.oferta-box .sub{margin:.6rem 0 0;font-size:1rem;color:var(--texto-suave)}
+.oferta-box.dest{border-color:#FF9FD3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 0 1px #2B0F33,0 0 44px rgba(255,138,203,.45),0 16px 40px rgba(0,0,0,.55)}
+.fita{display:inline-block;margin-bottom:1rem;padding:.4em 1em;border-radius:5px;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4A1247;background:linear-gradient(180deg,#FFFFFF 0%,#FFD9EE 55%,#F7B4DA 100%);border:1px solid #A14A94;box-shadow:0 2px 0 #3C0F3D}
+.soma{list-style:none;padding:0;margin:0 0 1.6rem;text-align:left;font-size:.95rem;color:var(--texto-suave)}
+.soma li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5rem 0;border-bottom:1px dashed var(--linha)}
+.soma s{color:#E9B8D6;white-space:nowrap}
+.soma .tot{border-bottom:0;color:#fff;font-weight:600}
+.soma .tot span:last-child{white-space:nowrap}
 </style>
 <!-- Pixel da Meta (2279176922944295): conta a visita à página e o clique que leva ao pagamento -->
 <script>
@@ -380,17 +395,17 @@ fbq('track','PageView');
     </div>
     <p class="eyebrow entra">Oráculo Radiônico</p>
     <h1 class="entra">Clareza para o que está <em>pesando em você</em></h1>
-    <p class="lead entra">Uma hora de atendimento individual com o oráculo, no seu ritmo e sem julgamentos. Depois, preparo um trabalho radiônico com velas pensado para os temas que surgirem no nosso encontro.</p>
+    <p class="lead entra">Uma leitura individual com o oráculo, feita só para o que você trouxer, sem julgamentos. Você recebe tudo no seu WhatsApp, em fotos e áudios, em até 24 horas.</p>
     <ul class="selos entra">
-      <li>1h de atendimento individual</li>
-      <li>WhatsApp ou Google Meet</li>
-      <li>Trabalho radiônico com velas</li>
+      <li>Leitura individual</li>
+      <li>Fotos e áudios no WhatsApp</li>
+      <li>Entrega em até 24 horas</li>
     </ul>
     <div class="entra">
-      <a class="btn" href="https://pay.kiwify.com.br/lVIGqFl">Quero agendar meu atendimento
+      <a class="btn" href="#agendar">Quero a minha leitura
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
       </a>
-      <span class="btn-nota">12x de R$30,72 ou R$297 à vista</span>
+      <span class="btn-nota">A partir de 12x de R$10,03 ou R$97 à vista</span>
     </div>
   </div>
   <span class="rolar" aria-hidden="true"></span>
@@ -416,11 +431,11 @@ fbq('track','PageView');
   <!-- Solução -->
   <section class="faixa">
     <div class="wrap texto">
-      <p class="eyebrow revela">O atendimento</p>
-      <h2 class="revela">Um encontro só seu, <em>do começo ao fim</em></h2>
-      <p class="revela">O Atendimento Oráculo Radiônico é o único formato em que atendo. Não há pacotes para comparar nem escolhas difíceis: existe <strong>uma hora dedicada inteiramente a você</strong> e ao tema que você quiser trazer.</p>
-      <p class="revela">Durante o atendimento, abrimos o oráculo e olhamos com calma para o seu momento. Você fala, pergunta e recebe escuta com respeito.</p>
-      <p class="revela">Quando o encontro termina, o cuidado continua: eu preparo um <strong>trabalho radiônico com velas personalizado</strong>, feito a partir dos temas que tratamos.</p>
+      <p class="eyebrow revela">A leitura</p>
+      <h2 class="revela">Uma leitura só sua, <em>do começo ao fim</em></h2>
+      <p class="revela">No Oráculo Radiônico, você me conta o tema ou a área da vida que quer olhar, e eu abro o oráculo para você. <strong>A leitura é feita só para a sua pergunta</strong>, com calma e sem respostas prontas.</p>
+      <p class="revela">Você recebe tudo pelo WhatsApp: as fotos das cartas e os áudios com a minha leitura, <strong>em até 24 horas</strong>. Dá para ouvir no seu tempo e voltar a eles quando quiser.</p>
+      <p class="revela">E, se você quiser ir além da leitura, existe a opção com o <strong>trabalho radiônico com velas</strong>: um tratamento para a área que você escolher, preparado por mim a partir do que o oráculo mostrou.</p>
     </div>
   </section>
 
@@ -429,69 +444,56 @@ fbq('track','PageView');
     <div class="wrap-larga">
       <div class="centro">
         <p class="eyebrow revela">O que você recebe</p>
-        <h2 class="revela">Tudo o que está <em>incluído</em></h2>
+        <h2 class="revela">O que está <em>na leitura</em></h2>
       </div>
       <div class="entrega">
         <article class="item revela">
           <span class="num">01</span>
-          <h3>1 hora de atendimento individual</h3>
-          <p>Um tempo reservado só para você, com atenção inteira ao que você trouxer.</p>
+          <h3>Leitura individual com o oráculo</h3>
+          <p>Feita para o tema ou a área da vida que você escolher.</p>
           <dl>
             <dt>Por que importa</dt>
-            <dd>Dá espaço para olhar com calma, sem pressa e sem respostas prontas.</dd>
+            <dd>Dá nome ao que está pesando e mostra por onde olhar.</dd>
             <dt>O que você leva</dt>
-            <dd>A leitura do oráculo sobre o seu momento e as suas perguntas.</dd>
+            <dd>A leitura do oráculo sobre o seu momento e a sua pergunta.</dd>
           </dl>
         </article>
         <article class="item revela" style="--d:.1s">
           <span class="num">02</span>
-          <h3>O formato que for melhor para você</h3>
-          <p>Fotos e áudio pelo WhatsApp ou videochamada pelo Google Meet. Você escolhe.</p>
+          <h3>Fotos e áudios no seu WhatsApp</h3>
+          <p>As fotos das cartas e a minha leitura em áudio, direto na nossa conversa.</p>
           <dl>
             <dt>Por que importa</dt>
-            <dd>O atendimento chega até você, onde estiver e do jeito mais confortável.</dd>
+            <dd>Você ouve no seu tempo, onde estiver, sem precisar marcar horário.</dd>
             <dt>O que você leva</dt>
-            <dd>No WhatsApp, as fotos e os áudios ficam com você para rever quando quiser.</dd>
+            <dd>Um registro que fica com você para rever quando quiser.</dd>
           </dl>
         </article>
         <article class="item revela" style="--d:.2s">
           <span class="num">03</span>
-          <h3>Trabalho radiônico com velas</h3>
-          <p>Preparado por mim depois do atendimento, a partir do que conversamos.</p>
+          <h3>Entrega em até 24 horas</h3>
+          <p>Depois que você me envia o tema, a leitura chega em até 24 horas.</p>
           <dl>
             <dt>Por que importa</dt>
-            <dd>O cuidado não termina quando a nossa hora acaba.</dd>
+            <dd>Você não fica dias esperando por uma resposta.</dd>
             <dt>O que você leva</dt>
-            <dd>Um trabalho personalizado para os temas tratados no seu atendimento.</dd>
+            <dd>Clareza ainda com o assunto fresco.</dd>
           </dl>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Formatos e passos -->
+  <!-- Passos -->
   <section class="faixa">
     <div class="wrap">
       <p class="eyebrow revela">Como acontece</p>
-      <h2 class="revela">Do jeito que for <em>mais confortável</em></h2>
-      <div class="formatos">
-        <div class="formato revela">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 27l1.8-5.4A11 11 0 1 1 11 25.6Z"/><path d="M12 13h8M12 17h5"/></svg>
-          <h3>Pelo WhatsApp</h3>
-          <p>Envio as fotos das cartas e explico tudo por áudio. Você responde com tranquilidade dentro da nossa hora, e o registro fica guardado na conversa.</p>
-        </div>
-        <div class="formato revela" style="--d:.1s">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="16" rx="3"/><path d="M21 14l8-4v12l-8-4"/></svg>
-          <h3>Por videochamada</h3>
-          <p>Nos encontramos ao vivo pelo Google Meet. Você acompanha as cartas na mesa e conversamos frente a frente, com proximidade.</p>
-        </div>
-      </div>
-
+      <h2 class="revela">Simples, <em>do pagamento à entrega</em></h2>
       <ol class="passos">
-        <li class="revela"><h3>Você garante o seu horário</h3><p>Faz o pagamento pela Kiwify, em até 12x ou à vista.</p></li>
-        <li class="revela"><h3>Combinamos tudo pelo WhatsApp</h3><p>Depois do pagamento, o contato é pelo WhatsApp: definimos o dia, o horário e o formato do seu atendimento.</p></li>
-        <li class="revela"><h3>Vivemos a sua hora de atendimento</h3><p>Você traz o que deseja olhar, e eu conduzo a leitura do oráculo com você.</p></li>
-        <li class="revela"><h3>Eu preparo o seu trabalho radiônico</h3><p>Com velas, personalizado para os temas que apareceram no atendimento.</p></li>
+        <li class="revela"><h3>Você escolhe a sua opção</h3><p>Só a leitura, ou a leitura com o trabalho radiônico. O pagamento é pela Kiwify, em até 12x ou à vista.</p></li>
+        <li class="revela"><h3>Você me conta o tema pelo WhatsApp</h3><p>Depois do pagamento, o contato é pelo WhatsApp: você me diz a área ou a pergunta que quer olhar.</p></li>
+        <li class="revela"><h3>Eu abro o oráculo para você</h3><p>Faço a leitura com atenção inteira ao que você trouxe.</p></li>
+        <li class="revela"><h3>Você recebe em até 24 horas</h3><p>As fotos das cartas e os áudios chegam no seu WhatsApp. Na opção com o trabalho, eu preparo as velas em seguida.</p></li>
       </ol>
     </div>
   </section>
@@ -505,30 +507,54 @@ fbq('track','PageView');
       <div class="compromisso">
         <div class="revela"><h3>Acolhimento</h3><p>Você encontra respeito, escuta e nenhum julgamento, no seu tempo.</p></div>
         <div class="revela" style="--d:.08s"><h3>Sinceridade com cuidado</h3><p>Eu digo o que a leitura mostra, sempre com delicadeza.</p></div>
-        <div class="revela" style="--d:.16s"><h3>As decisões são suas</h3><p>O atendimento traz clareza. O que fazer com ela, quem escolhe é você.</p></div>
-        <div class="revela" style="--d:.24s"><h3>Sem promessas vazias</h3><p>Não garanto resultados nem prazos. O atendimento é centrado em você e no seu momento.</p></div>
+        <div class="revela" style="--d:.16s"><h3>As decisões são suas</h3><p>A leitura traz clareza. O que fazer com ela, quem escolhe é você.</p></div>
+        <div class="revela" style="--d:.24s"><h3>Sem promessas vazias</h3><p>Não garanto resultados nem digo quando as coisas vão acontecer. A leitura é centrada em você e no seu momento.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Oferta -->
+  <!-- Oferta: duas opções -->
   <section class="faixa-sangue" id="agendar">
-    <div class="wrap centro">
+    <div class="wrap-larga centro">
       <p class="eyebrow revela">Investimento</p>
-      <h2 class="revela">Atendimento <em>Oráculo Radiônico</em></h2>
-      <div class="oferta-box revela">
-        <h3>Tudo isto em um único valor</h3>
-        <ul class="pilha">
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>1 hora de atendimento individual com o oráculo</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Fotos e áudio no WhatsApp ou videochamada no Meet</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Trabalho radiônico com velas personalizado para os temas do seu atendimento</li>
-        </ul>
-        <p class="preco"><span class="x">12x</span><small>R$</small>30,72</p>
-        <p class="avista">ou <strong>R$297 à vista</strong></p>
-        <a class="btn" href="https://pay.kiwify.com.br/lVIGqFl">Quero agendar meu atendimento
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-        </a>
-        <span class="btn-nota">Pagamento seguro pela Kiwify. Depois do pagamento, o contato é pelo WhatsApp.</span>
+      <h2 class="revela">Escolha <em>a sua opção</em></h2>
+      <div class="opcoes">
+        <div class="oferta-box simples revela">
+          <h3>Oráculo Radiônico</h3>
+          <p class="sub">A leitura, no seu WhatsApp.</p>
+          <ul class="pilha">
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Leitura individual com o oráculo</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Fotos das cartas e áudios no WhatsApp</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Entrega em até 24 horas</li>
+          </ul>
+          <p class="preco"><span class="x">12x</span><small>R$</small>10,03</p>
+          <p class="avista">ou <strong>R$97 à vista</strong></p>
+          <a class="btn" href="https://pay.kiwify.com.br/BcDE2F0">Quero a minha leitura
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <span class="btn-nota">Pagamento seguro pela Kiwify. Depois do pagamento, o contato é pelo WhatsApp.</span>
+        </div>
+        <div class="oferta-box dest revela" style="--d:.1s">
+          <span class="fita">Melhor custo-benefício</span>
+          <h3>Oráculo Radiônico + trabalho com velas</h3>
+          <p class="sub">Não é só uma consulta: é um tratamento para a área que você escolher.</p>
+          <ul class="pilha">
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Tudo o que está na leitura: fotos e áudios no WhatsApp, em até 24 horas</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Trabalho radiônico com velas, personalizado para a área escolhida</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Preparado por mim depois da leitura, a partir do que o oráculo mostrou</li>
+          </ul>
+          <ul class="soma">
+            <li><span>Leitura do oráculo</span><s>R$97</s></li>
+            <li><span>Trabalho individual, quando feito à parte</span><s>R$477</s></li>
+            <li class="tot"><span>Os dois juntos</span><span>R$297</span></li>
+          </ul>
+          <p class="preco"><span class="x">12x</span><small>R$</small>30,72</p>
+          <p class="avista">ou <strong>R$297 à vista</strong></p>
+          <a class="btn" href="https://pay.kiwify.com.br/DUXlsMq">Quero a leitura com o trabalho
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <span class="btn-nota">Pagamento seguro pela Kiwify. Depois do pagamento, o contato é pelo WhatsApp.</span>
+        </div>
       </div>
     </div>
   </section>
@@ -537,31 +563,31 @@ fbq('track','PageView');
   <section>
     <div class="wrap">
       <p class="eyebrow revela">Dúvidas frequentes</p>
-      <h2 class="revela">Antes de <em>agendar</em></h2>
+      <h2 class="revela">Antes de <em>escolher</em></h2>
       <div class="faq revela">
         <details>
-          <summary>Como agendo o meu horário?</summary>
-          <p>Você faz o pagamento pela Kiwify e, em seguida, o contato acontece pelo WhatsApp. Por lá combinamos o dia, o horário e o formato do atendimento.</p>
+          <summary>Como funciona depois do pagamento?</summary>
+          <p>Você faz o pagamento pela Kiwify e, em seguida, o contato acontece pelo WhatsApp. Por lá você me conta o tema ou a área que quer olhar.</p>
         </details>
         <details>
-          <summary>Como funciona o atendimento pelo WhatsApp?</summary>
-          <p>Durante a nossa hora, envio as fotos das cartas e explico a leitura por áudio. Você pode perguntar e comentar à vontade, e tudo fica registrado na conversa.</p>
+          <summary>Em quanto tempo recebo a leitura?</summary>
+          <p>Em até 24 horas depois de me enviar o tema. Você recebe as fotos das cartas e os áudios com a leitura, direto no WhatsApp.</p>
         </details>
         <details>
-          <summary>E por videochamada?</summary>
-          <p>Nos encontramos ao vivo pelo Google Meet, pelo tempo de uma hora. Você acompanha as cartas e conversamos em tempo real.</p>
+          <summary>Qual é a diferença entre as duas opções?</summary>
+          <p>Na primeira, você recebe a leitura do oráculo. Na segunda, além da leitura, eu preparo um trabalho radiônico com velas para a área que você escolheu. Ela vale o investimento porque não é só uma consulta: é um tratamento para essa área.</p>
         </details>
         <details>
           <summary>O que é o trabalho radiônico com velas?</summary>
-          <p>É um trabalho que eu preparo depois do atendimento, com velas, personalizado para os temas que tratamos. Ele faz parte do atendimento e já está incluído no valor.</p>
+          <p>É um trabalho que eu preparo depois da leitura, com velas, personalizado para a área que você escolheu e para o que o oráculo mostrou. Feito à parte, um trabalho individual custa R$477. Junto com a leitura, os dois saem por R$297.</p>
         </details>
         <details>
           <summary>Quais são as formas de pagamento?</summary>
-          <p>Você pode pagar em 12x de R$30,72 ou R$297 à vista. O pagamento é feito pela Kiwify.</p>
+          <p>A leitura custa R$97 à vista ou 12x de R$10,03. A leitura com o trabalho custa R$297 à vista ou 12x de R$30,72. O pagamento é feito pela Kiwify.</p>
         </details>
         <details>
-          <summary>O atendimento garante algum resultado?</summary>
-          <p>Não. O atendimento é uma prática de autoconhecimento: ele oferece clareza e acolhimento, mas não promete resultados nem prazos, e não substitui acompanhamento médico, psicológico, jurídico ou financeiro.</p>
+          <summary>A leitura ou o trabalho garantem algum resultado?</summary>
+          <p>Não. São práticas de autoconhecimento e de cuidado espiritual: oferecem clareza e acolhimento, mas não prometem resultados nem dizem quando algo vai acontecer, e não substituem acompanhamento médico, psicológico, jurídico ou financeiro.</p>
         </details>
       </div>
     </div>
@@ -572,29 +598,28 @@ fbq('track','PageView');
     <div class="wrap">
       <p class="eyebrow revela">Quando você sentir que é a hora</p>
       <h2 class="revela">Estou aqui para <em>te receber</em></h2>
-      <p class="lead revela">Uma hora de atendimento individual e um trabalho radiônico com velas feito para você.</p>
+      <p class="lead revela">A leitura do oráculo no seu WhatsApp, em até 24 horas. E, se você quiser ir além, o trabalho radiônico com velas para a área que escolher.</p>
       <div class="revela">
-        <a class="btn" href="https://pay.kiwify.com.br/lVIGqFl">Quero agendar meu atendimento
+        <a class="btn" href="#agendar">Ver as duas opções
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
         </a>
-        <span class="btn-nota">12x de R$30,72 ou R$297 à vista</span>
+        <span class="btn-nota">Leitura: 12x de R$10,03 ou R$97 à vista · Com o trabalho: 12x de R$30,72 ou R$297 à vista</span>
       </div>
     </div>
   </section>
-
 </main>
 
 <footer>
   <div class="wrap">
     <span class="nome">Raquel Lopes</span>
     Oraculista · <a href="https://instagram.com/raquellopesdaily">@raquellopesdaily</a>
-    <p>O atendimento é uma prática de autoconhecimento e não substitui acompanhamento médico, psicológico, jurídico ou financeiro.</p>
+    <p>A leitura e o trabalho são práticas de autoconhecimento e de cuidado espiritual. Não prometem resultado e não substituem acompanhamento médico, psicológico, jurídico ou financeiro.</p>
   </div>
 </footer>
 
 <div class="barra" id="barra">
-  <span class="valor"><strong>12x R$30,72</strong>ou R$297 à vista</span>
-  <a class="btn" href="https://pay.kiwify.com.br/lVIGqFl">Agendar</a>
+  <span class="valor"><strong>12x R$10,03</strong>ou R$97 à vista</span>
+  <a class="btn" href="#agendar">Ver opções</a>
 </div>
 
 <script>
@@ -624,11 +649,12 @@ fbq('track','PageView');
   })();
 </script>
 <script>
-// Pixel da Meta: avisa quando alguém clica para pagar o atendimento.
+// Pixel da Meta: avisa quando alguém clica para pagar, dizendo qual das duas opções.
 (function(){try{
   document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(function(a){
     a.addEventListener('click',function(){try{
-      if(window.fbq)fbq('track','InitiateCheckout',{content_name:'Atendimento Oráculo Radiônico',currency:'BRL',value:297});
+      var comTrabalho=a.href.indexOf('DUXlsMq')>-1;
+      if(window.fbq)fbq('track','InitiateCheckout',{content_name:comTrabalho?'Oráculo Radiônico + trabalho com velas':'Oráculo Radiônico (leitura)',currency:'BRL',value:comTrabalho?297:97});
     }catch(e){}});
   });
 }catch(e){}})();
