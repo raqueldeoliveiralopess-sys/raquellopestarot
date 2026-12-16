@@ -352,6 +352,13 @@
   .barra .btn{background:var(--claro);color:#4A1247;border-color:#A14A94;text-shadow:none;box-shadow:inset 0 1px 0 #fff,0 3px 0 #3C0F3D}
 
 </style>
+<!-- Pixel da Meta (2279176922944295): conta a visita à página e o clique que leva ao pagamento -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2279176922944295');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2279176922944295&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 
@@ -615,6 +622,16 @@
     }, { threshold: 0.15 });
     alvos.forEach(function (el) { fixa.observe(el); });
   })();
+</script>
+<script>
+// Pixel da Meta: avisa quando alguém clica para pagar o atendimento.
+(function(){try{
+  document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(function(a){
+    a.addEventListener('click',function(){try{
+      if(window.fbq)fbq('track','InitiateCheckout',{content_name:'Atendimento Oráculo Radiônico',currency:'BRL',value:297});
+    }catch(e){}});
+  });
+}catch(e){}})();
 </script>
 </body>
 </html>
