@@ -57,3 +57,16 @@
   to = "https://oraculo-radionico.netlify.app/"
   status = 302
   force = true
+
+# A página do Mercado Holístico mora em um site próprio (mercadoholistico.netlify.app). Em mercado/ fica só o modelo editável.
+[[redirects]]
+  from = "/mercado"
+  to = "https://mercadoholistico.netlify.app/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/mercado/*"
+  to = "https://mercadoholistico.netlify.app/"
+  status = 302
+  force = true
