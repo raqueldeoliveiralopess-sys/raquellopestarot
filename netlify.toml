@@ -43,3 +43,17 @@
   to = "https://cursodebruxaria.netlify.app/"
   status = 302
   force = true
+
+# A página do Atendimento Oráculo Radiônico mora em um site próprio (oraculo-radionico.netlify.app).
+# O código-fonte fica guardado em oraculo/, mas este site não o serve.
+[[redirects]]
+  from = "/oraculo"
+  to = "https://oraculo-radionico.netlify.app/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/oraculo/*"
+  to = "https://oraculo-radionico.netlify.app/"
+  status = 302
+  force = true
