@@ -54,12 +54,10 @@
 /lenormand/img/*
   Cache-Control: public, max-age=31536000, immutable
 
-# COB, versão de teste Frutiger Aero (cob-aero/): casca sem cache; os roteiros de dados vêm de /cob/
+# Endereço antigo do teste do tema Frutiger Aero (cob-aero/): só redireciona para o COB; nunca guardar em cache
 /cob-aero/
   Cache-Control: no-cache
 /cob-aero/index.html
   Cache-Control: no-cache
 /cob-aero/sw.js
-  Cache-Control: no-cache
-/cob-aero/manifest.webmanifest
   Cache-Control: no-cache
