@@ -38,6 +38,8 @@ Como está montado:
 
 É publicada em **`https://cursodebruxaria.netlify.app/`**, um site separado na Netlify (projeto `cursodebruxaria`), para o endereço da plataforma não aparecer para quem ainda não assinou. O código-fonte fica aqui, em `curso/index.html` (HTML puro, com as imagens em `curso/img/`), mas este site **não** o serve: `/curso` e `/curso/*` redirecionam para o endereço novo (`netlify.toml`).
 
+**Segunda página (estética Frutiger Aero):** `curso/natureza/index.html`, publicada em `https://cursodebruxaria.netlify.app/natureza/`. Mesma oferta, mesmo texto e mesmos checkouts da página principal, com céu, relva, vidro e bolhas no lugar do visual Y2K. As imagens de `curso/natureza/img/` são recortes da arte de referência enviada pela Raquel; os prints dos apps e o retrato vêm de `curso/img/`. O script do fim da página marca `utm_content=pagina-natureza` no checkout quando o link não traz outro, para a Kiwify distinguir as vendas desta página. O `canonical` aponta para a página principal.
+
 **Para publicar uma mudança:** o site `cursodebruxaria` não está ligado ao repositório. Depois de editar `curso/`, é preciso enviar a pasta (o `index.html` e `img/` na raiz) como um deploy manual daquele site.
 
 > **Coven Physis (desde 12/12/2026).** A pedido da Raquel, o Coven deixou de ser de tradição hekatina e passou a se chamar **Coven Physis**: bruxaria natural, **sem culto a divindades**, com a pharmakeia (o ofício das ervas) e as premissas da filosofia clássica e da teurgia. O que mudou:
