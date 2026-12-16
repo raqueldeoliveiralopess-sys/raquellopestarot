@@ -1,5 +1,5 @@
 {
-  "versao": 8,
+  "versao": 9,
   "geradoEm": "2026-12-16",
   "dona": "Raquel Lopes (@raquellopesdaily)",
   "fonte": "Plano de marca pessoal 2027, versão 10 (16/12/2026), e calendário do GPS da Carreira (Clarissa Cavalcanti), de 17/12/2026 a 10/12/2027. Os passos marcados como \"Do seu GPS\" vêm do seu mapa de carreira. A marca Rachel Beauty Rituals e a coleção Luna vêm do brandbook de dezembro de 2026",
@@ -951,6 +951,15 @@
           "comClaude": false
         },
         {
+          "id": "glam-regra",
+          "data": "2027-04-15",
+          "frente": "botica",
+          "texto": "Glamour Kit: na conversa com a Vigilância Sanitária, perguntar se o bastão, o lip tint e o gloss podem ser vendidos como artesanais ou precisam de regularização na Anvisa.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
           "id": "abr-video",
           "data": "2027-04-18",
           "frente": "marca",
@@ -1030,6 +1039,24 @@
           "aDecidir": false,
           "comClaude": false,
           "repete": "mensal"
+        },
+        {
+          "id": "glam-cores",
+          "data": null,
+          "frente": "botica",
+          "texto": "Glamour Kit: decidir as cores, as receitas e as embalagens do Bastão 3 em 1 (blush, batom e sombra), do lip tint e do gloss labial.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "glam-lote",
+          "data": null,
+          "frente": "botica",
+          "texto": "Glamour Kit: fazer um primeiro lote pequeno, de teste, cronometrando. Anotar o custo e o tempo de cada peça.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
         }
       ]
     },
@@ -1066,6 +1093,15 @@
           "comClaude": false
         },
         {
+          "id": "glam-preco",
+          "data": "2027-05-04",
+          "frente": "botica",
+          "texto": "Glamour Kit: fechar o preço com os custos de verdade. Preços de partida: kit R$ 197, Bastão 3 em 1 R$ 97, lip tint R$ 67 e gloss labial R$ 47.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
           "id": "sorteio-2027-05",
           "data": "2027-05-05",
           "frente": "mercado",
@@ -1080,6 +1116,15 @@
           "data": "2027-05-06",
           "frente": "coven",
           "texto": "Convidar para a oficina nos stories. O dia 14 serve para repetir.",
+          "gps": "conversa",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "glam-aquecer",
+          "data": "2027-05-14",
+          "frente": "botica",
+          "texto": "Glamour Kit: mostrar a maquiagem nos stories e abrir a lista de interesse.",
           "gps": "conversa",
           "aDecidir": false,
           "comClaude": false
@@ -1103,12 +1148,30 @@
           "comClaude": false
         },
         {
+          "id": "glam-estoque",
+          "data": "2027-05-22",
+          "frente": "botica",
+          "texto": "Glamour Kit: produzir o estoque dos kits e do gloss e do lip tint que vão ser vendidos sozinhos.",
+          "gps": "comecar",
+          "aDecidir": false,
+          "comClaude": false
+        },
+        {
           "id": "mai-anunciantes",
           "data": "2027-05-29",
           "frente": "mercado",
           "texto": "Começar a lista de anunciantes: mandar o mídia kit para 10 marcas.",
           "gps": "comecar",
           "aDecidir": false,
+          "comClaude": false
+        },
+        {
+          "id": "glam-lancar",
+          "data": "2027-05-29",
+          "frente": "botica",
+          "texto": "Lançar o Glamour Kit, em venda direta, com o gloss e o lip tint também vendidos sozinhos. A data é sugestão: o próximo dia de começar fora da janela de revisão é 17/08.",
+          "gps": "comecar",
+          "aDecidir": true,
           "comClaude": false
         },
         {
@@ -1156,6 +1219,15 @@
           "aDecidir": false,
           "comClaude": false,
           "repete": "mensal"
+        },
+        {
+          "id": "glam-fotos",
+          "data": null,
+          "frente": "botica",
+          "texto": "Glamour Kit: fotografar o kit e cada peça, cor por cor.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
         }
       ]
     },
@@ -1220,6 +1292,15 @@
           "aDecidir": false,
           "comClaude": false,
           "doGps": true
+        },
+        {
+          "id": "glam-sobra",
+          "data": "2027-06-08",
+          "frente": "botica",
+          "texto": "Glamour Kit: conferir quantos kits e quantos avulsos saíram, e quanto sobrou em cada um.",
+          "gps": "dinheiro",
+          "aDecidir": false,
+          "comClaude": false
         },
         {
           "id": "jun-aula",
@@ -1320,6 +1401,15 @@
           "aDecidir": false,
           "comClaude": false,
           "repete": "mensal"
+        },
+        {
+          "id": "glam-completar",
+          "data": null,
+          "frente": "botica",
+          "texto": "Glamour Kit: mandar mensagem a quem comprou gloss ou lip tint sozinho, mostrando o kit.",
+          "gps": null,
+          "aDecidir": false,
+          "comClaude": false
         }
       ]
     },

@@ -77,18 +77,18 @@ const foto = (page, nome) => page.screenshot({ path: `${fotos}/${nome}.png`, ful
     janela += await A.page.locator(".calendario .dia.janela").count();
     total += Number((await A.page.textContent("#contagem-mes")).match(/de (\d+)/)[1]);
   }
-  assert.deepEqual({ marcas, dias, janela, total }, { marcas: 56, dias: 52, janela: 22 + 24 + 21, total: 160 });
+  assert.deepEqual({ marcas, dias, janela, total }, { marcas: 56, dias: 52, janela: 22 + 24 + 21, total: 170 });
   await A.page.goto(base + "/#mes/2027-01");
   assert.equal(await A.page.locator('li.passo:has-text("aulas de segunda") .aula').count(), 4);
   await A.page.click('.filtros button:has-text("Coven")');
   assert.equal(await A.page.locator("#lista-com-data > li").count(), 1);
   await A.page.click('.filtros button:has-text("Tudo")');
   await A.page.goto(base + "/#ano");
-  assert.match(await A.page.textContent("#contagem-ano"), /0 de 160 passos/);
+  assert.match(await A.page.textContent("#contagem-ano"), /0 de 170 passos/);
   assert.equal(await A.page.locator(".mes-ano").count(), 13);
-  assert.equal(await A.page.locator(".linha-tempo li").count(), 10);
+  assert.equal(await A.page.locator(".linha-tempo li").count(), 11);
   await foto(A.page, "3-ano");
-  passo("Mês e Ano: 15 em dezembro, 160 no ano, 56 marcações em 52 dias, 3 janelas, aulas uma por segunda");
+  passo("Mês e Ano: 15 em dezembro, 170 no ano, 56 marcações em 52 dias, 3 janelas, aulas uma por segunda");
 
   // ---- dois aparelhos
   const B = await abrir(browser, { viewport: { width: 1280, height: 800 } }, "computador");
@@ -222,7 +222,7 @@ const foto = (page, nome) => page.screenshot({ path: `${fotos}/${nome}.png`, ful
   await A.page.waitForSelector('li.passo:has-text("Desenhar a caneca")');
   await A.page.goto(base + "/#ano");
   await A.page.waitForSelector(".linha-tempo");
-  assert.equal(await A.page.locator(".linha-tempo li").count(), 11);
+  assert.equal(await A.page.locator(".linha-tempo li").count(), 12);
   passo("lançamentos: a coleção com 16 passos em ordem; criar um novo, com sugestão de dia de começar");
 
   // ---- calendário do celular e cópia de segurança

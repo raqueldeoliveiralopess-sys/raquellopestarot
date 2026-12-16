@@ -50,6 +50,25 @@
         "luna-fragrancia",
         "luna-embalagem"
       ]
+    },
+    {
+      "id": "glamour-kit",
+      "nome": "Glamour Kit",
+      "oQueE": "a sua maquiagem do dia a dia em versão natural: Bastão 3 em 1 (blush, batom e sombra), lip tint e gloss labial, em kit ou avulsos",
+      "nota": "Vem depois da coleção Luna. A data de 29/05 é sugestão. Preços de partida: kit R$ 197, bastão R$ 97, lip tint R$ 67 e gloss R$ 47. Falta confirmar com a Vigilância Sanitária se maquiagem pode ser vendida como artesanal.",
+      "passoFinal": "glam-lancar",
+      "passos": [
+        "glam-cores",
+        "glam-regra",
+        "glam-lote",
+        "glam-preco",
+        "glam-fotos",
+        "glam-aquecer",
+        "glam-estoque",
+        "glam-lancar",
+        "glam-sobra",
+        "glam-completar"
+      ]
     }
   ],
   "marcos": [
@@ -76,6 +95,10 @@
     {
       "passo": "abr-shopee",
       "rotulo": "Loja da Rachel Beauty Rituals na Shopee"
+    },
+    {
+      "passo": "glam-lancar",
+      "rotulo": "Lançamento do Glamour Kit"
     },
     {
       "passo": "jun-aula",
