@@ -6,13 +6,16 @@ Os flashcards seguem o modelo do Anki (SM-2 simplificado): cada carta tem uma da
 
 ## Tema visual
 
-> **Grimório Arcano em estética Y2K (desde 16/12/2026, pedido da Raquel).** O app do Grimório Arcano (`index.html`) e a página de vendas dele (`vendas/index.html`) saíram do verde-musgo e ganharam um tema próprio, "dark feminine cyber witch", nostálgico como os computadores dos anos 2000: área de trabalho escura em ameixa, janelas rosa com barra de título e botões de janela, botões em relevo, barra de tarefas no lugar do menu, barras de progresso em blocos e títulos cromados (Playfair Display itálico; rótulos em Pixelify Sans). É um desenho próprio: não usa logotipo, papel de parede nem ícones de nenhum sistema.
-> - O tema fica num bloco no fim do `<style>` de cada arquivo, marcado `TEMA Y2K`. Fora das janelas a escrita é clara (variáveis de `:root`); dentro delas é escura (as mesmas variáveis são redefinidas na lista de janelas). Bloco novo de fundo claro precisa entrar nessa lista.
-> - O tema é um só nos modos claro e escuro do aparelho; o bloco antigo de modo escuro do app está desligado (`@media not all`).
-> - No app, um trecho no fim do script dá a cada janela um nome de arquivo na barra de título, tirado do rótulo dela ("carta-do-dia.exe"). É só enfeite.
-> - Ícone e manifesto do Arcano em ameixa e rosa; cache `tarot-estudo-v42`.
-> - **A página `vendas/` continua fora do ar** (o `netlify.toml` redireciona `/vendas`): ela vende o Grimório sozinho por R$ 29,90 no checkout antigo, e desde 30/11/2026 o Grimório só é vendido dentro do Coven. O webhook não libera acesso para compra feita nesse checkout. Reativar é decisão da Raquel.
-> - O COB, o Grimório Lenormand e a página de vendas do COB continuam em verde-musgo e branco, descritos abaixo.
+> **Estética Y2K (desde 16/12/2026, pedido da Raquel).** Nostálgica como os computadores dos anos 2000, "dark feminine cyber witch". Há duas versões da mesma ideia:
+> - **Apps (COB, Grimório Arcano e Grimório Lenormand): versão cinza, para não cansar a vista.** Área de trabalho escura em ameixa, **janelas cinza** com barra de título roxa e botões de janela, botões em relevo, **barra de tarefas cinza** no lugar do menu, barras de progresso em blocos e títulos cromados (Playfair Display itálico; rótulos em Pixelify Sans). Sem rosa e sem estrelas no fundo.
+> - **Páginas de vendas (`curso/` e `vendas/`): versão rosa**, com as mesmas janelas e botões, em rosa e ameixa, também sem estrelas no fundo. Na página do COB as seções claras são janelas de largura inteira (`data-win` dá o nome que aparece na barra).
+> - É um desenho próprio: não usa logotipo, papel de parede nem ícones de nenhum sistema.
+> - O tema fica num bloco no fim do `<style>` de cada arquivo, marcado `TEMA Y2K`. Fora das janelas a escrita é clara (variáveis de `:root`); dentro delas é escura (as mesmas variáveis são redefinidas na lista de janelas). Bloco novo de fundo claro precisa entrar nessa lista. No COB e no Lenormand, acerto e erro usam `--ok` e `--no`, que mudam conforme o fundo.
+> - O tema é um só nos modos claro e escuro do aparelho; os blocos antigos de modo escuro dos apps estão desligados (`@media not all`).
+> - Nos apps, um trecho no fim do script dá a cada janela um nome de arquivo na barra de título, tirado do rótulo dela ("carta-do-dia.exe"), e deixa sem cromado os títulos que têm emoji. É só enfeite.
+> - Ícones e manifestos dos três apps em ameixa e prata; caches `tarot-estudo-v43`, `cob-v38` e `lenormand-v10`.
+> - **A página `vendas/` (Grimório Arcano sozinho) continua fora do ar** (o `netlify.toml` redireciona `/vendas`): ela vende o Grimório por R$ 29,90 no checkout antigo, e desde 30/11/2026 o Grimório só é vendido dentro do Coven. O webhook não libera acesso para compra feita nesse checkout. Reativar é decisão da Raquel.
+> - O texto abaixo descreve os temas anteriores (preto e branco, depois verde-musgo); a montagem por variáveis é a mesma.
 
 Os três apps (COB, Grimório Arcano e Grimório Lenormand) usam a mesma paleta da página de vendas do Coven Physis (desde 12/12/2026, pedido da Raquel): **verde-musgo escuro (`#2C3A1F`) e branco, com a escrita em preto**, e títulos em Grenze Gotisch. O tema segue o modo do aparelho:
 
