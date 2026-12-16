@@ -348,6 +348,13 @@ body{padding-bottom:74px}
   .bt{transition:none}
 }
 </style>
+<!-- Pixel da Meta (2279176922944295): conta a visita à página e o clique que leva ao pagamento -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2279176922944295');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2279176922944295&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 
@@ -791,6 +798,17 @@ body{padding-bottom:74px}
   if(!g.utm_content)g.utm_content='pagina-natureza';
   document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(function(a){
     var u=new URL(a.href);Object.keys(g).forEach(function(n){if(nomes.indexOf(n)>-1)u.searchParams.set(n,g[n]);});a.href=u.toString();});
+}catch(e){}})();
+</script>
+<script>
+// Pixel da Meta: avisa quando alguém clica para pagar, dizendo qual plano.
+(function(){try{
+  document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(function(a){
+    a.addEventListener('click',function(){try{
+      var anual=a.href.indexOf('hGoGdyA')>-1;
+      if(window.fbq)fbq('track','InitiateCheckout',{content_name:anual?'COB plano anual':'COB plano mensal',currency:'BRL',value:anual?98:20});
+    }catch(e){}});
+  });
 }catch(e){}})();
 </script>
 </body>
