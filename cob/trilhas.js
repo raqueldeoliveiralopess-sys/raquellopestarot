@@ -12,6 +12,7 @@
 //            e não são sugeridos na tela Hoje enquanto houver trilha do programa por fazer.
 // Desde 12/2026 o Coven se chama Coven Physis e não cultua divindades: o programa são as três primeiras trilhas
 // (bruxaria natural, pharmakeia, filosofia clássica e teurgia). Deuses gregos, Hekate e Wicca ficaram como estudo opcional.
+// Em 17/12/2026 entrou um quarto estudo opcional: Umbanda e Candomblé (leitura para conhecer; a prática é das casas).
 // Se a admin trocar o arquivo de um livro na Estante, a trilha continua achando pelo título.
 // Ao mudar este arquivo, suba o ?v= no index.html e o CACHE no sw.js.
 window.TRILHAS=[
@@ -378,5 +379,72 @@ window.TRILHAS=[
       }
     ],
     fim:'Você conheceu a Wicca por dentro: no que ela acredita, como celebra e como se pratica. Fique com o que conversa com o seu caminho e leve as dúvidas ao Covil de Estudos.'
+  },
+  {
+    id:'umbanda',
+    selo:'Estudo opcional',
+    opcional:true,
+    convite:'Estudo opcional: comece quando quiser',
+    leque:['lendas-africanas-orixas','livro-essencial-umbanda','candomble-bem-explicado'],
+    titulo:'Umbanda e Candomblé: conhecer antes de visitar',
+    resumo:'Nove leituras para entender a história da Umbanda, os orixás e o Candomblé, e chegar a um terreiro sabendo o que acontece ali e como se portar.',
+    porque:'A Umbanda e o Candomblé são religiões brasileiras de matriz africana, com casas, sacerdócio e iniciação próprios. É um estudo opcional, fora do programa do Coven Physis: aqui se lê para conhecer e respeitar. Fundamento, mediunidade e iniciação se aprendem dentro de uma casa, com quem a dirige.',
+    etapas:[
+      {
+        id:'e1', nome:'Fundamentos',
+        objetivo:'Conhecer a história que a Umbanda conta de si, o vocabulário de um terreiro e os mitos dos orixás.',
+        livros:[
+          {id:'livro-essencial-umbanda', titulo:'O Livro Essencial de Umbanda', autor:'Ademir Barbosa Júnior',
+            nota:'Um panorama didático: orixás, guias, linhas de trabalho, rituais e o vocabulário do terreiro. São mais de quinhentas páginas, feitas para consulta. Nesta etapa, leia as partes sobre a história, os orixás e os guias, e volte ao resto quando precisar.',
+            achar:[['livro essencial','umbanda']], prefere:['barbosa']},
+          {id:'historia-da-umbanda', titulo:'História da Umbanda', autor:'Apostila da Sociedade Espiritualista Mata Virgem',
+            nota:'Cinco páginas de um curso de Umbanda, com a narrativa mais contada da fundação: Zélio de Moraes e o Caboclo das Sete Encruzilhadas, em 1908. Leia como o relato que muitas casas adotam, e não como a única história: pesquisadores apontam práticas parecidas antes dessa data.',
+            achar:[['historia da umbanda']]},
+          {id:'lendas-africanas-orixas', titulo:'Lendas Africanas dos Orixás', autor:'Pierre Fatumbi Verger',
+            nota:'Mitos curtos dos orixás, recolhidos por Verger na tradição iorubá, com desenhos de Carybé. É a leitura mais leve da trilha e ajuda a entender por que cada orixá tem as suas cores, as suas comidas e os seus cantos.',
+            achar:[['lendas africanas','orixas']], prefere:['verger']}
+        ],
+        pratica:{id:'p1',
+          texto:'No seu grimório, faça um glossário com dez palavras que apareceram nas leituras (por exemplo: orixá, guia, gira, médium, terreiro, linha). Depois escolha três orixás e anote, para cada um, um mito que você leu e em qual livro ele está. Onde dois autores disserem coisas diferentes, registre as duas versões.',
+          dica:'Cores, dias e comidas mudam de uma casa para outra. Divergência entre as fontes é dado de estudo, e não erro seu.'}
+      },
+      {
+        id:'e2', nome:'Aprofundamento',
+        objetivo:'Entender o culto aos orixás na África e na Bahia, o Candomblé e em que ele difere da Umbanda.',
+        livros:[
+          {id:'orixas-verger', titulo:'Orixás', autor:'Pierre Fatumbi Verger',
+            nota:'O estudo clássico de Verger sobre o culto aos orixás na África e no Brasil: de onde vem cada um e como é cultuado lá e cá. O arquivo da Estante traz só o texto; as fotografias de campo estão na edição impressa. Liga os mitos da etapa anterior à religião como ela é vivida.',
+            achar:[['verger','orixas']], fora:['lendas']},
+          {id:'candomble-bem-explicado', titulo:'O Candomblé Bem Explicado', autor:'George Maurício (Odé Kileuy) e Vera de Oxaguiã',
+            nota:'Dois sacerdotes explicam o Candomblé por dentro: as nações Bantu, Iorubá e Fon, a hierarquia da casa, a iniciação e as festas. É longo e serve de consulta. Leia para entender onde o Candomblé e a Umbanda se encontram e onde se separam.',
+            achar:[['candomble bem explicado']]},
+          {id:'umbanda-pe-no-chao', titulo:'Umbanda Pé no Chão', autor:'Norberto Peixoto',
+            nota:'O dia a dia de um terreiro e a mediunidade, em um guia de estudos que o autor apresenta como orientado pelo espírito Ramatís. É uma vertente da Umbanda entre várias, próxima do espiritismo. Leia sabendo disso e compare com o que os outros livros dizem.',
+            achar:[['umbanda pe no chao']]}
+        ],
+        pratica:{id:'p2',
+          texto:'Em duas colunas, compare a Umbanda e o Candomblé: origem, quem dirige a casa, como se entra, a língua dos cantos e quem se manifesta no rito. Ao lado de cada linha, anote de qual livro veio a informação. Feche com três perguntas que as leituras ainda não responderam.',
+          dica:'Não existe uma Umbanda só nem um Candomblé só. Se uma comparação não fechar, escreva "depende da casa".'}
+      },
+      {
+        id:'e3', nome:'Prática',
+        objetivo:'Ver de perto a rotina de quem se desenvolve como médium, o lugar das ervas e a conduta que uma casa espera de quem chega.',
+        livros:[
+          {id:'diario-medium-iniciante', titulo:'Diário de um Médium Iniciante', autor:'Leonardo Montes',
+            nota:'O autor conta em primeira pessoa o próprio desenvolvimento mediúnico na Umbanda, com dúvidas e tropeços. Vale como relato de uma pessoa em uma casa, e mostra que esse caminho é acompanhado, e não solitário.',
+            achar:[['diario','medium iniciante']]},
+          {id:'magia-sete-ervas', titulo:'A Magia Divina das Sete Ervas Sagradas', autor:'Rubens Saraceni',
+            nota:'As ervas segundo a Umbanda Sagrada, a escola de Rubens Saraceni. Outras casas usam as ervas de outro modo. Leia como estudo: banho de ervas é de uso externo, com teste na pele antes, e erva nenhuma substitui cuidado médico.',
+            achar:[['magia divina','ervas sagradas']]},
+          {id:'manual-doutrinario-umbandista', titulo:'Manual Doutrinário, Ritualístico e Comportamental Umbandista', autor:'Supervisão de Rubens Saraceni; coordenação de Lurdes de Campos Vieira',
+            nota:'Doutrina, rito e conduta dentro do terreiro, em textos de vários autores da mesma escola de Saraceni. É longo: nesta trilha, leia as partes sobre comportamento e sobre o que se espera de quem frequenta. Cada casa tem as suas regras, e a regra da casa vale mais do que a do livro.',
+            achar:[['manual doutrinario']]}
+        ],
+        pratica:{id:'p3',
+          texto:'Escreva o seu roteiro de visita: como se informar sobre a casa antes de ir, o que vestir, o que não fazer e a quem perguntar na chegada. Se você quiser e houver uma casa de confiança por perto, vá a uma gira aberta ao público só para assistir, seguindo as regras de lá. Em casa, anote o que reconheceu das leituras e o que foi diferente.',
+          dica:'Visitar não é compromisso, e ninguém precisa ir. Fotografar, filmar ou tocar em objetos do rito, só com a permissão da casa.'}
+      }
+    ],
+    fim:'Você conheceu a Umbanda e o Candomblé pelos livros: a história, os orixás e a vida de um terreiro. O passo seguinte, se você quiser dar, é dentro de uma casa, com quem a dirige. Leve as dúvidas ao Covil de Estudos.'
   }
 ];
