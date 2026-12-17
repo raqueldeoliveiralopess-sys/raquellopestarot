@@ -53,6 +53,11 @@
   Cache-Control: public, max-age=31536000, immutable
 /lenormand/img/*
   Cache-Control: public, max-age=31536000, immutable
+# A arte do Destiny.exe só é entregue ao app (netlify/edge-functions/protege-cartas.js); o Vary impede o navegador de
+# reaproveitar, ao abrir o endereço direto, a cópia que ele guardou quando o app pediu a imagem.
+/lenormand/img/destiny/*
+  Vary: Sec-Fetch-Dest, Sec-Fetch-Site
+  X-Robots-Tag: noindex, noimageindex
 
 # Endereço antigo do teste do tema Frutiger Aero (cob-aero/): só redireciona para o COB; nunca guardar em cache
 /cob-aero/
