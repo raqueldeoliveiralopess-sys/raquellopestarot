@@ -75,7 +75,7 @@ input[type=text],input[type=email]{width:100%;min-height:50px;border:1px solid v
 .lc::after{content:"";position:absolute;inset:5%;border:1px solid var(--line);border-radius:6px;pointer-events:none}
 .lc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lc.com-img::after{display:none}
-.lc.com-img{aspect-ratio:520/697;padding:0;background:#D5D1DA;border-color:#ADA3BA}
+.lc.com-img{aspect-ratio:971/1619;padding:0;background:#4A1226;border-color:#7A3350}
 .lc.com-img .num{display:none}
 .zoomb{border:none;background:none;padding:0;display:block;width:100%;cursor:zoom-in}
 .zoom{position:fixed;inset:0;z-index:30;background:rgba(26,17,35,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));border:none;width:100%;cursor:zoom-out;color:#E0DDE3}
@@ -512,7 +512,7 @@ nav button.on{color:#ECE9E4;background:#2A2826}
 </head>
 <body>
 <div id="app"><main id="main"></main><nav id="nav" hidden></nav></div>
-<script src="cartas.js?v=5"></script>
+<script src="cartas.js?v=6"></script>
 <script src="tiragens.js?v=3"></script>
 <script src="config.js"></script>
 <script src="auth.js?v=1"></script>
@@ -574,7 +574,7 @@ function face(c,extra,modo){
   return c.img&&modo!=='n'?`<div class="lc com-img ${extra||''}"><img src="${esc(modo==='g'?c.img:c.img.replace(/([^\/]+)$/,'p/$1'))}" alt="${c.n}, ${esc(c.nome)}" loading="lazy" decoding="async"><span class="num" aria-hidden="true">${c.n}</span></div>`
     :`<div class="lc ${extra||''}"><span class="num">${c.n}</span><span class="npe ${cor}"><span>${esc(v)}</span><span>${s}</span></span><span class="nome">${esc(c.nome)}</span><span class="orn"></span><span class="cur">${esc(c.naipe)}</span></div>`;
 }
-const verso=()=>`<div class="lc verso" aria-label="Carta virada"><span class="lua"></span></div>`;
+const verso=()=>`<div class="lc verso com-img"><img src="img/destiny/p/verso.webp" alt="Carta virada" decoding="async"></div>`;
 const tag=c=>{const t=TIPO[c.tipo]||['neu',c.tipo];return `<span class="tag ${t[0]}">${t[1]}</span>`;};
 
 // ---------- repetição espaçada ----------
@@ -683,7 +683,7 @@ function telaCartas(){
   <input class="search" id="busca" type="search" placeholder="Buscar por nome, número ou palavra" autocomplete="off" value="${esc(V.busca||'')}" aria-label="Buscar cartas">
   <div class="pills">${[['todas','Todas'],['favorável','Positivas'],['neutra','Neutras'],['desafiadora','Negativas']].map(([v,n])=>`<button class="pill ${f===v?'on':''}" data-act="filtro" data-v="${v}">${n}</button>`).join('')}</div>
   <div id="grade">${gradeCartas()}</div>
-  ${C[0].img?`<p class="note">Estas são as cartas do Jogo da Esperança, de 1799, o baralho que deu origem ao Lenormand. No alto de cada uma há duas cartas de baralho: à esquerda a do baralho alemão, à direita a do baralho francês, que é a usada nas fichas.</p>`:''}`;
+  ${C[0].img?`<p class="note">Estas são as cartas do Destiny.exe, o baralho Lenormand criado por Raquel Lopes. No canto de cada uma está a carta de baralho que a acompanha, a mesma que aparece nas fichas.</p>`:''}`;
 }
 function telaCarta(r){
   const c=carta(r[1]);if(!c)return telaCartas();
@@ -936,7 +936,7 @@ function telaConta(){
   <a class="row" href="../"><span class="ic">✦</span><span class="t"><span class="n">Grimório Arcano</span><span class="s">O estudo das 78 cartas do tarot</span></span><span class="chev">${I.chev}</span></a>
   ${leituraIndicada()}
   ${window.temaApp?`<div class="card">${temaApp.seletor()}</div>`:''}
-  ${C[0].img?`<p class="note">As imagens são do Jogo da Esperança (Das Spiel der Hoffnung), criado por Johann Kaspar Hechtel e publicado em Nuremberg por volta de 1799. É o baralho que deu origem ao Lenormand e está em domínio público. O exemplar fotografado pertence ao Museu Britânico; imagem via Wikimedia Commons.</p>`:''}
+  ${C[0].img?`<p class="note">As cartas são do Destiny.exe, o baralho Lenormand criado por Raquel Lopes. A arte é de uso exclusivo do Grimório Lenormand.</p>`:''}
   <p class="note">Leituras são práticas de orientação. Não prometem resultado e não substituem acompanhamento médico, psicológico, jurídico ou financeiro.</p>
   ${A&&A.enabled?`<button class="link" data-act="sair" style="align-self:center">Sair desta conta</button>`:''}`;
 }

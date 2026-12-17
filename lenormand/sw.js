@@ -1,9 +1,9 @@
 // Grimório Lenormand — service worker (escopo /lenormand/, separado do COB e do Grimório Arcano)
 // index.html, config.js e manifest: rede primeiro. Scripts com ?v=N, ícones, imagens das cartas e fontes: cache primeiro.
 // Ao mudar cartas.js, tiragens.js ou auth.js, suba o ?v= no index.html e o CACHE aqui.
-const CACHE='lenormand-v12';
+const CACHE='lenormand-v13';
 const SHELL=['./','index.html','config.js','manifest.webmanifest'];
-const STATIC=['cartas.js?v=5','tiragens.js?v=3','auth.js?v=1','../vendor/supabase-2.117.2.js','icon-192.png','icon-512.png'];
+const STATIC=['cartas.js?v=6','img/destiny/p/verso.webp','tiragens.js?v=3','auth.js?v=1','../vendor/supabase-2.117.2.js','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(async c=>{
