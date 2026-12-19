@@ -2,8 +2,8 @@
 """Gera pantene/index.html (gancho, legenda palavra por palavra, janela retrô, etiquetas, estrelas, sons CC0).
 Rodar na raiz do projeto: python3 edicoes/2026-12-19b/montar.py"""
 import html
-DUR = 25.6
-CORTES = [3.384, 5.496, 9.208, 10.328, 11.072, 12.728, 15.2, 16.7, 20.86, 22.78]   # emendas do base.mp4
+DUR = 24.7
+CORTES = [3.384, 5.496, 9.208, 10.328, 11.072, 12.728, 15.2, 16.7, 19.96, 21.88]   # emendas do base.mp4
 CENA2, CENA3, CENA4 = 3.384, 12.728, 16.7                                    # bancada -> pote -> braço
 # grupos de legenda: (palavras [(texto, início)], fim, palavras-chave, estilo)
 G = [
@@ -28,9 +28,8 @@ G = [
  ([("no",14.61),("braço",14.65)], 15.22, {"braço"}, ""),
  ([("Olhe",15.29),("esse",15.47)], 15.68, set(), ""),
  ([("efeito",15.70),("glow",16.04)], 16.70, {"glow"}, "cromo"),
-] + [([(w, round(CENA4 + t, 2)) for w, t in ws], round(CENA4 + f, 2), k, e) for ws, f, k, e in [
+] + [([(w, round(CENA4 - 0.9 + t, 2)) for w, t in ws], round(CENA4 - 0.9 + f, 2), k, e) for ws, f, k, e in [
  # trecho da finalização (tempos locais do trecho)
- ([("nos",0.03),("meus",0.15),("fios",0.52)], 0.90, {"fios"}, ""),
  ([("deixar",0.92),("o",1.39),("cabelo",1.47)], 1.91, set(), ""),
  ([("bem",1.93),("hidratado",2.19)], 3.00, {"hidratado"}, "check"),
  ([("ao",3.02),("longo",3.07),("do",3.41),("dia",3.58),("a",3.72),("dia",3.83)], 4.14, set(), "peq"),
@@ -42,13 +41,13 @@ G = [
  ([("nessas",7.35),("festas",7.54)], 7.77, {"festas"}, ""),
  ([("de",7.79),("fim",7.89),("de",8.04),("ano",8.27)], 8.90, set(), ""),
 ]]
-BRILHOS = [0.0, 1.97, 3.01, 8.60, 11.14, 16.04, 22.33, 23.64, 24.97]
-TITULOS = [(0, "diamond-glow.exe"), (CENA2, "máscara.exe"), (CENA3, "glow.exe"), (CENA4, "finalização.exe"), (20.86, "resultado.exe")]
+BRILHOS = [0.0, 1.97, 3.01, 8.60, 11.14, 16.04, 21.43, 22.74, 24.07]
+TITULOS = [(0, "diamond-glow.exe"), (CENA2, "máscara.exe"), (CENA3, "glow.exe"), (CENA4, "finalização.exe"), (19.96, "resultado.exe")]
 # sons (arquivo, início, volume) — todos CC0, ver assets/sfx/LICENCAS.md
 SONS = [("whoosh",0.0,.5),("sininho",0.10,.4),("clique",0.48,.35),("pop",1.46,.4),("brilho",1.97,.45),
         ("sininho",3.01,.3),("whoosh2",3.36,.4),("whoosh",5.47,.3),("brilho",8.60,.35),("pop",9.81,.4),
         ("sininho",11.14,.35),("whoosh2",12.70,.4),("brilho",16.04,.4),
-        ("whoosh",16.67,.45),("pop",18.89,.4),("whoosh2",20.84,.35),("sininho",22.33,.35),("brilho",23.64,.4),("clique",24.24,.3),("sininho",24.97,.35)]
+        ("whoosh",16.67,.45),("pop",17.99,.4),("whoosh2",19.94,.35),("sininho",21.43,.35),("brilho",22.74,.4),("clique",23.34,.3),("sininho",24.07,.35)]
 
 grupos_html, js = [], []
 for i, (ws, fim, chaves, estilo) in enumerate(G):
@@ -72,7 +71,7 @@ for a, b in zip(pts, pts[1:]):
     js.append(f'tl.fromTo("#quadro", {{scale:{z}}}, {{scale:{z+0.045:.3f}, duration:{b-a:.3f}, ease:"none", immediateRender:false}}, {a:.3f});')
     z = 1.08 if z == 1.0 else 1.0
 # clarão no "Glow" e nas trocas de cena
-for t, o in [(1.97, .32), (CENA2, .22), (CENA3, .22), (16.04, .25), (CENA4, .22), (22.33, .2)]:
+for t, o in [(1.97, .32), (CENA2, .22), (CENA3, .22), (16.04, .25), (CENA4, .22), (21.43, .2)]:
     js.append(f'tl.fromTo("#clarao", {{opacity:{o}}}, {{opacity:0, duration:0.3, ease:"power2.out", immediateRender:false}}, {t:.3f});')
 # janela: pulinho nas emendas, troca de título, muda de lugar na cena do braço
 js.append('tl.fromTo("#janela", {scale:0.94}, {scale:1, duration:0.25, ease:"back.out(2.5)"}, 0);')
