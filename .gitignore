@@ -3,3 +3,6 @@ node_modules/
 .hyperframes/
 edicoes/**/work-*/
 edicoes/**/.*hf-transaction*/
+# base intermediária grande demais para o GitHub; recrie com: python3 edicoes/2026-12-19b/cortes.py
+edicoes/2026-12-19b/base.mp4
+edicoes/2026-12-19b/pantene/assets/base.mp4
