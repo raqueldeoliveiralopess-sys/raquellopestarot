@@ -15,16 +15,21 @@ Resumo: **Dark Feminine Cyber Witch Y2K** — feminilidade sombria, nostalgia da
 Acabamentos: prata cromada, metal espelhado, rosa metalizado, transparências e reflexos holográficos.
 
 ## Tipografia
-| Aplicação | Fonte | Situação no editor |
-|---|---|---|
-| Títulos principais | Boston Angel | Falta o arquivo da fonte |
-| Títulos ornamentais | Manstein | Falta o arquivo da fonte |
-| Textos e informações | Poppins | Disponível |
-| Anotações manuscritas | KG Down Bad Crying At the Gym | Falta o arquivo da fonte |
-| Assinaturas e detalhes | Barryone | Falta o arquivo da fonte |
-| Títulos Y2K | Serifada itálica cromada (nome a confirmar) | Provisório: Playfair Display itálica com degradê cromado |
+Em 19/12/2026 a Raquel enviou cinco artes de referência (modelos Y2K) e autorizou usar os estilos de fonte delas na identidade. Não tenho os arquivos originais dessas artes, então escolhi equivalentes de licença aberta (OFL, uso comercial liberado), guardados em `fontes/` e declarados em `fontes/fontes.css`. Amostra visual: `fontes/amostra.png`.
 
-Arquivos de fonte vão em `fontes/` (.ttf, .otf ou .woff2). Enquanto faltarem, usar Poppins e o provisório acima — nunca substituir em silêncio por outra fonte.
+| Estilo (arte de referência) | Fonte no editor | Uso |
+|---|---|---|
+| Serifada itálica cromada ("about me") | Bodoni Moda itálica + degradê prata | Títulos Y2K, assinatura "raquel lopes" |
+| Bolha 3D rosa ("New Year") | Fredoka (peso 700) + relevo | Palavras de impacto, ganchos |
+| Pixel ("Acrylic Keychain", "Order") | Pixelify Sans | Títulos de interface retrô, Destiny.exe |
+| Tela de celular flip ("New Arrivals") | Jersey 10 | Textos dentro de telas/janelas retrô |
+| Manuscrita ("Pre") | Pacifico | Anotações e destaques manuscritos |
+| Tecno larga ("Fashion Sale") | Orbitron (peso 800) | Chamadas de oferta, selos |
+| Texto limpo | DM Sans ou Poppins | Legendas e informações |
+
+São parecidas, não idênticas às das artes. As fontes do manual anterior (Boston Angel, Manstein, KG Down Bad Crying At the Gym, Barryone) continuam sem arquivo; se chegarem, entram em `fontes/` e têm prioridade nas funções delas.
+
+Para usar num projeto HyperFrames: copiar os .woff2 necessários para `assets/fonts/` do projeto e declarar o `@font-face` no arquivo que usa a fonte.
 
 ## Elementos gráficos
 Celular flip, Windows XP, MS Paint, strass, correntes prateadas, estrelas pixeladas, video player retrô, jeans escuro, cromados.
@@ -48,7 +53,7 @@ Nome: Raquel Lopes · Instagram: @raquellopesdaily · Assinatura gráfica: "raqu
 
 ## Como isso vira vídeo (proposta inicial, a ajustar com as referências)
 - Fundo de cartelas e telas de título: Preto Obsidiana ou Ameixa Profunda; texto em Baunilha Névoa.
-- Legenda palavra por palavra: Poppins em peso forte, Baunilha Névoa com contorno/sombra escura; a palavra falada no momento em Rosa Gloss.
-- Destaques e ganchos: Cereja Escura; títulos Y2K com degradê cromado.
+- Legenda palavra por palavra: Poppins ou DM Sans em peso forte, Baunilha Névoa com contorno/sombra escura; a palavra falada no momento em Rosa Gloss.
+- Destaques e ganchos: Cereja Escura; títulos Y2K em Bodoni Moda itálica com degradê cromado.
 - Enfeites: estrelas pixeladas e janelas no estilo de interface retrô, com parcimônia.
 - Ainda não definido (depende de vídeos de referência): ritmo dos cortes, posição exata da legenda, zooms e efeitos sonoros.
