@@ -70,3 +70,17 @@
   to = "https://mercadoholistico.netlify.app/"
   status = 302
   force = true
+
+# A página de vendas do Planner Bruxa Natural 2027 mora em um site próprio (plannerbruxanatural2027.netlify.app).
+# O código-fonte fica guardado em planner-vendas/, mas este site não o serve.
+[[redirects]]
+  from = "/planner-vendas"
+  to = "https://plannerbruxanatural2027.netlify.app/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/planner-vendas/*"
+  to = "https://plannerbruxanatural2027.netlify.app/"
+  status = 302
+  force = true
