@@ -1,3 +1,5 @@
 ferramentas/
 node_modules/
 .hyperframes/
+edicoes/**/work-*/
+edicoes/**/.*hf-transaction*/
