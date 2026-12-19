@@ -470,6 +470,13 @@
   }
   @media (prefers-reduced-motion:reduce){ .taskbar{transition:none} }
 </style>
+<!-- Pixel da Meta (2279176922944295): conta a visita à página e o clique que leva ao pagamento -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2279176922944295');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2279176922944295&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 <div class="wrap desktop-top" aria-hidden="true">
@@ -1002,6 +1009,16 @@
   document.addEventListener("focusin", function(e){ if (e.target && e.target.matches && e.target.matches('.flip input[type="text"]')){ escrevendo = true; ajustaBarra(); } });
   document.addEventListener("focusout", function(){ escrevendo = false; ajustaBarra(); });
 })();
+</script>
+<script>
+// Pixel da Meta: avisa quando alguém clica para pagar. Só vale quando o botão já leva ao checkout da Kiwify.
+(function(){try{
+  document.addEventListener('click',function(ev){try{
+    var a=ev.target&&ev.target.closest&&ev.target.closest('a.cta-checkout');
+    if(!a||a.href.indexOf('https://pay.kiwify.com.br/')!==0)return;
+    if(window.fbq)fbq('track','InitiateCheckout',{content_name:'Planner Bruxa Natural 2027',currency:'BRL',value:47});
+  }catch(e){}});
+}catch(e){}})();
 </script>
 </body>
 </html>
