@@ -2,9 +2,9 @@
 """Gera pantene/index.html (gancho, legenda palavra por palavra, janela retrô, etiquetas, estrelas, sons CC0).
 Rodar na raiz do projeto: python3 edicoes/2026-12-19b/montar.py"""
 import html
-DUR = 16.7
-CORTES = [3.384, 5.496, 9.208, 10.328, 11.072, 12.728, 15.2]   # emendas do base.mp4
-CENA2, CENA3 = 3.384, 12.728                                    # bancada -> pote -> braço
+DUR = 25.6
+CORTES = [3.384, 5.496, 9.208, 10.328, 11.072, 12.728, 15.2, 16.7, 20.86, 22.78]   # emendas do base.mp4
+CENA2, CENA3, CENA4 = 3.384, 12.728, 16.7                                    # bancada -> pote -> braço
 # grupos de legenda: (palavras [(texto, início)], fim, palavras-chave, estilo)
 G = [
  ([("Esse",0.05),("é",0.32),("o",0.40),("novo",0.48)], 0.78, {"novo"}, ""),
@@ -19,22 +19,36 @@ G = [
  ([("que",7.20),("prepara",7.40)], 7.88, set(), ""),
  ([("o",7.90),("cabelo",7.96)], 8.26, set(), ""),
  ([("para",8.28),("o",8.54),("brilho",8.60)], 9.22, {"brilho"}, "cromo"),
- ([("Olha",9.29),("essa",9.53),("textura",9.81)], 11.08, {"textura"}, ""),
- ([("Prontinho",11.14)], 12.70, {"Prontinho"}, "check"),
+ ([("Olha",9.29),("essa",9.53),("textura",9.81)], 10.34, {"textura"}, ""),
+ ([("com",10.36),("pérolas",10.50),("Pro-V",11.14)], 12.70, {"pérolas","Pro-V"}, ""),
  ([("Olhe",12.79),("o",12.91),("que",12.95)], 13.05, set(), ""),
  ([("acontece",13.07)], 13.47, {"acontece"}, ""),
  ([("quando",13.49),("eu",13.71),("passo",13.85)], 14.02, set(), ""),
  ([("esse",14.04),("leave-in",14.21)], 14.59, {"leave-in"}, ""),
  ([("no",14.61),("braço",14.65)], 15.22, {"braço"}, ""),
  ([("Olhe",15.29),("esse",15.47)], 15.68, set(), ""),
- ([("efeito",15.70),("glow",16.04)], DUR, {"glow"}, "cromo"),
-]
-BRILHOS = [0.0, 1.97, 3.01, 8.60, 11.14, 16.04]
-TITULOS = [(0, "diamond-glow.exe"), (CENA2, "máscara.exe"), (CENA3, "glow.exe")]
+ ([("efeito",15.70),("glow",16.04)], 16.70, {"glow"}, "cromo"),
+] + [([(w, round(CENA4 + t, 2)) for w, t in ws], round(CENA4 + f, 2), k, e) for ws, f, k, e in [
+ # trecho da finalização (tempos locais do trecho)
+ ([("nos",0.03),("meus",0.15),("fios",0.52)], 0.90, {"fios"}, ""),
+ ([("deixar",0.92),("o",1.39),("cabelo",1.47)], 1.91, set(), ""),
+ ([("bem",1.93),("hidratado",2.19)], 3.00, {"hidratado"}, "check"),
+ ([("ao",3.02),("longo",3.07),("do",3.41),("dia",3.58),("a",3.72),("dia",3.83)], 4.14, set(), "peq"),
+ ([("Máscara",4.16),("e",4.51),("leave-in",4.56)], 4.94, set(), ""),
+ ([("na",4.96),("finalização",5.01)], 5.56, {"finalização"}, ""),
+ ([("e",5.58),("olha!",5.63)], 6.06, {"olha!"}, "cromo"),
+ ([("Meu",6.08),("cabelo",6.13),("pronto",6.43)], 6.72, set(), ""),
+ ([("pra",6.74),("brilhar",6.94)], 7.33, {"brilhar"}, "cromo"),
+ ([("nessas",7.35),("festas",7.54)], 7.77, {"festas"}, ""),
+ ([("de",7.79),("fim",7.89),("de",8.04),("ano",8.27)], 8.90, set(), ""),
+]]
+BRILHOS = [0.0, 1.97, 3.01, 8.60, 11.14, 16.04, 22.33, 23.64, 24.97]
+TITULOS = [(0, "diamond-glow.exe"), (CENA2, "máscara.exe"), (CENA3, "glow.exe"), (CENA4, "finalização.exe"), (20.86, "resultado.exe")]
 # sons (arquivo, início, volume) — todos CC0, ver assets/sfx/LICENCAS.md
 SONS = [("whoosh",0.0,.5),("sininho",0.10,.4),("clique",0.48,.35),("pop",1.46,.4),("brilho",1.97,.45),
         ("sininho",3.01,.3),("whoosh2",3.36,.4),("whoosh",5.47,.3),("brilho",8.60,.35),("pop",9.81,.4),
-        ("sininho",11.14,.35),("whoosh2",12.70,.4),("brilho",16.04,.4)]
+        ("sininho",11.14,.35),("whoosh2",12.70,.4),("brilho",16.04,.4),
+        ("whoosh",16.67,.45),("pop",18.89,.4),("whoosh2",20.84,.35),("sininho",22.33,.35),("brilho",23.64,.4),("clique",24.24,.3),("sininho",24.97,.35)]
 
 grupos_html, js = [], []
 for i, (ws, fim, chaves, estilo) in enumerate(G):
@@ -46,8 +60,8 @@ for i, (ws, fim, chaves, estilo) in enumerate(G):
         if i == 0 and j == 0: continue   # primeira palavra já no quadro 0
         js.append(f'tl.fromTo("#g{i}w{j}", {{opacity:0, y:18, scale:0.86}}, {{opacity:1, y:0, scale:1, duration:0.1, ease:"back.out(2.2)"}}, {max(ini-0.04,0):.3f});')
     chk = '<span class="chk">✓</span>' if estilo == "check" else ""
-    grupos_html.append(f'<div class="g{" peq" if ws[0][1] >= CENA3 else ""}" id="g{i}">{chk}{"".join(spans)}</div>')
-    if i > 0: js.append(f'tl.set("#g{i}", {{opacity:1, visibility:"visible"}}, {max(ws[0][1]-0.05,0):.3f});')
+    grupos_html.append(f'<div class="g{" peq" if CENA3 <= ws[0][1] < CENA4 or estilo == "peq" else ""}" id="g{i}">{chk}{"".join(spans)}</div>')
+    if i > 0: js.append(f'tl.set("#g{i}", {{opacity:1, visibility:"visible"}}, {max(ws[0][1]-0.05, G[i-1][1]-0.02):.3f});')
     if fim < DUR: js.append(f'tl.set("#g{i}", {{opacity:0, visibility:"hidden"}}, {fim-0.02:.3f});')
 
 # câmera: gancho (zoom rápido que assenta) + empurrão lento em cada trecho, alternando o enquadramento
@@ -58,12 +72,13 @@ for a, b in zip(pts, pts[1:]):
     js.append(f'tl.fromTo("#quadro", {{scale:{z}}}, {{scale:{z+0.045:.3f}, duration:{b-a:.3f}, ease:"none", immediateRender:false}}, {a:.3f});')
     z = 1.08 if z == 1.0 else 1.0
 # clarão no "Glow" e nas trocas de cena
-for t, o in [(1.97, .32), (CENA2, .22), (CENA3, .22), (16.04, .25)]:
+for t, o in [(1.97, .32), (CENA2, .22), (CENA3, .22), (16.04, .25), (CENA4, .22), (22.33, .2)]:
     js.append(f'tl.fromTo("#clarao", {{opacity:{o}}}, {{opacity:0, duration:0.3, ease:"power2.out", immediateRender:false}}, {t:.3f});')
 # janela: pulinho nas emendas, troca de título, muda de lugar na cena do braço
 js.append('tl.fromTo("#janela", {scale:0.94}, {scale:1, duration:0.25, ease:"back.out(2.5)"}, 0);')
 for c in CORTES: js.append(f'tl.fromTo("#janela", {{y:-10}}, {{y:0, duration:0.22, ease:"back.out(3)", immediateRender:false}}, {c:.3f});')
 js.append(f'tl.set("#janela", {{left:230, top:1040, width:658}}, {CENA3:.3f});')
+js.append(f'tl.set("#janela", {{left:150, top:296, width:728}}, {CENA4:.3f});')
 for k, (t, nome) in enumerate(TITULOS):
     if k > 0:
         js.append(f'tl.set("#tit{k-1}", {{opacity:0}}, {t:.3f});')
@@ -74,7 +89,7 @@ js.append('tl.fromTo("#selo", {scale:1.25, rotation:-16}, {scale:1, rotation:-8,
 js.append('tl.fromTo("#selo", {scale:1.3}, {scale:1, duration:0.25, ease:"back.out(4)", immediateRender:false}, 0.46);')
 js.append('tl.to("#selo", {rotation:-4, duration:1.4, ease:"sine.inOut", yoyo:true, repeat:1}, 0.75);')
 js.append(f'tl.set("#selo", {{opacity:0, visibility:"hidden"}}, {CENA2:.3f});')
-for n, (ini, fim) in enumerate([(CENA2, CENA3), (CENA3, DUR)], 1):
+for n, (ini, fim) in enumerate([(CENA2, CENA3), (CENA3, CENA4)], 1):
     js.append(f'tl.set("#passo{n}", {{opacity:1, visibility:"visible"}}, {ini:.3f});')
     js.append(f'tl.fromTo("#passo{n}", {{x:-40}}, {{x:0, duration:0.25, ease:"steps(5)"}}, {ini:.3f});')
     if fim < DUR: js.append(f'tl.set("#passo{n}", {{opacity:0, visibility:"hidden"}}, {fim:.3f});')
@@ -112,7 +127,7 @@ doc = f'''<!doctype html>
       #clarao {{ position:absolute; inset:0; background:var(--baunilha); opacity:0; }}
       #janela {{ position:absolute; left:150px; top:296px; width:728px; background:var(--obsidiana); border:5px solid var(--gloss); box-shadow:12px 12px 0 var(--cereja); transform-origin:50% 0; }}
       #barra {{ position:relative; height:58px; background:var(--cereja); border-bottom:5px solid var(--gloss); display:flex; align-items:center; justify-content:flex-end; padding:0 16px; }}
-      .tit {{ position:absolute; left:18px; top:9px; font-family:"Pixelify Sans",sans-serif; font-weight:700; font-size:32px; color:var(--baunilha); }}
+      .tit {{ position:absolute; left:18px; top:9px; font-family:"Pixelify Sans",sans-serif; font-weight:700; font-size:32px; color:var(--baunilha); font-variant-ligatures:none; font-feature-settings:"liga" 0; }}
       #ass {{ font-family:"Bodoni Moda",serif; font-style:italic; font-weight:600; font-size:34px; color:var(--baunilha); margin-right:16px; }}
       #barra i {{ display:block; width:30px; height:30px; background:var(--baunilha); border:4px solid var(--obsidiana); margin-left:8px; }}
       #corpo {{ position:relative; height:128px; }}
