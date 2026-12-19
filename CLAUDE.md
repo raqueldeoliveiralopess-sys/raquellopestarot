@@ -16,6 +16,9 @@ Se inspirar, sem copiar. Use as referências para entender o estilo, mas crie co
 - Quando eu pedir um ajuste do meu jeito (ex.: "aumenta o gancho"), refaça só o que eu pedi.
 - Nunca apague meus arquivos originais.
 
+## Minha identidade visual
+- Cores, fontes e elementos da marca estão em `estilo.md`. Leia antes de qualquer edição e siga.
+
 ## Onde estão as ferramentas
 - whisper.cpp: `ferramentas/whisper.cpp/build/bin/whisper-cli`, com o modelo `ferramentas/modelos/ggml-small.bin`. Use `-l pt` e tempo por palavra (`-ml 1 -sow` ou `-ojf`).
 - HyperFrames: skills em `.claude/skills/`; a CLI roda com `node .claude/skills/hyperframes/scripts/plugin-cli.mjs <comando>`.

@@ -6,52 +6,64 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       :root {
-        --ground: #faf6f3;
-        --ink: #2b2226;
-        --accent: #8e4a63;
-        --soft: #ecd5dd;
-        --font-display: "Playfair Display", serif;
-        --font-text: "Outfit", sans-serif;
+        --obsidiana: #120c14;
+        --ameixa: #4a183c;
+        --cereja: #8e1c5d;
+        --gloss: #e8a0c8;
+        --baunilha: #f4eedc;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--obsidiana); }
       #root { position: relative; width: 100%; height: 100%; }
       .layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-      #disc { width: 720px; height: 720px; border-radius: 50%; background: var(--soft); }
-      #stack { flex-direction: column; gap: 56px; }
-      #check { width: 200px; height: 200px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; }
-      #check svg { width: 110px; height: 110px; }
-      #title { font-family: var(--font-display); font-weight: 700; font-size: 118px; line-height: 1; color: var(--ink); letter-spacing: -0.02em; white-space: nowrap; }
+      #glow { width: 1500px; height: 1500px; border-radius: 50%; background: radial-gradient(circle, #8e1c5d 0%, #4a183c 38%, rgba(18,12,20,0) 70%); }
+      .star { position: absolute; width: 90px; height: 90px; }
+      #s1 { left: 150px; top: 520px; } #s2 { right: 170px; top: 640px; width: 60px; height: 60px; }
+      #s3 { left: 230px; bottom: 560px; width: 54px; height: 54px; } #s4 { right: 220px; bottom: 480px; }
+      #win { width: 800px; background: var(--baunilha); border: 5px solid var(--gloss); box-shadow: 14px 14px 0 var(--cereja); }
+      #bar { height: 70px; background: #8e1c5d; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 30px; color: #f4eedc; }
+      #bar i { display: inline-block; width: 34px; height: 34px; background: var(--baunilha); border: 3px solid var(--obsidiana); margin-left: 10px; }
+      #body { padding: 90px 40px 80px; text-align: center; }
+      #title { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 106px; line-height: 1.05; white-space: nowrap; color: var(--ameixa); }
       #title .w { display: inline-block; }
-      #sub { font-family: var(--font-text); font-weight: 400; font-size: 40px; color: var(--accent); letter-spacing: 0.04em; }
+      #sub { margin-top: 36px; font-family: "Poppins", sans-serif; font-weight: 400; font-size: 36px; color: var(--cereja); }
+      #sig { align-items: flex-end; padding-bottom: 330px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 38px; letter-spacing: 0.06em; color: var(--gloss); }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920" data-fps="30">
       <div id="bg" class="clip layer" data-start="0" data-duration="5" data-track-index="0" style="z-index:1">
-        <div id="disc"></div>
+        <div id="glow"></div>
+        <svg class="star" id="s1" viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill="#e8a0c8" d="M4 0h1v3h1v1h3v1H6v1H5v3H4V6H3V5H0V4h3V3h1z"/></svg>
+        <svg class="star" id="s2" viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill="#f4eedc" d="M4 0h1v3h1v1h3v1H6v1H5v3H4V6H3V5H0V4h3V3h1z"/></svg>
+        <svg class="star" id="s3" viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill="#f4eedc" d="M4 0h1v3h1v1h3v1H6v1H5v3H4V6H3V5H0V4h3V3h1z"/></svg>
+        <svg class="star" id="s4" viewBox="0 0 9 9" shape-rendering="crispEdges"><path fill="#e8a0c8" d="M4 0h1v3h1v1h3v1H6v1H5v3H4V6H3V5H0V4h3V3h1z"/></svg>
       </div>
-      <div id="stack" class="clip layer" data-start="0" data-duration="5" data-track-index="1" style="z-index:2">
-        <div id="check">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#faf6f3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <path id="tick" d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
-          </svg>
+      <div id="card" class="clip layer" data-start="0" data-duration="5" data-track-index="1" style="z-index:2">
+        <div id="win">
+          <div id="bar"><span>editor.exe</span><span><i></i><i></i></span></div>
+          <div id="body">
+            <h1 id="title"><span class="w" id="w1">Tudo</span> <span class="w" id="w2">pronto!</span></h1>
+            <p id="sub">seu editor de vídeo está no ar</p>
+          </div>
         </div>
-        <h1 id="title"><span class="w" id="w1">Tudo</span> <span class="w" id="w2">pronto!</span></h1>
-        <p id="sub">seu editor de vídeo está no ar</p>
+      </div>
+      <div id="sig" class="clip layer" data-start="0" data-duration="5" data-track-index="2" style="z-index:3">
+        <span id="sigtxt">raquel lopes</span>
       </div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#disc", { scale: 0 }, { scale: 1, duration: 0.7, ease: "back.out(1.4)" }, 0.1);
-      tl.fromTo("#check", { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, 0.5);
-      tl.to("#tick", { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 0.85);
-      tl.fromTo("#w1", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 1.1);
-      tl.fromTo("#w2", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 1.3);
-      tl.fromTo("#sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.9);
-      tl.to("#disc", { scale: 1.08, duration: 2.6, ease: "sine.inOut" }, 2.2);
-      tl.to("#stack > *", { opacity: 0, y: -30, duration: 0.3, ease: "power2.in", stagger: 0.04 }, 4.55);
-      tl.to("#disc", { scale: 0, duration: 0.3, ease: "power2.in" }, 4.65);
+      tl.fromTo("#glow", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: "power2.out" }, 0);
+      tl.fromTo("#win", { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 0.3);
+      tl.fromTo("#w1", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power4.out" }, 0.8);
+      tl.fromTo("#w2", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power4.out" }, 1.0);
+      tl.fromTo("#sub", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 1.5);
+      tl.fromTo(".star", { scale: 0, rotation: -45 }, { scale: 1, rotation: 0, duration: 0.3, ease: "steps(4)", stagger: 0.12 }, 1.2);
+      tl.fromTo("#sigtxt", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.9);
+      tl.to(".star", { scale: 0.5, duration: 0.4, ease: "steps(3)", stagger: 0.15, yoyo: true, repeat: 3 }, 2.2);
+      tl.to("#glow", { scale: 1.1, duration: 2.4, ease: "sine.inOut" }, 2.2);
+      tl.to(["#win", "#sigtxt", ".star"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.65);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
