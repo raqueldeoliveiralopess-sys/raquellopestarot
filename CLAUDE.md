@@ -13,6 +13,7 @@ Se inspirar, sem copiar. Use as referências para entender o estilo, mas crie co
 ## Como trabalhar
 - Os vídeos brutos ficam nesta pasta. Quando eu escrever "edita esse vídeo", corte as pausas e os erros, coloque legenda, animações e efeitos sonoros, e me mostre o resultado para revisar.
 - Formato padrão: vertical 1080x1920, 30 fps, áudio em -14 LUFS.
+- Acelere a minha fala entre 1,2x e 1,3x (padrão 1,25x), sem mudar o tom da voz. A legenda acompanha o tempo já acelerado.
 - Quando eu pedir um ajuste do meu jeito (ex.: "aumenta o gancho"), refaça só o que eu pedi.
 - Nunca apague meus arquivos originais.
 

@@ -74,7 +74,7 @@ Estudo de 7 vídeos de referência enviados em 19/12/2026 (foram 8 arquivos; um 
 - **Rosto sempre centralizado**, enquadrado do peito para cima.
 
 ## Guia de edição da Raquel (com a cara dela, sem copiar)
-- **Ritmo:** cortar toda pausa acima de ~0,35 s e os erros; manter o ritmo natural da fala dela (não acelerar a voz sem ela pedir). Trocar algo na tela a cada 2 a 3 s. Punch-in (zoom de 8 a 12%) alternado a cada frase para dar movimento sem trocar de cena.
+- **Ritmo:** cortar toda pausa acima de ~0,35 s e os erros; depois acelerar a fala entre 1,2x e 1,3x (padrão 1,25x), mantendo o tom da voz (sem deixar a voz fina). Pedido da Raquel em 19/12/2026. Trocar algo na tela a cada 2 a 3 s. Punch-in (zoom de 8 a 12%) alternado a cada frase para dar movimento sem trocar de cena.
 - **Gancho (0 a 2 s):** título Y2K em Bodoni Moda itálica cromada no topo, com estrelas pixeladas, já no primeiro quadro.
 - **Legenda:** palavra por palavra, 1 a 4 palavras por vez, na altura do peito (cerca de 62 a 68% da altura), dentro da área segura. DM Sans/Poppins em peso forte, Baunilha Névoa com sombra escura; a palavra-chave da frase maior e em Rosa Gloss. Para ênfase especial, trocar a palavra-chave para Bodoni itálica cromada ou Pacifico.
 - **Variação de legenda para trechos de "lista" ou "definição":** tarja Cereja Escura com texto Baunilha (em vez de sombra).
