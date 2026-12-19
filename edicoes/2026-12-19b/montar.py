@@ -47,7 +47,7 @@ TITULOS = [(0, "diamond-glow.exe"), (CENA2, "máscara.exe"), (CENA3, "glow.exe")
 SONS = [("whoosh",0.0,.5),("sininho",0.10,.4),("clique",0.48,.35),("pop",1.46,.4),("brilho",1.97,.45),
         ("sininho",3.01,.3),("whoosh2",3.36,.4),("whoosh",5.47,.3),("brilho",8.60,.35),("pop",9.81,.4),
         ("sininho",11.14,.35),("whoosh2",12.70,.4),("brilho",16.04,.4),
-        ("whoosh",16.67,.45),("pop",17.99,.4),("whoosh2",19.94,.35),("sininho",21.43,.35),("brilho",22.74,.4),("clique",23.34,.3),("sininho",24.07,.35)]
+        ("whoosh",16.5,.35),("pop",17.99,.4),("whoosh2",19.94,.35),("sininho",21.43,.35),("brilho",22.74,.4),("clique",23.34,.3),("sininho",24.07,.35)]
 
 grupos_html, js = [], []
 for i, (ws, fim, chaves, estilo) in enumerate(G):
