@@ -126,3 +126,8 @@ doc = f'''<!doctype html>
 '''
 open("edicoes/2026-12-19/finalizacao/index.html", "w").write(doc)
 print("ok", len(G), "grupos")
+
+# Depois de gerar o index.html:
+#   cd edicoes/2026-12-19/finalizacao && node ../../../.claude/skills/hyperframes/scripts/plugin-cli.mjs render --quality delivery -o ../render.mp4
+# O render sai mais alto que o corte; ajustar para -14 LUFS:
+#   ffmpeg -i ../render.mp4 -c:v copy -af "volume=<ganho>dB" -c:a aac -b:a 192k ../finalizacao-editado.mp4
