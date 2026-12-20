@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="rosa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff0f6">
+<meta name="description" content="Planner Bruxa Natural 2027: rotina, metas, conteúdo, lua, ciclo, roda do ano e grimório no seu ritmo.">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Planner 2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Planner Bruxa Natural 2027</title>
+<script>try{var t=JSON.parse(localStorage.getItem("pbn2027")||"{}");if(t.cfg&&t.cfg.tema==="verde")document.documentElement.setAttribute("data-tema","verde")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Dois temas, cada um com dia e noite (seguem o modo claro/escuro do aparelho).
+   Rosa e preto é o padrão; Verde natural é o tema original do protótipo. */
+:root{
+  color-scheme:light dark;
+  --bg:#fff0f6; --bg2:#ffe4ef; --panel:#fff7fa; --panel2:#ffffff;
+  --line:#f0b3cd; --line-soft:#f8d3e2;
+  --ivory:#2b0a1e; --muted:#6b3b52; --faint:#8a5e74;
+  --gold:#c2185b; --gold-soft:#a3154d; --sage:#7d52b5; --rose:#d10f6b; --terra:#b0476f;
+  --bg-glow:#ffd0e4; --nav-1:#ffe9f2; --nav-2:#fff0f6; --nav-mobile:rgba(255,240,246,.96);
+  --hover:#ffe1ee; --inset:#ffe9f2; --field:#ffffff; --on-gold:#ffffff;
+  --practice-border:#f0a9c8; --practice-1:#ffe1ee;
+  --status-gold-border:#e79ab9; --status-rose-border:#c9a7eb; --status-done-ink:#ffffff;
+  --moon-bg:#ffffff; --cycle-on-bg:#ffe1ee; --wheel-stroke:#fff7fa;
+  --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b0410; --bg2:#12051c; --panel:#1a0a22; --panel2:#22102c;
+    --line:#4f2148; --line-soft:#35152f;
+    --ivory:#fff5fa; --muted:#e8c9da; --faint:#b792a8;
+    --gold:#ff5da2; --gold-soft:#ffa3c9; --sage:#c9a7eb; --rose:#ff8fbe; --terra:#ff9ec6;
+    --bg-glow:#3a0f33; --nav-1:#12051c; --nav-2:#0b0410; --nav-mobile:rgba(11,4,16,.96);
+    --hover:#2a1030; --inset:#150819; --field:#12051c; --on-gold:#2b0a1e;
+    --practice-border:#5b1f4a; --practice-1:#2b0f2a;
+    --status-gold-border:#7a2a55; --status-rose-border:#5a3a7a; --status-done-ink:#1a0a22;
+    --moon-bg:#0b0410; --cycle-on-bg:#3a0f2a; --wheel-stroke:#0b0410;
+  }
+}
+html[data-tema="verde"]{
+  --bg:#e8f2e2; --bg2:#dfeeda; --panel:#eff6e8; --panel2:#fbfef7;
+  --line:#b9d0ae; --line-soft:#cfe0c4;
+  --ivory:#1c2e1f; --muted:#4a5f4c; --faint:#5d6e58;
+  --gold:#8a6a24; --gold-soft:#755a18; --sage:#557a55; --rose:#a6536a; --terra:#a05f36;
+  --bg-glow:#d3e8c6; --nav-1:#e2efd8; --nav-2:#e8f2e2; --nav-mobile:rgba(232,242,226,.96);
+  --hover:#ddeccf; --inset:#e6f1dc; --field:#fbfef7; --on-gold:#fffdf5;
+  --practice-border:#a9c79b; --practice-1:#e3f0d4;
+  --status-gold-border:#c9a95e; --status-rose-border:#d8a7b3; --status-done-ink:#ffffff;
+  --moon-bg:#f7fbf1; --cycle-on-bg:#f6e3e8; --wheel-stroke:#eef5e9;
+}
+@media (prefers-color-scheme:dark){
+  html[data-tema="verde"]{
+    --bg:#0a110d; --bg2:#0e1711; --panel:#141f17; --panel2:#1a281e;
+    --line:#2a3a2d; --line-soft:#223027;
+    --ivory:#f3ecd9; --muted:#aebba8; --faint:#8b9a88;
+    --gold:#c9a45c; --gold-soft:#e4cd97; --sage:#9db89a; --rose:#d9a7b1; --terra:#c98a5e;
+    --bg-glow:#1b2c20; --nav-1:#0d1710; --nav-2:#0a110d; --nav-mobile:rgba(10,17,13,.96);
+    --hover:#16231a; --inset:#101a13; --field:#0e1711; --on-gold:#171207;
+    --practice-border:#3a4a33; --practice-1:#1d2c1f;
+    --status-gold-border:#5a4a26; --status-rose-border:#5c3d45; --status-done-ink:#0f1a10;
+    --moon-bg:#0a110d; --cycle-on-bg:#241419; --wheel-stroke:#0a110d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{transition:background-color .35s ease,color .35s ease;margin:0;background:radial-gradient(1100px 600px at 85% -10%,var(--bg-glow) 0%,var(--bg) 55%);color:var(--ivory);font-family:Karla,system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.12;margin:0}
+p{margin:0}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100dvh;max-width:1440px;margin:0 auto}
+
+/* ---------- navegação ---------- */
+nav{background:linear-gradient(180deg,var(--nav-1),var(--nav-2));border-right:1px solid var(--line-soft);padding:26px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100dvh}
+.brand{padding:2px 10px 20px}
+.brand .mark{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:700;letter-spacing:.02em}
+.brand .mark em{color:var(--gold);font-style:normal}
+.brand small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.45}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:13px;padding:12px 13px;min-height:48px;color:var(--muted);font-weight:600;font-size:15px;transition:background .18s,color .18s}
+.nav-btn svg{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav-btn:hover{color:var(--ivory);background:var(--hover)}
+.nav-btn.active{color:var(--ivory);background:var(--panel2);border-color:var(--line)}
+.nav-btn.active svg{stroke:var(--gold)}
+.nav-foot{margin-top:auto;padding:14px 10px 2px;color:var(--faint);font-size:12.5px;line-height:1.55;border-top:1px solid var(--line-soft)}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-soft);background:var(--hover)}
+
+/* ---------- conteúdo ---------- */
+main{padding:34px clamp(18px,4vw,52px) 70px;min-width:0}
+.screen{display:none;animation:fade .28s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}html{scroll-behavior:auto}body{transition:none}}
+.screen-head{margin-bottom:24px;max-width:760px}
+.screen-head h1{font-size:clamp(34px,5vw,48px);margin:10px 0 6px}
+.screen-head p{color:var(--muted);font-size:16.5px}
+.grid{display:grid;gap:16px}
+.grid>*,.card{min-width:0}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);border-radius:var(--radius);padding:20px}
+.card h2{font-size:24px;margin-bottom:4px}
+.card h3{font-size:20px}
+.card .sub{color:var(--muted);font-size:14px}
+.label{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.mt{margin-top:16px}
+
+/* hoje */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:0;overflow:hidden;padding:0}
+.hero-txt{padding:26px}
+.hero-txt h2{font-size:clamp(28px,4vw,38px);margin:8px 0 8px}
+.hero img{width:100%;height:100%;object-fit:cover;min-height:260px;display:block}
+.moonline{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--inset);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;color:var(--ivory)}
+.pill b{color:var(--gold-soft);font-weight:700}
+.intent{width:100%;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-height:50px;font-family:"Cormorant Garamond",serif;font-size:20px;font-style:italic;color:var(--ivory)}
+.intent::placeholder{color:var(--faint)}
+.check-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.check-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--inset);border:1px solid var(--line-soft);border-radius:13px;padding:13px 15px;min-height:52px;font-weight:600;transition:border-color .15s}
+.check-item:hover{border-color:var(--line)}
+.check-item .box{width:24px;height:24px;flex:none;border:1.6px solid var(--gold);border-radius:7px;display:grid;place-items:center;color:var(--on-gold);font-size:15px;font-weight:800}
+.check-item.done{color:var(--faint)}
+.check-item.done .txt{text-decoration:line-through}
+.check-item.done .box{background:var(--gold)}
+.check-item .when{margin-left:auto;color:var(--faint);font-size:13px;font-weight:600;white-space:nowrap}
+.timeline{list-style:none;margin:14px 0 0;padding:0}
+.timeline li{display:grid;grid-template-columns:86px 14px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.timeline li:last-child{border-bottom:0}
+.timeline time{color:var(--gold-soft);font-weight:700;font-size:14px}
+.timeline .dot{width:9px;height:9px;border-radius:50%;background:var(--sage);align-self:center}
+.timeline .dot.gold{background:var(--gold)} .timeline .dot.rose{background:var(--rose)}
+.timeline b{display:block;font-size:15.5px}
+.timeline span{color:var(--muted);font-size:13.5px}
+.quick{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.quick button{background:var(--inset);border:1px solid var(--line);border-radius:999px;padding:11px 17px;min-height:44px;font-weight:700;font-size:14px;color:var(--muted)}
+.quick button.on{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.practice{border-color:var(--practice-border);background:linear-gradient(160deg,var(--practice-1),var(--panel))}
+.practice .big{font-family:"Cormorant Garamond",serif;font-size:25px;line-height:1.25;margin:8px 0}
+.practice p{color:var(--muted);font-size:14.5px}
+
+/* semana */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.day{background:var(--panel);border:1px solid var(--line-soft);border-radius:15px;padding:14px 12px;text-align:left;min-height:118px;color:var(--ivory);display:flex;flex-direction:column;gap:5px}
+.day small{color:var(--faint);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+.day .num{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:700;line-height:1}
+.day .tag{font-size:12.5px;color:var(--muted);line-height:1.4}
+.day.sel{border-color:var(--gold);background:var(--panel2)}
+.day.today .num{color:var(--gold-soft)}
+textarea.field{width:100%;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;resize:vertical;color:var(--ivory)}
+textarea.field::placeholder,input.field::placeholder{color:var(--faint)}
+.review-q{padding:14px 0;border-bottom:1px solid var(--line-soft)}
+.review-q:last-child{border-bottom:0;padding-bottom:2px}
+.review-q label{display:block;font-weight:700;margin-bottom:8px;font-size:15px}
+
+/* metas */
+.goal .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.goal .pct{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700;color:var(--gold-soft)}
+.bar{height:9px;background:var(--field);border:1px solid var(--line-soft);border-radius:999px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sage),var(--gold));border-radius:999px;transition:width .3s ease}
+.goal .next{color:var(--muted);font-size:14px}
+.goal .next b{color:var(--ivory)}
+.stepper{display:flex;gap:8px;margin-top:14px}
+.stepper button{flex:1;min-height:42px;border-radius:11px;border:1px solid var(--line);background:var(--inset);font-weight:700;color:var(--muted)}
+.stepper button:hover{color:var(--ivory);border-color:var(--gold)}
+
+/* conteúdo */
+.post{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid var(--line-soft)}
+.post:last-child{border-bottom:0}
+.post .when{flex:none;width:74px}
+.post .when b{display:block;font-size:14.5px}
+.post .when span{color:var(--faint);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.post .what{flex:1;min-width:0}
+.post .what b{display:block;font-size:15.5px}
+.post .what span{color:var(--muted);font-size:13.5px}
+.status{flex:none;border-radius:999px;border:1px solid var(--line);background:var(--inset);padding:9px 14px;min-height:40px;font-weight:700;font-size:13px;color:var(--muted)}
+.status.s1{color:var(--gold-soft);border-color:var(--status-gold-border)}
+.status.s2{color:var(--rose);border-color:var(--status-rose-border)}
+.status.s3{color:var(--status-done-ink);background:var(--sage);border-color:var(--sage)}
+.add-row{display:flex;gap:9px;margin-top:14px}
+input.field{flex:1;min-width:0;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 15px;min-height:50px;color:var(--ivory)}
+.btn{background:var(--gold);color:var(--on-gold);border:0;border-radius:12px;padding:12px 20px;min-height:50px;font-weight:800}
+.btn:hover{background:var(--gold-soft)}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ivory)}
+.link-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line-soft)}
+.link-row:last-child{border-bottom:0}
+.link-row .grow{flex:1;min-width:0}
+.link-row b{display:block;font-size:15px}
+.link-row span{color:var(--faint);font-size:13px}
+
+/* lua e ciclo */
+.cal-head{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:16px 0 7px}
+.cal-head span{text-align:center;color:var(--faint);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.cal .blank{aspect-ratio:1}
+.cal-day{aspect-ratio:1;min-width:0;background:var(--inset);border:1px solid var(--line-soft);border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ivory);padding:3px;min-height:56px}
+.cal-day .n{font-size:13px;font-weight:700}
+.cal-day.sel{border-color:var(--gold);background:var(--panel2)}
+.cal-day .flow{width:6px;height:6px;border-radius:50%;background:transparent}
+.cal-day .flow.on{background:var(--rose)}
+.moon{width:21px;height:21px;border-radius:50%;border:1.4px solid var(--gold-soft);position:relative;overflow:hidden;background:var(--moon-bg);flex:none}
+.moon i{position:absolute;top:0;bottom:0;background:var(--gold-soft)}
+.moon.big{width:64px;height:64px;border-width:2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:15px;color:var(--muted);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.dot-rose{width:8px;height:8px;border-radius:50%;background:var(--rose);display:inline-block}
+.cycle-btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.cycle-btns button{background:var(--inset);border:1px solid var(--line);border-radius:999px;padding:11px 16px;min-height:44px;font-weight:700;font-size:14px;color:var(--muted)}
+.cycle-btns button.on{border-color:var(--rose);color:var(--rose);background:var(--cycle-on-bg)}
+.phase-flex{display:flex;gap:18px;align-items:center}
+.phase-flex h3{font-size:27px}
+
+/* roda do ano */
+.wheel-wrap{display:grid;grid-template-columns:minmax(280px,460px) 1fr;gap:22px;align-items:start}
+.wheel{width:100%;height:auto;display:block}
+.wheel .seg{cursor:pointer;stroke:var(--wheel-stroke);stroke-width:2.5;transition:opacity .15s}
+.wheel .seg:hover{opacity:.82}
+.wheel .seg.sel{stroke:var(--gold-soft);stroke-width:3}
+.wheel .seg{fill-opacity:.48}.wheel .seg.sel{fill-opacity:.85}
+.wheel text{fill:var(--ivory);stroke:var(--panel);stroke-width:3px;paint-order:stroke;font-family:Karla,sans-serif;font-weight:700;font-size:13.5px;pointer-events:none}
+.wheel .center-name{font-family:"Cormorant Garamond",serif;font-size:31px;font-weight:700;fill:var(--ivory)}
+.wheel .center-date{font-size:14px;fill:var(--gold-soft);font-weight:700}
+.seg-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.seg-legend button{background:var(--inset);border:1px solid var(--line-soft);color:var(--muted);border-radius:999px;padding:9px 14px;min-height:40px;font-weight:700;font-size:13.5px}
+.seg-legend button.sel{border-color:var(--gold);color:var(--gold-soft)}
+.hemi{display:inline-flex;background:var(--inset);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.hemi button{border:0;background:none;color:var(--muted);font-weight:700;border-radius:999px;padding:9px 16px;min-height:40px;font-size:14px}
+.hemi button.on{background:var(--gold);color:var(--on-gold)}
+.kv{display:grid;grid-template-columns:118px 1fr;gap:8px 14px;margin-top:15px;font-size:14.5px}
+.kv dt{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}
+.kv dd{margin:0;color:var(--muted)}
+.kv dd b{color:var(--ivory)}
+
+/* grimório */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.filters button{background:var(--inset);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:10px 16px;min-height:42px;font-weight:700;font-size:14px}
+.filters button.on{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.entry .top{display:flex;align-items:flex-start;gap:10px}
+.entry h3{font-size:24px;flex:1}
+.fav{background:none;border:1px solid var(--line);border-radius:50%;width:42px;height:42px;flex:none;display:grid;place-items:center;color:var(--faint)}
+.fav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}
+.fav.on{color:var(--gold);border-color:var(--gold)}
+.fav.on svg{fill:var(--gold)}
+.entry .cat{color:var(--sage);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.entry p{color:var(--muted);font-size:14.5px;margin-top:8px}
+.entry p b{color:var(--ivory)}
+.empty{color:var(--faint);text-align:center;padding:34px 10px;font-family:"Cormorant Garamond",serif;font-size:22px;font-style:italic}
+select.field{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 13px;min-height:50px;color:var(--ivory)}
+
+.toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);background:var(--gold);color:var(--on-gold);font-weight:800;font-size:14.5px;border-radius:999px;padding:13px 22px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1020px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .week{grid-template-columns:repeat(4,1fr)}
+  .wheel-wrap{grid-template-columns:1fr}
+  .wheel{max-width:440px;margin:0 auto}
+}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  nav{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;flex-direction:row;z-index:50;border-right:0;border-top:1px solid var(--line);background:var(--nav-mobile);backdrop-filter:blur(10px);padding:8px 6px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:2px}
+  .brand,.nav-foot{display:none}
+  .nav-btn{flex:1;flex-direction:column;gap:4px;padding:8px 2px;min-height:56px;font-size:10.5px;text-align:center;border-radius:11px}
+  .nav-btn svg{width:20px;height:20px}
+  main{padding:24px 16px calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr}
+  .hero img{min-height:0;height:230px;order:-1}
+  .hero-txt{padding:20px}
+  .week{grid-template-columns:repeat(2,1fr)}
+  .day{min-height:96px}
+  .cal-day{min-height:54px;border-radius:10px;aspect-ratio:auto}
+  .cal{gap:5px}.cal-head{gap:5px}
+  .moon{width:17px;height:17px}
+  .add-row{flex-wrap:wrap}
+  .add-row .btn{flex:1}
+  .kv{grid-template-columns:1fr;gap:2px 0}
+  .kv dt{padding-top:10px}
+  .post .when{width:62px}
+}
+
+/* ================= planner de verdade: o que foi acrescentado ao desenho original ================= */
+input,select,textarea{font-size:16px}            /* 16px evita o zoom automático do iPhone ao tocar num campo */
+[hidden]{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a{color:var(--gold-soft)}
+
+/* cabeçalho de cada tela: título, navegação de data e ajustes */
+.topo{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+.topo .tit{flex:1;min-width:0}
+.topo h1{font-size:clamp(30px,6.4vw,44px);margin:2px 0 4px}
+.topo p{color:var(--muted);font-size:15.5px}
+.topo .label{display:block}
+.ico-btn{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--muted);display:grid;place-items:center}
+.ico-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ico-btn:hover{color:var(--ivory);border-color:var(--gold)}
+.passos{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.passos button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--inset);color:var(--muted);font-weight:700;font-size:14px;padding:8px 15px}
+.passos button.seta{width:44px;padding:0;font-size:19px;line-height:1}
+.passos button:hover{color:var(--ivory);border-color:var(--gold)}
+.passos .agora{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.salvo{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top,0px));margin-left:-40px;width:80px;text-align:center;z-index:55;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 12px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.salvo.on{opacity:1;transform:none}
+
+/* hoje */
+.hero{grid-template-columns:1.35fr .65fr}
+.hero img{min-height:210px}
+.hero-txt h2{font-size:clamp(24px,3.4vw,32px)}
+.unica{margin-top:12px;color:var(--muted);font-size:14.5px}
+.unica b{color:var(--ivory)}
+.pri{display:grid;gap:9px;margin-top:14px}
+.pri-item{display:flex;align-items:center;gap:8px;background:var(--inset);border:1px solid var(--line-soft);border-radius:13px;padding:6px 8px 6px 6px;min-height:56px}
+.pri-item .box{width:44px;height:44px;flex:none;border:0;background:none;display:grid;place-items:center;border-radius:10px}
+.pri-item .box i{width:25px;height:25px;border:1.6px solid var(--gold);border-radius:7px;display:grid;place-items:center;color:var(--on-gold);font-size:15px;font-weight:800;font-style:normal}
+.pri-item.done .box i{background:var(--gold)}
+.pri-item textarea{flex:1;min-width:0;background:none;border:0;border-bottom:1px dashed transparent;padding:8px 2px;font-weight:600;color:var(--ivory);border-radius:0;resize:none;overflow:hidden;line-height:1.35;min-height:38px}
+.pri-item textarea:focus{outline:none;border-bottom-color:var(--gold)}
+.pri-item textarea::placeholder{color:var(--faint);font-weight:500}
+.pri-item.done textarea{text-decoration:line-through;color:var(--faint)}
+textarea.auto{resize:none;overflow:hidden}
+textarea.intent{display:block;line-height:1.25;min-height:50px}
+.pri-item select{flex:none;background:none;border:0;color:var(--faint);font-size:13px;font-weight:700;padding:8px 0;max-width:74px;min-height:44px}
+.conta{color:var(--faint);font-size:13px;font-weight:700;margin-left:8px;letter-spacing:0;text-transform:none}
+.link-btn{background:none;border:0;color:var(--gold-soft);font-weight:700;font-size:14px;padding:10px 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.timeline li.agora{background:var(--inset);border-radius:12px;padding-inline:10px;margin-inline:-10px}
+.timeline li.agora time::after{content:" · agora";color:var(--rose);font-size:12px}
+.rot-ed{display:grid;gap:10px;margin-top:14px}
+.rot-ed .lin{display:grid;grid-template-columns:104px 1fr 44px;gap:8px;align-items:start}
+.rot-ed .lin .dois{display:grid;gap:6px}
+.rot-ed input{min-height:46px;padding:9px 12px}
+.x-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--faint);font-size:18px;line-height:1;flex:none}
+.x-btn:hover{color:var(--rose);border-color:var(--rose)}
+.bem{border-color:var(--gold)}
+.bem ol{margin:10px 0 0;padding-left:20px;color:var(--muted);display:grid;gap:5px}
+.bem ol b{color:var(--ivory)}
+
+/* semana */
+.week{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{min-height:104px;padding:12px 8px;align-items:center;text-align:center}
+.day .mini{font-size:11.5px;color:var(--faint);font-weight:700}
+.day .moon{margin-top:2px}
+.lista-dia{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.lista-dia li{display:flex;gap:9px;align-items:baseline;color:var(--muted);font-size:14.5px}
+.lista-dia li.ok{text-decoration:line-through;color:var(--faint)}
+.lista-dia li::before{content:"○";color:var(--gold);flex:none}
+.lista-dia li.ok::before{content:"●"}
+.lista-dia li.post::before{content:"✎"}
+.hist{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hist button{background:var(--inset);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:42px;font-weight:700;font-size:13.5px;color:var(--muted)}
+.hist button.on{border-color:var(--gold);color:var(--gold-soft)}
+
+/* metas */
+.resumo{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.resumo .bar{flex:1;margin:0}
+.resumo b{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold-soft)}
+.goal .campo{display:block;width:100%;background:none;border:0;border-bottom:1px dashed var(--line);padding:10px 0 8px;color:var(--ivory);border-radius:0;min-height:44px;line-height:1.35}
+.goal .campo:focus{outline:none;border-bottom-color:var(--gold)}
+.goal .campo::placeholder{color:var(--faint)}
+.goal .titulo{line-height:1.2;font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600}
+.goal .lab2{display:block;color:var(--faint);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
+.goal .top{align-items:center}
+.nova-meta{display:grid;place-items:center;min-height:120px;border-style:dashed;color:var(--muted);font-weight:700;width:100%}
+.resp-ant{margin-top:14px;display:grid;gap:8px}
+.resp-ant div{font-size:14px;color:var(--muted)}
+.resp-ant b{color:var(--ivory);font-weight:700}
+
+/* conteúdo */
+.form-post{display:grid;grid-template-columns:150px 140px 1fr auto;gap:8px;margin-top:14px;align-items:start}
+.form-post .field{width:100%;min-width:0}
+.grupo{color:var(--faint);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:18px 0 0}
+.post .x-btn,.link-row .x-btn{width:40px;height:40px}
+.post .quando{display:block;color:var(--faint);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.post{gap:9px}
+.tema-cab{display:flex;align-items:center;gap:11px;width:100%;background:none;border:0;padding:12px 0;text-align:left;color:var(--ivory);min-height:52px}
+.tema-cab .grow{flex:1;min-width:0}
+.tema-cab b{display:block;font-size:15px}
+.tema-cab span{color:var(--faint);font-size:13px}
+.tema-cab i{font-style:normal;color:var(--faint);transition:transform .2s}
+.tema.aberto .tema-cab i{transform:rotate(90deg)}
+.tema{border-bottom:1px solid var(--line-soft)}
+.tema:last-of-type{border-bottom:0}
+.tema .dentro{display:none;padding:0 0 10px}
+.tema.aberto .dentro{display:block}
+.link-row .url{display:block;color:var(--faint);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* lua e ciclo */
+.moon{display:inline-block;width:21px;height:21px;border:0;background:none;overflow:visible}
+.moon.big{width:64px;height:64px}
+.moon svg{display:block;width:100%;height:100%}
+.moon .fundo{fill:var(--moon-bg);stroke:var(--gold-soft);stroke-width:1.4}
+.moon .luz{fill:var(--gold-soft)}
+.cal-day{position:relative}
+.cal-day.exata{border-color:var(--gold-soft)}
+.cal-day.hoje .n{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px}
+.cal-day .ini{position:absolute;top:3px;right:5px;color:var(--rose);font-size:10px;font-weight:800}
+.cal-day.prev .flow{background:transparent;border:1.4px dashed var(--rose)}
+.proximas{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}
+.proximas li{display:flex;align-items:center;gap:11px;color:var(--muted);font-size:14.5px}
+.proximas b{color:var(--ivory)}
+.nota-saude{color:var(--faint);font-size:12.5px;margin-top:12px;line-height:1.5}
+
+/* roda */
+.celebradas{display:grid;gap:10px;margin-top:12px}
+.celebradas div{border-top:1px solid var(--line-soft);padding-top:10px;font-size:14.5px;color:var(--muted)}
+.celebradas b{color:var(--ivory)}
+.feito{display:inline-flex;align-items:center;gap:6px;color:var(--sage);font-weight:700;font-size:13.5px}
+
+/* grimório */
+.entry .acoes{display:flex;gap:6px;margin-top:10px}
+.entry .acoes button{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;color:var(--muted);font-weight:700;font-size:13px}
+.entry p{white-space:pre-line}
+.tir{border-top:1px solid var(--line-soft);padding:12px 0;display:flex;gap:10px;align-items:flex-start}
+.tir .grow{flex:1;min-width:0}
+.tir b{display:block}
+.tir span{display:block;color:var(--muted);font-size:14px;white-space:pre-line}
+.tir small{color:var(--faint);font-size:12.5px;font-weight:700}
+
+/* ajustes */
+.folha{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+.folha .dentro{background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;width:min(100%,640px);max-height:92dvh;overflow:auto;padding:20px 18px calc(26px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+.folha h2{font-size:28px}
+.folha .bloco{border-top:1px solid var(--line-soft);padding:16px 0 4px;margin-top:16px}
+.folha .bloco h3{font-size:21px;margin-bottom:4px}
+.folha .bloco p{color:var(--muted);font-size:14px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opcoes button{background:var(--inset);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:700;font-size:14px;color:var(--muted)}
+.opcoes button.on{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.amostra{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-2px;border:1px solid rgba(0,0,0,.2)}
+.perigo{color:var(--rose) !important;border-color:var(--rose) !important}
+
+.empty.pequeno{font-size:18px;padding:18px 6px}
+
+@media (max-width:1020px){
+  .form-post{grid-template-columns:1fr 1fr}
+  .form-post .tit-post,.form-post .btn{grid-column:1/-1}
+}
+@media (max-width:820px){
+  main{padding-top:calc(18px + env(safe-area-inset-top,0px))}
+  .nav-btn{font-size:11px;min-height:58px}
+  .topo{margin-bottom:14px}
+  .hero{grid-template-columns:1fr}
+  .hero img{height:132px;object-position:center 38%}
+  .hero-txt{padding:18px}
+  .week{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+  .day{min-height:86px;padding:9px 2px;border-radius:12px;gap:3px}
+  .day small{font-size:10.5px;letter-spacing:.04em}
+  .day .num{font-size:22px}
+  .day .tag{display:none}
+  .day small{font-size:11px}
+  .timeline li{grid-template-columns:62px 12px 1fr}
+  .rot-ed .lin{grid-template-columns:96px 1fr 44px}
+  .card{padding:18px 16px}
+  .card.hero{padding:0}
+  .pri-item select{max-width:66px}
+  .folha .dentro{border-radius:20px 20px 0 0}
+}
+@media (prefers-reduced-motion:reduce){.salvo,.tema-cab i{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<nav aria-label="Telas do planner">
+  <div class="brand">
+    <div class="mark">Planner <em>2027</em></div>
+    <small>Bruxaria natural no cotidiano — no ritmo da lua e da roda do ano.</small>
+  </div>
+  <button class="nav-btn active" data-screen="hoje"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Hoje</button>
+  <button class="nav-btn" data-screen="semana"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Semana</button>
+  <button class="nav-btn" data-screen="metas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Metas</button>
+  <button class="nav-btn" data-screen="conteudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Conteúdo</button>
+  <button class="nav-btn" data-screen="lua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>Lua</button>
+  <button class="nav-btn" data-screen="roda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>Roda</button>
+  <button class="nav-btn" data-screen="grimorio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Grimório</button>
+  <div class="nav-foot">Tudo o que você escreve fica salvo neste aparelho. Faça uma cópia de segurança em Ajustes.</div>
+</nav>
+
+<main>
+<section class="screen active" id="screen-hoje" aria-label="Hoje"></section>
+<section class="screen" id="screen-semana" aria-label="Semana"></section>
+<section class="screen" id="screen-metas" aria-label="Metas"></section>
+<section class="screen" id="screen-conteudo" aria-label="Conteúdo e vendas"></section>
+<section class="screen" id="screen-lua" aria-label="Lua e ciclo"></section>
+<section class="screen" id="screen-roda" aria-label="Roda do ano"></section>
+<section class="screen" id="screen-grimorio" aria-label="Grimório"></section>
+<noscript><p style="padding:30px">O planner precisa do JavaScript ligado no navegador para funcionar.</p></noscript>
+</main>
+</div>
+<div class="folha" id="ajustes" hidden></div>
+<div class="salvo" id="salvo" aria-hidden="true">Salvo ✓</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+// COB — cálculos astronômicos (Jean Meeus, "Astronomical Algorithms", caps. 27 e 49)
+// Fases da Lua com precisão de minutos e equinócios/solstícios com precisão de minutos.
+// Tudo em UTC; quem exibe converte para o fuso do aparelho.
+(function(root){
+  const RAD=Math.PI/180;
+  const DELTA_T=70/86400; // TT − UTC, em dias (≈70 s nesta década)
+  const jdParaData=jd=>new Date((jd-2440587.5)*86400000);
+  const dataParaJd=d=>d.getTime()/86400000+2440587.5;
+  const s=x=>Math.sin(x*RAD), c=x=>Math.cos(x*RAD);
+
+  // Uma fase exata. k inteiro = Lua Nova; +0,25 quarto crescente; +0,5 cheia; +0,75 quarto minguante
+  function faseExata(k){
+    const T=k/1236.85, T2=T*T, T3=T2*T, T4=T3*T;
+    let jde=2451550.09766+29.530588861*k+0.00015437*T2-0.000000150*T3+0.00000000073*T4;
+    const E=1-0.002516*T-0.0000074*T2;
+    const M=2.5534+29.10535670*k-0.0000014*T2-0.00000011*T3;
+    const Mp=201.5643+385.81693528*k+0.0107582*T2+0.00001238*T3-0.000000058*T4;
+    const F=160.7108+390.67050284*k-0.0016118*T2-0.00000227*T3+0.000000011*T4;
+    const O=124.7746-1.56375588*k+0.0020672*T2+0.00000215*T3;
+    const tipo=((k%1)+1)%1;
+    let corr;
+    if(tipo<0.01||tipo>0.99){
+      corr=-0.40720*s(Mp)+0.17241*E*s(M)+0.01608*s(2*Mp)+0.01039*s(2*F)+0.00739*E*s(Mp-M)-0.00514*E*s(Mp+M)
+        +0.00208*E*E*s(2*M)-0.00111*s(Mp-2*F)-0.00057*s(Mp+2*F)+0.00056*E*s(2*Mp+M)-0.00042*s(3*Mp)
+        +0.00042*E*s(M+2*F)+0.00038*E*s(M-2*F)-0.00024*E*s(2*Mp-M)-0.00017*s(O);
+    }else if(Math.abs(tipo-0.5)<0.01){
+      corr=-0.40614*s(Mp)+0.17302*E*s(M)+0.01614*s(2*Mp)+0.01043*s(2*F)+0.00734*E*s(Mp-M)-0.00515*E*s(Mp+M)
+        +0.00209*E*E*s(2*M)-0.00111*s(Mp-2*F)-0.00057*s(Mp+2*F)+0.00056*E*s(2*Mp+M)-0.00042*s(3*Mp)
+        +0.00042*E*s(M+2*F)+0.00038*E*s(M-2*F)-0.00024*E*s(2*Mp-M)-0.00017*s(O);
+    }else{
+      corr=-0.62801*s(Mp)+0.17172*E*s(M)-0.01183*E*s(Mp+M)+0.00862*s(2*Mp)+0.00804*s(2*F)+0.00454*E*s(Mp-M)
+        +0.00204*E*E*s(2*M)-0.00180*s(Mp-2*F)-0.00070*s(Mp+2*F)-0.00040*s(3*Mp)-0.00034*E*s(2*Mp-M)
+        +0.00032*E*s(M+2*F)+0.00032*E*s(M-2*F)-0.00028*E*E*s(Mp+2*M)+0.00027*E*s(2*Mp+M)-0.00017*s(O);
+      const W=0.00306-0.00038*E*c(M)+0.00026*c(Mp)-0.00002*c(Mp-M)+0.00002*c(Mp+M)+0.00002*c(2*F);
+      corr+=tipo<0.5?W:-W;
+    }
+    return jdParaData(jde+corr-DELTA_T);
+  }
+
+  const PRINCIPAIS=['nova','quarto-crescente','cheia','quarto-minguante'];
+
+  // Fases principais entre duas datas, em ordem
+  function fasesEntre(ini,fim){
+    const anos=(ini.getTime()/31557600000)+1970-2000;
+    let k=Math.floor(anos*12.3685)-2;
+    const out=[];
+    for(let i=0;i<400;i++){
+      for(let q=0;q<4;q++){
+        const d=faseExata(k+q/4);
+        if(d>fim)return out;
+        if(d>=ini)out.push({fase:PRINCIPAIS[q],data:d});
+      }
+      k++;
+    }
+    return out;
+  }
+
+  // Fase de um instante: principal (no dia exato) ou intermediária
+  function faseDoDia(d){
+    const ini=new Date(d.getTime()-40*86400000), fim=new Date(d.getTime()+40*86400000);
+    const fs=fasesEntre(ini,fim);
+    const mesmoDia=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+    const exata=fs.find(f=>mesmoDia(f.data,d));
+    let ant=null,prox=null;
+    for(const f of fs){if(f.data<=d)ant=f;else if(!prox)prox=f;}
+    const novas=fs.filter(f=>f.fase==='nova');
+    let ultimaNova=null;for(const f of novas)if(f.data<=d)ultimaNova=f.data;
+    const idade=ultimaNova?(d-ultimaNova)/86400000:0;
+    const ilum=(1-Math.cos(2*Math.PI*idade/29.530588861))/2;
+    let fase;
+    if(exata)fase=exata.fase;
+    else if(!ant)fase='crescente';
+    else fase={nova:'crescente','quarto-crescente':'crescente-gibosa',cheia:'minguante-gibosa','quarto-minguante':'minguante'}[ant.fase];
+    return {fase,idade,ilum,exata:exata||null,proxima:prox};
+  }
+
+  // Equinócios e solstícios (Meeus cap. 27), válidos de 2000 a 3000
+  const TERMOS=[[485,324.96,1934.136],[203,337.23,32964.467],[199,342.08,20.186],[182,27.85,445267.112],[156,73.14,45036.886],[136,171.52,22518.443],[77,222.54,65928.934],[74,296.72,3034.906],[70,243.58,9037.513],[58,119.81,33718.147],[52,297.17,150.678],[50,21.02,2281.226],[45,247.54,29929.562],[44,325.15,31555.956],[29,60.93,4443.417],[18,155.12,67555.328],[17,288.79,4562.452],[16,198.04,62894.029],[14,199.76,31436.921],[12,95.39,14577.848],[12,287.11,31931.756],[12,320.81,34777.259],[9,227.73,1222.114],[8,15.45,16859.074]];
+  function estacao(ano,qual){ // 0 março, 1 junho, 2 setembro, 3 dezembro
+    const Y=(ano-2000)/1000, Y2=Y*Y, Y3=Y2*Y, Y4=Y3*Y;
+    const jde0=[
+      2451623.80984+365242.37404*Y+0.05169*Y2-0.00411*Y3-0.00057*Y4,
+      2451716.56767+365241.62603*Y+0.00325*Y2+0.00888*Y3-0.00030*Y4,
+      2451810.21715+365242.01767*Y-0.11575*Y2+0.00337*Y3+0.00078*Y4,
+      2451900.05952+365242.74049*Y-0.06223*Y2-0.00823*Y3+0.00032*Y4
+    ][qual];
+    const T=(jde0-2451545.0)/36525;
+    const W=35999.373*T-2.47;
+    const dl=1+0.0334*c(W)+0.0007*c(2*W);
+    let S=0;for(const [A,B,C] of TERMOS)S+=A*c(B+C*T);
+    return jdParaData(jde0+0.00001*S/dl-DELTA_T);
+  }
+
+  // Roda do Ano. Hemisfério sul: a roda gira ao contrário (Samhain no fim de abril, Yule em junho…)
+  function sabas(ano,hemisferio){
+    const sul=hemisferio!=='norte';
+    const d=(m,dia)=>new Date(ano,m,dia,12);
+    const fixos=sul
+      ?[['lammas',d(1,1)],['samhain',d(3,30)],['imbolc',d(7,1)],['beltane',d(9,31)]]
+      :[['imbolc',d(1,1)],['beltane',d(4,1)],['lammas',d(7,1)],['samhain',d(9,31)]];
+    const est=[estacao(ano,0),estacao(ano,1),estacao(ano,2),estacao(ano,3)];
+    const astro=sul
+      ?[['mabon',est[0]],['yule',est[1]],['ostara',est[2]],['litha',est[3]]]
+      :[['ostara',est[0]],['litha',est[1]],['mabon',est[2]],['yule',est[3]]];
+    return fixos.concat(astro).map(([id,data])=>({id,data,astronomico:astro.some(a=>a[0]===id)})).sort((a,b)=>a.data-b.data);
+  }
+
+  function proximoSaba(d,hemisferio){
+    const lista=sabas(d.getFullYear(),hemisferio).concat(sabas(d.getFullYear()+1,hemisferio));
+    const hoje=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+    return lista.find(x=>new Date(x.data.getFullYear(),x.data.getMonth(),x.data.getDate())>=hoje);
+  }
+
+  const api={faseExata,fasesEntre,faseDoDia,estacao,sabas,proximoSaba,dataParaJd,jdParaData};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LUA=api;
+})(this);
+</script>
+<script>
+(function(){
+"use strict";
+/* ---------- conteúdo fixo do planner (textos próprios) ---------- */
+var MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+var DIAS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+var DIAS3=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+
+var FASES={
+ "nova":{nome:"Lua nova",dica:"Tempo de plantar: silêncio, intenção e começo pequeno. Bom para escrever o que você quer ver crescer neste ciclo."},
+ "crescente":{nome:"Lua crescente",dica:"A luz volta devagar: primeiros passos, coragem e movimento. Faça uma coisa concreta pela sua intenção."},
+ "quarto-crescente":{nome:"Quarto crescente",dica:"Metade do caminho: ajuste a rota e enfrente o atrito. Decida o que fica e o que sai."},
+ "crescente-gibosa":{nome:"Gibosa crescente",dica:"Quase cheia: refine, prepare e confie. Últimos ajustes antes de colher."},
+ "cheia":{nome:"Lua cheia",dica:"Colheita e celebração: revise o que cresceu, agradeça e solte o que já cumpriu seu papel."},
+ "minguante-gibosa":{nome:"Gibosa minguante",dica:"Compartilhar e agradecer: ensine, doe, organize a casa e os arquivos."},
+ "quarto-minguante":{nome:"Quarto minguante",dica:"Soltar: perdoar, encerrar pendências e limpar o que pesa — por dentro e por fora."},
+ "minguante":{nome:"Lua minguante",dica:"Descanso profundo: banho demorado, sono cedo e pouca cobrança. O ciclo se fecha."}
+};
+
+/* Uma prática simples por dia, escolhida pela fase da lua. São gestos de casa, com o que você já tem. */
+var PRATICAS={
+ "nova":[
+  ["Escreva uma única intenção para este ciclo, no presente, e guarde o papel debaixo de uma vela apagada.","Lua nova é começo pequeno. A vela fica apagada até você dar o primeiro passo concreto; aí, acenda por alguns minutos, com atenção e longe de cortinas."],
+  ["Arrume uma gaveta ou um canto do altar em silêncio, sem celular.","Abrir espaço por fora ajuda a abrir por dentro. Dez minutos bastam: tire o que não usa e limpe a superfície."],
+  ["Plante uma semente ou troque a água de uma planta, dizendo em voz baixa o que você quer ver crescer.","O gesto é literal de propósito: a intenção ganha um corpo que você vai cuidar todos os dias."]],
+ "crescente":[
+  ["Faça hoje uma coisa de cinco minutos pela intenção que você plantou na lua nova.","A luz cresce junto com o movimento. Não precisa ser grande: precisa acontecer hoje."],
+  ["Abra as janelas de manhã e deixe o ar atravessar a casa por alguns minutos.","Elemento ar: renova o ambiente e a cabeça. Aproveite para respirar fundo três vezes na janela."],
+  ["Acenda um incenso ou queime um ramo seco de alecrim em um pote firme e passe pela porta de entrada.","Um gesto de abertura de caminhos. Fique por perto enquanto queima e apague bem no fim."]],
+ "quarto-crescente":[
+  ["Escolha uma pendência que está travando você e resolva só ela.","Quarto crescente é atrito: a metade do caminho pede decisão. Uma pendência resolvida destrava as outras."],
+  ["Escreva o que fica e o que sai da sua semana. Risque sem dó o que sair.","Ajustar a rota também é magia: é escolher para onde vai a sua energia."],
+  ["Tome um copo de água devagar, de pé, olhando para fora, antes de começar o dia.","Elemento água: clareza antes da pressa. Um gesto de um minuto para decidir com calma."]],
+ "crescente-gibosa":[
+  ["Revise o que você começou neste ciclo e acerte um detalhe: um texto, uma data, uma conversa.","Quase cheia: é hora de lapidar, não de começar coisa nova."],
+  ["Prepare hoje o que vai usar na lua cheia: papel, vela, a roupa confortável, um chá de que você gosta.","Preparar é parte do ritual. Deixe tudo separado em um lugar só."],
+  ["Coloque um punhado de sal grosso em um potinho perto da porta de entrada.","Um gesto antigo de proteção da casa. Troque o sal na lua nova e descarte o antigo na pia, com água corrente."]],
+ "cheia":[
+  ["Releia a intenção da lua nova e escreva três coisas que cresceram desde então.","Lua cheia é colheita. Vale o que cresceu pouco também."],
+  ["Deixe um copo de água na janela esta noite e use amanhã para regar uma planta.","A água da lua é um gesto de gratidão que volta para a terra. Use só para regar."],
+  ["Tome um banho demorado e, no fim, jogue do pescoço para baixo uma infusão morna de alecrim e casca de laranja, coada.","Banho de ervas é de uso externo: faça o teste em um pedacinho da pele antes e não use se tiver alergia."]],
+ "minguante-gibosa":[
+  ["Separe três coisas que você não usa mais e deixe prontas para doar.","A lua começa a ceder: repartir é o gesto da fase."],
+  ["Ensine ou conte para alguém uma coisa que você aprendeu neste ciclo.","Compartilhar fixa o aprendizado e fecha a colheita."],
+  ["Organize uma pasta, uma prateleira ou as fotos do celular por quinze minutos.","Ordem depois da festa: o que foi colhido precisa de lugar."]],
+ "quarto-minguante":[
+  ["Escreva em um papel o que você quer soltar, leia uma vez e rasgue.","Soltar com um gesto ajuda o corpo a entender. Jogue os pedaços no lixo de fora de casa."],
+  ["Encerre uma conversa, um e-mail ou uma tarefa que você vem adiando.","Quarto minguante é limpeza: pendência encerrada é peso a menos."],
+  ["Varra a casa de dentro para fora, terminando na porta de entrada.","Vassoura é ferramenta de bruxa natural: tira a poeira e o que ficou parado."]],
+ "minguante":[
+  ["Durma mais cedo hoje. Deixe o celular carregando fora do quarto.","O ciclo se fecha: descanso é a prática. Nada para provar esta noite."],
+  ["Faça um escalda-pés morno com um punhado de sal e fique dez minutos em silêncio.","Uso externo. Teste a temperatura da água antes e hidrate os pés depois."],
+  ["Anote um sonho, uma sensação ou uma frase solta antes de sair da cama.","Na lua escura a intuição fala baixo. Escrever é o jeito de ouvir."]]
+};
+
+var PERGUNTAS=[
+ "Se este mês terminasse hoje, o que eu gostaria de já ter começado?",
+ "Qual é a menor versão possível da minha meta mais importante?",
+ "O que eu faria esta semana se confiasse mais em mim?",
+ "Que tarefa eu venho adiando e levaria menos de dez minutos?",
+ "O que precisa sair da minha agenda para a minha meta caber?",
+ "Em que hora do dia eu rendo mais, e o que eu coloco nela?",
+ "Qual meta é minha de verdade, e qual eu herdei de alguém?",
+ "O que deu certo no mês passado e eu posso repetir?",
+ "Quem pode me ajudar em um passo, e o que eu peço exatamente?",
+ "O que eu quero ter colhido até o próximo sabá?",
+ "Que hábito pequeno sustentaria a minha meta de corpo e energia?",
+ "Quanto dinheiro eu quero ter guardado no fim do ano, e qual é o primeiro passo?",
+ "O que eu estou fazendo por obrigação e poderia fazer por prazer?",
+ "Qual é a única coisa que, feita hoje, deixa o resto mais fácil?",
+ "O que eu aprendi este ano que muda o jeito de planejar o próximo mês?",
+ "Em qual área da vida eu estou devendo cuidado a mim mesma?",
+ "O que eu quero estudar com calma este ano?",
+ "Que compromisso eu posso recusar sem culpa?",
+ "Como eu quero me sentir na próxima lua cheia?",
+ "O que na minha casa pede atenção e eu resolvo em um sábado?",
+ "Qual prática simples eu quero manter mesmo nos dias difíceis?",
+ "Onde eu estou esperando a hora perfeita?",
+ "O que eu comemoraria se já tivesse acontecido?",
+ "Que conversa precisa acontecer para uma meta andar?",
+ "O que eu posso preparar hoje para a minha semana começar leve?",
+ "Qual é o próximo passo tão pequeno que eu não tenho como falhar?",
+ "O que eu faço bem e posso transformar em renda?",
+ "Que descanso eu vou marcar na agenda como compromisso?",
+ "O que eu quero lembrar deste mês daqui a um ano?",
+ "Qual das minhas metas está grande demais para este momento?",
+ "O que eu agradeço hoje, antes de pedir mais?"
+];
+
+var SABAS={
+ "litha":{nome:"Litha",estacao:"Solstício de verão",cor:"#c9a45c",
+  sig:"O dia mais longo do ano: o sol no auge, a natureza em plena força. É o sabá da abundância, da alegria e de estar fora de casa.",
+  corr:"<b>Elemento</b> fogo · <b>Ervas</b> alecrim, girassol, erva-de-são-joão · <b>Cores</b> dourado, amarelo, verde",
+  ritual:"Tome o café da manhã ao ar livre, faça uma guirlanda de flores frescas e agradeça em voz alta por três coisas que floresceram."},
+ "lammas":{nome:"Lughnasadh",estacao:"Primeira colheita",cor:"#c98a5e",
+  sig:"A primeira colheita do ano, também chamada de Lammas: grãos, pão e o resultado do trabalho feito desde a primavera. Gratidão pelo que já rendeu — e pelo esforço que ainda vem.",
+  corr:"<b>Elemento</b> terra · <b>Ervas</b> trigo, milho, calêndula · <b>Cores</b> laranja, dourado, marrom",
+  ritual:"Asse ou compre um pão especial, partilhe com quem você ama e escreva o que você já colheu neste ano."},
+ "mabon":{nome:"Mabon",estacao:"Equinócio de outono",cor:"#a86a4a",
+  sig:"Dia e noite em equilíbrio, com a luz começando a ceder. Segunda colheita: tempo de agradecer, organizar a casa e guardar o que importa.",
+  corr:"<b>Elemento</b> terra · <b>Ervas</b> maçã, uva, sálvia · <b>Cores</b> vinho, ferrugem, dourado",
+  ritual:"Monte um cantinho de outono com frutas da estação, faça uma lista de gratidão e doe o que não serve mais."},
+ "samhain":{nome:"Samhain",estacao:"Ano-novo das bruxas",cor:"#6b4a7a",
+  sig:"O véu entre os mundos está fino: honra-se quem veio antes e fecha-se o ciclo do ano. O sabá mais introspectivo da roda.",
+  corr:"<b>Elemento</b> espírito · <b>Ervas</b> artemísia, romã, cipreste · <b>Cores</b> preto, roxo, laranja queimado",
+  ritual:"Acenda uma vela para seus ancestrais, olhe fotos antigas e escreva o que você deixa para trás neste ciclo."},
+ "yule":{nome:"Yule",estacao:"Solstício de inverno",cor:"#4a6b7a",
+  sig:"A noite mais longa do ano — e o renascimento da luz. Recolhimento, esperança e a promessa de que os dias voltam a crescer.",
+  corr:"<b>Elemento</b> fogo · <b>Ervas</b> pinho, canela, cravo · <b>Cores</b> verde-escuro, vermelho, dourado",
+  ritual:"Acenda velas ao entardecer, faça um chá de especiarias e escreva uma intenção para o ciclo que nasce."},
+ "imbolc":{nome:"Imbolc",estacao:"Primeiros sinais da primavera",cor:"#d9c9a3",
+  sig:"Ainda é inverno, mas a vida já se mexe debaixo da terra. Sabá da purificação, das velas e dos recomeços discretos.",
+  corr:"<b>Elemento</b> fogo · <b>Ervas</b> leite, mel, flores brancas · <b>Cores</b> branco, creme, verde-claro",
+  ritual:"Limpe um cômodo a fundo, acenda uma vela branca em cada janela e plante uma semente — literal ou não."},
+ "ostara":{nome:"Ostara",estacao:"Equinócio de primavera",cor:"#9db89a",
+  sig:"Dia e noite iguais outra vez, agora com a luz vencendo. Plantio, fertilidade e projetos saindo do papel.",
+  corr:"<b>Elemento</b> ar · <b>Ervas</b> flores da estação, trevo, violetas · <b>Cores</b> verde-claro, rosa, lilás",
+  ritual:"Plante ervas num vaso, pinte ovos ou pedras e dê o primeiro passo concreto num projeto novo."},
+ "beltane":{nome:"Beltane",estacao:"Auge da primavera",cor:"#c47a8a",
+  sig:"Fogo, flores e desejo: a natureza em festa e a vida pedindo celebração. O sabá do amor, da criatividade e do corpo.",
+  corr:"<b>Elemento</b> fogo · <b>Ervas</b> rosas, jasmim, flores silvestres · <b>Cores</b> vermelho, rosa, verde",
+  ritual:"Enfeite a casa com flores, dance uma música inteira sem celular e celebre o que está vivo em você."}
+};
+/* a ordem em que os sabás aparecem na roda, no sentido horário a partir do topo */
+var RODA={sul:["litha","lammas","mabon","samhain","yule","imbolc","ostara","beltane"],norte:["yule","imbolc","ostara","beltane","litha","lammas","mabon","samhain"]};
+
+var CATS=["Ervas","Pedras e cristais","Elementos","Banhos e chás"];
+/* fichas que já vêm no grimório (o texto é do planner; as suas anotações ficam junto delas) */
+var FICHAS=[
+ {id:"f-alecrim",nome:"Alecrim",cat:"Ervas",corpo:"<b>Usos:</b> limpeza energética, foco e memória; ramo na porta e na defumação da casa. <b>Correspondência:</b> fogo e sol. <b>Cuidados:</b> óleo essencial é forte — diluir sempre."},
+ {id:"f-lavanda",nome:"Lavanda",cat:"Ervas",corpo:"<b>Usos:</b> calma, sono e autocuidado; sachê no travesseiro e banho da noite. <b>Correspondência:</b> ar e lua. <b>Cuidados:</b> evitar excesso em gestantes."},
+ {id:"f-arruda",nome:"Arruda",cat:"Ervas",corpo:"<b>Usos:</b> proteção e corte de energia pesada; vaso na entrada de casa. <b>Correspondência:</b> fogo e Marte. <b>Cuidados:</b> planta tóxica — não ingerir, manusear com luvas."},
+ {id:"f-ametista",nome:"Ametista",cat:"Pedras e cristais",corpo:"<b>Usos:</b> intuição, meditação e sonhos; no altar e ao lado da cama. <b>Correspondência:</b> água e lua. <b>Cuidados:</b> desbota no sol forte — limpar na lua."},
+ {id:"f-quartzo-rosa",nome:"Quartzo rosa",cat:"Pedras e cristais",corpo:"<b>Usos:</b> amor-próprio e suavidade; no banho e na mesa de trabalho. <b>Correspondência:</b> água e Vênus. <b>Cuidados:</b> também desbota ao sol."},
+ {id:"f-obsidiana",nome:"Obsidiana",cat:"Pedras e cristais",corpo:"<b>Usos:</b> proteção e verdade; perto da porta e em dias de atendimento. <b>Correspondência:</b> terra e fogo vulcânico. <b>Cuidados:</b> pedra intensa — usar com intenção."},
+ {id:"f-terra",nome:"Elemento Terra",cat:"Elementos",corpo:"<b>Força:</b> corpo, casa, dinheiro e constância. <b>Gestos:</b> pés no chão, cuidar das plantas, cozinhar devagar. <b>Quando chamar:</b> ansiedade e cabeça a mil."},
+ {id:"f-banho",nome:"Banho de ervas da semana",cat:"Banhos e chás",corpo:"<b>Receita base:</b> alecrim + lavanda + casca de laranja em água quente, coar e jogar do pescoço para baixo. <b>Quando:</b> segunda de manhã ou pós-atendimentos. <b>Cuidados:</b> uso externo; teste na pele antes."}
+];
+var FAV_PADRAO={"f-alecrim":1,"f-lavanda":1,"f-ametista":1,"f-banho":1};
+
+var AREAS=[
+ ["Trabalho e dinheiro","Ex.: fazer as primeiras vendas do meu produto","Ex.: abrir a lista de espera"],
+ ["Corpo e saúde","Ex.: treinar 4x por semana","Ex.: deixar a roupa de treino separada à noite"],
+ ["Casa e família","Ex.: casa com ritmo, cada coisa no seu lugar","Ex.: arrumar uma gaveta no sábado"],
+ ["Estudos","Ex.: concluir um curso este ano","Ex.: assistir à aula 3"],
+ ["Magia e espiritualidade","Ex.: celebrar os 8 sabás e viver o ciclo lunar","Ex.: preparar o próximo sabá"],
+ ["Prazer","Ex.: um prazer por semana, sem culpa e sem celular","Ex.: banho demorado na sexta"]
+];
+var TEMAS_SEMANA=[ /* domingo a sábado */
+ ["Revisão e descanso","Fechar a semana com as cinco perguntas e preparar a segunda com calma."],
+ ["Foco e planejamento","Abrir a semana: três prioridades, agenda e a prática do dia."],
+ ["Trabalho e entregas","Dia de entregar: uma coisa de cada vez, celular longe."],
+ ["Estudo e corpo","Meio da semana mais leve: estudo, movimento e um banho de ervas à noite."],
+ ["Criação","Criar com luz boa e roteiro curto: o que você produz hoje alimenta a semana que vem."],
+ ["Vendas e casa","Responder mensagens, revisar links e deixar a casa em ordem para o fim de semana."],
+ ["Família e prazer","Dia sem bloco de trabalho: passeio, comida boa e descanso."]
+];
+var ROTINA=[
+ ["07:00","Acordar e abrir a janela","Água, luz do dia, intenção"],
+ ["07:30","Movimento","Treino ou caminhada curta"],
+ ["09:00","Foco de trabalho","Uma entrega por vez, celular longe"],
+ ["12:30","Almoço sem tela","Comer devagar"],
+ ["16:30","Estudo","Um capítulo, uma aula ou uma ficha do grimório"],
+ ["19:00","Casa e família","Jantar, conversa e cuidar do espaço"],
+ ["21:30","Desacelerar","Luz baixa, chá, preparar amanhã"]
+];
+var CHECKS=["Água","Medicação","Movimento","Sol da manhã","Post do dia"];
+var TEMAS_LINK=["Casa & decoração bruxa","Autocuidado & beleza","Livros, oráculos & tarô","Ervas, velas & cristais"];
+var TIPOS_POST=["Carrossel","Reel","Stories","Vídeo","Live","Outro"];
+var STATUS=["Ideia","Roteiro","Gravado","Postado"];
+var MARCAS=[["inicio","Início do ciclo"],["fluxo","Fluxo"],["alta","Energia alta"],["baixa","Energia baixa"],["colica","Cólica"],["sonhos","Sonhos vívidos"]];
+var PERGUNTAS_REVISAO=[
+ ["O que floresceu esta semana?","Uma conquista, por menor que seja…"],
+ ["O que pesou e pode ser soltado?","Uma tarefa, um hábito, uma cobrança…"],
+ ["Como meu corpo e meu ciclo estiveram?","Energia, sono, humor, fase da lua…"],
+ ["Qual é a única coisa que importa na próxima semana?","Se só uma coisa andar, que seja…"],
+ ["Que prática natural quero repetir?","Um banho, um chá, uma vela, um gesto…"]
+];
+
+/* ---------- utilidades ---------- */
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function p2(n){return (n<10?"0":"")+n}
+function iso(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function deIso(s){var p=String(s).split("-");return new Date(+p[0],+p[1]-1,+p[2],12)}
+function soma(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12)}
+function dias(a,b){return Math.round((b-a)/86400000)}
+function segunda(d){return soma(d,-((d.getDay()+6)%7))}
+function novoId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function dataCurta(d){return d.getDate()+" de "+MESES[d.getMonth()]}
+function dataLonga(d){return DIAS[d.getDay()]+", "+dataCurta(d)}
+function hora(d){return p2(d.getHours())+":"+p2(d.getMinutes())}
+/* "hoje" de verdade; ?hoje=AAAA-MM-DD abre o planner em outra data (para demonstração) */
+var HOJE_FIXO=(function(){var m=/[?&]hoje=(\d{4}-\d{2}-\d{2})/.exec(location.search);return m?m[1]:null})();
+function hoje(){if(HOJE_FIXO)return deIso(HOJE_FIXO);var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate(),12)}
+function agora(){if(HOJE_FIXO){var n=new Date(),h=deIso(HOJE_FIXO);h.setHours(n.getHours(),n.getMinutes());return h}return new Date()}
+
+/* ---------- o que fica guardado no aparelho ---------- */
+var CHAVE="pbn2027";
+function vazio(){
+  return {v:1,at:0,
+    cfg:{tema:"rosa",hemi:"sul",ciclo:28,checks:CHECKS.slice(),bem:true,
+      rotina:ROTINA.map(function(r){return {h:r[0],t:r[1],s:r[2]}}),
+      temas:TEMAS_SEMANA.map(function(t){return {tag:t[0],foco:t[1]}}),
+      temasLink:TEMAS_LINK.slice()},
+    dias:{},semanas:{},lunas:{},sabas:{},
+    metas:AREAS.map(function(a,i){return {id:"m"+i,area:a[0],meta:"",passo:"",pct:0}}),
+    posts:[],ideias:[],links:[],grim:[],favs:Object.assign({},FAV_PADRAO),tiragens:[]};
+}
+function completar(d){ /* garante que um arquivo antigo ou importado tenha todos os campos */
+  var b=vazio(),k;
+  if(!d||typeof d!=="object")return b;
+  for(k in b)if(d[k]===undefined||d[k]===null||typeof d[k]!==typeof b[k]||Array.isArray(d[k])!==Array.isArray(b[k]))d[k]=b[k];
+  for(k in b.cfg)if(d.cfg[k]===undefined||d.cfg[k]===null||typeof d.cfg[k]!==typeof b.cfg[k]||Array.isArray(d.cfg[k])!==Array.isArray(b.cfg[k]))d.cfg[k]=b.cfg[k];
+  if(d.cfg.tema!=="verde")d.cfg.tema="rosa";
+  if(d.cfg.hemi!=="norte")d.cfg.hemi="sul";
+  d.cfg.ciclo=Math.max(15,Math.min(60,parseInt(d.cfg.ciclo,10)||28));
+  return d;
+}
+var D,podeGuardar=true;
+try{D=completar(JSON.parse(localStorage.getItem(CHAVE)||"null"))}catch(e){D=vazio()}
+var salvoEl,salvoT,gravaT;
+function gravar(){
+  D.at=Date.now();
+  try{localStorage.setItem(CHAVE,JSON.stringify(D));podeGuardar=true}catch(e){podeGuardar=false}
+  if(!salvoEl)return;
+  salvoEl.textContent=podeGuardar?"Salvo ✓":"Não deu para salvar";
+  salvoEl.classList.add("on");clearTimeout(salvoT);salvoT=setTimeout(function(){salvoEl.classList.remove("on")},1300);
+}
+function salvar(){clearTimeout(gravaT);gravaT=setTimeout(gravar,350)}
+window.addEventListener("pagehide",function(){if(gravaT){clearTimeout(gravaT);gravar()}});
+document.addEventListener("visibilitychange",function(){if(document.hidden&&gravaT){clearTimeout(gravaT);gravaT=null;gravar()}});
+
+function lerDia(k){return D.dias[k]||{}}
+function oDia(k){return D.dias[k]||(D.dias[k]={})}
+var QUANDO=["manhã","tarde","noite"];
+function prioridades(k){
+  var p=lerDia(k).pri||[];
+  return [0,1,2].map(function(i){var x=p[i]||{};return {t:x.t||"",q:x.q||QUANDO[i],ok:!!x.ok}});
+}
+function gravaPri(k,i,campo,valor){var d=oDia(k);if(!d.pri)d.pri=prioridades(k);d.pri[i][campo]=valor}
+function lerSemana(k){return D.semanas[k]||{r:["","","","",""]}}
+function aSemana(k){return D.semanas[k]||(D.semanas[k]={r:["","","","",""]})}
+
+/* ---------- lua, ciclo e roda ---------- */
+var cacheLua={};
+function lua(k){
+  if(cacheLua[k])return cacheLua[k];
+  var f=LUA.faseDoDia(deIso(k));
+  return cacheLua[k]={id:f.fase,nome:FASES[f.fase].nome,dica:FASES[f.fase].dica,ilum:f.ilum,pct:Math.round(f.ilum*100),cresce:f.idade<14.765,exata:f.exata};
+}
+function luaSvg(k){
+  var l=lua(k),f=Math.max(0,Math.min(1,l.ilum)),luz="";
+  if(l.id==="cheia"||f>0.985)luz='<circle class="luz" cx="10" cy="10" r="9"/>';
+  else if(l.id!=="nova"&&f>=0.02){
+    var rx=(Math.abs(1-2*f)*9).toFixed(2);
+    /* no hemisfério sul a lua crescente é iluminada pela esquerda; no norte, pela direita */
+    var vira=(l.cresce?1:-1)*(D.cfg.hemi==="sul"?-1:1)<0;
+    luz='<path class="luz" d="M10 1A9 9 0 0 1 10 19A'+rx+' 9 0 0 '+(f>0.5?1:0)+' 10 1Z"'+(vira?' transform="translate(20 0) scale(-1 1)"':"")+"/>";
+  }
+  return '<svg viewBox="0 0 20 20" aria-hidden="true"><circle class="fundo" cx="10" cy="10" r="9"/>'+luz+"</svg>";
+}
+function proximasFases(d,n){
+  return LUA.fasesEntre(new Date(d.getFullYear(),d.getMonth(),d.getDate()),soma(d,45)).slice(0,n);
+}
+function lunacao(d){ /* a lua nova que abre o ciclo em que o dia está, e a cheia desse ciclo */
+  var fs=LUA.fasesEntre(soma(d,-32),soma(d,32)),fim=new Date(d.getFullYear(),d.getMonth(),d.getDate(),23,59,59),nova=null,cheia=null,i;
+  for(i=0;i<fs.length;i++)if(fs[i].fase==="nova"&&fs[i].data<=fim)nova=fs[i].data;
+  if(!nova)return null;
+  for(i=0;i<fs.length;i++)if(fs[i].fase==="cheia"&&fs[i].data>nova){cheia=fs[i].data;break}
+  return {chave:iso(nova),nova:nova,cheia:cheia};
+}
+function iniciosDeCiclo(){return Object.keys(D.dias).filter(function(k){return D.dias[k].ciclo&&D.dias[k].ciclo.inicio}).sort()}
+function ciclo(k){
+  var ini=iniciosDeCiclo(),difs=[],i,ult=null;
+  for(i=1;i<ini.length;i++){var df=dias(deIso(ini[i-1]),deIso(ini[i]));if(df>=15&&df<=60)difs.push(df)}
+  var media=difs.length?Math.round(difs.reduce(function(a,b){return a+b},0)/difs.length):D.cfg.ciclo;
+  for(i=0;i<ini.length;i++)if(ini[i]<=k)ult=ini[i];
+  var diaN=ult?dias(deIso(ult),deIso(k))+1:null;
+  if(diaN&&diaN>60)diaN=null;
+  var prev=[];
+  if(ini.length){var base=deIso(ini[ini.length-1]);for(i=1;i<=3;i++)prev.push(iso(soma(base,media*i)))}
+  return {media:media,calculada:difs.length>0,ultimo:ini.length?ini[ini.length-1]:null,dia:diaN,previsoes:prev};
+}
+function ocorrenciasSaba(){ /* cada sabá na data que vale agora: a que passou há pouco (para registrar) ou a próxima */
+  var h=hoje(),lim=soma(h,-30),a=h.getFullYear(),todos=[],r={};
+  [a-1,a,a+1].forEach(function(y){LUA.sabas(y,D.cfg.hemi).forEach(function(s){todos.push({id:s.id,data:s.data,ano:y})})});
+  todos.sort(function(x,y){return x.data-y.data});
+  todos.forEach(function(s){if(!r[s.id]&&new Date(s.data.getFullYear(),s.data.getMonth(),s.data.getDate(),12)>=lim)r[s.id]=s});
+  return r;
+}
+function proximoSaba(){
+  var s=LUA.proximoSaba(hoje(),D.cfg.hemi),d=new Date(s.data.getFullYear(),s.data.getMonth(),s.data.getDate(),12);
+  return {id:s.id,nome:SABAS[s.id].nome,data:d,faltam:dias(hoje(),d)};
+}
+function faltamTxt(n){return n===0?"é hoje":n===1?"falta 1 dia":"faltam "+n+" dias"}
+
+/* ---------- avisos e estado da tela ---------- */
+var toastEl,toastT;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show")},2600)}
+var TELAS=["hoje","semana","metas","conteudo","lua","roda","grimorio"];
+var V={tela:"hoje",data:iso(hoje()),semana:iso(segunda(hoje())),diaSemana:iso(hoje()),mes:[hoje().getFullYear(),hoje().getMonth()],diaLua:iso(hoje()),
+  saba:null,grimCat:"todas",grimBusca:"",editaRotina:false,grimForm:false,grimEdit:null,temaAberto:null,ajustes:false};
+function aplicarTema(){
+  document.documentElement.setAttribute("data-tema",D.cfg.tema);
+  var escuro=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
+  var cor=D.cfg.tema==="verde"?(escuro?"#0a110d":"#e8f2e2"):(escuro?"#0b0410":"#fff0f6");
+  $$('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",cor)});
+}
+function engrenagem(){return '<button class="ico-btn" data-a="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>'}
+function topo(rotulo,titulo,sub){return '<div class="topo"><div class="tit"><span class="label">'+rotulo+"</span><h1>"+titulo+"</h1>"+(sub?"<p>"+sub+"</p>":"")+"</div>"+engrenagem()+"</div>"}
+
+/* ================= 1. HOJE ================= */
+function praticaDoDia(k){var l=lua(k),lista=PRATICAS[l.id],d=deIso(k);return lista[(d.getDate()+d.getMonth())%lista.length]}
+function renderHoje(){
+  var k=V.data,d=deIso(k),h=iso(hoje()),ehHoje=k===h,dd=lerDia(k),l=lua(k),sb=proximoSaba(),c=ciclo(k),pr=prioridades(k);
+  var feitas=pr.filter(function(p){return p.ok}).length;
+  var unica=(lerSemana(iso(soma(segunda(d),-7))).r[3]||"").trim();
+  var ontem=iso(soma(d,-1)),pend=prioridades(ontem).filter(function(p){return p.t&&!p.ok});
+  var vazias=pr.every(function(p){return !p.t});
+  var pra=praticaDoDia(k),mesK=k.slice(0,7);
+  var praticasMes=Object.keys(D.dias).filter(function(x){return x.slice(0,7)===mesK&&D.dias[x].pratica}).length;
+  var min=agora().getHours()*60+agora().getMinutes(),rot=D.cfg.rotina.slice().sort(function(a,b){return a.h<b.h?-1:a.h>b.h?1:0}),atual=-1;
+  if(ehHoje)rot.forEach(function(r,i){var p=r.h.split(":");if(+p[0]*60+(+p[1]||0)<=min)atual=i});
+  var html=topo(ehHoje?"Hoje":(k<h?"Dia que passou":"Dia que vem"),dataLonga(d),"")+
+  '<div class="passos"><button class="seta" data-a="dia" data-v="-1" aria-label="Dia anterior">‹</button>'+
+    (ehHoje?"":'<button class="agora" data-a="dia-hoje">Voltar para hoje</button>')+
+    '<button class="seta" data-a="dia" data-v="1" aria-label="Próximo dia">›</button></div>';
+  if(D.cfg.bem)html+='<div class="card bem" style="margin-bottom:16px"><span class="label">Bem-vinda ao seu planner</span><h2>Comece pelo pequeno</h2>'+
+    '<ol><li><b>Escreva a intenção de hoje</b> e as suas três prioridades.</li><li><b>Marque o início do seu ciclo</b> na tela Lua, se quiser acompanhar.</li><li><b>Salve na tela inicial</b> do celular para abrir como app (veja como em Ajustes).</li></ol>'+
+    '<p class="sub mt">Tudo o que você escreve fica salvo neste aparelho, sozinho.</p><div class="add-row"><button class="btn ghost" data-a="bem-ok">Entendi</button></div></div>';
+  html+='<div class="card hero"><div class="hero-txt"><span class="label">Intenção do dia</span>'+
+    '<textarea class="intent auto" rows="1" data-f="intencao" placeholder="Uma frase para guiar o seu dia…" aria-label="Intenção do dia" maxlength="160" enterkeyhint="done" style="margin-top:8px">'+esc(dd.intencao||"")+'</textarea>'+
+    (unica?'<p class="unica">A única coisa desta semana: <b>'+esc(unica)+"</b></p>":"")+
+    '<div class="moonline"><span class="pill"><span class="moon">'+luaSvg(k)+"</span> "+l.nome+" <b>"+l.pct+"%</b></span>"+
+    '<span class="pill">Próximo sabá <b>'+sb.nome+" · "+faltamTxt(sb.faltam)+"</b></span>"+
+    (c.dia?'<span class="pill">Ciclo <b>dia '+c.dia+"</b></span>":"")+"</div></div>"+
+    '<img id="arte" src="'+(D.cfg.tema==="verde"?"img/lua-verde.webp":"img/lua-rosa.webp")+'" width="900" height="900" alt="" decoding="async"></div>';
+  html+='<div class="grid grid-2 mt"><div class="card"><span class="label">Só três<span class="conta" id="conta-pri">'+feitas+' de 3</span></span><h2>Prioridades '+(ehHoje?"de hoje":"do dia")+'</h2><p class="sub">Três, para não travar. Escreva e toque no quadrado para concluir.</p><div class="pri">';
+  pr.forEach(function(p,i){
+    html+='<div class="pri-item'+(p.ok?" done":"")+'"><button class="box" data-a="pri-ok" data-i="'+i+'" aria-pressed="'+p.ok+'" aria-label="Concluir a prioridade '+(i+1)+'"><i>'+(p.ok?"✓":"")+"</i></button>"+
+      '<textarea class="auto" rows="1" data-f="pri-t" data-i="'+i+'" placeholder="Prioridade '+(i+1)+'" aria-label="Prioridade '+(i+1)+'" maxlength="120" enterkeyhint="done">'+esc(p.t)+'</textarea>'+
+      '<select data-f="pri-q" data-i="'+i+'" aria-label="Período da prioridade '+(i+1)+'">'+QUANDO.map(function(q){return "<option"+(q===p.q?" selected":"")+">"+q+"</option>"}).join("")+"</select></div>";
+  });
+  html+="</div>"+(vazias&&pend.length?'<button class="link-btn" data-a="pendencias">Trazer '+(pend.length===1?"a pendência":"as "+pend.length+" pendências")+" de ontem</button>":"")+
+    '<span class="label" style="display:block;margin-top:20px">Check rápido</span><div class="quick">'+
+    D.cfg.checks.map(function(n){return '<button data-a="check" data-v="'+esc(n)+'" aria-pressed="'+!!(dd.checks&&dd.checks[n])+'" class="'+(dd.checks&&dd.checks[n]?"on":"")+'">'+esc(n)+"</button>"}).join("")+"</div></div>";
+  html+='<div class="card"><div class="cab"><div><span class="label">Blocos do dia</span><h2>A rotina, sem rigidez</h2></div><button class="link-btn" data-a="rotina-editar">'+(V.editaRotina?"Pronto":"Editar")+"</button></div>";
+  if(V.editaRotina){
+    html+='<div class="rot-ed">'+D.cfg.rotina.map(function(r,i){return '<div class="lin"><input class="field" type="time" data-f="rot-h" data-i="'+i+'" value="'+esc(r.h)+'" aria-label="Horário do bloco '+(i+1)+'"><div class="dois"><input class="field" data-f="rot-t" data-i="'+i+'" value="'+esc(r.t)+'" placeholder="O que acontece" aria-label="Nome do bloco '+(i+1)+'" maxlength="60"><input class="field" data-f="rot-s" data-i="'+i+'" value="'+esc(r.s)+'" placeholder="Detalhe (opcional)" aria-label="Detalhe do bloco '+(i+1)+'" maxlength="90"></div><button class="x-btn" data-a="rotina-del" data-i="'+i+'" aria-label="Apagar o bloco '+(i+1)+'">×</button></div>'}).join("")+
+      '</div><div class="add-row"><button class="btn ghost" data-a="rotina-add">+ Bloco</button></div>';
+  }else if(!rot.length){html+='<p class="empty pequeno">Sem blocos. Toque em Editar para montar a sua rotina.</p>'}
+  else html+='<ul class="timeline">'+rot.map(function(r,i){return '<li class="'+(i===atual?"agora":"")+'"><time>'+esc(r.h)+'</time><span class="dot '+(i%3===0?"gold":i%3===2?"rose":"")+'"></span><div><b>'+esc(r.t||"Bloco")+"</b><span>"+esc(r.s)+"</span></div></li>"}).join("")+"</ul>";
+  html+="</div></div>";
+  html+='<div class="card practice mt"><span class="label">Prática natural do dia · '+l.nome.toLowerCase()+'</span><p class="big">'+pra[0]+"</p><p>"+pra[1]+'</p><div class="quick"><button data-a="pratica" class="'+(dd.pratica?"on":"")+'" aria-pressed="'+!!dd.pratica+'">'+(dd.pratica?"Prática feita ✓":"Fiz a prática de hoje")+"</button></div>"+
+    (praticasMes?'<p class="sub mt">'+(praticasMes===1?"1 prática feita":praticasMes+" práticas feitas")+" em "+MESES[d.getMonth()]+".</p>":"")+"</div>";
+  $("#screen-hoje").innerHTML=html;
+}
+
+/* ================= 2. SEMANA ================= */
+function renderSemana(){
+  var seg=deIso(V.semana),h=iso(hoje()),esta=iso(segunda(hoje())),html,i;
+  var fim=soma(seg,6),tit=seg.getMonth()===fim.getMonth()?seg.getDate()+" a "+dataCurta(fim):dataCurta(seg)+" a "+dataCurta(fim);
+  html=topo(V.semana===esta?"Esta semana":"Semana",tit,"")+
+   '<div class="passos"><button class="seta" data-a="sem" data-v="-1" aria-label="Semana anterior">‹</button>'+(V.semana===esta?"":'<button class="agora" data-a="sem-atual">Voltar para esta semana</button>')+'<button class="seta" data-a="sem" data-v="1" aria-label="Próxima semana">›</button></div><div class="week">';
+  var selOk=false;for(i=0;i<7;i++)if(iso(soma(seg,i))===V.diaSemana)selOk=true;
+  if(!selOk)V.diaSemana=(h>=iso(seg)&&h<=iso(fim))?h:iso(seg);
+  for(i=0;i<7;i++){
+    var d=soma(seg,i),k=iso(d),pr=prioridades(k),com=pr.filter(function(p){return p.t}).length,ok=pr.filter(function(p){return p.ok}).length;
+    html+='<button class="day'+(k===V.diaSemana?" sel":"")+(k===h?" today":"")+'" data-a="sem-dia" data-v="'+k+'" aria-pressed="'+(k===V.diaSemana)+'" aria-label="'+dataLonga(d)+'"><small>'+DIAS3[d.getDay()]+'</small><span class="num">'+d.getDate()+'</span><span class="moon">'+luaSvg(k)+'</span><span class="mini">'+(com?ok+"/"+com:"·")+'</span><span class="tag">'+esc(D.cfg.temas[d.getDay()].tag)+"</span></button>";
+  }
+  html+="</div>";
+  var ds=deIso(V.diaSemana),t=D.cfg.temas[ds.getDay()],prs=prioridades(V.diaSemana).filter(function(p){return p.t}),posts=D.posts.filter(function(p){return p.data===V.diaSemana});
+  html+='<div class="card mt"><span class="label">'+dataLonga(ds)+" · "+lua(V.diaSemana).nome.toLowerCase()+'</span>'+
+    '<input class="intent" data-f="sem-tag" data-i="'+ds.getDay()+'" value="'+esc(t.tag)+'" aria-label="Tema deste dia da semana" maxlength="40" style="margin-top:8px;font-style:normal;font-weight:600;font-size:22px">'+
+    '<textarea class="field mt auto" data-f="sem-foco" data-i="'+ds.getDay()+'" aria-label="Foco deste dia da semana" maxlength="240" rows="2" style="min-height:0">'+esc(t.foco)+"</textarea>"+
+    '<p class="sub" style="margin-top:6px">O tema e o foco valem para '+(ds.getDay()===0||ds.getDay()===6?"todo ":"toda ")+DIAS[ds.getDay()].toLowerCase()+". Mude quando a sua rotina mudar.</p>";
+  if(prs.length||posts.length)html+='<ul class="lista-dia">'+prs.map(function(p){return '<li class="'+(p.ok?"ok":"")+'">'+esc(p.t)+"</li>"}).join("")+posts.map(function(p){return '<li class="post">'+esc(p.tipo)+": "+esc(p.titulo)+" ("+STATUS[p.st].toLowerCase()+")</li>"}).join("")+"</ul>";
+  html+='<div class="add-row"><button class="btn ghost" data-a="abrir-dia" data-v="'+V.diaSemana+'">'+(prs.length?"Abrir este dia":"Planejar este dia")+"</button></div></div>";
+  var sm=lerSemana(V.semana),comRev=Object.keys(D.semanas).filter(function(x){return D.semanas[x].r.some(function(r){return (r||"").trim()})}).sort().reverse();
+  html+='<div class="card mt"><span class="label">Revisão de domingo</span><h2>Cinco perguntas, sem julgamento</h2><p class="sub">Responda em frases curtas. É aqui que a próxima semana nasce.</p>'+
+    PERGUNTAS_REVISAO.map(function(q,j){return '<div class="review-q"><label for="rq'+j+'">'+q[0]+'</label><textarea class="field" id="rq'+j+'" data-f="rev" data-i="'+j+'" placeholder="'+q[1]+'" maxlength="600">'+esc(sm.r[j]||"")+"</textarea></div>"}).join("")+
+    '<div class="add-row"><button class="btn" data-a="rev-salvar">Salvar revisão</button></div>';
+  if(comRev.length)html+='<span class="label" style="display:block;margin-top:20px">Revisões guardadas</span><div class="hist">'+comRev.slice(0,12).map(function(x){var a=deIso(x);return '<button data-a="rev-abrir" data-v="'+x+'" class="'+(x===V.semana?"on":"")+'">'+a.getDate()+"/"+p2(a.getMonth()+1)+"</button>"}).join("")+"</div>";
+  html+="</div>";
+  $("#screen-semana").innerHTML=html;
+}
+
+/* ================= 3. METAS ================= */
+function perguntaDoDia(d){var ini=new Date(d.getFullYear(),0,1,12);return PERGUNTAS[dias(ini,d)%PERGUNTAS.length]}
+function renderMetas(){
+  var com=D.metas.filter(function(m){return (m.meta||"").trim()}),media=com.length?Math.round(com.reduce(function(a,m){return a+m.pct},0)/com.length):0;
+  var h=hoje(),k=iso(h),html=topo("Metas 2027","Metas que cabem na vida","Cada meta com um resultado, um próximo passo pequeno e o progresso.");
+  html+='<div class="resumo"><b id="media-metas">'+media+'%</b><div class="bar"><i id="media-barra" style="width:'+media+'%"></i></div><span class="sub" style="color:var(--muted);font-size:13.5px">'+(com.length?"média de "+com.length+(com.length===1?" meta":" metas"):"escreva a primeira meta")+"</span></div>";
+  html+='<div class="grid grid-3">'+D.metas.map(function(m){
+    var a=AREAS.filter(function(x){return x[0]===m.area})[0]||["","Ex.: o resultado que você quer ver","Ex.: o menor passo possível"];
+    return '<div class="card goal" data-meta="'+esc(m.id)+'"><div class="top"><span class="label" style="flex:1">'+esc(m.area)+'</span><span class="pct">'+m.pct+'%</span></div>'+
+      '<textarea class="campo titulo auto" rows="1" data-f="meta-t" data-id="'+esc(m.id)+'" placeholder="'+esc(a[1])+'" aria-label="Meta de '+esc(m.area)+'" maxlength="120" enterkeyhint="done">'+esc(m.meta)+'</textarea>'+
+      '<div class="bar"><i style="width:'+m.pct+'%"></i></div>'+
+      '<span class="lab2">Próximo passo</span><textarea class="campo auto" rows="1" data-f="meta-p" data-id="'+esc(m.id)+'" placeholder="'+esc(a[2])+'" aria-label="Próximo passo de '+esc(m.area)+'" maxlength="120" enterkeyhint="done">'+esc(m.passo)+'</textarea>'+
+      '<div class="stepper"><button data-a="meta" data-id="'+esc(m.id)+'" data-v="-5" aria-label="Recuar 5%">−5%</button><button data-a="meta" data-id="'+esc(m.id)+'" data-v="5">+5% avançar</button>'+
+      (/^m\d$/.test(m.id)?"":'<button data-a="meta-del" data-id="'+esc(m.id)+'" aria-label="Apagar esta meta" style="flex:0 0 44px">×</button>')+"</div></div>";
+  }).join("")+'<button class="card nova-meta" data-a="meta-add">+ Nova meta</button></div>';
+  var resp=lerDia(k).resposta||"",ant=Object.keys(D.dias).filter(function(x){return x<k&&(D.dias[x].resposta||"").trim()}).sort().reverse().slice(0,4);
+  html+='<div class="card practice mt"><span class="label">Pergunta de planejamento do dia</span><p class="big">'+perguntaDoDia(h)+'</p><p>Uma pergunta por dia, no máximo vinte minutos. É assim que o ano se monta sem virar uma lista impossível em dezembro.</p>'+
+    '<div class="add-row"><input class="field" data-f="resposta" value="'+esc(resp)+'" placeholder="Escreva sua resposta em uma frase…" aria-label="Resposta à pergunta do dia" maxlength="300"><button class="btn" data-a="resposta-ok">Guardar</button></div>'+
+    (ant.length?'<div class="resp-ant">'+ant.map(function(x){var a=deIso(x);return "<div><b>"+a.getDate()+"/"+p2(a.getMonth()+1)+" · "+esc(perguntaDoDia(a))+"</b><br>"+esc(D.dias[x].resposta)+"</div>"}).join("")+"</div>":"")+"</div>";
+  $("#screen-metas").innerHTML=html;
+}
+
+/* ================= 4. CONTEÚDO & VENDAS ================= */
+function urlSegura(u){u=String(u||"").trim();if(u&&!/^[a-z][a-z0-9+.-]*:/i.test(u))u="https://"+u;return /^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+/i.test(u)?u:""}
+function linhaPost(p){
+  var d=deIso(p.data);
+  return '<div class="post"><div class="what"><span class="quando">'+DIAS3[d.getDay()]+" "+p2(d.getDate())+"/"+p2(d.getMonth()+1)+" · "+esc(p.tipo)+'</span><b>'+esc(p.titulo)+'</b></div><button class="status s'+p.st+'" data-a="post-st" data-id="'+esc(p.id)+'" aria-label="Status: '+STATUS[p.st]+'. Toque para avançar">'+STATUS[p.st]+'</button><button class="x-btn" data-a="post-del" data-id="'+esc(p.id)+'" aria-label="Apagar o post">×</button></div>';
+}
+function renderConteudo(){
+  var h=hoje(),seg=iso(segunda(h)),dom=iso(soma(segunda(h),6));
+  var ord=D.posts.slice().sort(function(a,b){return a.data<b.data?-1:a.data>b.data?1:0});
+  var esta=ord.filter(function(p){return p.data>=seg&&p.data<=dom}),depois=ord.filter(function(p){return p.data>dom}),antes=ord.filter(function(p){return p.data<seg}).reverse().slice(0,8);
+  var html=topo("Conteúdo & Vendas","Criar, postar, vender","Calendário de posts, ideias em um toque e os seus links de afiliada por tema.");
+  html+='<div class="grid grid-2"><div class="card"><span class="label">Calendário</span><h2>Posts programados</h2><p class="sub">Toque no status para avançar: ideia, roteiro, gravado, postado.</p>'+
+    '<div class="form-post"><input class="field" type="date" id="post-data" value="'+iso(h)+'" aria-label="Data do post"><select class="field" id="post-tipo" aria-label="Formato do post">'+TIPOS_POST.map(function(t){return "<option>"+t+"</option>"}).join("")+'</select><input class="field tit-post" id="post-titulo" placeholder="Título ou tema do post" aria-label="Título do post" maxlength="140" enterkeyhint="done"><button class="btn" data-a="post-add">Agendar</button></div>';
+  if(!ord.length)html+='<p class="empty pequeno">Nenhum post agendado. Comece pelo desta semana.</p>';
+  if(esta.length)html+='<p class="grupo">Esta semana</p>'+esta.map(linhaPost).join("");
+  if(depois.length)html+='<p class="grupo">Depois</p>'+depois.map(linhaPost).join("");
+  if(antes.length)html+='<p class="grupo">Já passaram</p>'+antes.map(linhaPost).join("");
+  html+='</div><div><div class="card"><span class="label">Captura rápida</span><h2>Ideias em um toque</h2><p class="sub">Surgiu no banho, na fila, no sonho? Joga aqui e organiza depois.</p>'+
+    '<div class="add-row"><input class="field" id="idea-input" placeholder="Ex.: carrossel — banho de ervas pra segunda" aria-label="Nova ideia de conteúdo" maxlength="160" enterkeyhint="done"><button class="btn" data-a="ideia-add">Adicionar</button></div>'+
+    (D.ideias.length?D.ideias.map(function(x){return '<div class="link-row"><div class="grow"><b>'+esc(x.t)+'</b></div><button class="status" data-a="ideia-post" data-id="'+esc(x.id)+'">Virar post</button><button class="x-btn" data-a="ideia-del" data-id="'+esc(x.id)+'" aria-label="Apagar a ideia">×</button></div>'}).join(""):'<p class="empty pequeno">Nenhuma ideia guardada ainda.</p>')+"</div>";
+  html+='<div class="card mt"><span class="label">Links de afiliada</span><h2>Guardados por tema</h2>'+
+    D.cfg.temasLink.map(function(t,i){
+      var ls=D.links.filter(function(l){return l.tema===t}),ab=V.temaAberto===t;
+      return '<div class="tema'+(ab?" aberto":"")+'"><button class="tema-cab" data-a="tema-link" data-i="'+i+'" aria-expanded="'+ab+'"><span class="grow"><b>'+esc(t)+"</b><span>"+(ls.length===0?"nenhum link ainda":ls.length===1?"1 link salvo":ls.length+" links salvos")+'</span></span><i aria-hidden="true">›</i></button><div class="dentro">'+
+        ls.map(function(l){return '<div class="link-row"><div class="grow"><b>'+esc(l.nome)+'</b><span class="url">'+esc(l.url)+'</span></div><a class="status" href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">Abrir</a><button class="status" data-a="link-copiar" data-id="'+esc(l.id)+'">Copiar</button><button class="x-btn" data-a="link-del" data-id="'+esc(l.id)+'" aria-label="Apagar o link">×</button></div>'}).join("")+
+        '<div class="add-row" style="flex-wrap:wrap"><input class="field" data-link-nome placeholder="Nome do produto" aria-label="Nome do link" maxlength="80"><input class="field" data-link-url type="url" inputmode="url" placeholder="https://…" aria-label="Endereço do link" maxlength="500"><button class="btn" data-a="link-add" data-i="'+i+'">Guardar link</button></div></div></div>';
+    }).join("")+"</div></div></div>";
+  $("#screen-conteudo").innerHTML=html;
+}
+
+/* ================= 5. LUA & CICLO ================= */
+function renderLua(){
+  var a=V.mes[0],m=V.mes[1],h=iso(hoje()),prim=new Date(a,m,1,12),n=new Date(a,m+1,0).getDate(),brancos=(prim.getDay()+6)%7,i;
+  var c=ciclo(h),prevs={};c.previsoes.forEach(function(x){prevs[x]=1});
+  var ehMesAtual=a===hoje().getFullYear()&&m===hoje().getMonth();
+  var html=topo("Lua & Ciclo","Calendário lunar e menstrual","As fases da lua ao lado do seu ciclo. Toque num dia para ver a fase e registrar.");
+  html+='<div class="grid grid-2"><div class="card"><div class="passos" style="margin:0"><button class="seta" data-a="mes" data-v="-1" aria-label="Mês anterior">‹</button><h2 style="flex:1;text-align:center;margin:0">'+MESES[m].charAt(0).toUpperCase()+MESES[m].slice(1)+" de "+a+'</h2><button class="seta" data-a="mes" data-v="1" aria-label="Próximo mês">›</button></div>'+
+    (ehMesAtual?"":'<div class="passos" style="margin:10px 0 0;justify-content:center"><button class="agora" data-a="mes-hoje">Voltar para este mês</button></div>')+
+    '<div class="cal-head"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div><div class="cal">';
+  for(i=0;i<brancos;i++)html+='<span class="blank"></span>';
+  for(i=1;i<=n;i++){
+    var k=a+"-"+p2(m+1)+"-"+p2(i),l=lua(k),cd=lerDia(k).ciclo||{},ex=l.id==="nova"||l.id==="cheia";
+    html+='<button class="cal-day'+(k===V.diaLua?" sel":"")+(ex?" exata":"")+(k===h?" hoje":"")+(prevs[k]&&!cd.fluxo&&!cd.inicio?" prev":"")+'" data-a="lua-dia" data-v="'+k+'" aria-pressed="'+(k===V.diaLua)+'" aria-label="'+i+" de "+MESES[m]+", "+l.nome+(cd.inicio?", início do ciclo":cd.fluxo?", fluxo":"")+'"><span class="moon">'+luaSvg(k)+'</span><span class="n">'+i+'</span><span class="flow'+(cd.fluxo||cd.inicio?" on":"")+'"></span>'+(cd.inicio?'<span class="ini" aria-hidden="true">1</span>':"")+"</button>";
+  }
+  html+='</div><div class="legend"><span><span class="moon" style="width:16px;height:16px"><svg viewBox="0 0 20 20"><circle class="fundo" cx="10" cy="10" r="9"/><circle class="luz" cx="10" cy="10" r="9"/></svg></span> Lua cheia</span><span><span class="moon" style="width:16px;height:16px"><svg viewBox="0 0 20 20"><circle class="fundo" cx="10" cy="10" r="9"/></svg></span> Lua nova</span><span><span class="dot-rose"></span> Fluxo registrado</span><span><span class="dot-rose" style="background:none;border:1.4px dashed var(--rose)"></span> Início previsto</span></div>';
+  var prox=proximasFases(hoje(),4),NOMES={"nova":"Lua nova","quarto-crescente":"Quarto crescente","cheia":"Lua cheia","quarto-minguante":"Quarto minguante"};
+  html+='<span class="label" style="display:block;margin-top:20px">Próximas luas</span><ul class="proximas">'+prox.map(function(f){return '<li><span class="moon">'+luaSvg(iso(f.data))+"</span><span><b>"+NOMES[f.fase]+"</b> · "+DIAS3[f.data.getDay()].toLowerCase()+", "+dataCurta(f.data)+", às "+hora(f.data)+"</span></li>"}).join("")+'</ul><p class="nota-saude">Horários no fuso do seu aparelho.</p></div><div>';
+  var sk=V.diaLua,sd=deIso(sk),sl=lua(sk),marcas=lerDia(sk).ciclo||{},cs=ciclo(sk);
+  html+='<div class="card"><div class="phase-flex"><span class="moon big">'+luaSvg(sk)+'</span><div><span class="label">'+dataLonga(sd)+"</span><h3>"+sl.nome+'</h3><p class="sub">'+sl.pct+"% iluminada"+(sl.exata?" · "+(sl.id==="nova"?"nova":sl.id==="cheia"?"cheia":"quarto")+" às "+hora(sl.exata.data):"")+(cs.dia?" · dia "+cs.dia+" do ciclo":"")+'</p></div></div><p class="mt" style="color:var(--muted)">'+sl.dica+'</p>'+
+    '<span class="label" style="display:block;margin-top:20px">Registrar neste dia</span><div class="cycle-btns">'+MARCAS.map(function(mk){return '<button data-a="marca" data-v="'+mk[0]+'" class="'+(marcas[mk[0]]?"on":"")+'" aria-pressed="'+!!marcas[mk[0]]+'">'+mk[1]+"</button>"}).join("")+'</div><p class="sub mt">Registro privado e opcional — o ciclo é seu, o planner só acompanha.</p></div>';
+  html+='<div class="card mt"><span class="label">Seu ciclo</span>';
+  if(!c.ultimo)html+='<h2>Comece marcando o início</h2><p class="sub">Toque no primeiro dia da sua menstruação no calendário e marque “Início do ciclo”. A partir do segundo registro, o planner calcula a sua média.</p>';
+  else{var u=deIso(c.ultimo),pv=deIso(c.previsoes[0]);
+    html+="<h2>"+(c.dia?"Dia "+c.dia+" do ciclo":"Ciclo sem registro recente")+'</h2><p class="sub">Último início: '+dataCurta(u)+". "+(c.calculada?"Sua média: "+c.media+" dias.":"Usando "+c.media+" dias; mude em Ajustes ou registre mais um início.")+" Próximo início previsto: "+dataCurta(pv)+".</p>"}
+  html+='<p class="nota-saude">A previsão é uma estimativa a partir dos seus registros. Não serve como método contraceptivo nem substitui acompanhamento médico.</p></div>';
+  var ln=lunacao(sd);
+  if(ln){var g=D.lunas[ln.chave]||{};
+    html+='<div class="card mt"><span class="label">Ritual do ciclo lunar</span><h2>Intenção na nova, revisão na cheia</h2>'+
+     '<div class="review-q"><label for="lua-nova">Na lua nova de '+dataCurta(ln.nova)+', planto esta intenção:</label><textarea class="field" id="lua-nova" data-f="lua-nova" data-k="'+ln.chave+'" placeholder="Uma frase, no presente…" maxlength="400">'+esc(g.nova||"")+"</textarea></div>"+
+     '<div class="review-q"><label for="lua-cheia">Na lua cheia'+(ln.cheia?" de "+dataCurta(ln.cheia):"")+', celebro e reviso:</label><textarea class="field" id="lua-cheia" data-f="lua-cheia" data-k="'+ln.chave+'" placeholder="O que cresceu? O que solto?" maxlength="400">'+esc(g.cheia||"")+"</textarea></div>"+
+     '<div class="add-row"><button class="btn" data-a="lua-salvar">Guardar ciclo</button></div></div>';}
+  html+="</div></div>";
+  $("#screen-lua").innerHTML=html;
+}
+
+/* ================= 6. RODA DO ANO ================= */
+var NS="http://www.w3.org/2000/svg";
+function polar(cx,cy,r,deg){var a=(deg-90)*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+function segPath(cx,cy,r1,r2,a1,a2){var p1=polar(cx,cy,r2,a1),p2=polar(cx,cy,r2,a2),p3=polar(cx,cy,r1,a2),p4=polar(cx,cy,r1,a1);return "M"+p1[0].toFixed(1)+" "+p1[1].toFixed(1)+" A"+r2+" "+r2+" 0 0 1 "+p2[0].toFixed(1)+" "+p2[1].toFixed(1)+" L"+p3[0].toFixed(1)+" "+p3[1].toFixed(1)+" A"+r1+" "+r1+" 0 0 0 "+p4[0].toFixed(1)+" "+p4[1].toFixed(1)+" Z"}
+function renderRoda(){
+  var oc=ocorrenciasSaba(),ordem=RODA[D.cfg.hemi],sb=proximoSaba(),h=hoje();
+  if(!V.saba||!SABAS[V.saba])V.saba=sb.id;
+  var s=SABAS[V.saba],o=oc[V.saba],dS=new Date(o.data.getFullYear(),o.data.getMonth(),o.data.getDate(),12),chave=o.ano+"-"+V.saba,reg=D.sabas[chave]||{},falta=dias(h,dS);
+  var html=topo("Roda do Ano","Os oito sabás","A roda gira com as estações. Toque num sabá para ver significado, correspondências e um ritual simples.");
+  html+='<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px"><div class="hemi" role="group" aria-label="Hemisfério"><button class="'+(D.cfg.hemi==="sul"?"on":"")+'" data-a="hemi" data-v="sul" aria-pressed="'+(D.cfg.hemi==="sul")+'">Hemisfério sul</button><button class="'+(D.cfg.hemi==="norte"?"on":"")+'" data-a="hemi" data-v="norte" aria-pressed="'+(D.cfg.hemi==="norte")+'">Hemisfério norte</button></div><span class="pill">Próximo sabá <b>'+sb.nome+" · "+faltamTxt(sb.faltam)+"</b></span></div>";
+  var svg="";
+  ordem.forEach(function(id,i){
+    var mid=polar(200,200,146,i*45+22.5),sel=id===V.saba;
+    svg+='<path class="seg'+(sel?" sel":"")+'" d="'+segPath(200,200,104,188,i*45+1.5,(i+1)*45-1.5)+'" fill="'+SABAS[id].cor+'" data-a="saba" data-v="'+id+'" tabindex="0" role="button" aria-label="'+SABAS[id].nome+'"/><text x="'+mid[0].toFixed(1)+'" y="'+(mid[1]+5).toFixed(1)+'" text-anchor="middle">'+SABAS[id].nome+"</text>";
+  });
+  svg+='<text x="200" y="196" text-anchor="middle" class="center-name">'+s.nome+'</text><text x="200" y="222" text-anchor="middle" class="center-date">'+dataCurta(dS)+"</text>";
+  html+='<div class="wheel-wrap"><div class="card"><svg class="wheel" viewBox="0 0 400 400" role="group" aria-label="Roda do ano com os oito sabás">'+svg+'</svg><div class="seg-legend">'+ordem.map(function(id){var x=oc[id];return '<button class="'+(id===V.saba?"sel":"")+'" data-a="saba" data-v="'+id+'">'+SABAS[id].nome+" · "+x.data.getDate()+"/"+p2(x.data.getMonth()+1)+(D.sabas[x.ano+"-"+id]&&D.sabas[x.ano+"-"+id].feito?" ✓":"")+"</button>"}).join("")+"</div></div>";
+  html+='<div class="card"><span class="label">'+s.estacao+" · hemisfério "+D.cfg.hemi+'</span><h2 style="font-size:36px;margin-top:6px">'+s.nome+'</h2><p style="color:var(--gold-soft);font-weight:700">'+dataLonga(dS)+" de "+dS.getFullYear()+(o.data.getHours()!==12||o.data.getMinutes()?" · às "+hora(o.data):"")+" · "+(falta<0?"foi há "+(-falta)+(falta===-1?" dia":" dias"):faltamTxt(falta))+"</p>"+
+    '<p style="color:var(--muted);margin-top:12px">'+s.sig+'</p><dl class="kv"><dt>Correspondências</dt><dd>'+s.corr+"</dd><dt>Ritual simples</dt><dd>"+s.ritual+"</dd></dl>"+
+    '<div class="review-q" style="margin-top:8px"><label for="saba-nota">Como eu celebrei'+(reg.feito?' <span class="feito">· celebrado ✓</span>':"")+'</label><textarea class="field" id="saba-nota" data-f="saba-nota" data-k="'+chave+'" placeholder="O que fiz, o que senti, o que aprendi…" maxlength="800">'+esc(reg.nota||"")+"</textarea></div>"+
+    '<div class="add-row"><button class="btn" data-a="saba-feito" data-k="'+chave+'">'+(reg.feito?"Atualizar registro":"Registrar celebração")+"</button></div></div></div>";
+  var cel=Object.keys(D.sabas).filter(function(x){return D.sabas[x].feito}).sort().reverse();
+  if(cel.length)html+='<div class="card mt"><span class="label">Sua roda</span><h2>Celebrações registradas</h2><div class="celebradas">'+cel.map(function(x){var p=x.split("-"),sx=SABAS[p[1]];return sx?"<div><b>"+sx.nome+" de "+p[0]+"</b>"+(D.sabas[x].nota?"<br>"+esc(D.sabas[x].nota):"")+"</div>":""}).join("")+"</div></div>";
+  $("#screen-roda").innerHTML=html;
+}
+
+/* ================= 7. GRIMÓRIO ================= */
+function entradas(){return D.grim.map(function(e){return {id:e.id,nome:e.nome,cat:e.cat,corpo:esc(e.corpo||""),texto:e.corpo||"",sua:true}}).concat(FICHAS.map(function(f){return {id:f.id,nome:f.nome,cat:f.cat,corpo:f.corpo,texto:f.corpo.replace(/<[^>]+>/g,""),sua:false}}))}
+function gradeGrimorio(){
+  var q=V.grimBusca.trim().toLowerCase(),lista=entradas().filter(function(e){
+    if(V.grimCat==="favoritos"&&!D.favs[e.id])return false;
+    if(V.grimCat==="minhas"&&!e.sua)return false;
+    if(["todas","favoritos","minhas"].indexOf(V.grimCat)<0&&e.cat!==V.grimCat)return false;
+    return !q||(e.nome+" "+e.cat+" "+e.texto).toLowerCase().indexOf(q)>-1;
+  });
+  if(!lista.length)return '<div class="empty" style="grid-column:1/-1">Nada por aqui ainda — essa página do grimório está esperando você escrever.</div>';
+  return lista.map(function(e){
+    var fav=!!D.favs[e.id];
+    return '<div class="card entry"><div class="top"><div style="flex:1;min-width:0"><span class="cat">'+esc(e.cat)+(e.sua?" · sua anotação":"")+"</span><h3>"+esc(e.nome)+'</h3></div><button class="fav'+(fav?" on":"")+'" data-a="fav" data-id="'+esc(e.id)+'" aria-pressed="'+fav+'" aria-label="Favoritar '+esc(e.nome)+'"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.4 5 5.8 5c2 0 3.4 1.1 4.2 2.4h4C14.8 6.1 16.2 5 18.2 5c3.4 0 5.4 3.6 3.8 6.7C19.5 16.3 12 21 12 21Z" transform="scale(.92) translate(1,0)"/></svg></button></div><p>'+(e.corpo||"<i>Sem anotação ainda.</i>")+"</p>"+
+      (e.sua?'<div class="acoes"><button data-a="grim-editar" data-id="'+esc(e.id)+'">Editar</button><button data-a="grim-del" data-id="'+esc(e.id)+'">Apagar</button></div>':"")+"</div>";
+  }).join("");
+}
+function renderGrimorio(){
+  var ed=V.grimEdit?D.grim.filter(function(e){return e.id===V.grimEdit})[0]:null;
+  var html=topo("Grimório pessoal","Seu grimório, do seu jeito","Fichas rápidas de ervas, cristais, elementos, banhos e chás, junto com as suas anotações.");
+  html+='<div class="add-row" style="margin-top:0"><input class="field" id="grim-search" data-f="busca" type="search" value="'+esc(V.grimBusca)+'" placeholder="Buscar… (ex.: alecrim, ametista, terra)" aria-label="Buscar no grimório" enterkeyhint="search"><button class="btn" data-a="grim-novo">'+(V.grimForm?"Fechar":"+ Anotação")+"</button></div>";
+  if(V.grimForm)html+='<div class="card mt" id="grim-form"><span class="label">'+(ed?"Editar anotação":"Nova anotação")+'</span><h2>'+(ed?esc(ed.nome):"Adicionar ao grimório")+'</h2><div class="add-row"><input class="field" id="new-entry-name" value="'+esc(ed?ed.nome:"")+'" placeholder="Nome (ex.: camomila, quartzo verde…)" aria-label="Nome da anotação" maxlength="80"><select class="field" id="new-entry-cat" aria-label="Categoria da anotação">'+CATS.map(function(c){return "<option"+(ed&&ed.cat===c?" selected":"")+">"+c+"</option>"}).join("")+'</select></div><textarea class="field mt" id="new-entry-note" placeholder="Usos, correspondências, cuidados, onde comprou…" aria-label="Anotação" maxlength="1500" rows="4">'+esc(ed?ed.corpo:"")+'</textarea><div class="add-row"><button class="btn" data-a="grim-salvar">Guardar no grimório</button></div></div>';
+  html+='<div class="filters">'+[["todas","Todas"]].concat(CATS.map(function(c){return [c,c]})).concat([["minhas","Minhas"],["favoritos","Favoritos"]]).map(function(c){return '<button class="'+(V.grimCat===c[0]?"on":"")+'" data-a="grim-cat" data-v="'+esc(c[0])+'" aria-pressed="'+(V.grimCat===c[0])+'">'+c[1]+"</button>"}).join("")+'</div><div class="grid grid-3" id="grim-grid">'+gradeGrimorio()+"</div>";
+  html+='<div class="card mt"><span class="label">Registro de tiragem</span><h2>Oráculo de hoje</h2><p class="sub">Carta tirada, pergunta feita e o que ela te disse — para reler no fim do ciclo.</p>'+
+    '<div class="review-q"><label for="tiragem-carta">Carta ou cartas</label><input class="field" id="tiragem-carta" style="width:100%" placeholder="Ex.: A Sacerdotisa" maxlength="120"></div>'+
+    '<div class="review-q"><label for="tiragem-pergunta">Pergunta</label><input class="field" id="tiragem-pergunta" style="width:100%" placeholder="O que eu perguntei" maxlength="200"></div>'+
+    '<div class="review-q"><label for="tiragem-nota">O que ela me disse</label><textarea class="field" id="tiragem-nota" placeholder="A leitura em duas ou três frases…" maxlength="1000"></textarea></div>'+
+    '<div class="add-row"><button class="btn" data-a="tiragem-add">Registrar tiragem</button></div>'+
+    (D.tiragens.length?'<span class="label" style="display:block;margin-top:20px">Tiragens guardadas</span>'+D.tiragens.slice(0,30).map(function(t){var d=deIso(t.data);return '<div class="tir"><div class="grow"><small>'+dataCurta(d)+" de "+d.getFullYear()+" · "+lua(t.data).nome.toLowerCase()+"</small><b>"+esc(t.carta)+"</b>"+(t.pergunta?"<span><i>"+esc(t.pergunta)+"</i></span>":"")+"<span>"+esc(t.nota)+'</span></div><button class="x-btn" data-a="tiragem-del" data-id="'+esc(t.id)+'" aria-label="Apagar a tiragem">×</button></div>'}).join(""):"")+"</div>";
+  $("#screen-grimorio").innerHTML=html;
+}
+
+/* ================= AJUSTES ================= */
+var instalar=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();instalar=e;if(V.ajustes)renderAjustes()});
+function renderAjustes(){
+  var el=$("#ajustes");
+  if(!V.ajustes){el.hidden=true;el.innerHTML="";document.body.style.overflow="";return}
+  var total=Object.keys(D.dias).length;
+  el.hidden=false;document.body.style.overflow="hidden";
+  el.innerHTML='<div class="dentro" role="dialog" aria-modal="true" aria-labelledby="aj-tit"><div class="cab"><h2 id="aj-tit">Ajustes</h2><button class="x-btn" data-a="ajustes-fechar" aria-label="Fechar os ajustes">×</button></div>'+
+   '<div class="bloco"><h3>Tema</h3><p>Cada tema tem a versão de dia e a de noite, que acompanham o modo claro ou escuro do seu aparelho.</p><div class="opcoes"><button class="'+(D.cfg.tema==="rosa"?"on":"")+'" data-a="tema" data-v="rosa" aria-pressed="'+(D.cfg.tema==="rosa")+'"><span class="amostra" style="background:#ff5da2"></span>Rosa e preto</button><button class="'+(D.cfg.tema==="verde"?"on":"")+'" data-a="tema" data-v="verde" aria-pressed="'+(D.cfg.tema==="verde")+'"><span class="amostra" style="background:#557a55"></span>Verde natural</button></div></div>'+
+   '<div class="bloco"><h3>Hemisfério</h3><p>Define as datas da Roda do Ano e o lado iluminado da lua no desenho.</p><div class="opcoes"><button class="'+(D.cfg.hemi==="sul"?"on":"")+'" data-a="hemi" data-v="sul">Sul</button><button class="'+(D.cfg.hemi==="norte"?"on":"")+'" data-a="hemi" data-v="norte">Norte</button></div></div>'+
+   '<div class="bloco"><h3>Check rápido</h3><p>Os botões que aparecem na tela Hoje, separados por vírgula.</p><div class="add-row"><input class="field" data-f="cfg-checks" value="'+esc(D.cfg.checks.join(", "))+'" aria-label="Itens do check rápido" maxlength="200"></div></div>'+
+   '<div class="bloco"><h3>Duração do ciclo</h3><p>Usada na previsão enquanto você ainda não tem dois inícios registrados.</p><div class="add-row"><input class="field" type="number" inputmode="numeric" min="15" max="60" data-f="cfg-ciclo" value="'+D.cfg.ciclo+'" aria-label="Duração média do ciclo, em dias" style="max-width:120px"><span style="align-self:center;color:var(--muted)">dias</span></div></div>'+
+   '<div class="bloco"><h3>Usar como app</h3><p><b>iPhone:</b> no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. <b>Android:</b> no Chrome, toque nos três pontinhos e em “Instalar app” ou “Adicionar à tela inicial”. Depois de instalado, o planner abre mesmo sem internet.</p>'+(instalar?'<div class="opcoes"><button data-a="instalar">Instalar agora</button></div>':"")+"</div>"+
+   '<div class="bloco"><h3>Cópia de segurança</h3><p>Tudo fica guardado só neste aparelho'+(total?" ("+total+(total===1?" dia registrado":" dias registrados")+")":"")+'. Para trocar de celular ou não perder nada, baixe uma cópia e abra no outro aparelho.</p><div class="opcoes"><button data-a="exportar">Baixar cópia</button><button data-a="importar">Abrir uma cópia</button></div><input type="file" id="arquivo" accept="application/json,.json" hidden></div>'+
+   '<div class="bloco"><h3>Ver com exemplo</h3><p>Preenche o que estiver vazio com um exemplo, para você ver o planner em uso. O que você já escreveu não é alterado.</p><div class="opcoes"><button data-a="exemplo">Carregar exemplo</button></div></div>'+
+   '<div class="bloco"><h3>Começar do zero</h3><p>Apaga tudo o que está guardado neste aparelho. Não tem como desfazer.</p><div class="opcoes"><button class="perigo" data-a="apagar">Apagar tudo</button></div></div>'+
+   '<p class="nota-saude" style="margin-top:18px">Planner Bruxa Natural 2027 · Conteúdo de prática espiritual e autocuidado; não substitui orientação médica, psicológica ou financeira.</p></div>';
+}
+function exemplo(){
+  var h=hoje(),k=iso(h),seg=segunda(h),d=oDia(k);
+  if(!d.intencao)d.intencao="Um passo de cada vez, com a casa em ordem e a mente leve.";
+  if(prioridades(k).every(function(p){return !p.t}))d.pri=[{t:"Fechar o calendário de conteúdo da semana",q:"manhã",ok:true},{t:"Gravar o vídeo de bastidores",q:"tarde",ok:false},{t:"Banho de ervas e revisar a semana",q:"noite",ok:false}];
+  var ex=[["Lançar meu produto e fazer as primeiras vendas","Abrir a lista de espera",35],["Treinar 4x por semana sem negociar comigo mesma","Deixar a roupa de treino separada à noite",50],["Casa com ritmo: cada coisa no seu lugar","Arrumar a gaveta do altar no sábado",25],["Concluir a formação em perfumaria natural","Aula 3: óleos essenciais e segurança",40],["Celebrar os 8 sabás e viver o ciclo lunar","Preparar o próximo sabá",15],["Um prazer por semana, sem culpa e sem celular","Banho demorado com lavanda na sexta",60]];
+  D.metas.forEach(function(m,i){if(!m.meta&&ex[i]){m.meta=ex[i][0];m.passo=ex[i][1];m.pct=ex[i][2]}});
+  if(!D.posts.length)[[0,"Carrossel","Bruxaria natural pra quem trabalha o dia todo",1],[1,"Stories","Enquete: qual erva mora na sua cozinha?",0],[2,"Reel","Banho de ervas de meio de semana em 40 segundos",2],[3,"Carrossel","A roda do ano explicada sem complicação",0],[4,"Stories","Achadinhos de casa com link de afiliada",1],[6,"Reel","Revisão da semana e intenção pra próxima",0]].forEach(function(p){D.posts.push({id:novoId(),data:iso(soma(seg,p[0])),tipo:p[1],titulo:p[2],st:p[3]})});
+  if(!D.ideias.length)D.ideias.push({id:novoId(),t:"Carrossel: 5 ervas que já moram na sua cozinha"});
+  if(!iniciosDeCiclo().length){var ini=soma(h,-11);oDia(iso(ini)).ciclo={inicio:true,fluxo:true};[1,2,3].forEach(function(n){var x=oDia(iso(soma(ini,n)));x.ciclo=Object.assign(x.ciclo||{},{fluxo:true})})}
+  gravar();
+}
+
+/* ================= desenhar e navegar ================= */
+var RENDER={hoje:renderHoje,semana:renderSemana,metas:renderMetas,conteudo:renderConteudo,lua:renderLua,roda:renderRoda,grimorio:renderGrimorio};
+function crescer(t){t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px"}
+function render(){RENDER[V.tela]();$$("#screen-"+V.tela+" textarea.auto").forEach(crescer)}
+function irPara(t,semRolar){
+  if(TELAS.indexOf(t)<0)t="hoje";
+  V.tela=t;
+  $$(".nav-btn").forEach(function(b){var on=b.dataset.screen===t;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  $$(".screen").forEach(function(s){s.classList.toggle("active",s.id==="screen-"+t)});
+  render();
+  if(!semRolar)window.scrollTo(0,0);
+  if(location.hash!=="#/"+t)history.replaceState(null,"","#/"+t);
+}
+function achar(lista,id){for(var i=0;i<lista.length;i++)if(lista[i].id===id)return i;return -1}
+
+function aoEscrever(e){
+  var t=e.target,f=t.dataset&&t.dataset.f;if(!f)return;
+  if(t.classList.contains("auto")){if(f!=="sem-foco"&&/\n/.test(t.value))t.value=t.value.replace(/\s*\n+\s*/g," ");crescer(t)}
+  var v=t.value,i=+t.dataset.i,d;
+  if(f==="intencao")oDia(V.data).intencao=v;
+  else if(f==="pri-t")gravaPri(V.data,i,"t",v);
+  else if(f==="pri-q")gravaPri(V.data,i,"q",v);
+  else if(f==="rot-h"||f==="rot-t"||f==="rot-s")D.cfg.rotina[i][f.slice(4)]=v;
+  else if(f==="sem-tag")D.cfg.temas[i].tag=v;
+  else if(f==="sem-foco")D.cfg.temas[i].foco=v;
+  else if(f==="rev")aSemana(V.semana).r[i]=v;
+  else if(f==="meta-t"||f==="meta-p"){d=D.metas[achar(D.metas,t.dataset.id)];if(d)d[f==="meta-t"?"meta":"passo"]=v}
+  else if(f==="resposta")oDia(iso(hoje())).resposta=v;
+  else if(f==="lua-nova"||f==="lua-cheia"){d=D.lunas[t.dataset.k]||(D.lunas[t.dataset.k]={});d[f.slice(4)]=v}
+  else if(f==="saba-nota"){d=D.sabas[t.dataset.k]||(D.sabas[t.dataset.k]={});d.nota=v}
+  else if(f==="busca"){V.grimBusca=v;$("#grim-grid").innerHTML=gradeGrimorio();return}
+  else if(f==="cfg-checks"){D.cfg.checks=v.split(",").map(function(x){return x.trim().slice(0,24)}).filter(Boolean).slice(0,10)}
+  else if(f==="cfg-ciclo"){var n=parseInt(v,10);if(n>=15&&n<=60)D.cfg.ciclo=n}
+  else return;
+  salvar();
+}
+function aoClicar(e){
+  var b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;
+  var a=b.dataset.a,v=b.dataset.v,id=b.dataset.id,i=+b.dataset.i,d,k,x;
+  switch(a){
+   case "ajustes":V.ajustes=true;renderAjustes();var f=$("#ajustes .x-btn");if(f)f.focus();return;
+   case "ajustes-fechar":V.ajustes=false;renderAjustes();render();return;
+   case "tema":D.cfg.tema=v==="verde"?"verde":"rosa";aplicarTema();gravar();renderAjustes();return;
+   case "hemi":D.cfg.hemi=v==="norte"?"norte":"sul";cacheLua={};V.saba=null;gravar();if(V.ajustes)renderAjustes();render();return;
+   case "instalar":if(instalar){instalar.prompt();instalar=null;renderAjustes()}return;
+   case "exportar":exportar();return;
+   case "importar":$("#arquivo").click();return;
+   case "exemplo":exemplo();V.ajustes=false;renderAjustes();irPara("hoje");toast("Exemplo carregado. Mude o que quiser.");return;
+   case "apagar":if(confirm("Apagar tudo o que está guardado neste aparelho? Não tem como desfazer.")){D=vazio();cacheLua={};gravar();aplicarTema();V.ajustes=false;renderAjustes();irPara("hoje");toast("Tudo apagado. Planner em branco.")}return;
+   case "bem-ok":D.cfg.bem=false;gravar();render();return;
+   /* hoje */
+   case "dia":V.data=iso(soma(deIso(V.data),+v));V.editaRotina=false;render();return;
+   case "dia-hoje":V.data=iso(hoje());render();return;
+   case "pri-ok":x=prioridades(V.data)[i];if(!x.t&&!x.ok){toast("Escreva a prioridade antes de concluir.");return}gravaPri(V.data,i,"ok",!x.ok);gravar();render();if(prioridades(V.data).every(function(p){return p.ok}))toast("As três prioridades concluídas. Dia vencido.");return;
+   case "pendencias":d=prioridades(iso(soma(deIso(V.data),-1))).filter(function(p){return p.t&&!p.ok});oDia(V.data).pri=[0,1,2].map(function(n){return d[n]?{t:d[n].t,q:d[n].q,ok:false}:{t:"",q:QUANDO[n],ok:false}});gravar();render();return;
+   case "check":d=oDia(V.data);d.checks=d.checks||{};if(d.checks[v])delete d.checks[v];else d.checks[v]=true;gravar();render();return;
+   case "pratica":d=oDia(V.data);d.pratica=!d.pratica;gravar();render();if(d.pratica)toast("Prática registrada.");return;
+   case "rotina-editar":V.editaRotina=!V.editaRotina;if(!V.editaRotina){D.cfg.rotina=D.cfg.rotina.filter(function(r){return (r.t||"").trim()||(r.s||"").trim()});gravar()}render();return;
+   case "rotina-add":D.cfg.rotina.push({h:"12:00",t:"",s:""});gravar();render();x=$$(".rot-ed .lin");if(x.length)x[x.length-1].querySelector('input[data-f="rot-t"]').focus();return;
+   case "rotina-del":D.cfg.rotina.splice(i,1);gravar();render();return;
+   /* semana */
+   case "sem":V.semana=iso(soma(deIso(V.semana),7*+v));V.diaSemana="";render();return;
+   case "sem-atual":V.semana=iso(segunda(hoje()));V.diaSemana="";render();return;
+   case "sem-dia":V.diaSemana=v;render();return;
+   case "abrir-dia":V.data=v;irPara("hoje");return;
+   case "rev-salvar":gravar();render();toast("Revisão salva. Semana fechada com carinho.");return;
+   case "rev-abrir":V.semana=v;V.diaSemana="";render();return;
+   /* metas */
+   case "meta":d=D.metas[achar(D.metas,id)];if(!d)return;d.pct=Math.max(0,Math.min(100,d.pct+(+v)));gravar();x=b.closest(".goal");x.querySelector(".pct").textContent=d.pct+"%";x.querySelector(".bar i").style.width=d.pct+"%";
+     k=D.metas.filter(function(m){return (m.meta||"").trim()});x=k.length?Math.round(k.reduce(function(s,m){return s+m.pct},0)/k.length):0;$("#media-metas").textContent=x+"%";$("#media-barra").style.width=x+"%";
+     if(d.pct===100&&+v>0)toast("Meta concluída: "+d.area+". Celebre na lua cheia.");return;
+   case "meta-add":D.metas.push({id:novoId(),area:"Nova meta",meta:"",passo:"",pct:0});gravar();render();x=$$(".goal .titulo");if(x.length)x[x.length-1].focus();return;
+   case "meta-del":k=achar(D.metas,id);if(k>-1&&confirm("Apagar esta meta?")){D.metas.splice(k,1);gravar();render()}return;
+   case "resposta-ok":gravar();toast(lerDia(iso(hoje())).resposta?"Resposta guardada no seu planejamento.":"Escreva a resposta primeiro — uma frase basta.");return;
+   /* conteúdo */
+   case "post-add":x=$("#post-titulo").value.trim();if(!x){toast("Escreva o título ou o tema do post.");$("#post-titulo").focus();return}
+     k=$("#post-data").value;if(!/^\d{4}-\d{2}-\d{2}$/.test(k))k=iso(hoje());D.posts.push({id:novoId(),data:k,tipo:$("#post-tipo").value,titulo:x,st:0});
+     if(V.ideiaVirando){d=achar(D.ideias,V.ideiaVirando);if(d>-1)D.ideias.splice(d,1);V.ideiaVirando=null}gravar();render();toast("Post agendado.");return;
+   case "post-st":d=D.posts[achar(D.posts,id)];if(!d)return;d.st=(d.st+1)%STATUS.length;gravar();render();if(d.st===3)toast("Post publicado. Responda os primeiros comentários.");return;
+   case "post-del":k=achar(D.posts,id);if(k>-1){D.posts.splice(k,1);gravar();render()}return;
+   case "ideia-add":x=$("#idea-input").value.trim();if(!x){toast("Escreva a ideia primeiro — uma frase basta.");return}D.ideias.unshift({id:novoId(),t:x});gravar();render();toast("Ideia guardada. A cabeça agradece.");return;
+   case "ideia-post":d=D.ideias[achar(D.ideias,id)];if(!d)return;V.ideiaVirando=id;x=$("#post-titulo");x.value=d.t;x.focus();x.scrollIntoView({block:"center"});toast("Escolha a data e toque em Agendar.");return;
+   case "ideia-del":k=achar(D.ideias,id);if(k>-1){D.ideias.splice(k,1);gravar();render()}return;
+   case "tema-link":x=D.cfg.temasLink[i];V.temaAberto=V.temaAberto===x?null:x;render();return;
+   case "link-add":x=b.closest(".dentro");d=x.querySelector("[data-link-nome]").value.trim();k=urlSegura(x.querySelector("[data-link-url]").value);
+     if(!k){toast("Cole o endereço completo do link (https://…).");return}D.links.push({id:novoId(),tema:D.cfg.temasLink[i],nome:d||"Link",url:k});gravar();render();toast("Link guardado.");return;
+   case "link-del":k=achar(D.links,id);if(k>-1){D.links.splice(k,1);gravar();render()}return;
+   case "link-copiar":d=D.links[achar(D.links,id)];if(d)copiar(d.url);return;
+   /* lua */
+   case "mes":d=new Date(V.mes[0],V.mes[1]+(+v),1);V.mes=[d.getFullYear(),d.getMonth()];k=hoje();V.diaLua=(k.getFullYear()===V.mes[0]&&k.getMonth()===V.mes[1])?iso(k):V.mes[0]+"-"+p2(V.mes[1]+1)+"-01";render();return;
+   case "mes-hoje":d=hoje();V.mes=[d.getFullYear(),d.getMonth()];V.diaLua=iso(d);render();return;
+   case "lua-dia":V.diaLua=v;x=window.scrollY;render();window.scrollTo(0,x);return;
+   case "marca":d=oDia(V.diaLua);d.ciclo=d.ciclo||{};if(d.ciclo[v])delete d.ciclo[v];else{d.ciclo[v]=true;if(v==="inicio")d.ciclo.fluxo=true}
+     if(!Object.keys(d.ciclo).length)delete d.ciclo;gravar();x=window.scrollY;render();window.scrollTo(0,x);return;
+   case "lua-salvar":gravar();toast("Intenção e revisão guardadas neste ciclo.");return;
+   /* roda */
+   case "saba":V.saba=v;x=window.scrollY;render();window.scrollTo(0,x);return;
+   case "saba-feito":d=D.sabas[b.dataset.k]||(D.sabas[b.dataset.k]={});d.feito=true;gravar();render();toast("Celebração de "+SABAS[V.saba].nome+" registrada na sua roda.");return;
+   /* grimório */
+   case "grim-cat":V.grimCat=v;render();return;
+   case "fav":if(D.favs[id])delete D.favs[id];else D.favs[id]=1;gravar();$("#grim-grid").innerHTML=gradeGrimorio();return;
+   case "grim-novo":V.grimForm=!V.grimForm;V.grimEdit=null;render();if(V.grimForm)$("#new-entry-name").focus();return;
+   case "grim-editar":V.grimForm=true;V.grimEdit=id;render();$("#grim-form").scrollIntoView({block:"start"});$("#new-entry-name").focus();return;
+   case "grim-del":k=achar(D.grim,id);if(k>-1&&confirm("Apagar esta anotação do grimório?")){D.grim.splice(k,1);delete D.favs[id];gravar();render()}return;
+   case "grim-salvar":x=$("#new-entry-name").value.trim();if(!x){toast("Dê um nome à anotação primeiro.");return}
+     d={nome:x,cat:$("#new-entry-cat").value,corpo:$("#new-entry-note").value.trim()};k=V.grimEdit?achar(D.grim,V.grimEdit):-1;
+     if(k>-1)Object.assign(D.grim[k],d);else{d.id=novoId();D.grim.unshift(d)}
+     V.grimForm=false;V.grimEdit=null;V.grimCat="todas";V.grimBusca="";gravar();render();toast(x+" guardado no seu grimório.");return;
+   case "tiragem-add":x=$("#tiragem-carta").value.trim();if(!x){toast("Escreva a carta que saiu.");return}
+     D.tiragens.unshift({id:novoId(),data:iso(hoje()),carta:x,pergunta:$("#tiragem-pergunta").value.trim(),nota:$("#tiragem-nota").value.trim()});gravar();render();toast("Tiragem registrada no grimório.");return;
+   case "tiragem-del":k=achar(D.tiragens,id);if(k>-1&&confirm("Apagar esta tiragem?")){D.tiragens.splice(k,1);gravar();render()}return;
+  }
+}
+function copiar(txt){
+  function ok(){toast("Link copiado.")}
+  function reserva(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){toast("Não deu para copiar. Toque em Abrir.")}document.body.removeChild(ta)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,reserva);else reserva();
+}
+function exportar(){
+  gravar();
+  var blob=new Blob([JSON.stringify(D,null,1)],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=u;a.download="planner-bruxa-natural-"+iso(hoje())+".json";document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(u)},2000);toast("Cópia baixada. Guarde o arquivo em um lugar seguro.");
+}
+function importar(arq){
+  if(!arq)return;
+  if(arq.size>5*1024*1024){toast("Esse arquivo é grande demais para ser uma cópia do planner.");return}
+  var r=new FileReader();
+  r.onload=function(){
+    var novo;try{novo=JSON.parse(String(r.result))}catch(e){novo=null}
+    if(!novo||typeof novo!=="object"||!novo.cfg||typeof novo.dias!=="object"){toast("Esse arquivo não é uma cópia do planner.");return}
+    if(!confirm("Abrir esta cópia substitui o que está guardado neste aparelho. Continuar?"))return;
+    D=completar(novo);cacheLua={};gravar();aplicarTema();V.ajustes=false;renderAjustes();irPara("hoje");toast("Cópia aberta. Seu planner está de volta.");
+  };
+  r.readAsText(arq);
+}
+
+function iniciar(){
+  toastEl=$("#toast");salvoEl=$("#salvo");
+  aplicarTema();
+  if(window.matchMedia){var mq=matchMedia("(prefers-color-scheme: dark)");(mq.addEventListener?mq.addEventListener.bind(mq,"change"):mq.addListener.bind(mq))(aplicarTema)}
+  $$(".nav-btn").forEach(function(b){b.addEventListener("click",function(){irPara(b.dataset.screen)})});
+  document.addEventListener("click",aoClicar);
+  document.addEventListener("input",aoEscrever);
+  document.addEventListener("change",function(e){if(e.target.id==="arquivo"){importar(e.target.files[0]);e.target.value=""}else if(e.target.tagName==="SELECT")aoEscrever(e)});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&V.ajustes){V.ajustes=false;renderAjustes();render();return}
+    if(e.key!=="Enter"&&e.key!==" ")return;
+    var t=e.target;
+    if(t.classList&&t.classList.contains("seg")){e.preventDefault();t.dispatchEvent(new MouseEvent("click",{bubbles:true}));return}
+    if(e.key==="Enter"&&t.tagName==="TEXTAREA"&&t.classList.contains("auto")&&t.dataset.f!=="sem-foco"){e.preventDefault();t.blur();return}
+    if(e.key!=="Enter"||t.tagName!=="INPUT")return;
+    if(t.id==="post-titulo"){e.preventDefault();$('[data-a="post-add"]').click()}
+    else if(t.id==="idea-input"){e.preventDefault();$('[data-a="ideia-add"]').click()}
+    else if(t.dataset.f==="sem-tag"){t.blur()}
+  });
+  $("#ajustes").addEventListener("click",function(e){if(e.target.id==="ajustes"){V.ajustes=false;renderAjustes();render()}});
+  window.addEventListener("resize",function(){$$("#screen-"+V.tela+" textarea.auto").forEach(crescer)});
+  window.addEventListener("hashchange",function(){var t=location.hash.replace("#/","");if(t!==V.tela)irPara(t)});
+  /* ao voltar para o app em outro dia, a tela Hoje acompanha a data */
+  var ultimoHoje=iso(hoje());
+  document.addEventListener("visibilitychange",function(){if(document.hidden)return;var h=iso(hoje());if(h!==ultimoHoje){if(V.data===ultimoHoje)V.data=h;ultimoHoje=h;render()}});
+  irPara(location.hash.replace("#/","")||"hoje",true);
+  if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
+}
+iniciar();
+
+})();
+</script>
+</body>
+</html>
