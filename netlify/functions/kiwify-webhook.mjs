@@ -2,8 +2,10 @@
 //   Grimório Arcano: tabela assinantes (quem assina o Grimório entra no app do Grimório).
 //   Coven Physis (antes Coven Strix): tabela coven_assinantes, e o cadastro do COB com o mesmo e-mail é liberado ou pausado na hora
 //                (função coven_aplicar_assinatura, seção 14 do supabase/cob.sql).
-//   Planner Bruxa Natural 2027: não tem login nem tabela. A compra aprovada dispara um e-mail com o link do planner (PLANNER_URL),
-//                uma vez por compradora. O order bump (Ritual da Lua Nova) e os bônus são entregues pela área de membros da Kiwify.
+//   Planner Bruxa Natural 2027: não tem login nem tabela. A compra aprovada dispara um e-mail com o link do planner (PLANNER_URL)
+//                e os três bônus em PDF anexados, uma vez por compradora. A compra do order bump (Ritual da Lua Nova + 12 Fichas)
+//                dispara um segundo e-mail, com o PDF dele. Os PDFs ficam fora do repositório, num endereço reservado
+//                (PLANNER_PDFS_BASE). A área de membros da Kiwify continua entregando tudo, como segunda via.
 //
 // Variáveis de ambiente (Netlify → Site configuration → Environment variables):
 //   SUPABASE_URL               endereço do projeto Supabase
@@ -16,6 +18,8 @@
 //   COB_URL                    (opcional) endereço do app do COB; padrão APP_URL + /cob/
 //   PLANNER_URL                endereço reservado do Planner Bruxa Natural. Fica só aqui, nas variáveis da Netlify: nunca no repositório,
 //                              na página de vendas, em anúncio ou na bio. Sem ele, a compra do planner é registrada e nenhum e-mail sai
+//   PLANNER_PDFS_BASE          pasta reservada onde ficam os PDFs do planner (bônus e order bump), terminada em /. Também só aqui.
+//                              Sem ela, o e-mail do planner sai sem anexos e a compra do bump fica só registrada
 //   KIWIFY_TOKEN_PLANNER       (opcional) token do webhook do planner, se ele for um webhook separado na Kiwify
 //   KIWIFY_PLANNER_PRODUCT_ID  (opcional) id do produto do planner. Sem ele, o aviso é reconhecido pelo nome do produto ou pelo checkout
 //   KIWIFY_PLANNER_CHECKOUT    (opcional) códigos dos checkouts do planner, separados por vírgula; padrão VGVC1f2
@@ -208,10 +212,44 @@ async function enviarBoasVindasCoven(c, temCadastro) {
   } catch (e) { return 'falhou (' + e.message + ')'; }
 }
 
-export function emailPlanner(nome, plannerUrl) {
+// Arquivos dentro de PLANNER_PDFS_BASE e o nome com que cada um chega no e-mail.
+const PDFS_BONUS = [
+  ['calendario-dos-sabbaths-2027.pdf', 'Calendario dos Sabbaths 2027.pdf'],
+  ['diario-da-lua-12-intencoes-2027.pdf', 'Diario da Lua - 12 Intencoes de 2027.pdf'],
+  ['fichas-de-cristais-e-elementos.pdf', 'Fichas de Cristais e Elementos.pdf']
+];
+const PDF_BUMP = [['ritual-da-lua-nova-12-fichas-de-ervas.pdf', 'Ritual da Lua Nova e 12 Fichas de Ervas da Cozinha.pdf']];
+
+function basePdfs() {
+  const b = String(process.env.PLANNER_PDFS_BASE || '').trim();
+  return /^https:\/\//.test(b) ? b.replace(/\/*$/, '/') : null;
+}
+
+// Baixa os PDFs da pasta reservada e devolve os anexos para o Brevo. Devolve null se a pasta não está configurada ou se algum arquivo falhar.
+async function baixarPdfs(lista) {
+  const base = basePdfs();
+  if (!base) return null;
+  try {
+    return await Promise.all(lista.map(async ([arquivo, nome]) => {
+      const res = await fetch(base + arquivo, { signal: AbortSignal.timeout(4500) });
+      if (!res.ok) throw new Error(arquivo + ': ' + res.status);
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length < 1000 || buf.subarray(0, 5).toString('latin1') !== '%PDF-') throw new Error(arquivo + ': não é um PDF');
+      return { name: nome, content: buf.toString('base64') };
+    }));
+  } catch (e) { console.error('não deu para baixar os PDFs do planner:', e.message); return null; }
+}
+
+export function emailPlanner(nome, plannerUrl, comAnexos = false) {
   const primeiro = String(nome || '').trim().split(/\s+/)[0];
   const ola = primeiro ? 'Oi, ' + escHtml(primeiro) + '!' : 'Oi!';
   const u = escHtml(plannerUrl);
+  const bonusHtml = comAnexos
+    ? 'Os 3 bônus vão <b>anexados neste e-mail</b>, em PDF: Calendário dos Sabbaths 2027, Diário da Lua e Fichas de Cristais &amp; Elementos. Eles também ficam na área de membros da Kiwify, que te manda o acesso em outro e-mail.'
+    : 'Os bônus em PDF ficam na área de membros da Kiwify. O acesso a ela chega em outro e-mail, enviado pela própria Kiwify.';
+  const bonusTxt = comAnexos
+    ? 'Os 3 bônus vão anexados neste e-mail, em PDF: Calendário dos Sabbaths 2027, Diário da Lua e Fichas de Cristais & Elementos. Eles também ficam na área de membros da Kiwify, que te manda o acesso em outro e-mail.'
+    : 'Os bônus em PDF ficam na área de membros da Kiwify; o acesso a ela chega em outro e-mail, enviado pela própria Kiwify.';
   const html = `<!doctype html><html lang="pt-BR"><body style="margin:0;padding:0;background:#EEF1EA;font-family:Arial,Helvetica,sans-serif;color:#1C2A21">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#EEF1EA"><tr><td align="center" style="padding:28px 16px">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background:#FFFFFF;border:1px solid #CBD5C6;border-radius:16px">
@@ -230,25 +268,50 @@ export function emailPlanner(nome, plannerUrl) {
 <ul style="margin:0 0 18px;padding-left:20px">
 <li style="margin-bottom:6px">O que você escreve fica guardado no seu aparelho, não numa conta. De vez em quando, toque na engrenagem e em "Baixar cópia" pra ter um backup, e use essa cópia se trocar de celular.</li>
 <li style="margin-bottom:6px">Depois da primeira vez aberto, ele funciona sem internet.</li>
-<li style="margin-bottom:6px">Os bônus em PDF ficam na área de membros da Kiwify. O acesso a ela chega em outro e-mail, enviado pela própria Kiwify.</li></ul>
+<li style="margin-bottom:6px">${bonusHtml}</li></ul>
 <p style="margin:0 0 14px">Este link é o seu acesso. Guarde este e-mail e, por favor, não repasse: é assim que o meu trabalho continua de pé.</p>
 <p style="margin:0 0 14px">Comece pelo pequeno: as 3 prioridades de hoje e a intenção da próxima lua. O resto do ano você monta no seu ritmo.</p>
 <p style="margin:0">Bom 2027, meu anjo.<br>Raquel Lopes</p></td></tr>
 <tr><td style="padding:14px 24px;border-top:1px solid #CBD5C6;font-size:12px;color:#5B6B60;text-align:center">Se o botão não abrir, copie este endereço: ${u}</td></tr>
 </table></td></tr></table></body></html>`;
-  const text = `${primeiro ? 'Oi, ' + primeiro + '!' : 'Oi!'}\n\nSua compra do Planner Bruxa Natural 2027 foi confirmada. Ele abre no navegador do celular, sem login e sem senha:\n${plannerUrl}\n\nDeixe na tela inicial: no Android, Chrome > três pontinhos > Adicionar à tela inicial. No iPhone, Safari > Compartilhar > Adicionar à Tela de Início.\n\nO que você escreve fica guardado no seu aparelho, não numa conta: de vez em quando, toque na engrenagem e em "Baixar cópia" pra ter um backup. Depois da primeira vez aberto, ele funciona sem internet.\n\nOs bônus em PDF ficam na área de membros da Kiwify; o acesso a ela chega em outro e-mail, enviado pela própria Kiwify.\n\nEste link é o seu acesso. Guarde este e-mail e, por favor, não repasse.\n\nBom 2027, meu anjo.\nRaquel Lopes`;
+  const text = `${primeiro ? 'Oi, ' + primeiro + '!' : 'Oi!'}\n\nSua compra do Planner Bruxa Natural 2027 foi confirmada. Ele abre no navegador do celular, sem login e sem senha:\n${plannerUrl}\n\nDeixe na tela inicial: no Android, Chrome > três pontinhos > Adicionar à tela inicial. No iPhone, Safari > Compartilhar > Adicionar à Tela de Início.\n\nO que você escreve fica guardado no seu aparelho, não numa conta: de vez em quando, toque na engrenagem e em "Baixar cópia" pra ter um backup. Depois da primeira vez aberto, ele funciona sem internet.\n\n${bonusTxt}\n\nEste link é o seu acesso. Guarde este e-mail e, por favor, não repasse.\n\nBom 2027, meu anjo.\nRaquel Lopes`;
   return { subject: 'Seu Planner Bruxa Natural 2027 chegou', html, text };
 }
 
-async function enviarPlanner(c, plannerUrl) {
+export function emailBump(nome) {
+  const primeiro = String(nome || '').trim().split(/\s+/)[0];
+  const ola = primeiro ? 'Oi, ' + escHtml(primeiro) + '!' : 'Oi!';
+  const html = `<!doctype html><html lang="pt-BR"><body style="margin:0;padding:0;background:#EEF1EA;font-family:Arial,Helvetica,sans-serif;color:#1C2A21">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#EEF1EA"><tr><td align="center" style="padding:28px 16px">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background:#FFFFFF;border:1px solid #CBD5C6;border-radius:16px">
+<tr><td style="background:#16261C;border-radius:16px 16px 0 0;padding:22px 24px;text-align:center">
+<div style="font-family:Georgia,serif;font-size:13px;letter-spacing:3px;color:#C9B26B;text-transform:uppercase">Planner Bruxa Natural 2027</div>
+<div style="font-family:Georgia,serif;font-size:24px;color:#F3EFD9;margin-top:6px">Seu Ritual da Lua Nova chegou</div></td></tr>
+<tr><td style="padding:24px;font-size:15px;line-height:1.55">
+<p style="margin:0 0 14px">${ola}</p>
+<p style="margin:0 0 14px">O <b>Ritual da Lua Nova + 12 Fichas de Ervas da Cozinha</b> vai anexado neste e-mail, em PDF. Abra no celular ou imprima as páginas de registro.</p>
+<p style="margin:0 0 8px"><b>Por onde começar:</b></p>
+<ol style="margin:0 0 18px;padding-left:20px">
+<li style="margin-bottom:6px">Leia "Antes de começar" e "O ritual em 15 minutos".</li>
+<li style="margin-bottom:6px">Separe uma vela pequena, papel, um copo de água e um ramo de alecrim ou uma folha de louro.</li>
+<li style="margin-bottom:6px">Veja na página "As luas novas de 2027" qual é a próxima data e marque no planner, na tela Lua &amp; Ciclo.</li></ol>
+<p style="margin:0 0 14px">O material também fica na área de membros da Kiwify, que te manda o acesso em outro e-mail.</p>
+<p style="margin:0 0 14px">Este PDF é de uso pessoal. Por favor, não repasse: é assim que o meu trabalho continua de pé.</p>
+<p style="margin:0">Boa lua nova, meu anjo.<br>Raquel Lopes</p></td></tr>
+</table></td></tr></table></body></html>`;
+  const text = `${primeiro ? 'Oi, ' + primeiro + '!' : 'Oi!'}\n\nO Ritual da Lua Nova + 12 Fichas de Ervas da Cozinha vai anexado neste e-mail, em PDF.\n\nPor onde começar:\n1. Leia "Antes de começar" e "O ritual em 15 minutos".\n2. Separe uma vela pequena, papel, um copo de água e um ramo de alecrim ou uma folha de louro.\n3. Veja na página "As luas novas de 2027" qual é a próxima data e marque no planner, na tela Lua & Ciclo.\n\nO material também fica na área de membros da Kiwify, que te manda o acesso em outro e-mail.\n\nEste PDF é de uso pessoal. Por favor, não repasse.\n\nBoa lua nova, meu anjo.\nRaquel Lopes`;
+  return { subject: 'Seu Ritual da Lua Nova + 12 Fichas de Ervas chegou', html, text };
+}
+
+async function enviarBrevo(c, m, tag, anexos) {
   const key = process.env.BREVO_API_KEY;
   if (!key) return 'sem BREVO_API_KEY';
-  const m = emailPlanner(c.nome, plannerUrl);
   const payload = {
     sender: { name: 'Raquel Lopes', email: process.env.EMAIL_REMETENTE || 'nao-responda@raquellopestarot.com.br' },
     to: [{ email: c.email, name: c.nome || undefined }],
-    subject: m.subject, htmlContent: m.html, textContent: m.text, tags: ['planner-acesso']
+    subject: m.subject, htmlContent: m.html, textContent: m.text, tags: [tag]
   };
+  if (anexos && anexos.length) payload.attachment = anexos;
   if (process.env.EMAIL_RESPOSTA) payload.replyTo = { email: process.env.EMAIL_RESPOSTA, name: 'Raquel Lopes' };
   try {
     const res = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': key, 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(payload) });
@@ -257,18 +320,31 @@ async function enviarPlanner(c, plannerUrl) {
   } catch (e) { return 'falhou (' + e.message + ')'; }
 }
 
-// O acesso do planner já foi enviado para este e-mail? (a Kiwify pode repetir o aviso, e o bump pode chegar como um segundo aviso)
-async function plannerJaEnviado(email) {
+// Já existe um registro deste envio para este e-mail? (a Kiwify pode repetir o aviso)
+async function jaEnviado(email, prefixo) {
   try {
-    const res = await sb('/rest/v1/kiwify_eventos?select=id&limit=1&email=eq.' + encodeURIComponent(email) + '&resultado=like.' + encodeURIComponent('planner: acesso enviado*'), { method: 'GET' });
+    const res = await sb('/rest/v1/kiwify_eventos?select=id&limit=1&email=eq.' + encodeURIComponent(email) + '&resultado=like.' + encodeURIComponent(prefixo + '*'), { method: 'GET' });
     const rows = await res.json();
     return Array.isArray(rows) && rows.length > 0;
-  } catch (e) { console.error('não deu para conferir o envio anterior do planner', e.message); return false; }
+  } catch (e) { console.error('não deu para conferir o envio anterior', e.message); return false; }
+}
+
+// Aviso do order bump do planner: manda o PDF do Ritual da Lua Nova para quem comprou. Só vale o aviso cujo produto É o bump,
+// para o material pago nunca sair por engano para quem comprou só o planner.
+async function tratarBump(c, body) {
+  if (!c.email || c.status !== 'ativa') { await logEvento(c, 'planner-bump · ' + (c.status || 'evento sem efeito') + ' (nada a enviar)', body); return json(200, { ok: true, produto: 'planner-bump', status: c.status || null }); }
+  if (!basePdfs()) { await logEvento(c, 'planner-bump · compra aprovada, e-mail NÃO enviado: falta PLANNER_PDFS_BASE (entrega pela área de membros)', body); return json(200, { ok: true, produto: 'planner-bump', material: 'sem PLANNER_PDFS_BASE' }); }
+  if (await jaEnviado(c.email, 'planner-bump: material enviado')) { await logEvento(c, 'planner-bump · aviso repetido: material já tinha sido enviado', body); return json(200, { ok: true, produto: 'planner-bump', material: 'já enviado' }); }
+  const anexos = await baixarPdfs(PDF_BUMP);
+  const r = anexos ? await enviarBrevo(c, emailBump(c.nome), 'planner-bump', anexos) : 'falhou (não consegui baixar o PDF)';
+  if (r === 'enviado') { await logEvento(c, 'planner-bump: material enviado', body); return json(200, { ok: true, produto: 'planner-bump', material: 'enviado' }); }
+  await logEvento(c, 'planner-bump · compra aprovada, e-mail NÃO enviado: ' + r, body);
+  return r === 'sem BREVO_API_KEY' ? json(200, { ok: true, produto: 'planner-bump', material: r }) : json(502, { erro: 'não consegui enviar o material do order bump' });
 }
 
 // Aviso do Planner Bruxa Natural ou do order bump dele. Nunca mexe nas assinaturas do Grimório nem do Coven.
 async function tratarPlanner(c, body, qual) {
-  if (qual === 'bump') { await logEvento(c, 'planner · bump: ' + (c.status || 'evento sem efeito') + ' (entrega pela área de membros da Kiwify)', body); return json(200, { ok: true, produto: 'planner-bump' }); }
+  if (qual === 'bump') return tratarBump(c, body);
   if (!c.email || !c.status) { await logEvento(c, 'planner · ignorado: sem e-mail ou evento sem efeito', body); return json(200, { ok: true, produto: 'planner', ignorado: true }); }
   if (c.status !== 'ativa') {
     // o planner não tem login: reembolso e chargeback ficam só registrados
@@ -277,9 +353,15 @@ async function tratarPlanner(c, body, qual) {
   }
   const plannerUrl = String(process.env.PLANNER_URL || '').trim();
   if (!/^https:\/\//.test(plannerUrl)) { await logEvento(c, 'planner · compra aprovada, e-mail NÃO enviado: falta PLANNER_URL', body); return json(200, { ok: true, produto: 'planner', acesso: 'sem PLANNER_URL' }); }
-  if (await plannerJaEnviado(c.email)) { await logEvento(c, 'planner · aviso repetido: acesso já tinha sido enviado', body); return json(200, { ok: true, produto: 'planner', acesso: 'já enviado' }); }
-  const r = await enviarPlanner(c, plannerUrl);
-  if (r === 'enviado') { await logEvento(c, 'planner: acesso enviado', body); return json(200, { ok: true, produto: 'planner', acesso: 'enviado' }); }
+  if (await jaEnviado(c.email, 'planner: acesso enviado')) { await logEvento(c, 'planner · aviso repetido: acesso já tinha sido enviado', body); return json(200, { ok: true, produto: 'planner', acesso: 'já enviado' }); }
+  let anexos = await baixarPdfs(PDFS_BONUS);
+  let r = await enviarBrevo(c, emailPlanner(c.nome, plannerUrl, !!anexos), 'planner-acesso', anexos);
+  // se o Brevo recusar o e-mail com anexos (tamanho, nome de arquivo), o acesso vai mesmo assim, sem eles
+  if (anexos && /^falhou \(4\d\d/.test(r)) { anexos = null; r = await enviarBrevo(c, emailPlanner(c.nome, plannerUrl, false), 'planner-acesso', null); }
+  if (r === 'enviado') {
+    await logEvento(c, 'planner: acesso enviado · ' + (anexos ? 'com os 3 bônus em anexo' : 'sem anexos (bônus pela área de membros)'), body);
+    return json(200, { ok: true, produto: 'planner', acesso: 'enviado', bonus: anexos ? 'anexados' : 'área de membros' });
+  }
   await logEvento(c, 'planner · compra aprovada, e-mail NÃO enviado: ' + r, body);
   // sem a chave do Brevo não adianta a Kiwify repetir; numa falha de envio, o erro faz a Kiwify tentar de novo mais tarde
   return r === 'sem BREVO_API_KEY' ? json(200, { ok: true, produto: 'planner', acesso: r }) : json(502, { erro: 'não consegui enviar o acesso do planner' });
