@@ -84,17 +84,3 @@
   to = "https://plannerbruxanatural2027.netlify.app/"
   status = 302
   force = true
-
-# O aplicativo Planner Bruxa Natural 2027 mora em um site próprio (plannerbruxanatural.netlify.app).
-# O código-fonte fica guardado em planner-app/, mas este site não o serve.
-[[redirects]]
-  from = "/planner-app"
-  to = "https://plannerbruxanatural.netlify.app/"
-  status = 302
-  force = true
-
-[[redirects]]
-  from = "/planner-app/*"
-  to = "https://plannerbruxanatural.netlify.app/"
-  status = 302
-  force = true
