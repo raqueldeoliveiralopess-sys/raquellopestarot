@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pt-BR" data-tema="rosa">
+<html lang="pt-BR" data-tema="verde">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fff0f6">
+<meta name="theme-color" content="#e8f2e2">
 <meta name="description" content="Planner Bruxa Natural 2027: rotina, metas, conteúdo, lua, ciclo, roda do ano e grimório no seu ritmo.">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,13 +15,14 @@
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Planner Bruxa Natural 2027</title>
-<script>try{var t=JSON.parse(localStorage.getItem("pbn2027")||"{}");if(t.cfg&&t.cfg.tema==="verde")document.documentElement.setAttribute("data-tema","verde")}catch(e){}</script>
+<script>try{var t=JSON.parse(localStorage.getItem("pbn2027")||"{}");if(t.cfg&&t.cfg.tema==="rosa"&&t.cfg.temaEscolhido)document.documentElement.setAttribute("data-tema","rosa")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Dois temas, cada um com dia e noite (seguem o modo claro/escuro do aparelho).
-   Rosa e preto é o padrão; Verde natural é o tema original do protótipo. */
+   Verde natural é o padrão (o tema original do planner); Rosa e preto é a opção de Ajustes.
+   As cores-base abaixo são as do rosa; o verde entra por html[data-tema="verde"], que a página já traz de saída. */
 :root{
   color-scheme:light dark;
   --bg:#fff0f6; --bg2:#ffe4ef; --panel:#fff7fa; --panel2:#ffffff;
@@ -820,7 +821,7 @@ function agora(){if(HOJE_FIXO){var n=new Date(),h=deIso(HOJE_FIXO);h.setHours(n.
 var CHAVE="pbn2027";
 function vazio(){
   return {v:1,at:0,
-    cfg:{tema:"rosa",hemi:"sul",ciclo:28,checks:CHECKS.slice(),bem:true,
+    cfg:{tema:"verde",temaEscolhido:false,hemi:"sul",ciclo:28,checks:CHECKS.slice(),bem:true,
       rotina:ROTINA.map(function(r){return {h:r[0],t:r[1],s:r[2]}}),
       temas:TEMAS_SEMANA.map(function(t){return {tag:t[0],foco:t[1]}}),
       temasLink:TEMAS_LINK.slice()},
@@ -833,7 +834,8 @@ function completar(d){ /* garante que um arquivo antigo ou importado tenha todos
   if(!d||typeof d!=="object")return b;
   for(k in b)if(d[k]===undefined||d[k]===null||typeof d[k]!==typeof b[k]||Array.isArray(d[k])!==Array.isArray(b[k]))d[k]=b[k];
   for(k in b.cfg)if(d.cfg[k]===undefined||d.cfg[k]===null||typeof d.cfg[k]!==typeof b.cfg[k]||Array.isArray(d.cfg[k])!==Array.isArray(b.cfg[k]))d.cfg[k]=b.cfg[k];
-  if(d.cfg.tema!=="verde")d.cfg.tema="rosa";
+  /* o verde é o tema padrão; o rosa e preto só vale para quem escolheu em Ajustes */
+  if(d.cfg.tema!=="rosa"||!d.cfg.temaEscolhido)d.cfg.tema="verde";
   if(d.cfg.hemi!=="norte")d.cfg.hemi="sul";
   d.cfg.ciclo=Math.max(15,Math.min(60,parseInt(d.cfg.ciclo,10)||28));
   return d;
@@ -1160,7 +1162,7 @@ function renderAjustes(){
   var total=Object.keys(D.dias).length;
   el.hidden=false;document.body.style.overflow="hidden";
   el.innerHTML='<div class="dentro" role="dialog" aria-modal="true" aria-labelledby="aj-tit"><div class="cab"><h2 id="aj-tit">Ajustes</h2><button class="x-btn" data-a="ajustes-fechar" aria-label="Fechar os ajustes">×</button></div>'+
-   '<div class="bloco"><h3>Tema</h3><p>Cada tema tem a versão de dia e a de noite, que acompanham o modo claro ou escuro do seu aparelho.</p><div class="opcoes"><button class="'+(D.cfg.tema==="rosa"?"on":"")+'" data-a="tema" data-v="rosa" aria-pressed="'+(D.cfg.tema==="rosa")+'"><span class="amostra" style="background:#ff5da2"></span>Rosa e preto</button><button class="'+(D.cfg.tema==="verde"?"on":"")+'" data-a="tema" data-v="verde" aria-pressed="'+(D.cfg.tema==="verde")+'"><span class="amostra" style="background:#557a55"></span>Verde natural</button></div></div>'+
+   '<div class="bloco"><h3>Tema</h3><p>Cada tema tem a versão de dia e a de noite, que acompanham o modo claro ou escuro do seu aparelho.</p><div class="opcoes"><button class="'+(D.cfg.tema==="verde"?"on":"")+'" data-a="tema" data-v="verde" aria-pressed="'+(D.cfg.tema==="verde")+'"><span class="amostra" style="background:#557a55"></span>Verde natural</button><button class="'+(D.cfg.tema==="rosa"?"on":"")+'" data-a="tema" data-v="rosa" aria-pressed="'+(D.cfg.tema==="rosa")+'"><span class="amostra" style="background:#ff5da2"></span>Rosa e preto</button></div></div>'+
    '<div class="bloco"><h3>Hemisfério</h3><p>Define as datas da Roda do Ano e o lado iluminado da lua no desenho.</p><div class="opcoes"><button class="'+(D.cfg.hemi==="sul"?"on":"")+'" data-a="hemi" data-v="sul">Sul</button><button class="'+(D.cfg.hemi==="norte"?"on":"")+'" data-a="hemi" data-v="norte">Norte</button></div></div>'+
    '<div class="bloco"><h3>Check rápido</h3><p>Os botões que aparecem na tela Hoje, separados por vírgula.</p><div class="add-row"><input class="field" data-f="cfg-checks" value="'+esc(D.cfg.checks.join(", "))+'" aria-label="Itens do check rápido" maxlength="200"></div></div>'+
    '<div class="bloco"><h3>Duração do ciclo</h3><p>Usada na previsão enquanto você ainda não tem dois inícios registrados.</p><div class="add-row"><input class="field" type="number" inputmode="numeric" min="15" max="60" data-f="cfg-ciclo" value="'+D.cfg.ciclo+'" aria-label="Duração média do ciclo, em dias" style="max-width:120px"><span style="align-self:center;color:var(--muted)">dias</span></div></div>'+
@@ -1224,7 +1226,7 @@ function aoClicar(e){
   switch(a){
    case "ajustes":V.ajustes=true;renderAjustes();var f=$("#ajustes .x-btn");if(f)f.focus();return;
    case "ajustes-fechar":V.ajustes=false;renderAjustes();render();return;
-   case "tema":D.cfg.tema=v==="verde"?"verde":"rosa";aplicarTema();gravar();renderAjustes();return;
+   case "tema":D.cfg.tema=v==="rosa"?"rosa":"verde";D.cfg.temaEscolhido=true;aplicarTema();gravar();renderAjustes();return;
    case "hemi":D.cfg.hemi=v==="norte"?"norte":"sul";cacheLua={};V.saba=null;gravar();if(V.ajustes)renderAjustes();render();return;
    case "instalar":if(instalar){instalar.prompt();instalar=null;renderAjustes()}return;
    case "exportar":exportar();return;
