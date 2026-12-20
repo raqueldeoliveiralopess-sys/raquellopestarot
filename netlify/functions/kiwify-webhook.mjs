@@ -2,6 +2,8 @@
 //   Grimório Arcano: tabela assinantes (quem assina o Grimório entra no app do Grimório).
 //   Coven Physis (antes Coven Strix): tabela coven_assinantes, e o cadastro do COB com o mesmo e-mail é liberado ou pausado na hora
 //                (função coven_aplicar_assinatura, seção 14 do supabase/cob.sql).
+//   Planner Bruxa Natural 2027: não tem login nem tabela. A compra aprovada dispara um e-mail com o link do planner (PLANNER_URL),
+//                uma vez por compradora. O order bump (Ritual da Lua Nova) e os bônus são entregues pela área de membros da Kiwify.
 //
 // Variáveis de ambiente (Netlify → Site configuration → Environment variables):
 //   SUPABASE_URL               endereço do projeto Supabase
@@ -12,6 +14,12 @@
 //   KIWIFY_COVEN_PRODUCT_ID    (opcional) id do produto do Coven (Coven Physis, antes Coven Strix). Sem ele, o aviso é reconhecido pelo checkout ou pelo nome do produto
 //   KIWIFY_COVEN_CHECKOUT      (opcional) códigos dos checkouts do Coven, separados por vírgula; padrão gBIjxOd (mensal) e hGoGdyA (anual)
 //   COB_URL                    (opcional) endereço do app do COB; padrão APP_URL + /cob/
+//   PLANNER_URL                endereço reservado do Planner Bruxa Natural. Fica só aqui, nas variáveis da Netlify: nunca no repositório,
+//                              na página de vendas, em anúncio ou na bio. Sem ele, a compra do planner é registrada e nenhum e-mail sai
+//   KIWIFY_TOKEN_PLANNER       (opcional) token do webhook do planner, se ele for um webhook separado na Kiwify
+//   KIWIFY_PLANNER_PRODUCT_ID  (opcional) id do produto do planner. Sem ele, o aviso é reconhecido pelo nome do produto ou pelo checkout
+//   KIWIFY_PLANNER_CHECKOUT    (opcional) códigos dos checkouts do planner, separados por vírgula; padrão VGVC1f2
+//   KIWIFY_PLANNER_BUMP_CHECKOUT (opcional) códigos dos checkouts do order bump do planner; padrão cJZT146
 //   BREVO_API_KEY              (opcional) chave de API do Brevo; com ela, a assinante nova recebe o e-mail de boas-vindas
 //   APP_URL                    (opcional) endereço do app; padrão https://covenstrixcob.netlify.app
 //   EMAIL_REMETENTE            (opcional) padrão nao-responda@raquellopestarot.com.br
@@ -66,6 +74,21 @@ export function ehCoven(c, env = process.env) {
   const cks = String(env.KIWIFY_COVEN_CHECKOUT || 'gBIjxOd,hGoGdyA').toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
   if (c.checkout && cks.includes(String(c.checkout).toLowerCase().replace(/^.*\//, ''))) return true;
   return /coven\s*(strix|physis)/i.test(c.produtoNome || '');   // o produto pode estar na Kiwify com o nome antigo ou com o novo
+}
+
+// O aviso é do Planner Bruxa Natural ('planner'), do order bump dele ('bump') ou de outro produto (null)?
+// O bump é conferido antes: ele é comprado dentro do checkout do planner e pode chegar com o código desse checkout.
+export function ehPlanner(c, env = process.env) {
+  const nome = c.produtoNome || '';
+  if (/ritual\s+da\s+lua\s+nova/i.test(nome)) return 'bump';
+  const id = env.KIWIFY_PLANNER_PRODUCT_ID;
+  if (id && c.produto) return c.produto === id ? 'planner' : null;
+  if (/planner\s+bruxa\s+natural/i.test(nome)) return 'planner';
+  const lista = (v, padrao) => String(v || padrao).toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
+  const ck = c.checkout ? String(c.checkout).toLowerCase().replace(/[?#].*$/, '').replace(/^.*\//, '') : '';
+  if (ck && lista(env.KIWIFY_PLANNER_BUMP_CHECKOUT, 'cJZT146').includes(ck)) return 'bump';
+  if (ck && lista(env.KIWIFY_PLANNER_CHECKOUT, 'VGVC1f2').includes(ck)) return 'planner';
+  return null;
 }
 
 async function sb(path, init) {
@@ -185,6 +208,83 @@ async function enviarBoasVindasCoven(c, temCadastro) {
   } catch (e) { return 'falhou (' + e.message + ')'; }
 }
 
+export function emailPlanner(nome, plannerUrl) {
+  const primeiro = String(nome || '').trim().split(/\s+/)[0];
+  const ola = primeiro ? 'Oi, ' + escHtml(primeiro) + '!' : 'Oi!';
+  const u = escHtml(plannerUrl);
+  const html = `<!doctype html><html lang="pt-BR"><body style="margin:0;padding:0;background:#EEF1EA;font-family:Arial,Helvetica,sans-serif;color:#1C2A21">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#EEF1EA"><tr><td align="center" style="padding:28px 16px">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background:#FFFFFF;border:1px solid #CBD5C6;border-radius:16px">
+<tr><td style="background:#16261C;border-radius:16px 16px 0 0;padding:22px 24px;text-align:center">
+<div style="font-family:Georgia,serif;font-size:13px;letter-spacing:3px;color:#C9B26B;text-transform:uppercase">Planner Bruxa Natural 2027</div>
+<div style="font-family:Georgia,serif;font-size:26px;color:#F3EFD9;margin-top:6px">Seu planner chegou</div></td></tr>
+<tr><td style="padding:24px;font-size:15px;line-height:1.55">
+<p style="margin:0 0 14px">${ola}</p>
+<p style="margin:0 0 14px">Sua compra foi confirmada e o planner já é seu. Ele abre no navegador do celular, sem login e sem senha.</p>
+<p style="text-align:center;margin:0 0 22px"><a href="${u}" style="display:inline-block;background:#2F5D43;color:#FFFFFF;text-decoration:none;font-weight:bold;padding:14px 26px;border-radius:12px">Abrir meu planner</a></p>
+<p style="margin:0 0 8px"><b>Deixe na tela inicial do celular</b>, pra abrir como app:</p>
+<ul style="margin:0 0 18px;padding-left:20px">
+<li style="margin-bottom:6px"><b>Android:</b> abra o link no Chrome, toque nos três pontinhos e em "Adicionar à tela inicial".</li>
+<li style="margin-bottom:6px"><b>iPhone:</b> abra o link no Safari, toque em Compartilhar e em "Adicionar à Tela de Início".</li></ul>
+<p style="margin:0 0 8px"><b>Três coisas pra saber antes de começar:</b></p>
+<ul style="margin:0 0 18px;padding-left:20px">
+<li style="margin-bottom:6px">O que você escreve fica guardado no seu aparelho, não numa conta. De vez em quando, toque na engrenagem e em "Baixar cópia" pra ter um backup, e use essa cópia se trocar de celular.</li>
+<li style="margin-bottom:6px">Depois da primeira vez aberto, ele funciona sem internet.</li>
+<li style="margin-bottom:6px">Os bônus em PDF ficam na área de membros da Kiwify. O acesso a ela chega em outro e-mail, enviado pela própria Kiwify.</li></ul>
+<p style="margin:0 0 14px">Este link é o seu acesso. Guarde este e-mail e, por favor, não repasse: é assim que o meu trabalho continua de pé.</p>
+<p style="margin:0 0 14px">Comece pelo pequeno: as 3 prioridades de hoje e a intenção da próxima lua. O resto do ano você monta no seu ritmo.</p>
+<p style="margin:0">Bom 2027, meu anjo.<br>Raquel Lopes</p></td></tr>
+<tr><td style="padding:14px 24px;border-top:1px solid #CBD5C6;font-size:12px;color:#5B6B60;text-align:center">Se o botão não abrir, copie este endereço: ${u}</td></tr>
+</table></td></tr></table></body></html>`;
+  const text = `${primeiro ? 'Oi, ' + primeiro + '!' : 'Oi!'}\n\nSua compra do Planner Bruxa Natural 2027 foi confirmada. Ele abre no navegador do celular, sem login e sem senha:\n${plannerUrl}\n\nDeixe na tela inicial: no Android, Chrome > três pontinhos > Adicionar à tela inicial. No iPhone, Safari > Compartilhar > Adicionar à Tela de Início.\n\nO que você escreve fica guardado no seu aparelho, não numa conta: de vez em quando, toque na engrenagem e em "Baixar cópia" pra ter um backup. Depois da primeira vez aberto, ele funciona sem internet.\n\nOs bônus em PDF ficam na área de membros da Kiwify; o acesso a ela chega em outro e-mail, enviado pela própria Kiwify.\n\nEste link é o seu acesso. Guarde este e-mail e, por favor, não repasse.\n\nBom 2027, meu anjo.\nRaquel Lopes`;
+  return { subject: 'Seu Planner Bruxa Natural 2027 chegou', html, text };
+}
+
+async function enviarPlanner(c, plannerUrl) {
+  const key = process.env.BREVO_API_KEY;
+  if (!key) return 'sem BREVO_API_KEY';
+  const m = emailPlanner(c.nome, plannerUrl);
+  const payload = {
+    sender: { name: 'Raquel Lopes', email: process.env.EMAIL_REMETENTE || 'nao-responda@raquellopestarot.com.br' },
+    to: [{ email: c.email, name: c.nome || undefined }],
+    subject: m.subject, htmlContent: m.html, textContent: m.text, tags: ['planner-acesso']
+  };
+  if (process.env.EMAIL_RESPOSTA) payload.replyTo = { email: process.env.EMAIL_RESPOSTA, name: 'Raquel Lopes' };
+  try {
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': key, 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(payload) });
+    if (!res.ok) return 'falhou (' + res.status + ': ' + (await res.text()).slice(0, 120) + ')';
+    return 'enviado';
+  } catch (e) { return 'falhou (' + e.message + ')'; }
+}
+
+// O acesso do planner já foi enviado para este e-mail? (a Kiwify pode repetir o aviso, e o bump pode chegar como um segundo aviso)
+async function plannerJaEnviado(email) {
+  try {
+    const res = await sb('/rest/v1/kiwify_eventos?select=id&limit=1&email=eq.' + encodeURIComponent(email) + '&resultado=like.' + encodeURIComponent('planner: acesso enviado*'), { method: 'GET' });
+    const rows = await res.json();
+    return Array.isArray(rows) && rows.length > 0;
+  } catch (e) { console.error('não deu para conferir o envio anterior do planner', e.message); return false; }
+}
+
+// Aviso do Planner Bruxa Natural ou do order bump dele. Nunca mexe nas assinaturas do Grimório nem do Coven.
+async function tratarPlanner(c, body, qual) {
+  if (qual === 'bump') { await logEvento(c, 'planner · bump: ' + (c.status || 'evento sem efeito') + ' (entrega pela área de membros da Kiwify)', body); return json(200, { ok: true, produto: 'planner-bump' }); }
+  if (!c.email || !c.status) { await logEvento(c, 'planner · ignorado: sem e-mail ou evento sem efeito', body); return json(200, { ok: true, produto: 'planner', ignorado: true }); }
+  if (c.status !== 'ativa') {
+    // o planner não tem login: reembolso e chargeback ficam só registrados
+    await logEvento(c, 'planner · ' + c.status + ' (sem bloqueio: o planner não tem login)', body);
+    return json(200, { ok: true, produto: 'planner', status: c.status });
+  }
+  const plannerUrl = String(process.env.PLANNER_URL || '').trim();
+  if (!/^https:\/\//.test(plannerUrl)) { await logEvento(c, 'planner · compra aprovada, e-mail NÃO enviado: falta PLANNER_URL', body); return json(200, { ok: true, produto: 'planner', acesso: 'sem PLANNER_URL' }); }
+  if (await plannerJaEnviado(c.email)) { await logEvento(c, 'planner · aviso repetido: acesso já tinha sido enviado', body); return json(200, { ok: true, produto: 'planner', acesso: 'já enviado' }); }
+  const r = await enviarPlanner(c, plannerUrl);
+  if (r === 'enviado') { await logEvento(c, 'planner: acesso enviado', body); return json(200, { ok: true, produto: 'planner', acesso: 'enviado' }); }
+  await logEvento(c, 'planner · compra aprovada, e-mail NÃO enviado: ' + r, body);
+  // sem a chave do Brevo não adianta a Kiwify repetir; numa falha de envio, o erro faz a Kiwify tentar de novo mais tarde
+  return r === 'sem BREVO_API_KEY' ? json(200, { ok: true, produto: 'planner', acesso: r }) : json(502, { erro: 'não consegui enviar o acesso do planner' });
+}
+
 // Aviso do produto do Coven: grava a assinatura e libera ou pausa o cadastro do COB com o mesmo e-mail.
 async function tratarCoven(c, body) {
   if (!c.email || !c.status) { await logEvento(c, 'coven · ignorado: sem e-mail ou evento sem efeito', body); return json(200, { ok: true, produto: 'coven', ignorado: true }); }
@@ -210,13 +310,15 @@ export default async (req) => {
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY || !process.env.KIWIFY_TOKEN) return json(500, { erro: 'variáveis de ambiente não configuradas' });
   const raw = await req.text();
   const signature = new URL(req.url).searchParams.get('signature') || req.headers.get('x-kiwify-signature');
-  // o webhook do Coven pode ser o mesmo do Grimório (mesmo token) ou um separado (KIWIFY_TOKEN_COVEN)
-  const tokens = [process.env.KIWIFY_TOKEN, process.env.KIWIFY_TOKEN_COVEN].filter(Boolean);
+  // o webhook do Coven e o do planner podem ser o mesmo do Grimório (mesmo token) ou separados (KIWIFY_TOKEN_COVEN, KIWIFY_TOKEN_PLANNER)
+  const tokens = [process.env.KIWIFY_TOKEN, process.env.KIWIFY_TOKEN_COVEN, process.env.KIWIFY_TOKEN_PLANNER].filter(Boolean);
   if (!tokens.some(t => verifySignature(raw, signature, t))) return json(401, { erro: 'assinatura inválida' });
   let body; try { body = JSON.parse(raw); } catch { return json(400, { erro: 'JSON inválido' }); }
 
   const c = classify(body);
   if (ehCoven(c)) return tratarCoven(c, body);
+  const planner = ehPlanner(c);
+  if (planner) return tratarPlanner(c, body, planner);
   const prod = process.env.KIWIFY_PRODUCT_ID;
   if (prod && c.produto && c.produto !== prod) { await logEvento(c, 'ignorado: outro produto', body); return json(200, { ok: true, ignorado: 'outro produto' }); }
   if (!c.email || !c.status) { await logEvento(c, 'ignorado: sem e-mail ou evento sem efeito', body); return json(200, { ok: true, ignorado: true }); }
