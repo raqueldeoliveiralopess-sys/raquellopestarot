@@ -152,8 +152,8 @@
     box-shadow:0 4px 0 rgba(0,0,0,.35);
   }
   .tab[aria-selected="true"]{background:linear-gradient(180deg,#ff9ec6,#ff2e88); color:#fff; border-color:#ffd0e4 #8a0f4f #8a0f4f #ffd0e4; text-shadow:0 1px 2px rgba(0,0,0,.4)}
-  .screen-stage{display:grid; grid-template-columns:330px 1fr; gap:52px; align-items:center; max-width:940px; margin:0 auto}
-  .flip{width:300px; max-width:86vw; margin:0 auto; filter:drop-shadow(0 34px 44px rgba(0,0,0,.65))}
+  .screen-stage{display:grid; grid-template-columns:370px 1fr; gap:48px; align-items:center; max-width:940px; margin:0 auto}
+  .flip{width:340px; max-width:86vw; margin:0 auto; filter:drop-shadow(0 34px 44px rgba(0,0,0,.65))}
   .flip-top{
     background:linear-gradient(145deg,#ffc2dc,#ff7fb4 45%,#e84d95 80%,#ff9ec6);
     border:2px solid #ffb3d1; border-radius:44px 44px 26px 26px; padding:20px 20px 14px; position:relative;
@@ -161,25 +161,11 @@
   }
   .flip-top::before{content:"♥  ✦  ♥"; position:absolute; top:7px; left:0; right:0; text-align:center; color:#fff; font-size:.72rem; letter-spacing:.5em; text-shadow:0 1px 3px rgba(138,15,79,.7)}
   .flip-screen{
-    margin-top:14px; background:linear-gradient(180deg,#e6dcff,#cdbcf5); border:3px solid #3a2440; border-radius:14px;
-    padding:16px 15px 14px; color:#241536; min-height:330px;
-    box-shadow:inset 0 0 0 2px rgba(255,255,255,.55), inset 0 0 34px rgba(122,44,191,.28);
+    margin-top:14px; background:#0a110d; border:3px solid #3a2440; border-radius:14px;
+    padding:0; overflow:hidden; aspect-ratio:360/640; position:relative;
+    box-shadow:0 0 0 2px rgba(255,255,255,.4);
   }
-  .flip-status{display:flex; justify-content:space-between; font-family:"VT323",monospace; font-size:1rem; color:#4a2a6b}
-  .flip .app-name{text-align:center; font-family:"VT323",monospace; font-size:1.02rem; letter-spacing:.14em; color:#8a0f4f; margin-top:8px}
-  .flip .screen-title{font-family:"VT323",monospace; font-size:2.15rem; text-align:center; line-height:1; margin:4px 0 2px; color:#241536}
-  .flip .screen-moon{text-align:center; color:#8a0f4f; letter-spacing:.35em; margin-bottom:13px; font-size:.9rem}
-  .flip ul{list-style:none; margin:0; padding:0; display:grid; gap:9px}
-  .flip li{background:rgba(255,255,255,.62); border:1.5px dashed rgba(138,15,79,.5); border-radius:10px; padding:10px 12px; font-size:.9rem; font-weight:700}
-  .flip li span{display:block; font-weight:400; color:#5a4470; font-size:.8rem; margin-top:1px}
-  .flip li input[type="text"]{width:100%; font:inherit; font-weight:700; color:#241536; background:transparent; border:0; border-bottom:1.5px dashed rgba(138,15,79,.55); padding:2px 0; outline:none}
-  .flip li input[type="text"]:focus{border-bottom-color:#ff2e88; background:rgba(255,255,255,.7)}
-  .flip li input[type="range"]{width:100%; accent-color:#ff2e88; margin-top:6px}
-  .flip-add{margin-top:10px; width:100%; font-family:"VT323",monospace; font-size:1.05rem; cursor:pointer;
-    background:linear-gradient(180deg,#ff9ec6,#ff2e88); color:#fff; border:2px solid #fff; border-radius:999px; padding:7px 10px;
-    box-shadow:0 4px 0 rgba(138,15,79,.5)}
-  .flip .bar{height:9px; border:1.5px solid #8a0f4f; border-radius:99px; background:#fff; margin-top:7px; overflow:hidden}
-  .flip .bar i{display:block; height:100%; background:repeating-linear-gradient(90deg,#ff2e88 0 8px,#ff8fbe 8px 16px)}
+  .flip-screen img{display:block; width:100%; height:100%; object-fit:cover; object-position:top center}
   .flip-hinge{
     height:26px; margin:0 26px; background:linear-gradient(180deg,#ff9ec6,#d63d84 55%,#a81c60);
     border-left:2px solid #ffb3d1; border-right:2px solid #ffb3d1; display:grid; place-items:center;
@@ -362,14 +348,18 @@
   .mid-cta{text-align:center; margin-top:34px}
   .mid-cta .micro{margin-top:12px}
 
-  /* a prévia do planner */
+  /* as telas do planner, em prints reais */
   .screen-nav{display:flex; align-items:center; justify-content:center; gap:12px; margin-top:18px}
   .screen-nav button{font:inherit; font-weight:700; font-size:.92rem; min-height:46px; padding:8px 16px; border-radius:999px; cursor:pointer;
     background:transparent; color:var(--soft); border:1.5px solid var(--line)}
   .screen-nav .pos{font-family:"VT323",monospace; font-size:1.15rem; color:var(--pink); min-width:3.2em; text-align:center}
   .tabs-hint{display:none; text-align:center; color:var(--pink); font-family:"VT323",monospace; font-size:1.05rem; margin:-6px 0 0}
-  .flip li input[type="text"]{min-height:36px; font-size:16px}
-  .flip-add{min-height:44px}
+  .tema-troca{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:12px; flex-wrap:wrap}
+  .tema-troca span{font-family:"VT323",monospace; font-size:1.1rem; color:var(--pink)}
+  .tema-troca button{font:inherit; font-weight:700; font-size:.88rem; min-height:44px; padding:7px 14px; border-radius:999px; cursor:pointer;
+    background:transparent; color:var(--soft); border:1.5px solid var(--line)}
+  .tema-troca button[aria-pressed="true"]{background:linear-gradient(180deg,#ff9ec6,#ff2e88); color:#fff; border-color:#ffd0e4; text-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .shot-nota{text-align:center; color:var(--muted); font-size:.82rem; margin:10px 0 0}
 
   /* 3 passos */
   .steps{list-style:none; padding:0; margin:44px auto 0; max-width:980px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; counter-reset:passo}
@@ -557,7 +547,7 @@ fbq('track','PageView');
   <div class="wrap">
     <div class="spark" aria-hidden="true">✦ ♥ ✦</div>
     <h2>Sete telas, <span class="pinkword">um ano inteiro</span> no seu ritmo</h2>
-    <p class="lede">Teste antes de comprar: escolha uma tela e <b style="color:#fff">escreva nela</b>. Esta é uma prévia jogável das telas do planner.</p>
+    <p class="lede">Veja antes de comprar: estes são <b style="color:#fff">prints reais do aplicativo</b>, sem montagem. Escolha uma tela e troque o tema.</p>
 
     <div class="tabs" role="tablist" aria-label="Telas do planner" id="tabs"></div>
     <p class="tabs-hint" aria-hidden="true">◂ arraste pra ver as 7 telas ▸</p>
@@ -567,12 +557,7 @@ fbq('track','PageView');
         <div class="flip">
           <div class="flip-top">
             <div class="flip-screen">
-              <div class="flip-status"><span>▂▄▆</span><span id="flip-clock">11:11</span><span>▰▰▰▱</span></div>
-              <div class="app-name">BRUXA NATURAL 2027</div>
-              <div class="screen-title" id="phone-title">Lua &amp; Ciclo</div>
-              <div class="screen-moon">○ ◐ ● ◑ ○</div>
-              <ul id="phone-items"></ul>
-              <button class="flip-add" type="button" id="flip-add">+ adicionar ♥</button>
+              <img id="phone-shot" src="img/app/verde-lua.webp" width="640" height="1138" loading="lazy" decoding="async" alt="Print da tela Lua &amp; Ciclo do Planner Bruxa Natural, no tema verde natural">
             </div>
           </div>
           <div class="flip-hinge">🦋</div>
@@ -587,15 +572,21 @@ fbq('track','PageView');
           <span class="pos" id="tela-pos" aria-live="polite">5 / 7</span>
           <button type="button" id="tela-prox" aria-label="Próxima tela">próxima ▸</button>
         </div>
+        <div class="tema-troca" role="group" aria-label="Tema do planner" id="tema-troca">
+          <span aria-hidden="true">tema:</span>
+          <button type="button" data-tema="verde" aria-pressed="true">verde natural</button>
+          <button type="button" data-tema="rosa" aria-pressed="false">rosa e preto</button>
+        </div>
+        <p class="shot-nota">Prints do aplicativo, no modo escuro, com dados de exemplo.</p>
       </div>
       <div class="screen-copy">
         <h3 id="screen-name">🌙 Lua &amp; Ciclo</h3>
         <p id="screen-desc"></p>
-        <p class="pixel" style="color:var(--pink);font-size:1.1rem;margin-top:16px">▸ toque nos campos do flip e teste agora</p>
+        <p class="pixel" style="color:var(--pink);font-size:1.1rem;margin-top:16px">▸ é assim que abre no seu celular</p>
       </div>
     </div>
 
-    <p class="theme-note">Dois temas, do seu jeito: <b>verde natural ou rosa e preto</b>, cada um claro de dia e escuro à noite, seguindo o modo do seu celular. No planner completo, tudo que você escreve fica salvo automaticamente no seu aparelho — nesta prévia, suas anotações ficam guardadas enquanto a página estiver aberta.</p>
+    <p class="theme-note">Dois temas, do seu jeito: <b>verde natural ou rosa e preto</b>, cada um claro de dia e escuro à noite, seguindo o modo do seu celular. Tudo que você escreve fica salvo automaticamente no seu aparelho.</p>
 
     <div class="mid-cta">
       <a class="cta cta-checkout" href="#oferta">Quero as 7 telas — R$&nbsp;47&nbsp;♥</a>
@@ -855,75 +846,45 @@ fbq('track','PageView');
 
   /* as 7 telas do planner */
   var screens = [
-    { tab:"🌿 Hoje", name:"🌿 Hoje — acorde sabendo seu dia e sua lua",
-      desc:"Só 3 prioridades, intenção do dia, fase da lua e próximo sabá sempre à vista. Sem lista infinita te culpando.",
-      title:"Hoje",
-      items:[["Lua crescente","intenção: organizar com calma"],["3 prioridades do dia","trabalho · casa · magia"],["Próximo sabá: Yule","contagem regressiva na tela"]] },
-    { tab:"🗓️ Semana", name:"🗓️ Semana — sua semana em blocos",
-      desc:"Sua semana organizada em blocos, com revisão guiada de domingo: o que floresceu, o que soltar, qual a única coisa que importa.",
-      title:"Semana",
-      items:[["Blocos da semana","foco, compromissos, descanso"],["Revisão de domingo","o que floresceu · o que soltar"],["A única coisa","a prioridade da próxima semana"]] },
-    { tab:"🎯 Metas 2027", name:"🎯 Metas 2027 — por área da vida",
-      desc:"Trabalho e dinheiro, corpo, casa e família, estudos, magia, prazer. Cada meta com próximo passo pequeno e progresso visível.",
-      title:"Metas 2027",
-      items:[["Trabalho e dinheiro","próximo passo pequeno",65],["Corpo e energia","no ritmo do ciclo",40],["Magia e estudos","constância, não perfeição",80]] },
-    { tab:"📱 Conteúdo & Vendas", name:"📱 Conteúdo & Vendas — pra quem cria e vende",
-      desc:"Pra quem cria e vende na internet: calendário de posts, links de afiliada por tema e captura de ideias em um toque.",
-      title:"Conteúdo",
-      items:[["Calendário de posts","carrosséis, reels e stories"],["Links de afiliada","organizados por tema"],["Captura de ideias","um toque e está guardada"]] },
-    { tab:"🌙 Lua & Ciclo", name:"🌙 Lua & Ciclo — o coração do planner",
-      desc:"Calendário lunar de 2027 ao lado do seu ciclo menstrual. Intenção na lua nova, revisão na lua cheia, energia respeitada em cada fase.",
-      title:"Lua & Ciclo",
-      items:[["Lua nova","plantar a intenção do ciclo"],["Lua cheia","revisar e celebrar"],["Seu ciclo","energia de cada fase respeitada"]] },
-    { tab:"🔥 Roda do Ano", name:"🔥 Roda do Ano — os 8 sabás sem perder nenhum",
-      desc:"Os 8 sabás com contagem regressiva, significado, correspondências e um ritual simples pra fazer em casa. Hemisfério sul ou norte, você escolhe.",
-      title:"Roda do Ano",
-      items:[["Yule · Imbolc · Ostara · Beltane","significado e correspondências"],["Litha · Lammas · Mabon · Samhain","ritual simples pra casa"],["Hemisfério sul ou norte","você escolhe"]] },
-    { tab:"📖 Grimório", name:"📖 Grimório Pessoal — seu saber, guardado",
-      desc:"Ervas, pedras, cristais, banhos, chás e velas: suas anotações com busca e favoritos, mais o registro das suas leituras de oráculo e tarô.",
-      title:"Grimório",
-      items:[["Ervas e cristais","busca e favoritos"],["Banhos, chás e velas","suas receitas"],["Oráculo e tarô","registro das leituras"]] }
+    { id:"hoje", curto:"Hoje", tab:"🌿 Hoje", name:"🌿 Hoje — acorde sabendo seu dia e sua lua",
+      desc:"Só 3 prioridades, intenção do dia, fase da lua e próximo sabá sempre à vista. Sem lista infinita te culpando." },
+    { id:"semana", curto:"Semana", tab:"🗓️ Semana", name:"🗓️ Semana — sua semana em blocos",
+      desc:"Sua semana organizada em blocos, com revisão guiada de domingo: o que floresceu, o que soltar, qual a única coisa que importa." },
+    { id:"metas", curto:"Metas 2027", tab:"🎯 Metas 2027", name:"🎯 Metas 2027 — por área da vida",
+      desc:"Trabalho e dinheiro, corpo, casa e família, estudos, magia, prazer. Cada meta com próximo passo pequeno e progresso visível." },
+    { id:"conteudo", curto:"Conteúdo & Vendas", tab:"📱 Conteúdo & Vendas", name:"📱 Conteúdo & Vendas — pra quem cria e vende",
+      desc:"Pra quem cria e vende na internet: calendário de posts, links de afiliada por tema e captura de ideias em um toque." },
+    { id:"lua", curto:"Lua & Ciclo", tab:"🌙 Lua & Ciclo", name:"🌙 Lua & Ciclo — o coração do planner",
+      desc:"Calendário lunar de 2027 ao lado do seu ciclo menstrual. Intenção na lua nova, revisão na lua cheia, energia respeitada em cada fase." },
+    { id:"roda", curto:"Roda do Ano", tab:"🔥 Roda do Ano", name:"🔥 Roda do Ano — os 8 sabás sem perder nenhum",
+      desc:"Os 8 sabás com contagem regressiva, significado, correspondências e um ritual simples pra fazer em casa. Hemisfério sul ou norte, você escolhe." },
+    { id:"grimorio", curto:"Grimório", tab:"📖 Grimório", name:"📖 Grimório Pessoal — seu saber, guardado",
+      desc:"Ervas, pedras, cristais, banhos, chás e velas: suas anotações com busca e favoritos, mais o registro das suas leituras de oráculo e tarô." }
   ];
 
   var tabsEl = document.getElementById("tabs");
   var nameEl = document.getElementById("screen-name");
   var descEl = document.getElementById("screen-desc");
-  var titleEl = document.getElementById("phone-title");
-  var itemsEl = document.getElementById("phone-items");
+  var shotEl = document.getElementById("phone-shot");
+  var temaEl = document.getElementById("tema-troca");
   var posEl = document.getElementById("tela-pos");
 
-  var currentScreen = 4;
-  function makeItem(it){
-    var li = document.createElement("li");
-    var input = document.createElement("input");
-    input.type = "text"; input.value = it[0];
-    input.setAttribute("aria-label", it[0]);
-    input.setAttribute("autocomplete", "off");
-    input.setAttribute("enterkeyhint", "done");
-    input.addEventListener("input", function(){ it[0] = input.value; });
-    input.addEventListener("keydown", function(e){ if (e.key === "Enter") input.blur(); });
-    li.appendChild(input);
-    var span = document.createElement("span");
-    span.textContent = it[1];
-    li.appendChild(span);
-    if (typeof it[2] === "number"){
-      var bar = document.createElement("div"); bar.className = "bar";
-      var fill = document.createElement("i"); fill.style.width = it[2] + "%";
-      bar.appendChild(fill); li.appendChild(bar);
-      var range = document.createElement("input");
-      range.type = "range"; range.min = "0"; range.max = "100"; range.value = it[2];
-      range.setAttribute("aria-label", "Progresso de " + it[0]);
-      range.addEventListener("input", function(){ fill.style.width = range.value + "%"; it[2] = Number(range.value); });
-      li.appendChild(range);
-    }
-    return li;
+  /* o flip mostra prints reais do app: um por tela, em cada um dos dois temas */
+  var currentScreen = 4, temaAtual = "verde";
+  var TEMAS = { verde:"verde natural", rosa:"rosa e preto" };
+  function printDe(i, tema){ return "img/app/" + tema + "-" + screens[i].id + ".webp"; }
+  function aquece(i){ var im = new Image(); im.src = printDe((i + screens.length) % screens.length, temaAtual); }
+  function mostraPrint(){
+    if (!shotEl) return;
+    shotEl.src = printDe(currentScreen, temaAtual);
+    shotEl.alt = "Print da tela " + screens[currentScreen].curto + " do Planner Bruxa Natural, no tema " + TEMAS[temaAtual];
   }
-  document.getElementById("flip-add").addEventListener("click", function(){
-    var it = ["Nova anotação ♥", "toque e escreva a sua"];
-    screens[currentScreen].items.push(it);
-    var li = makeItem(it);
-    itemsEl.appendChild(li);
-    li.querySelector("input").select();
+  if (temaEl) temaEl.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-tema]") : null;
+    if (!b || !TEMAS[b.getAttribute("data-tema")]) return;
+    temaAtual = b.getAttribute("data-tema");
+    Array.prototype.forEach.call(temaEl.querySelectorAll("button[data-tema]"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    mostraPrint();
   });
 
   function showScreen(i, rolar){
@@ -931,10 +892,9 @@ fbq('track','PageView');
     var sc = screens[i];
     nameEl.textContent = sc.name;
     descEl.textContent = sc.desc;
-    titleEl.textContent = sc.title;
     if (posEl) posEl.textContent = (i + 1) + " / " + screens.length;
-    itemsEl.innerHTML = "";
-    sc.items.forEach(function(it){ itemsEl.appendChild(makeItem(it)); });
+    mostraPrint();
+    if (rolar){ aquece(i + 1); aquece(i - 1); }
     Array.prototype.forEach.call(tabsEl.children, function(btn, j){
       btn.setAttribute("aria-selected", j === i ? "true" : "false");
     });
@@ -999,15 +959,11 @@ fbq('track','PageView');
     }, semMovimento ? 60 : 4750);
   });
 
-  /* a barra de compra sai da frente quando a oferta já está na tela ou quando você está escrevendo na prévia */
+  /* a barra de compra sai da frente quando a oferta já está na tela */
   var barra = document.getElementById("taskbar"), oferta = document.querySelector("#oferta .offer-card");
-  var naOferta = false, escrevendo = false;
-  function ajustaBarra(){ if (barra) barra.classList.toggle("oculta", naOferta || escrevendo); }
   if (barra && oferta && "IntersectionObserver" in window){
-    new IntersectionObserver(function(es){ naOferta = es[0].isIntersecting; ajustaBarra(); }, { threshold: 0.25 }).observe(oferta);
+    new IntersectionObserver(function(es){ barra.classList.toggle("oculta", es[0].isIntersecting); }, { threshold: 0.25 }).observe(oferta);
   }
-  document.addEventListener("focusin", function(e){ if (e.target && e.target.matches && e.target.matches('.flip input[type="text"]')){ escrevendo = true; ajustaBarra(); } });
-  document.addEventListener("focusout", function(){ escrevendo = false; ajustaBarra(); });
 })();
 </script>
 <script>
