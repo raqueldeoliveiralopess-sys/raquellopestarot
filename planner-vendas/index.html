@@ -547,10 +547,10 @@ fbq('track','PageView');
   <div class="wrap">
     <div class="spark" aria-hidden="true">✦ ♥ ✦</div>
     <h2>Sete telas, <span class="pinkword">um ano inteiro</span> no seu ritmo</h2>
-    <p class="lede">Veja antes de comprar: estes são <b style="color:#fff">prints reais do aplicativo</b>, sem montagem. Escolha uma tela e troque o tema.</p>
+    <p class="lede">Veja antes de comprar: estes são <b style="color:#fff">prints reais do aplicativo</b>, sem montagem. As sete telas e, por dentro delas, a sua evolução em gráficos e o Ritual do Ano.</p>
 
     <div class="tabs" role="tablist" aria-label="Telas do planner" id="tabs"></div>
-    <p class="tabs-hint" aria-hidden="true">◂ arraste pra ver as 7 telas ▸</p>
+    <p class="tabs-hint" aria-hidden="true">◂ arraste pra ver tudo ▸</p>
 
     <div class="screen-stage">
       <div>
@@ -569,7 +569,7 @@ fbq('track','PageView');
         </div>
         <div class="screen-nav">
           <button type="button" id="tela-ant" aria-label="Tela anterior">◂ anterior</button>
-          <span class="pos" id="tela-pos" aria-live="polite">5 / 7</span>
+          <span class="pos" id="tela-pos" aria-live="polite">5 / 9</span>
           <button type="button" id="tela-prox" aria-label="Próxima tela">próxima ▸</button>
         </div>
         <div class="tema-troca" role="group" aria-label="Tema do planner" id="tema-troca">
@@ -722,7 +722,7 @@ fbq('track','PageView');
         <h3>Planner Bruxa Natural 2027</h3>
         <p class="offer-sub">Tudo o que entra no seu acesso:</p>
         <ul class="stack">
-          <li><span><b>Planner Bruxa Natural 2027</b><small>As 7 telas: Hoje, Semana, Metas, Conteúdo &amp; Vendas, Lua &amp; Ciclo, Roda do Ano e Grimório. Calendário lunar de 2027 e os 8 sabás com ritual simples. Abre no celular, tablet ou computador, com dois temas (verde natural ou rosa e preto), claros de dia e escuros à noite.</small></span><em>R$ 97</em></li>
+          <li><span><b>Planner Bruxa Natural 2027</b><small>As 7 telas: Hoje, Semana, Metas, Conteúdo &amp; Vendas, Lua &amp; Ciclo, Roda do Ano e Grimório. Calendário lunar de 2027 e os 8 sabás com ritual simples. Gráficos de evolução (hábitos, constância e energia por fase da lua), Ritual do Ano guiado e quadro de visão. Abre no celular, tablet ou computador, com dois temas (verde natural ou rosa e preto), claros de dia e escuros à noite.</small></span><em>R$ 97</em></li>
           <li><span><b>Bônus 1 · Calendário dos Sabbaths 2027</b><small>As 8 datas no hemisfério sul, com tema e gesto simples.</small></span><em>R$ 27</em></li>
           <li><span><b>Bônus 2 · Diário da Lua: 12 Intenções</b><small>Roteiro guiado pras 12 luas novas e cheias do ano.</small></span><em>R$ 27</em></li>
           <li><span><b>Bônus 3 · Fichas Rápidas de Cristais &amp; Elementos</b><small>8 cristais e os 4 elementos, pra consultar em segundos.</small></span><em>R$ 19</em></li>
@@ -847,11 +847,11 @@ fbq('track','PageView');
   /* as 7 telas do planner */
   var screens = [
     { id:"hoje", curto:"Hoje", tab:"🌿 Hoje", name:"🌿 Hoje — acorde sabendo seu dia e sua lua",
-      desc:"Só 3 prioridades, intenção do dia, fase da lua e próximo sabá sempre à vista. Sem lista infinita te culpando." },
+      desc:"Só 3 prioridades, intenção do dia, fase da lua e próximo sabá sempre à vista. Um anel mostra quanto do dia você já cumpriu, com registro de energia e temporizador de foco. Sem lista infinita te culpando." },
     { id:"semana", curto:"Semana", tab:"🗓️ Semana", name:"🗓️ Semana — sua semana em blocos",
-      desc:"Sua semana organizada em blocos, com revisão guiada de domingo: o que floresceu, o que soltar, qual a única coisa que importa." },
+      desc:"Sua semana organizada em blocos, com o gráfico do que andou em cada dia, a grade dos seus hábitos e a revisão guiada de domingo: o que floresceu, o que soltar, qual a única coisa que importa." },
     { id:"metas", curto:"Metas 2027", tab:"🎯 Metas 2027", name:"🎯 Metas 2027 — por área da vida",
-      desc:"Trabalho e dinheiro, corpo, casa e família, estudos, magia, prazer. Cada meta com próximo passo pequeno e progresso visível." },
+      desc:"Trabalho e dinheiro, corpo, casa e família, estudos, magia, prazer. Cada meta com próximo passo pequeno e progresso visível. Por dentro, as abas Evolução e Visão." },
     { id:"conteudo", curto:"Conteúdo & Vendas", tab:"📱 Conteúdo & Vendas", name:"📱 Conteúdo & Vendas — pra quem cria e vende",
       desc:"Pra quem cria e vende na internet: calendário de posts, links de afiliada por tema e captura de ideias em um toque." },
     { id:"lua", curto:"Lua & Ciclo", tab:"🌙 Lua & Ciclo", name:"🌙 Lua & Ciclo — o coração do planner",
@@ -859,7 +859,11 @@ fbq('track','PageView');
     { id:"roda", curto:"Roda do Ano", tab:"🔥 Roda do Ano", name:"🔥 Roda do Ano — os 8 sabás sem perder nenhum",
       desc:"Os 8 sabás com contagem regressiva, significado, correspondências e um ritual simples pra fazer em casa. Hemisfério sul ou norte, você escolhe." },
     { id:"grimorio", curto:"Grimório", tab:"📖 Grimório", name:"📖 Grimório Pessoal — seu saber, guardado",
-      desc:"Ervas, pedras, cristais, banhos, chás e velas: suas anotações com busca e favoritos, mais o registro das suas leituras de oráculo e tarô." }
+      desc:"Ervas, pedras, cristais, banhos, chás e velas: suas anotações com busca e favoritos, mais o registro das suas leituras de oráculo e tarô." },
+    { id:"evolucao", curto:"Metas, aba Evolução", tab:"📈 Evolução", name:"📈 Evolução — o seu progresso em gráficos",
+      desc:"Dentro de Metas: a roda do equilíbrio das áreas da vida, o mapa das últimas 4 semanas, os hábitos em 30 dias e em que fase da lua a sua energia rende mais. Tudo montado sozinho, a partir do que você registra." },
+    { id:"ritual", curto:"Ritual do Ano", tab:"🕯️ Ritual do Ano", name:"🕯️ Ritual do Ano — 15 minutos pra plantar 2027",
+      desc:"Um passo a passo guiado, uma pergunta por vez: o que fica em 2026, a sua palavra do ano, uma meta por área, os hábitos que sustentam tudo e uma carta pra ler em dezembro. No fim, suas metas e hábitos já estão no planner." }
   ];
 
   var tabsEl = document.getElementById("tabs");

@@ -467,6 +467,172 @@ textarea.intent{display:block;line-height:1.25;min-height:50px}
   .folha .dentro{border-radius:20px 20px 0 0}
 }
 @media (prefers-reduced-motion:reduce){.salvo,.tema-cab i{transition:none}}
+/* ===== evolução: saudação, o dia em números, gráficos, ritual e quadro de visão ===== */
+.lab2{display:block;color:var(--faint);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 6px}
+.saud{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:-4px 0 16px}
+.saud .oi{font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--ivory)}
+.saud .oi em{color:var(--gold-soft);font-style:italic}
+.saud .frase{flex-basis:100%;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:var(--muted);margin-top:-2px}
+/* anel */
+.anel{display:block;width:100%;height:100%}
+.anel .trilho{fill:none;stroke:var(--line-soft);stroke-width:8}
+.anel .arco{fill:none;stroke:var(--gold);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.dia-num{display:grid;grid-template-columns:132px minmax(0,1fr) minmax(0,1.15fr);gap:18px 22px;align-items:center}
+.dn-anel{position:relative;width:132px;height:132px}
+.dn-anel .meio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dn-anel .meio b{font-family:"Cormorant Garamond",serif;font-size:36px;line-height:1;color:var(--ivory)}
+.dn-anel .meio small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:3px}
+.dn-lista{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px}
+.dn-lista li,.leg>div{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.dn-lista b,.leg b{color:var(--ivory);font-size:13.5px;min-width:38px;text-align:right}
+.leg b small{font-weight:500;color:var(--faint)}
+.mini-bar{height:7px;border-radius:999px;background:var(--field);border:1px solid var(--line-soft);overflow:hidden}
+.mini-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sage),var(--gold));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.energia{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.energia button{display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--inset);border:1px solid var(--line);border-radius:14px;padding:9px 2px 7px;min-height:62px;color:var(--muted)}
+.energia button small{font-size:10.5px;font-weight:700;line-height:1.1;text-align:center}
+.energia button .moon{width:22px;height:22px}
+.energia button.on{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.energia button.on .moon .luz{fill:var(--on-gold)}
+.energia button.on .moon .fundo{stroke:var(--on-gold);fill:transparent}
+.dn-foco{grid-column:1/-1;border-top:1px solid var(--line-soft);padding-top:14px}
+.foco{display:flex;align-items:center;gap:16px;margin-top:8px;flex-wrap:wrap}
+.foco-rel{position:relative;width:88px;height:88px;flex:none}
+.foco-rel b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--ivory);font-variant-numeric:tabular-nums}
+.foco-rel .arco{stroke:var(--sage);transition:stroke-dashoffset .5s linear}
+.foco-acoes{display:flex;flex-direction:column;gap:2px;flex:1;min-width:200px}
+.foco-acoes .btn{align-self:flex-start;min-width:150px}
+.convite .add-row{margin-top:12px;flex-wrap:wrap}
+/* números grandes */
+.num-linha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 6px}
+.num-linha>div{background:var(--inset);border:1px solid var(--line-soft);border-radius:14px;padding:11px 10px;text-align:center}
+.num-linha b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1;color:var(--gold-soft)}
+.num-linha small{display:block;font-size:11.5px;color:var(--faint);margin-top:4px;line-height:1.25}
+/* barras da semana */
+.barras{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:14px 0 10px}
+.barras .b{display:flex;flex-direction:column;align-items:center;gap:5px}
+.barras .v{font-size:11px;font-weight:700;color:var(--faint);min-height:14px}
+.barras .col{display:flex;align-items:flex-end;width:100%;max-width:34px;height:104px;background:var(--field);border:1px solid var(--line-soft);border-radius:10px;overflow:hidden}
+.barras .col i,.lua-en .col i{display:block;width:100%;background:linear-gradient(180deg,var(--gold),var(--sage));border-radius:8px 8px 0 0;transform-origin:bottom}
+.barras small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.barras .hoje small{color:var(--gold-soft)}
+.barras .hoje .col{border-color:var(--gold)}
+.barras .fut{opacity:.45}
+.barras .en{min-height:18px;color:var(--faint);font-size:12px}
+.barras .en .moon{width:16px;height:16px}
+/* grade de hábitos */
+.hab-grade{display:grid;gap:9px;margin-top:10px}
+.hab-grade .lin{display:grid;grid-template-columns:minmax(0,1fr) auto 34px;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.hab-grade .nome{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hab-grade .cels{display:grid;grid-template-columns:repeat(7,18px);gap:5px}
+.hab-grade .cels i{width:18px;height:18px;border-radius:50%;border:1.4px solid var(--line);background:var(--field)}
+.hab-grade .cels i.on{background:var(--gold);border-color:var(--gold)}
+.hab-grade .cels i.fut{opacity:.4}
+.hab-grade .tot{font-size:12.5px;font-weight:700;color:var(--ivory);text-align:right}
+/* abas das metas */
+.abas{display:flex;gap:6px;background:var(--inset);border:1px solid var(--line-soft);border-radius:999px;padding:4px;margin:-4px 0 18px;max-width:440px}
+.abas button{flex:1;background:none;border:0;border-radius:999px;min-height:44px;padding:8px 10px;font-weight:700;font-size:14.5px;color:var(--muted)}
+.abas button.on{background:var(--gold);color:var(--on-gold)}
+/* radar */
+.radar-cx{max-width:340px;margin:6px auto 0}
+.radar{display:block;width:100%;height:auto;overflow:visible}
+.radar .teia{fill:none;stroke:var(--line-soft);stroke-width:1}
+.radar .eixo{stroke:var(--line-soft);stroke-width:1}
+.radar .forma{fill:var(--gold);fill-opacity:.26;stroke:var(--gold);stroke-width:2;stroke-linejoin:round;transform-origin:110px 104px}
+.radar .no{fill:var(--gold-soft)}
+.radar text{font-size:9.5px;font-weight:700;fill:var(--muted);font-family:Karla,sans-serif}
+.leg{display:grid;gap:9px;margin-top:14px}
+.leg>div{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto}
+.leg.larga>div{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto}
+.leg span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* mapa das 4 semanas */
+.calor-cab,.calor{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calor-cab{margin-top:14px;font-size:10.5px;font-weight:700;color:var(--faint);text-align:center}
+.calor{margin:6px 0 12px}
+.calor i{aspect-ratio:1/1;border-radius:9px;background:var(--field);border:1px solid var(--line-soft)}
+.calor i.n1{background:var(--gold);opacity:.28;border-color:transparent}
+.calor i.n2{background:var(--gold);opacity:.5;border-color:transparent}
+.calor i.n3{background:var(--gold);opacity:.75;border-color:transparent}
+.calor i.n4{background:var(--gold);opacity:1;border-color:transparent}
+.calor i.hoje{outline:2px solid var(--ivory);outline-offset:1px}
+.calor i.fut{opacity:.35;border-style:dashed}
+/* energia por lua */
+.lua-en{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.lua-en>div{display:flex;flex-direction:column;align-items:center;gap:5px}
+.lua-en .col{display:flex;align-items:flex-end;width:100%;max-width:46px;height:84px;background:var(--field);border:1px solid var(--line-soft);border-radius:10px;overflow:hidden}
+.lua-en .moon{width:18px;height:18px}
+.lua-en small{font-size:11px;font-weight:700;color:var(--muted)}
+.lua-en b{font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--ivory);line-height:1}
+.lua-en .top b{color:var(--gold-soft)}
+.lua-en .top .col{border-color:var(--gold)}
+.linha{display:block;width:100%;max-width:520px;height:auto;margin:10px auto 0;overflow:visible}
+.linha .eixo{stroke:var(--line-soft);stroke-width:1}
+.linha .traco{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.linha .no{fill:var(--gold-soft)}
+.eixo-meses{display:flex;justify-content:space-between;max-width:520px;margin:0 auto;font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;padding:4px 4px 0}
+/* o ano em números */
+.ano-num{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:14px}
+.ano-num>div{text-align:center}
+.an-anel{position:relative;width:100%;max-width:96px;aspect-ratio:1/1;margin:0 auto}
+.an-anel span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.an-anel b{font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--ivory)}
+.ano-num small{display:block;font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.25}
+/* visão */
+.visao{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.visao figure{position:relative;margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line-soft);aspect-ratio:4/5;background:var(--field)}
+.visao img{display:block;width:100%;height:100%;object-fit:cover}
+.visao figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.72));color:#fff;font-size:11.5px;line-height:1.25}
+.visao figcaption b{display:block;letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+.visao figcaption span{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px}
+.visao .x-btn{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.5);color:#fff}
+/* ritual */
+.folha.ritual{z-index:80}
+.ritual .cab{align-items:center}
+.rit-n{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.rit-corpo{padding:6px 0 4px}
+.rit-corpo h2{font-size:27px;line-height:1.12;margin:4px 0 10px}
+.rit-corpo p{color:var(--muted);font-size:15px;margin-bottom:10px}
+.rit-corpo .field{width:100%}
+.rit-corpo textarea.field{min-height:104px}
+.rit-corpo .frase-fim{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--gold-soft)}
+.rit-corpo .quick{margin:6px 0 12px}
+.rit-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;position:sticky;bottom:calc(-26px - env(safe-area-inset-bottom,0px));background:var(--bg);padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.rit-nav .btn{min-width:128px}
+/* animações de entrada: só quando a tela acabou de abrir */
+@keyframes sobe{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes abre{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes surge{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@keyframes risca{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes enche{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.anima .barras .col i,.anima .lua-en .col i{animation:sobe .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0)*70ms)}
+.anima .radar .forma{animation:abre .9s cubic-bezier(.2,.8,.2,1) both}
+.anima .calor i{animation:surge .4s ease both;animation-delay:calc(var(--n,0)*16ms)}
+.anima .hab-grade .cels i.on{animation:surge .35s ease both;animation-delay:calc(var(--n,0)*60ms)}
+.anima .linha .traco{animation:risca 1.2s ease-out both}
+.anima .mini-bar i{transform-origin:left;animation:enche .8s cubic-bezier(.2,.8,.2,1) both}
+@media (max-width:1020px){
+  .dia-num{grid-template-columns:120px minmax(0,1fr)}
+  .dn-anel{width:120px;height:120px}
+  .dn-en{grid-column:1/-1}
+  .ano-num{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  .saud .oi{font-size:22px}
+  .dia-num{grid-template-columns:104px minmax(0,1fr);gap:14px 14px}
+  .dn-anel{width:104px;height:104px}
+  .dn-anel .meio b{font-size:30px}
+  .dn-lista li{grid-template-columns:78px minmax(0,1fr) auto;font-size:13.5px}
+  .energia button small{font-size:9.5px}
+  .barras{gap:5px}
+  .barras .col{height:92px}
+  .visao{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .abas{max-width:none}
+  .num-linha b{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .anel .arco,.mini-bar i,.foco-rel .arco{transition:none}
+  .anima .barras .col i,.anima .lua-en .col i,.anima .radar .forma,.anima .calor i,.anima .hab-grade .cels i.on,.anima .linha .traco,.anima .mini-bar i{animation:none}
+}
 </style>
 </head>
 <body>
@@ -499,6 +665,7 @@ textarea.intent{display:block;line-height:1.25;min-height:50px}
 </main>
 </div>
 <div class="folha" id="ajustes" hidden></div>
+<div class="folha ritual" id="ritual" hidden></div>
 <div class="salvo" id="salvo" aria-hidden="true">Salvo ✓</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -798,6 +965,331 @@ var PERGUNTAS_REVISAO=[
  ["Que prática natural quero repetir?","Um banho, um chá, uma vela, um gesto…"]
 ];
 
+/* ================= EVOLUÇÃO: o dia em números, gráficos, Ritual do Ano e quadro de visão ================= */
+var ENERGIA=["","Muito baixa","Baixa","Estável","Boa","Alta"];
+var SEMANAS_LUA=["Semana da lua nova","Semana da crescente","Semana da lua cheia","Semana da minguante"];
+var HABITOS_SUGERIDOS=["Água","Movimento","Sol da manhã","Dormir cedo","Leitura","Meditar","Diário da lua","Noite sem tela","Comer com calma","Estudo"];
+var RITUAL_AREAS=[
+ ["O que você quer ver pronto no seu trabalho ou no seu dinheiro em dezembro de 2027?","Pense em algo que dependa de você e caiba em um ano."],
+ ["Como você quer se sentir no seu corpo no fim de 2027?","Troque \"emagrecer\" ou \"ser saudável\" por um hábito que dá para ver: dormir, treinar, comer, descansar."],
+ ["Como você quer que a sua casa e as suas relações estejam?","Casa é o lugar e também as pessoas com quem você divide a vida."],
+ ["O que você quer aprender ou concluir em 2027?","Um curso, um livro por mês, uma habilidade. Uma coisa só."],
+ ["Como você quer viver a sua prática espiritual este ano?","Sabás, luas, estudo, altar. O que faria você se sentir em dia com a sua magia?"],
+ ["Que prazer você quer garantir toda semana, sem culpa?","Prazer também é meta. Sem ele, o resto do plano não se sustenta."]
+];
+function areaCurta(a){a=String(a||"").trim();var p=a.split(/\s+/)[0]||"Meta";return p.length>11?p.slice(0,10)+"…":p}
+
+/* ---------- o dia em números ---------- */
+function pontosDoDia(k){
+  var dd=lerDia(k),pr=prioridades(k),com=pr.filter(function(p){return p.t}).length,ok=pr.filter(function(p){return p.ok}).length;
+  var hs=D.cfg.checks,hf=hs.filter(function(n){return dd.checks&&dd.checks[n]}).length,partes=[];
+  if(com)partes.push(ok/com);
+  if(hs.length)partes.push(hf/hs.length);
+  partes.push(dd.pratica?1:0);
+  var tem=!!(ok||hf||dd.pratica||dd.energia||(dd.intencao||"").trim()||dd.foco);
+  return {pri:[ok,com],hab:[hf,hs.length],pratica:!!dd.pratica,tem:tem,energia:+dd.energia||0,foco:+dd.foco||0,
+    pct:Math.round(100*partes.reduce(function(a,b){return a+b},0)/partes.length)};
+}
+function sequencia(){ /* dias seguidos com algum registro, contando de hoje (ou de ontem, se hoje ainda está em branco) */
+  var d=hoje(),n=0;
+  if(!pontosDoDia(iso(d)).tem)d=soma(d,-1);
+  while(n<400&&pontosDoDia(iso(d)).tem){n++;d=soma(d,-1)}
+  return n;
+}
+function semanaDaLua(k){var l=lua(k);return l.cresce?(l.ilum<0.5?0:1):(l.ilum>=0.5?2:3)}
+function luaNivel(n){ /* energia como lua: do 1 (quase nova) ao 5 (cheia) */
+  var f=[0,0.08,0.3,0.5,0.75,1][n],luz="";
+  if(f>=0.99)luz='<circle class="luz" cx="10" cy="10" r="9"/>';
+  else{var rx=(Math.abs(1-2*f)*9).toFixed(2);luz='<path class="luz" d="M10 1A9 9 0 0 1 10 19A'+rx+' 9 0 0 '+(f>0.5?1:0)+' 10 1Z" transform="translate(20 0) scale(-1 1)"/>'}
+  return '<svg viewBox="0 0 20 20" aria-hidden="true"><circle class="fundo" cx="10" cy="10" r="9"/>'+luz+"</svg>";
+}
+
+/* ---------- peças de gráfico ---------- */
+var CIRC=2*Math.PI*44;
+function anel(pct,de,id){
+  return '<svg class="anel" viewBox="0 0 100 100" aria-hidden="true"><circle class="trilho" cx="50" cy="50" r="44"/><circle class="arco"'+(id?' id="'+id+'"':"")+' cx="50" cy="50" r="44" stroke-dasharray="'+CIRC.toFixed(1)+'" stroke-dashoffset="'+(CIRC*(1-de/100)).toFixed(1)+'" data-ate="'+(CIRC*(1-pct/100)).toFixed(1)+'" transform="rotate(-90 50 50)"/></svg>';
+}
+function conta(n,suf){return '<b class="conta-n" data-n="'+n+'">'+(V.anima?0:n)+(suf||"")+"</b>"}
+function animar(raiz){ /* anéis e números sobem do valor antigo até o novo; sem animação para quem pediu menos movimento */
+  var calmo=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $$(".arco[data-ate]",raiz).forEach(function(c){var ate=c.getAttribute("data-ate");if(calmo){c.style.transition="none";c.setAttribute("stroke-dashoffset",ate);return}
+    requestAnimationFrame(function(){requestAnimationFrame(function(){c.style.strokeDashoffset=ate})})});
+  $$(".conta-n",raiz).forEach(function(b){
+    var alvo=+b.getAttribute("data-n"),suf=b.textContent.replace(/^[\d.,-]+/,""),ini=parseFloat(b.textContent)||0,t0=null;
+    if(calmo||ini===alvo){b.textContent=alvo+suf;return}
+    function passo(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/750),e=1-Math.pow(1-p,3);b.textContent=Math.round(ini+(alvo-ini)*e)+suf;if(p<1)requestAnimationFrame(passo)}
+    requestAnimationFrame(passo);
+  });
+}
+function barrasSemana(seg){
+  var h=iso(hoje()),html='<div class="barras" role="img" aria-label="Quanto de cada dia foi cumprido nesta semana">',i;
+  for(i=0;i<7;i++){var d=soma(seg,i),k=iso(d),p=pontosDoDia(k),fut=k>h;
+    html+='<div class="b'+(k===h?" hoje":"")+(fut?" fut":"")+'" style="--n:'+i+'"><span class="v">'+(p.tem?p.pct+"%":"")+'</span><span class="col"><i style="height:'+(p.tem?Math.max(4,p.pct):0)+'%"></i></span><small>'+DIAS3[d.getDay()]+"</small>"+
+      '<span class="en" title="'+(p.energia?"Energia: "+ENERGIA[p.energia].toLowerCase():"Sem registro de energia")+'">'+(p.energia?'<span class="moon">'+luaNivel(p.energia)+"</span>":"·")+"</span></div>"}
+  return html+"</div>";
+}
+function gradeHabitos(seg){
+  var hs=D.cfg.checks,h=iso(hoje());if(!hs.length)return '<p class="sub">Sem hábitos no check rápido. Acrescente em Ajustes.</p>';
+  return '<div class="hab-grade">'+hs.map(function(n){var f=0,cel="",i;
+    for(i=0;i<7;i++){var k=iso(soma(seg,i)),on=!!(lerDia(k).checks&&lerDia(k).checks[n]);if(on)f++;cel+='<i class="'+(on?"on":"")+(k>h?" fut":"")+'" style="--n:'+i+'"></i>'}
+    return '<div class="lin"><span class="nome">'+esc(n)+'</span><span class="cels">'+cel+'</span><span class="tot">'+f+"/7</span></div>"}).join("")+"</div>";
+}
+function radar(metas){
+  var n=metas.length,cx=110,cy=104,R=70,i,g="",pts=[],rot="";
+  function pt(r,i){var a=(-90+360*i/n)*Math.PI/180;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+  [0.25,0.5,0.75,1].forEach(function(f){var q=[];for(i=0;i<n;i++){var p=pt(R*f,i);q.push(p[0].toFixed(1)+","+p[1].toFixed(1))}g+='<polygon class="teia" points="'+q.join(" ")+'"/>'});
+  for(i=0;i<n;i++){var e=pt(R,i),t=pt(R+15,i),v=pt(R*Math.max(0.04,metas[i].pct/100),i);
+    g+='<line class="eixo" x1="'+cx+'" y1="'+cy+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'"/>';
+    pts.push(v[0].toFixed(1)+","+v[1].toFixed(1));
+    rot+='<text x="'+t[0].toFixed(1)+'" y="'+(t[1]+3).toFixed(1)+'" text-anchor="'+(Math.abs(t[0]-cx)<8?"middle":t[0]>cx?"start":"end")+'">'+esc(areaCurta(metas[i].area))+"</text>"}
+  return '<svg class="radar" viewBox="0 0 220 208" role="img" aria-label="Progresso das metas por área">'+g+'<polygon class="forma" points="'+pts.join(" ")+'"/>'+pts.map(function(p){var q=p.split(",");return '<circle class="no" cx="'+q[0]+'" cy="'+q[1]+'" r="2.6"/>'}).join("")+rot+"</svg>";
+}
+function linha(vals,max,rotulo){ /* vals: números ou null (dia sem registro) */
+  var W=300,H=84,n=vals.length,d="",pts="",aberto=false,i;
+  for(i=0;i<n;i++){if(vals[i]==null){aberto=false;continue}
+    var x=(6+(W-12)*i/Math.max(1,n-1)).toFixed(1),y=(H-8-(H-18)*vals[i]/max).toFixed(1);
+    d+=(aberto?"L":"M")+x+" "+y;aberto=true;pts+='<circle class="no" cx="'+x+'" cy="'+y+'" r="2.2"/>'}
+  return '<svg class="linha" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="'+rotulo+'"><line class="eixo" x1="6" y1="'+(H-8)+'" x2="'+(W-6)+'" y2="'+(H-8)+'"/>'+(d?'<path class="traco" pathLength="1" d="'+d+'"/>':"")+pts+"</svg>";
+}
+
+/* ---------- HOJE: saudação, o dia em números, energia e foco ---------- */
+function saudacao(){
+  var hh=agora().getHours(),s=hh>=5&&hh<12?"Bom dia":hh>=12&&hh<18?"Boa tarde":"Boa noite",nome=(D.cfg.nome||"").trim();
+  var pal=(D.ano.palavra||"").trim(),fr=(D.ano.frase||"").trim();
+  return '<div class="saud"><p class="oi">'+s+(nome?", <em>"+esc(nome)+"</em>":"")+".</p>"+(pal?'<span class="pill">Palavra de 2027 <b>'+esc(pal)+"</b></span>":"")+(fr?'<p class="frase">'+esc(fr)+"</p>":"")+"</div>";
+}
+var FOCO={dur:25,resta:25*60,fim:0,rodando:false,tique:null};
+function focoTxt(){var s=Math.max(0,Math.round(FOCO.resta));return p2(Math.floor(s/60))+":"+p2(s%60)}
+function focoPinta(){
+  var t=$("#foco-tempo");if(!t)return;
+  t.textContent=focoTxt();
+  var b=$("#foco-botao");if(b){b.textContent=FOCO.rodando?"Pausar":(FOCO.resta<FOCO.dur*60?"Continuar":"Começar");b.setAttribute("aria-pressed",FOCO.rodando)}
+  var a=$("#foco-arco");if(a)a.style.strokeDashoffset=(CIRC*(FOCO.resta/(FOCO.dur*60))).toFixed(1);
+}
+function focoPara(){FOCO.rodando=false;clearInterval(FOCO.tique);FOCO.tique=null}
+function focoBate(){
+  if(!FOCO.rodando)return;
+  FOCO.resta=(FOCO.fim-Date.now())/1000;
+  if(FOCO.resta<=0){
+    focoPara();FOCO.resta=FOCO.dur*60;
+    var d=oDia(iso(hoje()));d.foco=(+d.foco||0)+FOCO.dur;gravar();
+    try{if(navigator.vibrate)navigator.vibrate([180,90,180])}catch(e){}
+    toast("Bloco de foco de "+FOCO.dur+" minutos concluído. Respire e levante um pouco.");
+    if(V.tela==="hoje")render();
+  }
+  focoPinta();
+}
+function focoAlterna(){
+  if(FOCO.rodando){focoPara();FOCO.resta=Math.max(1,(FOCO.fim-Date.now())/1000)}
+  else{FOCO.fim=Date.now()+FOCO.resta*1000;FOCO.rodando=true;clearInterval(FOCO.tique);FOCO.tique=setInterval(focoBate,500)}
+  focoPinta();
+}
+function cartaoDoDia(k){
+  var p=pontosDoDia(k),dd=lerDia(k),ehHoje=k===iso(hoje()),de=V.anelDe&&V.anelDe[0]===k?V.anelDe[1]:0;
+  V.anelDe=[k,p.pct];
+  var html='<div class="card dia-num mt"><div class="dn-anel">'+anel(p.pct,V.anima?0:de,"anel-dia")+'<div class="meio">'+'<b class="conta-n" data-n="'+p.pct+'">'+(V.anima?0:de)+'%</b><small>do dia</small></div></div>'+
+    '<div class="dn-txt"><span class="label">'+(ehHoje?"O seu dia até aqui":"Como foi este dia")+'</span>'+
+    '<ul class="dn-lista"><li><span>Prioridades</span><span class="mini-bar"><i style="width:'+(p.pri[1]?100*p.pri[0]/p.pri[1]:0)+'%"></i></span><b>'+p.pri[0]+"/"+(p.pri[1]||3)+"</b></li>"+
+    "<li><span>Hábitos</span><span class=\"mini-bar\"><i style=\"width:"+(p.hab[1]?100*p.hab[0]/p.hab[1]:0)+'%"></i></span><b>'+p.hab[0]+"/"+p.hab[1]+"</b></li>"+
+    '<li><span>Prática</span><span class="mini-bar"><i style="width:'+(p.pratica?100:0)+'%"></i></span><b>'+(p.pratica?"feita":"—")+"</b></li></ul>"+
+    '<p class="sub" style="margin-top:8px">'+(sequencia()>1?"Sequência de <b>"+sequencia()+" dias</b> com registro.":"Cada toque aqui embaixo enche o anel.")+(p.foco?" Foco hoje: <b>"+p.foco+" min</b>.":"")+"</p></div>"+
+    '<div class="dn-en"><span class="label">Energia de '+(ehHoje?"hoje":"deste dia")+'</span><div class="energia" role="group" aria-label="Como está a sua energia">'+
+    [1,2,3,4,5].map(function(n){var on=+dd.energia===n;return '<button data-a="energia" data-v="'+n+'" class="'+(on?"on":"")+'" aria-pressed="'+on+'" aria-label="'+ENERGIA[n]+'"><span class="moon">'+luaNivel(n)+"</span><small>"+ENERGIA[n]+"</small></button>"}).join("")+"</div></div>";
+  if(ehHoje)html+='<div class="dn-foco"><span class="label">Foco</span><div class="foco"><div class="foco-rel"><svg class="anel" viewBox="0 0 100 100" aria-hidden="true"><circle class="trilho" cx="50" cy="50" r="44"/><circle class="arco" id="foco-arco" cx="50" cy="50" r="44" stroke-dasharray="'+CIRC.toFixed(1)+'" stroke-dashoffset="'+(CIRC*(FOCO.resta/(FOCO.dur*60))).toFixed(1)+'" transform="rotate(-90 50 50)"/></svg><b id="foco-tempo" aria-live="off">'+focoTxt()+"</b></div>"+
+    '<div class="foco-acoes"><button class="btn" id="foco-botao" data-a="foco" aria-pressed="'+FOCO.rodando+'">'+(FOCO.rodando?"Pausar":(FOCO.resta<FOCO.dur*60?"Continuar":"Começar"))+'</button><div class="hist">'+[15,25,50].map(function(m){return '<button data-a="foco-dur" data-v="'+m+'" class="'+(FOCO.dur===m?"on":"")+'" aria-pressed="'+(FOCO.dur===m)+'">'+m+" min</button>"}).join("")+
+    '<button data-a="foco-zerar" aria-label="Zerar o tempo de foco">Zerar</button></div></div></div></div>';
+  return html+"</div>";
+}
+function conviteRitual(){
+  if(D.ano.ritual||D.ano.conviteFechado)return "";
+  return '<div class="card practice convite mt"><span class="label">Ritual do Ano · 15 minutos</span><p class="big">Plante 2027 antes de encher a agenda.</p><p>Um passo a passo guiado: o que fica em 2026, a sua palavra do ano, uma meta por área, os hábitos que sustentam tudo e uma carta para você ler em dezembro.</p>'+
+    '<div class="add-row"><button class="btn" data-a="ritual">Começar o ritual</button><button class="btn ghost" data-a="ritual-depois">Agora não</button></div></div>';
+}
+
+/* ---------- SEMANA: a semana em números ---------- */
+function cartaoSemana(seg){
+  var feitas=0,escritas=0,hab=0,habT=0,foco=0,melhor=null,i,en=[],h=iso(hoje());
+  for(i=0;i<7;i++){var k=iso(soma(seg,i)),p=pontosDoDia(k);feitas+=p.pri[0];escritas+=p.pri[1];hab+=p.hab[0];if(k<=h)habT+=p.hab[1];foco+=p.foco;if(p.energia)en.push(p.energia);if(p.tem&&(!melhor||p.pct>melhor[1]))melhor=[soma(seg,i),p.pct]}
+  var mediaEn=en.length?en.reduce(function(a,b){return a+b},0)/en.length:0;
+  return '<div class="card mt evo'+(V.anima?" anima":"")+'"><span class="label">A semana em números</span><h2>O que andou</h2>'+
+    '<div class="num-linha"><div>'+conta(feitas)+"<small>de "+escritas+" prioridades</small></div><div>"+conta(habT?Math.round(100*hab/habT):0,"%")+"<small>dos hábitos</small></div><div>"+conta(foco)+"<small>min de foco</small></div></div>"+
+    barrasSemana(seg)+
+    '<p class="sub">'+(melhor?"Melhor dia: <b>"+DIAS[melhor[0].getDay()].toLowerCase()+"</b> ("+melhor[1]+"%). ":"Nada registrado nesta semana ainda. ")+(mediaEn?"Energia média: <b>"+ENERGIA[Math.round(mediaEn)].toLowerCase()+"</b>.":"A lua embaixo de cada barra mostra a energia que você registrou.")+"</p>"+
+    '<span class="label" style="display:block;margin-top:18px">Hábitos da semana</span>'+gradeHabitos(seg)+"</div>";
+}
+
+/* ---------- METAS: abas, evolução e visão ---------- */
+function abasMetas(){
+  return '<div class="abas" role="tablist">'+[["metas","Metas"],["evolucao","Evolução"],["visao","Visão"]].map(function(a){var on=V.metasAba===a[0];return '<button role="tab" data-a="metas-aba" data-v="'+a[0]+'" class="'+(on?"on":"")+'" aria-selected="'+on+'">'+a[1]+"</button>"}).join("")+"</div>";
+}
+function renderEvolucao(){
+  var h=hoje(),hk=iso(h),html="",i,j,k,p;
+  var com=D.metas.filter(function(m){return (m.meta||"").trim()});
+  /* equilíbrio */
+  html+='<div class="grid grid-2"><div class="card"><span class="label">Equilíbrio</span><h2>As áreas da sua vida</h2>'+
+    (com.length>=3?'<div class="radar-cx">'+radar(com)+"</div>":'<p class="empty pequeno">Escreva pelo menos três metas para ver a roda do equilíbrio.</p>')+
+    (com.length?'<div class="leg">'+com.slice().sort(function(a,b){return b.pct-a.pct}).map(function(m){return '<div><span>'+esc(m.area)+'</span><span class="mini-bar"><i style="width:'+m.pct+'%"></i></span><b>'+m.pct+"%</b></div>"}).join("")+"</div>":"")+"</div>";
+  /* constância: últimas 4 semanas */
+  var ini=soma(segunda(h),-21),cel="",reg=0,soma4=0;
+  for(i=0;i<28;i++){k=iso(soma(ini,i));p=pontosDoDia(k);var fut=k>hk;if(p.tem&&!fut){reg++;soma4+=p.pct}
+    cel+='<i class="'+(fut?"fut":p.tem?"n"+Math.min(4,1+Math.floor(p.pct/26)):"")+(k===hk?" hoje":"")+'" style="--n:'+i+'" title="'+dataCurta(deIso(k))+(p.tem?": "+p.pct+"%":"")+'"></i>'}
+  var sq=sequencia();
+  html+='<div class="card"><span class="label">Constância</span><h2>As últimas 4 semanas</h2><div class="num-linha"><div>'+conta(sq)+"<small>"+(sq===1?"dia seguido":"dias seguidos")+"</small></div><div>"+conta(reg)+"<small>dias com registro</small></div><div>"+conta(reg?Math.round(soma4/reg):0,"%")+"<small>média do dia</small></div></div>"+
+    '<div class="calor-cab">'+["S","T","Q","Q","S","S","D"].map(function(x){return "<span>"+x+"</span>"}).join("")+'</div><div class="calor" role="img" aria-label="Mapa dos últimos 28 dias: quanto mais forte a cor, mais do dia foi cumprido">'+cel+"</div>"+
+    '<p class="sub">Cada quadrado é um dia. Quanto mais forte a cor, mais do dia você cumpriu. Dia em branco não é falha, é dia sem registro.</p></div></div>';
+  /* hábitos em 30 dias */
+  var hs=D.cfg.checks;
+  html+='<div class="grid grid-2 mt"><div class="card"><span class="label">Hábitos</span><h2>Os últimos 30 dias</h2>';
+  if(!hs.length)html+='<p class="empty pequeno">Sem hábitos no check rápido. Acrescente em Ajustes.</p>';
+  else html+='<div class="leg larga">'+hs.map(function(n){var f=0,s=0,vivo=true;
+      for(j=0;j<30;j++){var on=!!(lerDia(iso(soma(h,-j))).checks&&lerDia(iso(soma(h,-j))).checks[n]);if(on){f++;if(vivo)s++}else if(j>0)vivo=false}
+      return "<div><span>"+esc(n)+'</span><span class="mini-bar"><i style="width:'+Math.round(100*f/30)+'%"></i></span><b>'+f+"<small>/30"+(s>1?" · "+s+" seguidos":"")+"</small></b></div>"}).join("")+"</div>";
+  html+="</div>";
+  /* energia e lua */
+  var gr=[[0,0],[0,0],[0,0],[0,0]],vals=[],tot=0;
+  Object.keys(D.dias).forEach(function(x){var e=+D.dias[x].energia;if(e>=1&&e<=5){var g=semanaDaLua(x);gr[g][0]+=e;gr[g][1]++;tot++}});
+  for(j=29;j>=0;j--){var e2=+lerDia(iso(soma(h,-j))).energia;vals.push(e2>=1?e2:null)}
+  var melhorG=-1;gr.forEach(function(g,ix){if(g[1]>=2&&(melhorG<0||g[0]/g[1]>gr[melhorG][0]/gr[melhorG][1]))melhorG=ix});
+  html+='<div class="card"><span class="label">Energia e lua</span><h2>Em que lua você rende mais</h2>';
+  if(!tot)html+='<p class="empty pequeno">Registre a energia do dia na tela Hoje. Em duas ou três semanas, o seu padrão aparece aqui.</p>';
+  else html+='<div class="lua-en">'+gr.map(function(g,ix){var m=g[1]?g[0]/g[1]:0;return '<div class="'+(ix===melhorG?"top":"")+'" style="--n:'+ix+'"><span class="col"><i style="height:'+(m?Math.round(100*m/5):0)+'%"></i></span><span class="moon">'+luaNivel([1,3,5,3][ix])+"</span><small>"+["Nova","Crescente","Cheia","Minguante"][ix]+"</small><b>"+(m?m.toFixed(1).replace(".",","):"—")+"</b></div>"}).join("")+"</div>"+
+    linha(vals,5,"Energia registrada nos últimos 30 dias")+
+    '<p class="sub">'+(tot>=6&&melhorG>-1?"Até aqui, a sua energia foi mais alta na <b>"+SEMANAS_LUA[melhorG].toLowerCase()+"</b>. Guarde para essa fase o que pede mais de você.":"A linha mostra os últimos 30 dias. Com mais registros, o planner aponta a fase em que você rende mais.")+"</p>";
+  html+="</div></div>";
+  /* o ano em números */
+  var anoK=String(h.getFullYear()),sab=Object.keys(D.sabas).filter(function(x){return x.slice(0,4)===anoK&&D.sabas[x].feito}).length;
+  var luas=Object.keys(D.lunas).filter(function(x){return x.slice(0,4)===anoK&&(D.lunas[x].nova||"").trim()}).length;
+  var revs=Object.keys(D.semanas).filter(function(x){return D.semanas[x].r.some(function(r){return (r||"").trim()})}).length;
+  var prat=0,focoT=0;Object.keys(D.dias).forEach(function(x){if(D.dias[x].pratica)prat++;focoT+=+D.dias[x].foco||0});
+  var pub=D.posts.filter(function(x){return x.st===3}).length;
+  html+='<div class="card mt"><span class="label">'+h.getFullYear()+' até aqui</span><h2>O ano em números</h2><div class="ano-num">'+
+    [[Math.min(8,sab),"/8","sabás celebrados",Math.min(8,sab)/8],[Math.min(13,luas),"/13","luas com intenção",Math.min(13,luas)/13],[revs,"","revisões de domingo",Math.min(1,revs/52)],[prat,"","práticas feitas",Math.min(1,prat/100)],[pub,"","posts publicados",Math.min(1,pub/100)],[focoT,"","minutos de foco",Math.min(1,focoT/3000)]].map(function(x){
+      return '<div><div class="an-anel">'+anel(Math.round(100*x[3]),0)+"<span>"+conta(x[0],x[1])+"</span></div><small>"+x[2]+"</small></div>"}).join("")+"</div></div>";
+  /* média das metas, mês a mês */
+  var ms=Object.keys(D.hist).sort().slice(-12);
+  if(ms.length>=2)html+='<div class="card mt"><span class="label">Metas</span><h2>A média, mês a mês</h2>'+linha(ms.map(function(m){return D.hist[m]}),100,"Média das metas em cada mês")+'<div class="eixo-meses">'+ms.map(function(m){return "<span>"+MESES[+m.slice(5)-1].slice(0,3)+"</span>"}).join("")+"</div></div>";
+  return '<div class="evo'+(V.anima?" anima":"")+'">'+html+"</div>";
+}
+function guardaHist(){ /* a média das metas do mês, para o gráfico mês a mês */
+  var com=D.metas.filter(function(m){return (m.meta||"").trim()});if(!com.length)return;
+  D.hist[iso(hoje()).slice(0,7)]=Math.round(com.reduce(function(a,m){return a+m.pct},0)/com.length);
+}
+function renderVisao(){
+  var a=D.ano,html='<div class="grid grid-2"><div class="card"><span class="label">2027 em uma palavra</span><h2>A sua direção</h2>'+
+    '<label class="lab2" for="ano-palavra">Palavra do ano</label><input class="field" id="ano-palavra" data-f="ano-palavra" value="'+esc(a.palavra)+'" placeholder="Ex.: raiz, coragem, leveza" maxlength="24" enterkeyhint="done">'+
+    '<label class="lab2" for="ano-frase" style="margin-top:12px">Frase-guia</label><textarea class="field auto" id="ano-frase" rows="1" data-f="ano-frase" placeholder="Ex.: Eu cuido do que é meu, um dia de cada vez." maxlength="140" enterkeyhint="done" style="min-height:0">'+esc(a.frase)+"</textarea>"+
+    '<p class="sub mt">A palavra e a frase aparecem na tela Hoje, logo abaixo da data.</p></div>'+
+    '<div class="card practice"><span class="label">Ritual do Ano · 15 minutos</span><p class="big">'+(a.ritual?"Ritual feito. O ano está plantado.":"Plante 2027 antes de encher a agenda.")+"</p><p>"+(a.ritual?"Você pode refazer quando quiser: em Imbolc, no seu aniversário, numa lua nova. O que já está escrito aparece preenchido.":"Um passo a passo guiado que preenche esta tela, as suas metas e os seus hábitos.")+
+    '</p><div class="add-row"><button class="btn" data-a="ritual">'+(a.ritual?"Refazer o ritual":"Começar o ritual")+"</button></div></div></div>";
+  html+='<div class="card mt"><span class="label">Para ler em 21 de dezembro de 2027</span><h2>Carta para você no fim do ano</h2><p class="sub">Escreva como quem já viveu 2027: o que aconteceu, o que você fez diferente, do que se orgulha. Releia no solstício de verão.</p>'+
+    '<textarea class="field mt" data-f="ano-carta" maxlength="4000" aria-label="Carta para você no fim do ano" placeholder="Dezembro de 2027. Este ano eu…" style="min-height:170px">'+esc(a.carta)+"</textarea></div>";
+  html+='<div class="card mt"><div class="cab"><div><span class="label">Quadro de visão</span><h2>O ano em imagens</h2></div><span class="sub">'+D.visao.length+"/9</span></div>"+
+    '<p class="sub">Escolha imagens que mostrem como você quer se sentir, e não só o que quer ter. Elas ficam guardadas neste aparelho.</p>'+
+    (D.visao.length?'<div class="visao">'+D.visao.map(function(v){return '<figure><img src="'+esc(v.img)+'" alt="'+esc(v.txt||v.area||"Imagem do quadro de visão")+'" loading="lazy" decoding="async"><figcaption><b>'+esc(v.area)+"</b>"+(v.txt?"<span>"+esc(v.txt)+"</span>":"")+'</figcaption><button class="x-btn" data-a="visao-del" data-id="'+esc(v.id)+'" aria-label="Tirar esta imagem">×</button></figure>'}).join("")+"</div>":'<p class="empty pequeno">Nenhuma imagem ainda. Comece por uma.</p>')+
+    (D.visao.length<9?'<div class="add-row" style="flex-wrap:wrap"><select class="field" id="visao-area" aria-label="Área da imagem">'+D.metas.map(function(m){return "<option>"+esc(m.area)+"</option>"}).join("")+'</select><input class="field" id="visao-txt" placeholder="Uma palavra para a imagem (opcional)" aria-label="Legenda da imagem" maxlength="40"><button class="btn" data-a="visao-add">Escolher imagem</button></div><input type="file" id="visao-arq" accept="image/*" hidden>':"")+"</div>";
+  return html;
+}
+function guardaImagem(arq){
+  if(!arq||!/^image\//.test(arq.type)){toast("Escolha um arquivo de imagem.");return}
+  var area=$("#visao-area")?$("#visao-area").value:"",txt=$("#visao-txt")?$("#visao-txt").value.trim():"",u=URL.createObjectURL(arq),im=new Image();
+  im.onload=function(){
+    var m=720,w=im.naturalWidth,h=im.naturalHeight,f=Math.min(1,m/Math.max(w,h)),c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(w*f));c.height=Math.max(1,Math.round(h*f));c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    var data;try{data=c.toDataURL("image/jpeg",0.72)}catch(e){data=""}
+    if(!data||data.length<200){toast("Não deu para abrir essa imagem.");return}
+    D.visao.push({id:novoId(),area:area,txt:txt,img:data});gravar();
+    if(!podeGuardar){D.visao.pop();gravar();toast("O aparelho ficou sem espaço para mais uma imagem.");return}
+    render();toast("Imagem guardada no seu quadro de visão.");
+  };
+  im.onerror=function(){URL.revokeObjectURL(u);toast("Não deu para abrir essa imagem.")};
+  im.src=u;
+}
+
+/* ---------- RITUAL DO ANO ---------- */
+function passosRitual(){
+  var ps=[{t:"abrir"},{t:"tras"},{t:"palavra"}];
+  D.metas.slice(0,6).forEach(function(m,i){if(/^m\d$/.test(m.id))ps.push({t:"area",i:i})});
+  return ps.concat([{t:"habitos"},{t:"carta"},{t:"fim"}]);
+}
+function renderRitual(){
+  var el=$("#ritual");
+  if(V.ritual==null){el.hidden=true;el.innerHTML="";if(!V.ajustes)document.body.style.overflow="";return}
+  var ps=passosRitual(),n=Math.max(0,Math.min(ps.length-1,V.ritual)),p=ps[n],a=D.ano,c="",m;
+  V.ritual=n;el.hidden=false;document.body.style.overflow="hidden";
+  if(p.t==="abrir")c='<span class="label">Ritual do Ano</span><h2 id="rit-tit">Antes de começar</h2><p>Reserve quinze minutos sem interrupção. Se quiser, acenda uma vela e deixe um copo de água por perto. Você vai responder uma pergunta por vez, e tudo fica salvo no seu planner.</p><p>Não existe resposta certa. Escreva a primeira coisa verdadeira que vier.</p>'+
+    '<label class="lab2" for="rit-nome">Que nome você quer ver aqui?</label><input class="field" id="rit-nome" data-f="cfg-nome" value="'+esc(D.cfg.nome)+'" placeholder="Seu nome ou apelido" maxlength="24" autocomplete="given-name" enterkeyhint="next">';
+  else if(p.t==="tras")c='<span class="label">Olhar para trás</span><h2 id="rit-tit">O que fica em 2026</h2><p>Antes de plantar, a gente colhe e limpa o terreno.</p>'+
+    '<label class="lab2" for="rit-flor">O que floresceu em 2026, mesmo que pequeno?</label><textarea class="field" id="rit-flor" data-f="ano-floresceu" maxlength="800" placeholder="Três coisas bastam.">'+esc(a.floresceu)+"</textarea>"+
+    '<label class="lab2" for="rit-solto" style="margin-top:12px">O que você deixa em 2026?</label><textarea class="field" id="rit-solto" data-f="ano-solto" maxlength="800" placeholder="Um hábito, uma cobrança, uma história que já cumpriu o seu papel.">'+esc(a.solto)+"</textarea>";
+  else if(p.t==="palavra")c='<span class="label">A direção</span><h2 id="rit-tit">2027 em uma palavra</h2><p>Uma palavra que você quer sentir no corpo ao longo do ano. Ela vai aparecer na tela Hoje todos os dias.</p>'+
+    '<label class="lab2" for="rit-pal">Palavra do ano</label><input class="field" id="rit-pal" data-f="ano-palavra" value="'+esc(a.palavra)+'" placeholder="Ex.: raiz, coragem, leveza" maxlength="24" enterkeyhint="next">'+
+    '<label class="lab2" for="rit-fr" style="margin-top:12px">Uma frase para dizer em voz alta de manhã</label><textarea class="field" id="rit-fr" data-f="ano-frase" maxlength="140" placeholder="No presente, do seu jeito. Ex.: Eu cuido do que é meu, um dia de cada vez." style="min-height:74px">'+esc(a.frase)+"</textarea>";
+  else if(p.t==="area"){m=D.metas[p.i];var q=RITUAL_AREAS[p.i]||["O que você quer nesta área em 2027?",""],ar=AREAS[p.i]||["","",""];
+    c='<span class="label">'+esc(m.area)+'</span><h2 id="rit-tit">'+q[0]+"</h2><p>"+q[1]+" Se esta área não pede nada agora, deixe em branco e siga.</p>"+
+    '<label class="lab2" for="rit-meta">A meta, em uma frase</label><textarea class="field" id="rit-meta" data-f="meta-t" data-id="'+esc(m.id)+'" maxlength="120" placeholder="'+esc(ar[1])+'" style="min-height:74px">'+esc(m.meta)+"</textarea>"+
+    '<label class="lab2" for="rit-passo" style="margin-top:12px">O menor primeiro passo, para esta semana</label><input class="field" id="rit-passo" data-f="meta-p" data-id="'+esc(m.id)+'" value="'+esc(m.passo)+'" maxlength="120" placeholder="'+esc(ar[2])+'" enterkeyhint="next">'}
+  else if(p.t==="habitos")c='<span class="label">O que sustenta</span><h2 id="rit-tit">Os hábitos do seu ano</h2><p>Escolha até cinco. São eles que aparecem no check rápido da tela Hoje e nos gráficos. Poucos e possíveis valem mais do que muitos.</p>'+
+    '<div class="quick">'+HABITOS_SUGERIDOS.concat(D.cfg.checks.filter(function(x){return HABITOS_SUGERIDOS.indexOf(x)<0})).map(function(x){var on=D.cfg.checks.indexOf(x)>-1;return '<button data-a="rit-habito" data-v="'+esc(x)+'" class="'+(on?"on":"")+'" aria-pressed="'+on+'">'+esc(x)+"</button>"}).join("")+"</div>"+
+    '<div class="add-row"><input class="field" id="rit-hab-novo" placeholder="Outro hábito" aria-label="Outro hábito" maxlength="24" enterkeyhint="done"><button class="btn ghost" data-a="rit-habito-novo">Acrescentar</button></div><p class="sub mt">Escolhidos: <b>'+D.cfg.checks.length+"</b> de 5.</p>";
+  else if(p.t==="carta")c='<span class="label">Para ler em 21 de dezembro de 2027</span><h2 id="rit-tit">Uma carta do fim do ano</h2><p>Escreva como quem já viveu 2027 e está contando como foi. Use o passado: "eu consegui", "eu aprendi", "eu parei de". Dois parágrafos bastam.</p>'+
+    '<textarea class="field" data-f="ano-carta" maxlength="4000" aria-label="Carta para você no fim do ano" placeholder="Dezembro de 2027. Este ano eu…" style="min-height:200px">'+esc(a.carta)+"</textarea>";
+  else{var metas=D.metas.filter(function(x){return (x.meta||"").trim()});
+    c='<span class="label">Está plantado</span><h2 id="rit-tit">'+(a.palavra?esc(a.palavra)+", 2027":"O seu 2027")+"</h2>"+(a.frase?'<p class="frase-fim">'+esc(a.frase)+"</p>":"")+
+    "<p>"+(metas.length?"Você plantou <b>"+metas.length+(metas.length===1?" meta":" metas")+"</b> e escolheu <b>"+D.cfg.checks.length+(D.cfg.checks.length===1?" hábito":" hábitos")+"</b> para sustentar o ano.":"Você ainda não escreveu metas. Volte quando quiser: o ritual guarda o que já está escrito.")+"</p>"+
+    (metas.length?'<ul class="lista-dia">'+metas.map(function(x){return "<li>"+esc(x.area)+": "+esc(x.meta)+"</li>"}).join("")+"</ul>":"")+
+    '<p>Agora diga em voz alta: <b>"está plantado"</b>. O resto é cuidar um pouquinho por dia, e o planner mostra a evolução na aba Evolução.</p>'}
+  el.innerHTML='<div class="dentro" role="dialog" aria-modal="true" aria-labelledby="rit-tit"><div class="cab"><span class="rit-n">Passo '+(n+1)+" de "+ps.length+'</span><button class="x-btn" data-a="ritual-fechar" aria-label="Fechar o ritual">×</button></div>'+
+    '<div class="bar"><i style="width:'+Math.round(100*(n+1)/ps.length)+'%"></i></div><div class="rit-corpo">'+c+"</div>"+
+    '<div class="rit-nav">'+(n>0?'<button class="btn ghost" data-a="ritual-passo" data-v="-1">Voltar</button>':"<span></span>")+(n<ps.length-1?'<button class="btn" data-a="ritual-passo" data-v="1">'+(n===0?"Começar":"Continuar")+"</button>":'<button class="btn" data-a="ritual-fim">Concluir o ritual</button>')+"</div></div>";
+  var d=$(".dentro",el);if(d)d.scrollTop=0;
+}
+
+/* ---------- ações e campos novos ---------- */
+function evoEscrever(f,v,t){
+  if(f==="cfg-nome")D.cfg.nome=v.slice(0,24);
+  else if(f==="ano-palavra")D.ano.palavra=v.replace(/\s+/g," ").slice(0,24);
+  else if(f==="ano-frase")D.ano.frase=v.replace(/\s*\n+\s*/g," ").slice(0,140);
+  else if(f==="ano-carta")D.ano.carta=v;
+  else if(f==="ano-floresceu")D.ano.floresceu=v;
+  else if(f==="ano-solto")D.ano.solto=v;
+  else return false;
+  return true;
+}
+function evoClicar(a,v,id,b){
+  var d,k,x;
+  switch(a){
+   case "energia":d=oDia(V.data);if(+d.energia===+v)delete d.energia;else d.energia=+v;gravar();render();return true;
+   case "foco":focoAlterna();return true;
+   case "foco-dur":if(FOCO.rodando){toast("Pause o foco antes de trocar a duração.");return true}FOCO.dur=+v===15?15:+v===50?50:25;FOCO.resta=FOCO.dur*60;render();return true;
+   case "foco-zerar":focoPara();FOCO.resta=FOCO.dur*60;focoPinta();return true;
+   case "metas-aba":V.metasAba=v==="evolucao"||v==="visao"?v:"metas";V.anima=true;render();window.scrollTo(0,0);return true;
+   case "ver-evolucao":V.metasAba="evolucao";irPara("metas");return true;
+   case "ritual":V.ritual=0;renderRitual();x=$("#ritual .x-btn");if(x)x.focus();return true;
+   case "ritual-depois":D.ano.conviteFechado=true;gravar();render();toast("Sem pressa. O ritual fica na tela Metas, na aba Visão.");return true;
+   case "ritual-fechar":V.ritual=null;gravar();renderRitual();render();return true;
+   case "ritual-passo":gravar();V.ritual=(V.ritual||0)+(+v);renderRitual();return true;
+   case "ritual-fim":D.ano.ritual=iso(hoje());D.ano.conviteFechado=true;guardaHist();gravar();V.ritual=null;renderRitual();V.metasAba="metas";irPara("metas");toast("Ritual concluído. Está plantado.");return true;
+   case "rit-habito":k=D.cfg.checks.indexOf(v);if(k>-1)D.cfg.checks.splice(k,1);else{if(D.cfg.checks.length>=5){toast("Cinco hábitos é o limite do ritual. Tire um para trocar.");return true}D.cfg.checks.push(String(v).slice(0,24))}gravar();renderRitual();return true;
+   case "rit-habito-novo":x=$("#rit-hab-novo").value.trim().replace(/,/g," ").slice(0,24);if(!x){toast("Escreva o hábito primeiro.");return true}
+     if(D.cfg.checks.indexOf(x)>-1){toast("Esse hábito já está na lista.");return true}if(D.cfg.checks.length>=5){toast("Cinco hábitos é o limite do ritual. Tire um para trocar.");return true}D.cfg.checks.push(x);gravar();renderRitual();return true;
+   case "visao-add":if(D.visao.length>=9){toast("O quadro tem lugar para nove imagens. Tire uma para trocar.");return true}$("#visao-arq").click();return true;
+   case "visao-del":k=achar(D.visao,id);if(k>-1&&confirm("Tirar esta imagem do quadro?")){D.visao.splice(k,1);gravar();render()}return true;
+  }
+  return false;
+}
+function exemploEvolucao(){ /* duas semanas de registros de exemplo, só nos dias que estão em branco */
+  var h=hoje(),temEnergia=Object.keys(D.dias).some(function(x){return D.dias[x].energia}),j;
+  if(!temEnergia)for(j=1;j<=16;j++){var k=iso(soma(h,-j)),d=oDia(k);if(d.energia||d.checks||d.pri)continue;
+    d.energia=[3,4,4,2,3,5,4,3,2,4,4,5,3,3,4,2][j-1];d.checks={};D.cfg.checks.forEach(function(n,i){if((j*7+i*3)%5!==0&&!(j%6===0&&i>1))d.checks[n]=true});
+    if(j%3!==0)d.pratica=true;if(j%4===1)d.foco=25*(1+j%2);
+    d.pri=[{t:"Bloco de trabalho da manhã",q:"manhã",ok:true},{t:"Cuidar da casa",q:"tarde",ok:j%2===0},{t:"Fechar o dia com calma",q:"noite",ok:j%5!==0}]}
+  var hoj=oDia(iso(h));if(!hoj.energia)hoj.energia=4;if(!hoj.checks){hoj.checks={};D.cfg.checks.slice(0,2).forEach(function(n){hoj.checks[n]=true})}
+  if(!D.ano.palavra)D.ano.palavra="Raiz";
+  if(!D.ano.frase)D.ano.frase="Eu cuido do que é meu, um dia de cada vez.";
+  if(Object.keys(D.hist).length<2){var com=D.metas.filter(function(m){return (m.meta||"").trim()}),md=com.length?Math.round(com.reduce(function(a,m){return a+m.pct},0)/com.length):30;
+    [3,2,1].forEach(function(n){var dt=new Date(h.getFullYear(),h.getMonth()-n,1,12);D.hist[iso(dt).slice(0,7)]=Math.max(0,Math.round(md*(1-n*0.27)))});guardaHist()}
+}
+
 /* ---------- utilidades ---------- */
 var $=function(s,c){return (c||document).querySelector(s)};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
@@ -821,13 +1313,14 @@ function agora(){if(HOJE_FIXO){var n=new Date(),h=deIso(HOJE_FIXO);h.setHours(n.
 var CHAVE="pbn2027";
 function vazio(){
   return {v:1,at:0,
-    cfg:{tema:"verde",temaEscolhido:false,hemi:"sul",ciclo:28,checks:CHECKS.slice(),bem:true,
+    cfg:{tema:"verde",temaEscolhido:false,hemi:"sul",ciclo:28,nome:"",checks:CHECKS.slice(),bem:true,
       rotina:ROTINA.map(function(r){return {h:r[0],t:r[1],s:r[2]}}),
       temas:TEMAS_SEMANA.map(function(t){return {tag:t[0],foco:t[1]}}),
       temasLink:TEMAS_LINK.slice()},
     dias:{},semanas:{},lunas:{},sabas:{},
     metas:AREAS.map(function(a,i){return {id:"m"+i,area:a[0],meta:"",passo:"",pct:0}}),
-    posts:[],ideias:[],links:[],grim:[],favs:Object.assign({},FAV_PADRAO),tiragens:[]};
+    posts:[],ideias:[],links:[],grim:[],favs:Object.assign({},FAV_PADRAO),tiragens:[],
+    ano:{palavra:"",frase:"",carta:"",floresceu:"",solto:"",ritual:"",conviteFechado:false},visao:[],hist:{}};
 }
 function completar(d){ /* garante que um arquivo antigo ou importado tenha todos os campos */
   var b=vazio(),k;
@@ -838,6 +1331,10 @@ function completar(d){ /* garante que um arquivo antigo ou importado tenha todos
   if(d.cfg.tema!=="rosa"||!d.cfg.temaEscolhido)d.cfg.tema="verde";
   if(d.cfg.hemi!=="norte")d.cfg.hemi="sul";
   d.cfg.ciclo=Math.max(15,Math.min(60,parseInt(d.cfg.ciclo,10)||28));
+  for(k in b.ano)if(typeof d.ano[k]!==typeof b.ano[k])d.ano[k]=b.ano[k];
+  d.visao=d.visao.filter(function(v){return v&&typeof v.img==="string"&&/^data:image\/(jpeg|png|webp);base64,/.test(v.img)}).slice(0,9).map(function(v){return {id:String(v.id||novoId()),area:String(v.area||"").slice(0,40),txt:String(v.txt||"").slice(0,40),img:v.img}});
+  var hist={};for(k in d.hist)if(/^\d{4}-\d{2}$/.test(k)&&typeof d.hist[k]==="number")hist[k]=d.hist[k];
+  d.hist=hist;
   return d;
 }
 var D,podeGuardar=true;
@@ -923,7 +1420,8 @@ var toastEl,toastT;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show")},2600)}
 var TELAS=["hoje","semana","metas","conteudo","lua","roda","grimorio"];
 var V={tela:"hoje",data:iso(hoje()),semana:iso(segunda(hoje())),diaSemana:iso(hoje()),mes:[hoje().getFullYear(),hoje().getMonth()],diaLua:iso(hoje()),
-  saba:null,grimCat:"todas",grimBusca:"",editaRotina:false,grimForm:false,grimEdit:null,temaAberto:null,ajustes:false};
+  saba:null,grimCat:"todas",grimBusca:"",editaRotina:false,grimForm:false,grimEdit:null,temaAberto:null,ajustes:false,
+  metasAba:"metas",ritual:null,anima:true,anelDe:null};
 function aplicarTema(){
   document.documentElement.setAttribute("data-tema",D.cfg.tema);
   var escuro=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
@@ -949,6 +1447,7 @@ function renderHoje(){
   '<div class="passos"><button class="seta" data-a="dia" data-v="-1" aria-label="Dia anterior">‹</button>'+
     (ehHoje?"":'<button class="agora" data-a="dia-hoje">Voltar para hoje</button>')+
     '<button class="seta" data-a="dia" data-v="1" aria-label="Próximo dia">›</button></div>';
+  if(ehHoje)html+=saudacao();
   if(D.cfg.bem)html+='<div class="card bem" style="margin-bottom:16px"><span class="label">Bem-vinda ao seu planner</span><h2>Comece pelo pequeno</h2>'+
     '<ol><li><b>Escreva a intenção de hoje</b> e as suas três prioridades.</li><li><b>Marque o início do seu ciclo</b> na tela Lua, se quiser acompanhar.</li><li><b>Salve na tela inicial</b> do celular para abrir como app (veja como em Ajustes).</li></ol>'+
     '<p class="sub mt">Tudo o que você escreve fica salvo neste aparelho, sozinho.</p><div class="add-row"><button class="btn ghost" data-a="bem-ok">Entendi</button></div></div>';
@@ -959,6 +1458,8 @@ function renderHoje(){
     '<span class="pill">Próximo sabá <b>'+sb.nome+" · "+faltamTxt(sb.faltam)+"</b></span>"+
     (c.dia?'<span class="pill">Ciclo <b>dia '+c.dia+"</b></span>":"")+"</div></div>"+
     '<img id="arte" src="'+(D.cfg.tema==="verde"?"img/lua-verde.webp":"img/lua-rosa.webp")+'" width="900" height="900" alt="" decoding="async"></div>';
+  html+=cartaoDoDia(k);
+  if(ehHoje&&!D.cfg.bem)html+=conviteRitual();
   html+='<div class="grid grid-2 mt"><div class="card"><span class="label">Só três<span class="conta" id="conta-pri">'+feitas+' de 3</span></span><h2>Prioridades '+(ehHoje?"de hoje":"do dia")+'</h2><p class="sub">Três, para não travar. Escreva e toque no quadrado para concluir.</p><div class="pri">';
   pr.forEach(function(p,i){
     html+='<div class="pri-item'+(p.ok?" done":"")+'"><button class="box" data-a="pri-ok" data-i="'+i+'" aria-pressed="'+p.ok+'" aria-label="Concluir a prioridade '+(i+1)+'"><i>'+(p.ok?"✓":"")+"</i></button>"+
@@ -967,6 +1468,7 @@ function renderHoje(){
   });
   html+="</div>"+(vazias&&pend.length?'<button class="link-btn" data-a="pendencias">Trazer '+(pend.length===1?"a pendência":"as "+pend.length+" pendências")+" de ontem</button>":"")+
     '<span class="label" style="display:block;margin-top:20px">Check rápido</span><div class="quick">'+
+    (D.cfg.checks.length?"":'<p class="sub">Sem itens. Escolha os seus hábitos em Ajustes ou no Ritual do Ano.</p>')+
     D.cfg.checks.map(function(n){return '<button data-a="check" data-v="'+esc(n)+'" aria-pressed="'+!!(dd.checks&&dd.checks[n])+'" class="'+(dd.checks&&dd.checks[n]?"on":"")+'">'+esc(n)+"</button>"}).join("")+"</div></div>";
   html+='<div class="card"><div class="cab"><div><span class="label">Blocos do dia</span><h2>A rotina, sem rigidez</h2></div><button class="link-btn" data-a="rotina-editar">'+(V.editaRotina?"Pronto":"Editar")+"</button></div>";
   if(V.editaRotina){
@@ -1000,6 +1502,7 @@ function renderSemana(){
     '<p class="sub" style="margin-top:6px">O tema e o foco valem para '+(ds.getDay()===0||ds.getDay()===6?"todo ":"toda ")+DIAS[ds.getDay()].toLowerCase()+". Mude quando a sua rotina mudar.</p>";
   if(prs.length||posts.length)html+='<ul class="lista-dia">'+prs.map(function(p){return '<li class="'+(p.ok?"ok":"")+'">'+esc(p.t)+"</li>"}).join("")+posts.map(function(p){return '<li class="post">'+esc(p.tipo)+": "+esc(p.titulo)+" ("+STATUS[p.st].toLowerCase()+")</li>"}).join("")+"</ul>";
   html+='<div class="add-row"><button class="btn ghost" data-a="abrir-dia" data-v="'+V.diaSemana+'">'+(prs.length?"Abrir este dia":"Planejar este dia")+"</button></div></div>";
+  html+=cartaoSemana(seg);
   var sm=lerSemana(V.semana),comRev=Object.keys(D.semanas).filter(function(x){return D.semanas[x].r.some(function(r){return (r||"").trim()})}).sort().reverse();
   html+='<div class="card mt"><span class="label">Revisão de domingo</span><h2>Cinco perguntas, sem julgamento</h2><p class="sub">Responda em frases curtas. É aqui que a próxima semana nasce.</p>'+
     PERGUNTAS_REVISAO.map(function(q,j){return '<div class="review-q"><label for="rq'+j+'">'+q[0]+'</label><textarea class="field" id="rq'+j+'" data-f="rev" data-i="'+j+'" placeholder="'+q[1]+'" maxlength="600">'+esc(sm.r[j]||"")+"</textarea></div>"}).join("")+
@@ -1013,7 +1516,8 @@ function renderSemana(){
 function perguntaDoDia(d){var ini=new Date(d.getFullYear(),0,1,12);return PERGUNTAS[dias(ini,d)%PERGUNTAS.length]}
 function renderMetas(){
   var com=D.metas.filter(function(m){return (m.meta||"").trim()}),media=com.length?Math.round(com.reduce(function(a,m){return a+m.pct},0)/com.length):0;
-  var h=hoje(),k=iso(h),html=topo("Metas 2027","Metas que cabem na vida","Cada meta com um resultado, um próximo passo pequeno e o progresso.");
+  var h=hoje(),k=iso(h),html=topo("Metas 2027",V.metasAba==="evolucao"?"A sua evolução":V.metasAba==="visao"?"A visão do seu ano":"Metas que cabem na vida",V.metasAba==="evolucao"?"O que os seus registros mostram, sem julgamento: constância, hábitos, energia e o ano em números.":V.metasAba==="visao"?"A palavra do ano, o ritual, a carta e as imagens que apontam o caminho.":"Cada meta com um resultado, um próximo passo pequeno e o progresso.")+abasMetas();
+  if(V.metasAba!=="metas"){$("#screen-metas").innerHTML=html+(V.metasAba==="evolucao"?renderEvolucao():renderVisao());return}
   html+='<div class="resumo"><b id="media-metas">'+media+'%</b><div class="bar"><i id="media-barra" style="width:'+media+'%"></i></div><span class="sub" style="color:var(--muted);font-size:13.5px">'+(com.length?"média de "+com.length+(com.length===1?" meta":" metas"):"escreva a primeira meta")+"</span></div>";
   html+='<div class="grid grid-3">'+D.metas.map(function(m){
     var a=AREAS.filter(function(x){return x[0]===m.area})[0]||["","Ex.: o resultado que você quer ver","Ex.: o menor passo possível"];
@@ -1163,8 +1667,9 @@ function renderAjustes(){
   el.hidden=false;document.body.style.overflow="hidden";
   el.innerHTML='<div class="dentro" role="dialog" aria-modal="true" aria-labelledby="aj-tit"><div class="cab"><h2 id="aj-tit">Ajustes</h2><button class="x-btn" data-a="ajustes-fechar" aria-label="Fechar os ajustes">×</button></div>'+
    '<div class="bloco"><h3>Tema</h3><p>Cada tema tem a versão de dia e a de noite, que acompanham o modo claro ou escuro do seu aparelho.</p><div class="opcoes"><button class="'+(D.cfg.tema==="verde"?"on":"")+'" data-a="tema" data-v="verde" aria-pressed="'+(D.cfg.tema==="verde")+'"><span class="amostra" style="background:#557a55"></span>Verde natural</button><button class="'+(D.cfg.tema==="rosa"?"on":"")+'" data-a="tema" data-v="rosa" aria-pressed="'+(D.cfg.tema==="rosa")+'"><span class="amostra" style="background:#ff5da2"></span>Rosa e preto</button></div></div>'+
+   '<div class="bloco"><h3>Seu nome</h3><p>Aparece na saudação da tela Hoje. Pode deixar em branco.</p><div class="add-row"><input class="field" data-f="cfg-nome" value="'+esc(D.cfg.nome)+'" aria-label="Seu nome ou apelido" maxlength="24" autocomplete="given-name" style="max-width:260px"></div></div>'+
    '<div class="bloco"><h3>Hemisfério</h3><p>Define as datas da Roda do Ano e o lado iluminado da lua no desenho.</p><div class="opcoes"><button class="'+(D.cfg.hemi==="sul"?"on":"")+'" data-a="hemi" data-v="sul">Sul</button><button class="'+(D.cfg.hemi==="norte"?"on":"")+'" data-a="hemi" data-v="norte">Norte</button></div></div>'+
-   '<div class="bloco"><h3>Check rápido</h3><p>Os botões que aparecem na tela Hoje, separados por vírgula.</p><div class="add-row"><input class="field" data-f="cfg-checks" value="'+esc(D.cfg.checks.join(", "))+'" aria-label="Itens do check rápido" maxlength="200"></div></div>'+
+   '<div class="bloco"><h3>Check rápido · hábitos</h3><p>Os hábitos que você marca na tela Hoje e que entram nos gráficos, separados por vírgula.</p><div class="add-row"><input class="field" data-f="cfg-checks" value="'+esc(D.cfg.checks.join(", "))+'" aria-label="Itens do check rápido" maxlength="200"></div></div>'+
    '<div class="bloco"><h3>Duração do ciclo</h3><p>Usada na previsão enquanto você ainda não tem dois inícios registrados.</p><div class="add-row"><input class="field" type="number" inputmode="numeric" min="15" max="60" data-f="cfg-ciclo" value="'+D.cfg.ciclo+'" aria-label="Duração média do ciclo, em dias" style="max-width:120px"><span style="align-self:center;color:var(--muted)">dias</span></div></div>'+
    '<div class="bloco"><h3>Usar como app</h3><p><b>iPhone:</b> no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. <b>Android:</b> no Chrome, toque nos três pontinhos e em “Instalar app” ou “Adicionar à tela inicial”. Depois de instalado, o planner abre mesmo sem internet.</p>'+(instalar?'<div class="opcoes"><button data-a="instalar">Instalar agora</button></div>':"")+"</div>"+
    '<div class="bloco"><h3>Cópia de segurança</h3><p>Tudo fica guardado só neste aparelho'+(total?" ("+total+(total===1?" dia registrado":" dias registrados")+")":"")+'. Para trocar de celular ou não perder nada, baixe uma cópia e abra no outro aparelho.</p><div class="opcoes"><button data-a="exportar">Baixar cópia</button><button data-a="importar">Abrir uma cópia</button></div><input type="file" id="arquivo" accept="application/json,.json" hidden></div>'+
@@ -1180,6 +1685,7 @@ function exemplo(){
   D.metas.forEach(function(m,i){if(!m.meta&&ex[i]){m.meta=ex[i][0];m.passo=ex[i][1];m.pct=ex[i][2]}});
   if(!D.posts.length)[[0,"Carrossel","Bruxaria natural pra quem trabalha o dia todo",1],[1,"Stories","Enquete: qual erva mora na sua cozinha?",0],[2,"Reel","Banho de ervas de meio de semana em 40 segundos",2],[3,"Carrossel","A roda do ano explicada sem complicação",0],[4,"Stories","Achadinhos de casa com link de afiliada",1],[6,"Reel","Revisão da semana e intenção pra próxima",0]].forEach(function(p){D.posts.push({id:novoId(),data:iso(soma(seg,p[0])),tipo:p[1],titulo:p[2],st:p[3]})});
   if(!D.ideias.length)D.ideias.push({id:novoId(),t:"Carrossel: 5 ervas que já moram na sua cozinha"});
+  exemploEvolucao();
   if(!iniciosDeCiclo().length){var ini=soma(h,-11);oDia(iso(ini)).ciclo={inicio:true,fluxo:true};[1,2,3].forEach(function(n){var x=oDia(iso(soma(ini,n)));x.ciclo=Object.assign(x.ciclo||{},{fluxo:true})})}
   gravar();
 }
@@ -1187,9 +1693,10 @@ function exemplo(){
 /* ================= desenhar e navegar ================= */
 var RENDER={hoje:renderHoje,semana:renderSemana,metas:renderMetas,conteudo:renderConteudo,lua:renderLua,roda:renderRoda,grimorio:renderGrimorio};
 function crescer(t){t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px"}
-function render(){RENDER[V.tela]();$$("#screen-"+V.tela+" textarea.auto").forEach(crescer)}
+function render(){RENDER[V.tela]();$$("#screen-"+V.tela+" textarea.auto").forEach(crescer);animar($("#screen-"+V.tela));V.anima=false}
 function irPara(t,semRolar){
   if(TELAS.indexOf(t)<0)t="hoje";
+  if(V.tela!==t)V.anima=true;
   V.tela=t;
   $$(".nav-btn").forEach(function(b){var on=b.dataset.screen===t;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   $$(".screen").forEach(function(s){s.classList.toggle("active",s.id==="screen-"+t)});
@@ -1217,12 +1724,13 @@ function aoEscrever(e){
   else if(f==="busca"){V.grimBusca=v;$("#grim-grid").innerHTML=gradeGrimorio();return}
   else if(f==="cfg-checks"){D.cfg.checks=v.split(",").map(function(x){return x.trim().slice(0,24)}).filter(Boolean).slice(0,10)}
   else if(f==="cfg-ciclo"){var n=parseInt(v,10);if(n>=15&&n<=60)D.cfg.ciclo=n}
-  else return;
+  else if(!evoEscrever(f,v,t))return;
   salvar();
 }
 function aoClicar(e){
   var b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;
   var a=b.dataset.a,v=b.dataset.v,id=b.dataset.id,i=+b.dataset.i,d,k,x;
+  if(evoClicar(a,v,id,b))return;
   switch(a){
    case "ajustes":V.ajustes=true;renderAjustes();var f=$("#ajustes .x-btn");if(f)f.focus();return;
    case "ajustes-fechar":V.ajustes=false;renderAjustes();render();return;
@@ -1231,7 +1739,7 @@ function aoClicar(e){
    case "instalar":if(instalar){instalar.prompt();instalar=null;renderAjustes()}return;
    case "exportar":exportar();return;
    case "importar":$("#arquivo").click();return;
-   case "exemplo":exemplo();V.ajustes=false;renderAjustes();irPara("hoje");toast("Exemplo carregado. Mude o que quiser.");return;
+   case "exemplo":exemplo();V.anima=true;V.ajustes=false;renderAjustes();irPara("hoje");toast("Exemplo carregado. Mude o que quiser.");return;
    case "apagar":if(confirm("Apagar tudo o que está guardado neste aparelho? Não tem como desfazer.")){D=vazio();cacheLua={};gravar();aplicarTema();V.ajustes=false;renderAjustes();irPara("hoje");toast("Tudo apagado. Planner em branco.")}return;
    case "bem-ok":D.cfg.bem=false;gravar();render();return;
    /* hoje */
@@ -1252,7 +1760,7 @@ function aoClicar(e){
    case "rev-salvar":gravar();render();toast("Revisão salva. Semana fechada com carinho.");return;
    case "rev-abrir":V.semana=v;V.diaSemana="";render();return;
    /* metas */
-   case "meta":d=D.metas[achar(D.metas,id)];if(!d)return;d.pct=Math.max(0,Math.min(100,d.pct+(+v)));gravar();x=b.closest(".goal");x.querySelector(".pct").textContent=d.pct+"%";x.querySelector(".bar i").style.width=d.pct+"%";
+   case "meta":d=D.metas[achar(D.metas,id)];if(!d)return;d.pct=Math.max(0,Math.min(100,d.pct+(+v)));guardaHist();gravar();x=b.closest(".goal");x.querySelector(".pct").textContent=d.pct+"%";x.querySelector(".bar i").style.width=d.pct+"%";
      k=D.metas.filter(function(m){return (m.meta||"").trim()});x=k.length?Math.round(k.reduce(function(s,m){return s+m.pct},0)/k.length):0;$("#media-metas").textContent=x+"%";$("#media-barra").style.width=x+"%";
      if(d.pct===100&&+v>0)toast("Meta concluída: "+d.area+". Celebre na lua cheia.");return;
    case "meta-add":D.metas.push({id:novoId(),area:"Nova meta",meta:"",passo:"",pct:0});gravar();render();x=$$(".goal .titulo");if(x.length)x[x.length-1].focus();return;
@@ -1328,19 +1836,23 @@ function iniciar(){
   $$(".nav-btn").forEach(function(b){b.addEventListener("click",function(){irPara(b.dataset.screen)})});
   document.addEventListener("click",aoClicar);
   document.addEventListener("input",aoEscrever);
-  document.addEventListener("change",function(e){if(e.target.id==="arquivo"){importar(e.target.files[0]);e.target.value=""}else if(e.target.tagName==="SELECT")aoEscrever(e)});
+  document.addEventListener("change",function(e){if(e.target.id==="arquivo"){importar(e.target.files[0]);e.target.value=""}else if(e.target.id==="visao-arq"){guardaImagem(e.target.files[0]);e.target.value=""}else if(e.target.tagName==="SELECT")aoEscrever(e)});
   document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&V.ritual!=null){V.ritual=null;gravar();renderRitual();render();return}
     if(e.key==="Escape"&&V.ajustes){V.ajustes=false;renderAjustes();render();return}
     if(e.key!=="Enter"&&e.key!==" ")return;
     var t=e.target;
     if(t.classList&&t.classList.contains("seg")){e.preventDefault();t.dispatchEvent(new MouseEvent("click",{bubbles:true}));return}
     if(e.key==="Enter"&&t.tagName==="TEXTAREA"&&t.classList.contains("auto")&&t.dataset.f!=="sem-foco"){e.preventDefault();t.blur();return}
     if(e.key!=="Enter"||t.tagName!=="INPUT")return;
+    if(t.id==="rit-hab-novo"){e.preventDefault();$('[data-a="rit-habito-novo"]').click();return}
     if(t.id==="post-titulo"){e.preventDefault();$('[data-a="post-add"]').click()}
     else if(t.id==="idea-input"){e.preventDefault();$('[data-a="ideia-add"]').click()}
     else if(t.dataset.f==="sem-tag"){t.blur()}
   });
   $("#ajustes").addEventListener("click",function(e){if(e.target.id==="ajustes"){V.ajustes=false;renderAjustes();render()}});
+  $("#ritual").addEventListener("click",function(e){if(e.target.id==="ritual"){V.ritual=null;gravar();renderRitual();render()}});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)focoBate()});
   window.addEventListener("resize",function(){$$("#screen-"+V.tela+" textarea.auto").forEach(crescer)});
   window.addEventListener("hashchange",function(){var t=location.hash.replace("#/","");if(t!==V.tela)irPara(t)});
   /* ao voltar para o app em outro dia, a tela Hoje acompanha a data */
