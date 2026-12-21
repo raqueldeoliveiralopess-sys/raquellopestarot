@@ -1,6 +1,6 @@
-// Planner Bruxa Natural 2027 — funciona sem internet depois da primeira visita.
+// Planner Cyber Bruxa — funciona sem internet depois da primeira visita.
 // A página é buscada na rede primeiro (para receber atualizações); imagens, ícones e fontes vêm do cache.
-const CACHE='planner-bn-v4';
+const CACHE='planner-bn-v5';
 const CASCA=['./','index.html','manifest.webmanifest','manifest-verde.webmanifest','icon-192.png','icon-512.png','icon-verde-192.png','icon-verde-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CASCA.map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(r.ok)return c.put(u,r);}).catch(()=>{})))));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('planner-bn-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

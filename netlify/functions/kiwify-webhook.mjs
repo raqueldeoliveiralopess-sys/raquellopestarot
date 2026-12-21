@@ -2,7 +2,7 @@
 //   Grimório Arcano: tabela assinantes (quem assina o Grimório entra no app do Grimório).
 //   Coven Physis (antes Coven Strix): tabela coven_assinantes, e o cadastro do COB com o mesmo e-mail é liberado ou pausado na hora
 //                (função coven_aplicar_assinatura, seção 14 do supabase/cob.sql).
-//   Planner Bruxa Natural 2027: não tem login nem tabela. A compra aprovada dispara um e-mail com o link do planner (PLANNER_URL)
+//   Planner Cyber Bruxa: não tem login nem tabela. A compra aprovada dispara um e-mail com o link do planner (PLANNER_URL)
 //                e os três bônus em PDF anexados, uma vez por compradora. A compra do order bump (Ritual da Lua Nova + 12 Fichas)
 //                dispara um segundo e-mail, com o PDF dele. Os PDFs ficam fora do repositório, num endereço reservado
 //                (PLANNER_PDFS_BASE). A área de membros da Kiwify continua entregando tudo, como segunda via.
@@ -16,7 +16,7 @@
 //   KIWIFY_COVEN_PRODUCT_ID    (opcional) id do produto do Coven (Coven Physis, antes Coven Strix). Sem ele, o aviso é reconhecido pelo checkout ou pelo nome do produto
 //   KIWIFY_COVEN_CHECKOUT      (opcional) códigos dos checkouts do Coven, separados por vírgula; padrão gBIjxOd (mensal) e hGoGdyA (anual)
 //   COB_URL                    (opcional) endereço do app do COB; padrão APP_URL + /cob/
-//   PLANNER_URL                endereço reservado do Planner Bruxa Natural. Fica só aqui, nas variáveis da Netlify: nunca no repositório,
+//   PLANNER_URL                endereço reservado do Planner Cyber Bruxa. Fica só aqui, nas variáveis da Netlify: nunca no repositório,
 //                              na página de vendas, em anúncio ou na bio. Sem ele, a compra do planner é registrada e nenhum e-mail sai
 //   PLANNER_PDFS_BASE          pasta reservada onde ficam os PDFs do planner (bônus e order bump), terminada em /. Também só aqui.
 //                              Sem ela, o e-mail do planner sai sem anexos e a compra do bump fica só registrada
@@ -80,7 +80,7 @@ export function ehCoven(c, env = process.env) {
   return /coven\s*(strix|physis)/i.test(c.produtoNome || '');   // o produto pode estar na Kiwify com o nome antigo ou com o novo
 }
 
-// O aviso é do Planner Bruxa Natural ('planner'), do order bump dele ('bump') ou de outro produto (null)?
+// O aviso é do Planner Cyber Bruxa ('planner'), do order bump dele ('bump') ou de outro produto (null)?
 // O bump é conferido antes: ele é comprado dentro do checkout do planner e pode chegar com o código desse checkout.
 export function ehPlanner(c, env = process.env) {
   const nome = c.produtoNome || '';
@@ -255,7 +255,7 @@ export function emailPlanner(nome, plannerUrl, comAnexos = false) {
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#EEF1EA"><tr><td align="center" style="padding:28px 16px">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background:#FFFFFF;border:1px solid #CBD5C6;border-radius:16px">
 <tr><td style="background:#16261C;border-radius:16px 16px 0 0;padding:22px 24px;text-align:center">
-<div style="font-family:Georgia,serif;font-size:13px;letter-spacing:3px;color:#C9B26B;text-transform:uppercase">Planner Bruxa Natural 2027</div>
+<div style="font-family:Georgia,serif;font-size:13px;letter-spacing:3px;color:#C9B26B;text-transform:uppercase">Planner Cyber Bruxa</div>
 <div style="font-family:Georgia,serif;font-size:26px;color:#F3EFD9;margin-top:6px">Seu planner chegou</div></td></tr>
 <tr><td style="padding:24px;font-size:15px;line-height:1.55">
 <p style="margin:0 0 14px">${ola}</p>
@@ -275,8 +275,8 @@ export function emailPlanner(nome, plannerUrl, comAnexos = false) {
 <p style="margin:0">Bom 2027, meu anjo.<br>Raquel Lopes</p></td></tr>
 <tr><td style="padding:14px 24px;border-top:1px solid #CBD5C6;font-size:12px;color:#5B6B60;text-align:center">Se o botão não abrir, copie este endereço: ${u}</td></tr>
 </table></td></tr></table></body></html>`;
-  const text = `${primeiro ? 'Oi, ' + primeiro + '!' : 'Oi!'}\n\nSua compra do Planner Bruxa Natural 2027 foi confirmada. Ele abre no navegador do celular, sem login e sem senha:\n${plannerUrl}\n\nDeixe na tela inicial: no Android, Chrome > três pontinhos > Adicionar à tela inicial. No iPhone, Safari > Compartilhar > Adicionar à Tela de Início.\n\nO que você escreve fica guardado no seu aparelho, não numa conta: de vez em quando, toque na engrenagem e em "Baixar cópia" pra ter um backup. Depois da primeira vez aberto, ele funciona sem internet.\n\n${bonusTxt}\n\nEste link é o seu acesso. Guarde este e-mail e, por favor, não repasse.\n\nBom 2027, meu anjo.\nRaquel Lopes`;
-  return { subject: 'Seu Planner Bruxa Natural 2027 chegou', html, text };
+  const text = `${primeiro ? 'Oi, ' + primeiro + '!' : 'Oi!'}\n\nSua compra do Planner Cyber Bruxa foi confirmada. Ele abre no navegador do celular, sem login e sem senha:\n${plannerUrl}\n\nDeixe na tela inicial: no Android, Chrome > três pontinhos > Adicionar à tela inicial. No iPhone, Safari > Compartilhar > Adicionar à Tela de Início.\n\nO que você escreve fica guardado no seu aparelho, não numa conta: de vez em quando, toque na engrenagem e em "Baixar cópia" pra ter um backup. Depois da primeira vez aberto, ele funciona sem internet.\n\n${bonusTxt}\n\nEste link é o seu acesso. Guarde este e-mail e, por favor, não repasse.\n\nBom 2027, meu anjo.\nRaquel Lopes`;
+  return { subject: 'Seu Planner Cyber Bruxa chegou', html, text };
 }
 
 export function emailBump(nome) {
@@ -286,7 +286,7 @@ export function emailBump(nome) {
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#EEF1EA"><tr><td align="center" style="padding:28px 16px">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background:#FFFFFF;border:1px solid #CBD5C6;border-radius:16px">
 <tr><td style="background:#16261C;border-radius:16px 16px 0 0;padding:22px 24px;text-align:center">
-<div style="font-family:Georgia,serif;font-size:13px;letter-spacing:3px;color:#C9B26B;text-transform:uppercase">Planner Bruxa Natural 2027</div>
+<div style="font-family:Georgia,serif;font-size:13px;letter-spacing:3px;color:#C9B26B;text-transform:uppercase">Planner Cyber Bruxa</div>
 <div style="font-family:Georgia,serif;font-size:24px;color:#F3EFD9;margin-top:6px">Seu Ritual da Lua Nova chegou</div></td></tr>
 <tr><td style="padding:24px;font-size:15px;line-height:1.55">
 <p style="margin:0 0 14px">${ola}</p>
@@ -343,7 +343,7 @@ async function tratarBump(c, body) {
   return r === 'sem BREVO_API_KEY' ? json(200, { ok: true, produto: 'planner-bump', material: r }) : json(502, { erro: 'não consegui enviar o material do order bump' });
 }
 
-// Aviso do Planner Bruxa Natural ou do order bump dele. Nunca mexe nas assinaturas do Grimório nem do Coven.
+// Aviso do Planner Cyber Bruxa ou do order bump dele. Nunca mexe nas assinaturas do Grimório nem do Coven.
 async function tratarPlanner(c, body, qual) {
   if (qual === 'bump') return tratarBump(c, body);
   if (!c.email || !c.status) { await logEvento(c, 'planner · ignorado: sem e-mail ou evento sem efeito', body); return json(200, { ok: true, produto: 'planner', ignorado: true }); }

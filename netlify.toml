@@ -71,21 +71,21 @@
   status = 302
   force = true
 
-# A página de vendas do Planner Bruxa Natural 2027 mora em um site próprio (plannerbruxanatural2027.netlify.app).
+# A página de vendas do Planner Cyber Bruxa mora em um site próprio (plannercyberbruxa.netlify.app).
 # O código-fonte fica guardado em planner-vendas/, mas este site não o serve.
 [[redirects]]
   from = "/planner-vendas"
-  to = "https://plannerbruxanatural2027.netlify.app/"
+  to = "https://plannercyberbruxa.netlify.app/"
   status = 302
   force = true
 
 [[redirects]]
   from = "/planner-vendas/*"
-  to = "https://plannerbruxanatural2027.netlify.app/"
+  to = "https://plannercyberbruxa.netlify.app/"
   status = 302
   force = true
 
-# O código do aplicativo Planner Bruxa Natural 2027 fica guardado em planner-app/, mas este site NÃO o serve:
+# O código do aplicativo Planner Cyber Bruxa fica guardado em planner-app/, mas este site NÃO o serve:
 # o planner mora em um site próprio, de endereço reservado (não escreva o endereço aqui). Quem tentar abrir a pasta
 # por este site volta para o início.
 [[redirects]]
