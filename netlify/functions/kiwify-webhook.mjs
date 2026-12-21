@@ -87,7 +87,8 @@ export function ehPlanner(c, env = process.env) {
   if (/ritual\s+da\s+lua\s+nova/i.test(nome)) return 'bump';
   const id = env.KIWIFY_PLANNER_PRODUCT_ID;
   if (id && c.produto) return c.produto === id ? 'planner' : null;
-  if (/planner\s+bruxa\s+natural/i.test(nome)) return 'planner';
+  // o planner mudou de nome em 21/12/2026 (era "Bruxa Natural"); os dois nomes valem, para nenhuma compra ficar sem entrega
+  if (/planner\s+(cyber\s+bruxa|bruxa\s+natural)/i.test(nome)) return 'planner';
   const lista = (v, padrao) => String(v || padrao).toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
   const ck = c.checkout ? String(c.checkout).toLowerCase().replace(/[?#].*$/, '').replace(/^.*\//, '') : '';
   if (ck && lista(env.KIWIFY_PLANNER_BUMP_CHECKOUT, 'cJZT146').includes(ck)) return 'bump';
