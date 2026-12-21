@@ -99,3 +99,17 @@
   to = "/"
   status = 302
   force = true
+
+# O Provador (closet pessoal da Raquel) mora em um site próprio, de endereço reservado (não escreva o endereço aqui).
+# Aqui fica só o código, sem as fotos dela. Quem tentar abrir a pasta por este site volta para o início.
+[[redirects]]
+  from = "/provador-app"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/provador-app/*"
+  to = "/"
+  status = 302
+  force = true
