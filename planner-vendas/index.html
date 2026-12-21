@@ -140,7 +140,9 @@
   .preco-l{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
   .preco-l s{color:var(--t2); font-size:1rem}
   .preco-l strong{font-size:2.6rem; font-weight:600; letter-spacing:-.04em; line-height:1}
-  .preco-n{color:var(--muted); font-size:.84rem; margin-top:4px}
+  .preco-l strong small{font-size:.46em; letter-spacing:-.01em; margin-right:2px}
+  .preco-n{color:var(--muted); font-size:.88rem; margin-top:5px}
+  .preco-n b{color:var(--ink); font-weight:600}
   .preco-a{color:var(--acc-d); font-weight:600; font-size:.92rem; margin:10px 0 16px}
   .compra .cta{width:100%; padding-inline:14px}
   .compra .micro{text-align:center}
@@ -293,7 +295,9 @@
   .stack-total s{font-size:1.2rem; color:var(--t2); text-decoration-color:var(--acc); text-decoration-thickness:2px}
   .price-old{color:var(--muted); font-size:.98rem; margin-top:24px}
   .price-big{font-weight:600; font-size:4.4rem; letter-spacing:-.05em; line-height:1; margin-top:2px}
-  .price-big small{font-size:.5em; letter-spacing:-.03em}
+  .price-big small{font-size:.36em; letter-spacing:-.02em}
+  .price-vista{color:var(--muted); font-size:.96rem; margin-top:6px}
+  .price-vista b{color:var(--ink); font-weight:600}
   .save{display:inline-block; margin-top:10px; background:var(--ink); color:#fff; border-radius:999px; padding:3px 14px; font-family:var(--pixel); font-size:1rem; letter-spacing:.12em; text-transform:uppercase}
   .relogio-caixa{margin-top:14px; background:var(--ink); color:#fff; border-radius:14px; padding:12px 16px; font-family:var(--pixel); font-size:1.08rem; letter-spacing:.1em; text-transform:uppercase; line-height:1.25}
   .relogio-caixa span{display:block; color:#ff9ec6}
@@ -332,7 +336,8 @@
     transition:transform .5s var(--ease), opacity .4s}
   .taskbar.oculta{transform:translateY(140%); opacity:0; pointer-events:none}
   .taskbar .price{line-height:1.15; min-width:0}
-  .taskbar .price strong{font-weight:600; font-size:1.2rem; letter-spacing:-.03em}
+  .taskbar .price strong{font-weight:600; font-size:1.08rem; letter-spacing:-.03em; white-space:nowrap}
+  .taskbar .price .av{color:var(--muted); font-size:.74rem; margin-left:6px; white-space:nowrap}
   .taskbar .price s{color:var(--t2); font-size:.78rem; margin-left:6px}
   .taskbar .until{display:block; font-family:var(--pixel); font-size:.92rem; letter-spacing:.06em; text-transform:uppercase; color:var(--acc-d); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .taskbar .cta{flex:none; padding:11px 18px; min-height:46px; font-size:.92rem; white-space:nowrap}
@@ -466,8 +471,8 @@ fbq('track','PageView');
     </figure>
     <div class="hero-compra">
       <div class="compra entra" style="--d:.75s">
-        <p class="preco-l"><s>R$ 97</s><strong>R$ 47</strong></p>
-        <p class="preco-n">uma vez só</p>
+        <p class="preco-l"><s>R$ 97</s><strong><small>11x de</small> R$ 5,22</strong></p>
+        <p class="preco-n">no cartão, ou <b>R$ 47 à vista</b> · compra única</p>
         <p class="preco-a">Sem mensalidade. Preço do lote de fundadoras até 31/12; em 01/01 o preço sobe.</p>
         <a class="cta cta-checkout" href="#oferta">Quero meu Planner 2027 — R$&nbsp;47&nbsp;♥</a>
         <p class="micro">Pix ou cartão · 7 dias de garantia</p>
@@ -704,7 +709,8 @@ fbq('track','PageView');
           </ul>
           <p class="stack-total"><span>Tudo isso somado</span><s>R$ 170</s></p>
           <p class="price-old">no lote de fundadoras, até 31/12</p>
-          <p class="price-big"><small>R$</small> 47</p>
+          <p class="price-big"><small>11x de R$</small> 5,22</p>
+          <p class="price-vista">no cartão, ou <b>R$ 47 à vista</b></p>
           <p class="save">Você economiza R$ 123</p>
           <p class="relogio-caixa" data-relogio-caixa>Lote de fundadoras<span data-relogio>até 31/12</span></p>
           <p class="micro">Pagamento único, sem mensalidade · Menos de R$ 0,13 por dia em 2027 · Pix ou cartão</p>
@@ -780,7 +786,7 @@ fbq('track','PageView');
 </footer>
 
 <div class="taskbar oculta" id="taskbar">
-  <div class="price"><strong>R$ 47</strong><s>R$ 97</s><span class="until" data-relogio="curto">até 31/12</span></div>
+  <div class="price"><strong>11x R$ 5,22</strong><span class="av">ou R$ 47</span><span class="until" data-relogio="curto">até 31/12</span></div>
   <a class="cta cta-checkout" href="#oferta">Quero meu Planner&nbsp;♥</a>
 </div>
 
