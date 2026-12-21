@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#12051c" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#fff7fb" />
 <meta name="description" content="Planner Bruxa Natural 2027 — rotina, metas, ciclo, lua, sabbaths e grimório num aplicativo que abre direto no celular. Lote de fundadoras por R$ 47 até 31/12." />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="pt_BR" />
@@ -20,445 +20,405 @@
 <title>Planner Bruxa Natural 2027 — organizado pelos sabbaths</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-640.webp 640w, img/hero.webp 1000w" imagesizes="(max-width:860px) 92vw, 520px" />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,700;1,800&family=VT323&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-640.webp 640w, img/hero.webp 1000w" imagesizes="(max-width:860px) 92vw, 480px" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@1,500;1,600&family=VT323&display=swap" rel="stylesheet" />
+<script>document.documentElement.className+=" js";</script>
 <style>
+  /* Página clara e arejada, com movimento: o texto sobe ao aparecer, o título entra palavra por palavra,
+     o fundo tem manchas de cor que derivam devagar e uma faixa corre com os nomes das telas e dos sabás.
+     O Y2K fica em poucos lugares, de propósito: as janelinhas (foto do topo, oferta e resultado da roda),
+     o celular flip, a roda, a fonte pixel nas etiquetas e os botões com brilho de gel. */
   :root{
-    --bg:#0b0410; --bg2:#1a0722; --plum:#2b0a33;
-    --ink:#fff5fa; --muted:#e8c9da; --dark:#24101e;
-    --pink:#ff5da2; --hot:#ff2e88; --soft:#ffd0e4; --pale:#fff0f6; --lilac:#c9a7eb;
-    --silver:#e9e9f2; --line:rgba(255,93,162,.45);
+    color-scheme:light;
+    --bg:#fff7fb; --ink:#24101e; --muted:#6d5463; --t2:#a8899b;
+    --acc:#e0116b; --acc-d:#b30d57; --pink:#ff5da2; --soft:#ffd0e4; --pale:#fff0f6; --lilac:#d9c2ff;
+    --line:rgba(36,16,30,.12); --card:rgba(255,255,255,.78);
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --pixel:"VT323","Courier New",monospace;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --sombra:0 18px 44px -18px rgba(179,13,87,.28), 0 2px 6px rgba(36,16,30,.05);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
   body{
-    margin:0; color:var(--ink); overflow-x:hidden;
-    font-family:Tahoma,Verdana,system-ui,sans-serif; font-size:17px; line-height:1.55;
-    background:
-      radial-gradient(700px 420px at 88% -40px, rgba(255,46,136,.30), transparent 65%),
-      radial-gradient(760px 520px at -120px 34%, rgba(122,44,191,.34), transparent 65%),
-      radial-gradient(rgba(255,93,162,.16) 1px, transparent 1.4px),
-      linear-gradient(180deg,#12051c, var(--bg) 30%, #160722 70%, var(--bg));
-    background-size:auto,auto,22px 22px,auto;
-    padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    margin:0; color:var(--ink); background:var(--bg); overflow-x:hidden;
+    font-family:var(--sans); font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
   }
   img{max-width:100%; display:block}
-  a{color:var(--soft)}
+  a{color:var(--acc-d)}
+  h1,h2,h3,p{margin:0}
   .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
-  section{padding:70px 0; position:relative}
-  .pixel{font-family:"VT323",monospace; letter-spacing:.06em}
-  .chrome,h1,h2{
-    font-family:"Playfair Display",Georgia,serif; font-style:italic; font-weight:800; line-height:1.04; margin:0;
-    background:linear-gradient(180deg,#fff 0%,#f4f4fb 28%,#9a9ab5 48%,#fff 55%,#c7c7dd 72%,#7d7d99 100%);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    filter:drop-shadow(0 2px 0 rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(255,93,162,.28));
+  .pixel{font-family:var(--pixel); letter-spacing:.04em}
+  :focus-visible{outline:2px solid var(--ink); outline-offset:3px; border-radius:6px}
+  .pula{position:absolute; left:-999px; top:0; background:var(--ink); color:#fff; padding:10px 16px; z-index:99; border-radius:0 0 10px 0}
+  .pula:focus{left:0}
+
+  /* ===== fundo: manchas de cor que derivam ===== */
+  .aurora{position:absolute; inset:0 0 auto 0; height:1500px; overflow:hidden; pointer-events:none; z-index:-1;
+    -webkit-mask-image:linear-gradient(#000 60%,transparent); mask-image:linear-gradient(#000 60%,transparent)}
+  .aurora i{position:absolute; border-radius:50%; filter:blur(70px); opacity:.6; will-change:transform}
+  .aurora i:nth-child(1){width:520px; height:520px; left:-160px; top:-120px; background:#ffc2dc}
+  .aurora i:nth-child(2){width:460px; height:460px; right:-150px; top:200px; background:var(--lilac)}
+  .aurora i:nth-child(3){width:520px; height:520px; left:10%; top:760px; background:#ffd9c7; opacity:.5}
+  /* um feixe de luz que atravessa o topo, como sol entrando pela janela */
+  .luz{position:absolute; top:-6%; left:-30%; width:160%; height:900px; pointer-events:none; opacity:.55;
+    background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.85) 46%,transparent 54%,transparent 60%,rgba(255,255,255,.5) 64%,transparent 70%)}
+
+  /* ===== faixa do lote e cabeçalho ===== */
+  .faixa-topo{background:var(--ink); color:#fff; text-align:center; padding:7px 10px; font-family:var(--pixel); font-size:1.02rem; letter-spacing:.05em; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .faixa-topo b{color:#ff9ec6; font-weight:400; margin-right:8px}
+  .topo{padding:12px 12px 0; position:relative; z-index:40}
+  .topo-in{max-width:1120px; margin:0 auto; display:flex; align-items:center; gap:14px; padding:8px 8px 8px 20px;
+    background:var(--card); border:1px solid rgba(255,255,255,.9); border-radius:999px; box-shadow:var(--sombra);
+    -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3)}
+  .marca{font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.12rem; color:var(--ink); text-decoration:none; white-space:nowrap; margin-right:auto}
+  .marca span{color:var(--acc); font-style:normal; margin-right:4px}
+  .topo-nav{display:none; gap:26px}
+  .topo-nav a{color:var(--muted); text-decoration:none; font-size:.94rem; font-weight:500; transition:color .2s}
+  .topo-nav a:hover{color:var(--ink)}
+
+  /* ===== botões: gel rosa, o brilho do Y2K ===== */
+  .cta{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; text-align:center; cursor:pointer;
+    font:600 1.02rem/1.25 var(--sans); color:#fff; text-decoration:none; border:0; border-radius:999px;
+    padding:16px 28px; min-height:56px; -webkit-tap-highlight-color:transparent;
+    background:linear-gradient(180deg,#ff6aab,var(--acc) 62%,#c70d5e);
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.12), 0 12px 26px -10px rgba(224,17,107,.6);
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), filter .25s;
   }
-  h2{font-size:clamp(2.1rem,5.4vw,3.4rem); text-align:center; padding-bottom:.12em}
-  h2 .pink,.pinkword{
-    background:linear-gradient(180deg,#ffe3f0,#ff8fbe 38%,#ff2e88 55%,#ffb3d1 78%,#e0116b);
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-  }
-  .lede{text-align:center; color:var(--muted); max-width:720px; margin:14px auto 0; font-size:1.06rem}
-  .spark{text-align:center; color:var(--pink); letter-spacing:.7em; font-size:.95rem; margin-bottom:12px; text-shadow:0 0 12px rgba(255,46,136,.8)}
-  .orbit{position:relative}
-  .orbit::after{content:""; position:absolute; inset:auto -2% -6px -2%; height:52%; border:1.5px solid rgba(255,143,190,.55); border-radius:50%; transform:rotate(-3deg); pointer-events:none}
+  .cta:hover{transform:translateY(-2px); filter:brightness(1.05); box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.12), 0 18px 30px -12px rgba(224,17,107,.7)}
+  .cta:active{transform:translateY(1px) scale(.985)}
+  .cta.pq{padding:10px 18px; min-height:44px; font-size:.9rem; white-space:nowrap}
+  .micro{color:var(--muted); font-size:.86rem; margin-top:12px}
+  .micro b{color:var(--ink)}
+
+  /* ===== etiqueta e títulos ===== */
+  .olho{display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-family:var(--pixel); font-size:1.12rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:16px}
+  .olho::before{content:"♥"; color:var(--acc); font-size:.8em; letter-spacing:0}
+  .olho i{font-style:normal; color:var(--t2)}
+  h1,h2{font-family:var(--sans); font-weight:600; letter-spacing:-.035em; line-height:1.02; color:var(--ink); text-wrap:balance}
+  h1{font-size:clamp(2.5rem,11vw,4.5rem)}
+  h2{font-size:clamp(2.05rem,8.6vw,3.3rem)}
+  h1 em,h2 em,.pinkword{font-family:var(--serif); font-style:italic; font-weight:500; letter-spacing:-.02em; color:var(--acc)}
+  h2 .apaga{color:var(--t2)}
+  .lede{color:var(--muted); font-size:1.04rem; margin-top:16px; max-width:36em}
+  .lede b{color:var(--ink)}
+  section{padding:74px 0; position:relative}
+  .sec-linha{border-top:1px solid var(--line)}
 
   /* ===== janelinha XP ===== */
-  .win{
-    background:#f3d9e8; color:var(--dark); border:2px solid #5b1140; border-radius:10px 10px 8px 8px;
-    box-shadow:0 24px 60px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.5); overflow:hidden;
-  }
-  .win-bar{
-    display:flex; align-items:center; gap:8px; padding:7px 10px; color:#fff; font-weight:700; font-size:.9rem;
-    background:linear-gradient(180deg,#ff9ec6 0%,#ff5da2 32%,#e0116b 78%,#b30d57 100%);
-    text-shadow:0 1px 2px rgba(0,0,0,.5); letter-spacing:.02em;
-  }
-  .win-bar .ico{font-size:.95rem}
+  .win{background:#fff; color:var(--ink); border:1.5px solid #8a0f4f; border-radius:12px 12px 10px 10px; overflow:hidden; box-shadow:0 26px 50px -22px rgba(138,15,79,.5)}
+  .win-bar{display:flex; align-items:center; gap:8px; padding:7px 10px; color:#fff; font-weight:600; font-size:.86rem; letter-spacing:.01em;
+    background:linear-gradient(180deg,#ff8fbe,var(--acc))}
   .win-bar .title{flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .win-btns{display:flex; gap:5px}
-  .win-btns i{
-    width:24px; height:22px; display:grid; place-items:center; font-style:normal; font-size:.78rem; line-height:1;
-    background:linear-gradient(180deg,#ffd0e4,#ff7fb4); border:1.5px solid rgba(255,255,255,.85); border-radius:4px;
-    box-shadow:inset 0 1px 0 #fff, 0 1px 3px rgba(0,0,0,.35); color:#fff; text-shadow:0 1px 1px rgba(0,0,0,.5);
-  }
-  .win-btns i.x{background:linear-gradient(180deg,#ffb199,#f04b3a)}
+  .win-btns i{width:22px; height:20px; display:grid; place-items:center; font-style:normal; font-size:.7rem; line-height:1; color:#fff;
+    background:rgba(255,255,255,.26); border:1px solid rgba(255,255,255,.75); border-radius:4px}
+  .win-btns i.x{background:#f0627a}
   .win-body{padding:22px}
-  .bevel{
-    background:linear-gradient(180deg,#fff6fa,#ffd9e9); border:2px solid; border-color:#fff #b98aa5 #b98aa5 #fff;
-    box-shadow:inset 1px 1px 0 #fff; color:var(--dark);
-  }
 
-  .cta{
-    display:inline-flex; align-items:center; justify-content:center; gap:10px; text-align:center;
-    background:linear-gradient(180deg,#ff9ec6,#ff2e88 55%,#d10f6b); color:#fff; text-decoration:none;
-    font-weight:700; font-size:1.08rem; padding:17px 32px; border-radius:999px; min-height:58px; cursor:pointer;
-    border:2px solid #ffb3d1; box-shadow:0 12px 32px rgba(255,46,136,.45), inset 0 2px 0 rgba(255,255,255,.65), inset 0 -3px 0 rgba(0,0,0,.18);
-    text-shadow:0 1px 2px rgba(0,0,0,.35);
-  }
-  .cta:active{transform:translateY(1px)}
-  .micro{color:var(--muted); font-size:.92rem; margin-top:14px}
-  .micro b{color:var(--soft)}
+  /* ===== topo ===== */
+  .hero{padding:34px 0 46px}
+  .hero-grid{display:grid; gap:28px}
+  .hero .sub{color:var(--muted); font-size:1.06rem; margin-top:20px; max-width:34em}
+  .hero .sub b{color:var(--ink); font-weight:600}
+  .w{display:inline-block}
+  .hero-fig{margin:0 auto; max-width:440px; width:100%; position:relative}
+  .hero-fig .win-body{padding:0}
+  .hero-fig img{aspect-ratio:4/5; object-fit:cover; width:100%; height:auto}
+  .hero-fig figcaption{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:8px 14px; font-family:var(--pixel); font-size:1rem; color:#8a0f4f; background:var(--pale); word-break:break-all}
+  .selo{position:absolute; z-index:2; background:var(--card); border:1px solid #fff; border-radius:16px; padding:9px 14px; box-shadow:var(--sombra);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); line-height:1.15; white-space:nowrap}
+  .selo small{display:block; font-family:var(--pixel); font-size:.88rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .selo b{font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.08rem; color:var(--ink)}
+  .selo.s1{left:-10px; bottom:22%}
+  .selo.s2{right:-10px; top:20%}
 
-  /* ===== hero / desktop ===== */
-  .desktop-top{
-    display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:18px 0 0;
-    font-family:"VT323",monospace; font-size:1.05rem; color:var(--soft);
-  }
-  .desktop-top .folder{display:inline-flex; align-items:center; gap:8px}
-  .desktop-top .handle{margin-left:auto; border:1.5px solid var(--line); border-radius:999px; padding:3px 16px; font-family:Tahoma,sans-serif; font-size:.85rem}
-  .hero{padding:36px 0 66px}
-  .hero-grid{display:grid; grid-template-columns:1.02fr .98fr; gap:46px; align-items:center}
-  .hero h1{font-size:clamp(2.5rem,6.2vw,4.3rem); padding-bottom:.14em}
-  .hero .sub{color:var(--muted); font-size:1.13rem; margin:20px 0 28px; max-width:34em}
-  .hero .sub b{color:#fff}
-  .hero figure{margin:0; transform:rotate(1.2deg)}
-  .hero .win-body{padding:0}
-  .hero figure img{aspect-ratio:4/5; object-fit:cover; width:100%}
-  .hero figcaption{
-    display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:10px 16px; word-break:break-all; background:var(--pale);
-    font-family:"VT323",monospace; font-size:1.05rem; color:#8a0f4f;
-  }
-  .countdown{display:flex; gap:9px; margin-top:26px; flex-wrap:wrap}
-  .countdown-note{width:100%; color:var(--soft); font-family:"VT323",monospace; font-size:1.12rem}
-  .countdown .cell{min-width:72px; padding:9px 8px 7px; text-align:center; border-radius:6px}
-  .countdown .num{font-family:"VT323",monospace; font-size:1.9rem; line-height:1; color:#b30d57}
-  .countdown .lab{font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:#7a4a63; margin-top:3px}
+  .compra{background:var(--card); border:1px solid #fff; border-radius:26px; padding:20px 20px 18px; box-shadow:var(--sombra)}
+  .preco-l{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+  .preco-l s{color:var(--t2); font-size:1rem}
+  .preco-l strong{font-size:2.6rem; font-weight:600; letter-spacing:-.04em; line-height:1}
+  .preco-n{color:var(--muted); font-size:.84rem; margin-top:4px}
+  .preco-a{color:var(--acc-d); font-weight:600; font-size:.92rem; margin:10px 0 16px}
+  .compra .cta{width:100%; padding-inline:14px}
+  .compra .micro{text-align:center}
+  .countdown{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px solid var(--line)}
+  .countdown-note{width:100%; color:var(--muted); font-family:var(--pixel); font-size:1.02rem; letter-spacing:.04em}
+  .countdown .cell{flex:1; min-width:0; text-align:center; padding:7px 4px 5px; border-radius:10px; background:var(--ink); color:#fff}
+  .countdown .num{font-family:var(--pixel); font-size:1.75rem; line-height:1; color:#ff9ec6}
+  .countdown .lab{font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:#d9c3d0; margin-top:2px}
+  .nota-bonus{background:var(--card); border:1px solid #fff; border-radius:18px; padding:13px 16px; font-size:.9rem; color:var(--muted); box-shadow:0 2px 6px rgba(36,16,30,.04); margin-top:14px}
+  .nota-bonus b{color:var(--ink)}
+  .selos{list-style:none; display:flex; flex-wrap:wrap; gap:6px 18px; padding:0; margin:18px 0 0;
+    font-family:var(--pixel); font-size:1.02rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .selos li::before{content:"♥ "; color:var(--acc); font-size:.75em}
 
-  /* ===== cartões rosa (refs) ===== */
-  .pain-list{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:44px}
-  .pink-card{background:var(--pale); color:var(--dark); border:2.5px solid var(--pink); border-radius:22px; padding:0 24px 24px; box-shadow:0 18px 40px rgba(0,0,0,.45)}
-  .pink-card .pill{
-    display:inline-block; margin:-2px 0 0 -8px; transform:translateY(-50%);
-    background:linear-gradient(180deg,#ff9ec6,#ff5da2); color:#2b0a1e; font-weight:700;
-    border-radius:999px; padding:8px 20px; font-size:.95rem; box-shadow:0 6px 16px rgba(255,46,136,.4);
-  }
-  .pink-card p{margin:2px 0 0; color:#4a2438}
-  .pink-card p b{color:#8a0f4f}
-  .pain-close{text-align:center; font-size:1.18rem; max-width:780px; margin:42px auto 0; color:var(--muted)}
-  .pain-close b{color:#fff}
+  /* ===== faixa que corre ===== */
+  .faixa{background:var(--acc); color:#fff; overflow:hidden; white-space:nowrap; padding:11px 0; font-family:var(--pixel); font-size:1.15rem; letter-spacing:.2em; text-transform:uppercase;
+    border-block:1px solid #ff8fbe}
+  .faixa-in{display:inline-flex; width:max-content; will-change:transform}
+  .faixa-in span{padding:0 18px}
+  .faixa-in span::after{content:"✦"; margin-left:36px; opacity:.75; letter-spacing:0}
 
-  .turn-grid{display:grid; grid-template-columns:.92fr 1.08fr; gap:46px; align-items:center}
-  .turn h2{text-align:left}
-  .turn p{color:var(--muted); font-size:1.08rem}
-  .turn p b{color:#fff}
-  .sig{font-family:"Playfair Display",serif; font-style:italic; font-weight:700; font-size:1.5rem; color:var(--soft); margin-top:24px}
-  .sig small{display:block; font-family:"VT323",monospace; font-style:normal; color:var(--pink); font-size:1.05rem; margin-top:2px}
-
-  /* ===== planner: celular flip ===== */
-  .tabs{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:40px 0 38px}
-  .tab{
-    font:inherit; font-weight:700; font-size:.94rem; cursor:pointer; min-height:48px; padding:11px 18px; border-radius:8px;
-    background:linear-gradient(180deg,#fff6fa,#ffd9e9); color:#5b1140; border:2px solid; border-color:#fff #b98aa5 #b98aa5 #fff;
-    box-shadow:0 4px 0 rgba(0,0,0,.35);
-  }
-  .tab[aria-selected="true"]{background:linear-gradient(180deg,#ff9ec6,#ff2e88); color:#fff; border-color:#ffd0e4 #8a0f4f #8a0f4f #ffd0e4; text-shadow:0 1px 2px rgba(0,0,0,.4)}
-  .screen-stage{display:grid; grid-template-columns:370px 1fr; gap:48px; align-items:center; max-width:940px; margin:0 auto}
-  .flip{width:340px; max-width:86vw; margin:0 auto; filter:drop-shadow(0 34px 44px rgba(0,0,0,.65))}
-  .flip-top{
-    background:linear-gradient(145deg,#ffc2dc,#ff7fb4 45%,#e84d95 80%,#ff9ec6);
-    border:2px solid #ffb3d1; border-radius:44px 44px 26px 26px; padding:20px 20px 14px; position:relative;
-    box-shadow:inset 0 3px 0 rgba(255,255,255,.8), inset 0 -8px 18px rgba(138,15,79,.35);
-  }
-  .flip-top::before{content:"♥  ✦  ♥"; position:absolute; top:7px; left:0; right:0; text-align:center; color:#fff; font-size:.72rem; letter-spacing:.5em; text-shadow:0 1px 3px rgba(138,15,79,.7)}
-  .flip-screen{
-    margin-top:14px; background:#0a110d; border:3px solid #3a2440; border-radius:14px;
-    padding:0; overflow:hidden; aspect-ratio:360/640; position:relative;
-    box-shadow:0 0 0 2px rgba(255,255,255,.4);
-  }
-  .flip-screen img{display:block; width:100%; height:100%; object-fit:cover; object-position:top center}
-  .flip-hinge{
-    height:26px; margin:0 26px; background:linear-gradient(180deg,#ff9ec6,#d63d84 55%,#a81c60);
-    border-left:2px solid #ffb3d1; border-right:2px solid #ffb3d1; display:grid; place-items:center;
-    color:#fff; font-size:.85rem; text-shadow:0 1px 3px rgba(0,0,0,.45);
-  }
-  .flip-bottom{
-    background:linear-gradient(160deg,#ffb3d1,#ff7fb4 50%,#e84d95); border:2px solid #ffb3d1;
-    border-radius:22px 22px 40px 40px; padding:16px 34px 20px;
-    box-shadow:inset 0 3px 0 rgba(255,255,255,.75), inset 0 -8px 18px rgba(138,15,79,.35);
-  }
+  /* ===== as telas ===== */
+  .tabs{display:flex; gap:8px; overflow-x:auto; margin:26px -20px 6px; padding:4px 20px 12px; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto; scroll-snap-align:center; white-space:nowrap; cursor:pointer; font:500 .94rem var(--sans); min-height:44px; padding:9px 17px; border-radius:999px;
+    background:#fff; color:var(--ink); border:1px solid var(--line); transition:background .25s, color .25s, border-color .25s, transform .25s var(--ease)}
+  .tab:hover{transform:translateY(-1px)}
+  .tab[aria-selected="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .tabs-hint{text-align:center; color:var(--t2); font-family:var(--pixel); font-size:1rem; letter-spacing:.06em; margin:0 0 14px}
+  .screen-stage{display:grid; gap:22px}
+  .screen-copy h3{font-size:clamp(1.55rem,6.4vw,2.2rem); font-weight:600; letter-spacing:-.03em; line-height:1.08}
+  .screen-copy p{color:var(--muted); font-size:1.02rem; margin-top:12px}
+  .screen-copy .pixel{color:var(--acc); font-size:1.08rem}
+  .palco{position:relative; overflow:hidden; border-radius:30px; padding:30px 14px 22px;
+    background:linear-gradient(160deg,#ffe0ee,#ffc2dc 45%,#e6d4ff)}
+  .palco::before{content:""; position:absolute; inset:-20% -40%; pointer-events:none;
+    background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 48%,transparent 56%)}
+  .flip{position:relative; width:300px; max-width:82%; margin:0 auto; filter:drop-shadow(0 26px 30px rgba(138,15,79,.35))}
+  .flip-top{background:linear-gradient(145deg,#ffc2dc,#ff7fb4 45%,#e84d95 80%,#ff9ec6); border:2px solid #ffb3d1; border-radius:42px 42px 24px 24px; padding:20px 18px 14px; position:relative;
+    box-shadow:inset 0 3px 0 rgba(255,255,255,.8), inset 0 -8px 18px rgba(138,15,79,.3)}
+  .flip-top::before{content:"♥  ✦  ♥"; position:absolute; top:6px; left:0; right:0; text-align:center; color:#fff; font-size:.7rem; letter-spacing:.5em}
+  .flip-screen{margin-top:12px; background:#0a110d; border:3px solid #3a2440; border-radius:14px; overflow:hidden; aspect-ratio:360/640; position:relative; box-shadow:0 0 0 2px rgba(255,255,255,.4)}
+  .flip-screen img{width:100%; height:100%; object-fit:cover; object-position:top center}
+  .flip-hinge{height:24px; margin:0 26px; background:linear-gradient(180deg,#ff9ec6,#d63d84 55%,#a81c60); border-inline:2px solid #ffb3d1; display:grid; place-items:center; color:#fff; font-size:.8rem}
+  .flip-bottom{background:linear-gradient(160deg,#ffb3d1,#ff7fb4 50%,#e84d95); border:2px solid #ffb3d1; border-radius:22px 22px 36px 36px; padding:12px 32px 14px;
+    box-shadow:inset 0 3px 0 rgba(255,255,255,.75), inset 0 -8px 18px rgba(138,15,79,.3)}
   .keypad{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
-  .keypad i{
-    font-style:normal; text-align:center; font-family:"VT323",monospace; font-size:1.05rem; color:#7a0f47;
-    background:linear-gradient(180deg,#ffe3f0,#ffabc9); border:1.5px solid #e87bab; border-radius:12px; padding:5px 0 3px;
-    box-shadow:0 3px 0 rgba(138,15,79,.45), inset 0 1px 0 #fff;
-  }
-  .screen-copy h3{font-family:"Playfair Display",serif; font-style:italic; font-size:2rem; margin:0 0 10px; color:var(--soft)}
-  .screen-copy p{color:var(--muted); font-size:1.1rem; margin:0}
-  .theme-note{text-align:center; color:var(--muted); margin-top:40px}
-  .theme-note b{color:var(--soft)}
+  .keypad i{font-style:normal; text-align:center; font-family:var(--pixel); font-size:1rem; color:#7a0f47; background:linear-gradient(180deg,#ffe3f0,#ffabc9); border:1.5px solid #e87bab; border-radius:12px; padding:4px 0 2px; box-shadow:0 3px 0 rgba(138,15,79,.4), inset 0 1px 0 #fff}
+  .keypad i:nth-child(n+4){display:none}
+  .toast{position:absolute; z-index:3; left:8px; top:38%; background:var(--card); border:1px solid #fff; border-radius:16px; padding:9px 14px; box-shadow:var(--sombra);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); line-height:1.15; max-width:62%}
+  .toast small{display:block; font-family:var(--pixel); font-size:.86rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .toast b{font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.06rem; color:var(--ink)}
+  .screen-nav{position:relative; display:flex; align-items:center; justify-content:center; gap:10px; margin-top:18px}
+  .screen-nav button,.tema-troca button{font:500 .88rem var(--sans); min-height:44px; padding:8px 16px; border-radius:999px; cursor:pointer; background:rgba(255,255,255,.7); color:var(--ink); border:1px solid rgba(255,255,255,.9); transition:background .25s, color .25s}
+  .screen-nav .pos{font-family:var(--pixel); font-size:1.12rem; color:var(--acc-d); min-width:3.2em; text-align:center}
+  .tema-troca{position:relative; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; flex-wrap:wrap}
+  .tema-troca span{font-family:var(--pixel); font-size:1.02rem; letter-spacing:.06em; color:var(--acc-d)}
+  .tema-troca button[aria-pressed="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .shot-nota{position:relative; text-align:center; color:#7a4a63; font-size:.8rem; margin-top:10px}
+  .theme-note{color:var(--muted); font-size:.96rem; margin-top:26px; padding-top:22px; border-top:1px solid var(--line)}
+  .theme-note b{color:var(--ink)}
+  .mid-cta{margin-top:28px}
+  .mid-cta .cta{width:100%}
+  .mid-cta .micro{text-align:center}
+
+  /* ===== cartões numerados (os erros e os passos) ===== */
+  .cartoes{list-style:none; padding:0; margin:32px 0 0; display:grid; gap:12px}
+  .cartao{background:var(--card); border:1px solid #fff; border-radius:24px; padding:20px 22px 22px; box-shadow:var(--sombra)}
+  .cartao .num{display:inline-block; font-family:var(--pixel); font-size:1rem; letter-spacing:.08em; color:var(--acc-d); border:1px solid rgba(224,17,107,.35); border-radius:7px; padding:0 8px; margin-bottom:12px; background:#fff}
+  .cartao h3{font-size:1.2rem; font-weight:600; letter-spacing:-.02em; line-height:1.2; margin-bottom:6px}
+  .cartao p{color:var(--muted); font-size:.98rem}
+  .cartao p b{color:var(--ink); font-weight:600}
+  .frase{font-size:clamp(1.4rem,5.8vw,2rem); font-weight:600; letter-spacing:-.03em; line-height:1.16; color:var(--t2); margin-top:38px; max-width:22em; text-wrap:balance}
+  .frase b{color:var(--ink); font-weight:600}
+  .frase em{font-family:var(--serif); font-style:italic; font-weight:500; color:var(--acc); letter-spacing:-.01em}
+  .frase + .cta{margin-top:24px}
+
+  /* ===== quem criou ===== */
+  .turn-grid{display:grid; gap:22px}
+  .turn p{color:var(--muted); font-size:1.04rem}
+  .turn p + p{margin-top:14px}
+  .turn p b{color:var(--ink); font-weight:600}
+  .sig{font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.45rem; color:var(--ink) !important; margin-top:22px !important}
+  .sig small{display:block; font-family:var(--pixel); font-style:normal; font-weight:400; color:var(--acc-d); font-size:1rem; letter-spacing:.04em; margin-top:2px}
 
   /* ===== comparação ===== */
-  .compare{max-width:880px; margin:44px auto 0}
-  .compare .win-body{padding:0; background:var(--pale)}
-  .compare .row{display:grid; grid-template-columns:1fr 1fr 1fr}
-  .compare .row > div{padding:16px 20px; border-top:1.5px dashed rgba(255,93,162,.5)}
-  .compare .row:first-child > div{border-top:0}
-  .compare .head{font-weight:700}
-  .compare .head .them{background:#241423; color:#cbb8c6}
-  .compare .head .us{background:linear-gradient(180deg,#ff9ec6,#ff5da2); color:#2b0a1e}
-  .compare .what{font-weight:700; color:#8a0f4f}
-  .compare .them{color:#7a6472}
-  .compare .us{color:#3d1228; font-weight:700; background:rgba(255,93,162,.13)}
+  .compare{margin-top:30px; background:var(--card); border:1px solid #fff; border-radius:24px; overflow:hidden; box-shadow:var(--sombra)}
+  .compare .row{display:grid; grid-template-columns:1fr 1fr}
+  .compare .row > div{padding:12px 16px}
+  .compare .what{grid-column:1 / -1; padding-bottom:0 !important; border-top:1px solid var(--line); font-family:var(--pixel); font-size:1rem; letter-spacing:.12em; text-transform:uppercase; color:var(--acc-d)}
+  .compare .row.head .what{display:none}
+  .compare .head > div{font-weight:600; font-size:.92rem}
+  .compare .head .them{background:var(--ink); color:#e9d9e2}
+  .compare .head .us{background:var(--acc); color:#fff}
+  .compare .them{color:var(--t2); font-size:.95rem}
+  .compare .us{color:var(--ink); font-weight:600; font-size:.95rem; background:rgba(255,93,162,.09)}
+  .who{display:grid; gap:12px; margin-top:14px}
+  .who .cartao .num{font-family:var(--sans); font-weight:600; font-size:.8rem; letter-spacing:0; padding:3px 10px}
+  .who .cartao.no{background:var(--ink); border-color:var(--ink)}
+  .who .cartao.no p{color:#e2d0da}
+  .who .cartao.no .num{background:transparent; color:#ff9ec6; border-color:rgba(255,158,198,.45)}
 
   /* ===== roda ===== */
-  .wheel-stage{display:grid; grid-template-columns:auto 1fr; gap:50px; align-items:center; max-width:940px; margin:46px auto 0}
-  .wheel-box{position:relative; width:min(420px,86vw); aspect-ratio:1; margin:0 auto}
-  .wheel-pointer{position:absolute; top:-16px; left:50%; transform:translateX(-50%); z-index:3; width:0; height:0;
-    border-left:20px solid transparent; border-right:20px solid transparent; border-top:34px solid var(--silver);
-    filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
-  .wheel{position:absolute; inset:0; border-radius:50%; border:7px solid #d9d9ea;
-    background:conic-gradient(from -22.5deg,#ff2e88 0 45deg,#1c0a26 45deg 90deg,#ffb3d1 90deg 135deg,#5b2a86 135deg 180deg,#ff2e88 180deg 225deg,#1c0a26 225deg 270deg,#ffb3d1 270deg 315deg,#5b2a86 315deg 360deg);
-    box-shadow:0 30px 70px rgba(0,0,0,.6), inset 0 0 0 4px rgba(255,255,255,.35);
-    transition:transform 4.6s cubic-bezier(.12,.8,.08,1)}
-  .wheel .seg{position:absolute; left:50%; top:50%; width:0; height:0; font-family:"VT323",monospace; font-size:1.08rem; letter-spacing:.1em; color:#fff; white-space:nowrap}
-  .wheel .seg span{position:absolute; transform:translate(-50%,-50%); text-shadow:0 2px 6px rgba(0,0,0,.7)}
-  .wheel-hub{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:2; width:96px; height:96px; border-radius:50%;
-    background:radial-gradient(circle at 35% 30%,#ffd0e4,#ff2e88 65%,#a81c60); border:3px solid #fff;
-    display:grid; place-items:center; font-size:2.1rem; color:#fff; text-shadow:0 2px 6px rgba(0,0,0,.4)}
-  .wheel-copy h3{font-family:"Playfair Display",serif; font-style:italic; font-size:2rem; margin:0 0 10px; color:var(--soft)}
-  .wheel-copy p{color:var(--muted); font-size:1.08rem}
-  .wheel-result{display:none; margin-top:20px}
+  #roda{overflow:hidden}
+  .wheel-stage{display:grid; gap:26px; margin-top:34px; text-align:center}
+  .wheel-box{position:relative; width:min(330px,82vw); aspect-ratio:1; margin:0 auto; container-type:inline-size}
+  .wheel-pointer{position:absolute; top:-14px; left:50%; transform:translateX(-50%); z-index:3; width:0; height:0; border-left:18px solid transparent; border-right:18px solid transparent; border-top:30px solid var(--ink)}
+  .wheel{position:absolute; inset:0; border-radius:50%; border:6px solid #fff;
+    background:conic-gradient(from -22.5deg,#ff2e88 0 45deg,#24101e 45deg 90deg,#ffb3d1 90deg 135deg,#7b4ab8 135deg 180deg,#ff2e88 180deg 225deg,#24101e 225deg 270deg,#ffb3d1 270deg 315deg,#7b4ab8 315deg 360deg);
+    box-shadow:0 26px 50px -18px rgba(138,15,79,.55), inset 0 0 0 3px rgba(255,255,255,.35); transition:transform 4.6s cubic-bezier(.12,.8,.08,1)}
+  .wheel .seg{position:absolute; left:50%; top:50%; width:0; height:0; font-family:var(--pixel); font-size:.95rem; letter-spacing:.1em; color:#fff; white-space:nowrap}
+  .wheel .seg span{position:absolute; transform:translate(-50%,-50%); text-shadow:0 1px 4px rgba(0,0,0,.6)}
+  .wheel-hub{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:2; width:84px; height:84px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#ffd0e4,#ff2e88 65%,#a81c60); border:3px solid #fff; display:grid; place-items:center; font-size:1.9rem; color:#fff}
+  .wheel-copy h3{font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.6rem; letter-spacing:-.01em}
+  .wheel-copy > p{color:var(--muted); margin:10px 0 20px}
+  .wheel-copy .cta{width:100%}
+  .wheel-result{display:none; margin-top:20px; text-align:left}
   .wheel-result.show{display:block}
-  .wheel-result strong{color:#8a0f4f; font-size:1.2rem}
-  .wheel-result p{margin:6px 0 16px; color:#4a2438}
+  .wheel-result strong{color:var(--acc-d); font-size:1.15rem}
+  .wheel-result p{margin:6px 0 16px; color:var(--muted)}
 
   /* ===== bônus ===== */
-  .bonus-stack{max-width:880px; margin:48px auto 0; display:grid; gap:26px}
-  .free-bonus{display:grid; grid-template-columns:74px 1fr auto; gap:24px; align-items:center; padding:26px 28px}
-  .bump-copy{padding:26px 0 26px 26px}
-  .bump .price{padding:26px 26px 26px 0}
-  .bonus-num{width:64px; height:64px; display:grid; place-items:center; font-size:1.6rem; color:#fff;
-    background:radial-gradient(circle at 35% 30%,#ffd0e4,#ff2e88 65%,#a81c60);
-    clip-path:path('M32 58 C10 40 2 28 2 17 C2 7 10 1 18 1 C25 1 30 5 32 10 C34 5 39 1 46 1 C54 1 62 7 62 17 C62 28 54 40 32 58 Z');
-    font-family:"Playfair Display",serif; font-style:italic; font-weight:800; padding-bottom:12px}
-  .free-bonus h3{margin:0 0 6px; font-size:1.32rem}
-  .free-bonus p{margin:0; color:#4a2438}
-  .free-bonus .includes{color:#b30d57; font-size:.92rem; font-weight:700; margin-top:10px}
-  .bonus-value{text-align:center; min-width:96px}
-  .bonus-value s{color:#9a7a8c; font-size:1.05rem}
-  .bonus-value strong{display:block; color:#d10f6b; font-size:1.5rem; text-transform:uppercase; line-height:1.15}
-  .bonus-total{max-width:880px; margin:28px auto 0; background:linear-gradient(180deg,#ff9ec6,#ff5da2); color:#2b0a1e;
-    border:2.5px solid #ffb3d1; border-radius:999px; padding:18px 30px; display:flex; justify-content:space-between;
-    align-items:center; gap:16px; font-weight:700; font-size:1.05rem; box-shadow:0 16px 36px rgba(255,46,136,.35)}
-  .bonus-total .zero{font-size:1.45rem; white-space:nowrap}
-  .bonus-note{text-align:center; color:var(--muted); max-width:720px; margin:18px auto 0; font-size:.95rem}
-
-  .bump{max-width:880px; margin:0 auto; display:grid; grid-template-columns:1fr auto; gap:28px; align-items:center}
-  .bump h3{font-family:"Playfair Display",serif; font-style:italic; font-size:1.9rem; margin:0 0 10px; color:#5b1140}
-  .bump p{color:#4a2438; margin:0}
-  .bump .price{text-align:center}
-  .bump .price s{color:#9a7a8c}
-  .bump .price strong{display:block; font-size:2.5rem; color:#d10f6b; line-height:1.1}
-  .bump .price span{color:#7a4a63; font-size:.9rem}
-  .who{display:grid; grid-template-columns:1fr 1fr; gap:22px; max-width:880px; margin:44px auto 0}
-  .who .card.no{background:#1c0f1e; color:var(--muted); border-color:#6b4a63}
-  .who .card.no p{color:var(--muted)}
-  .who h3{margin:0; font-size:1.12rem}
-  .who p{margin:2px 0 0; color:#4a2438}
+  .bonus-stack{display:grid; gap:12px; margin-top:30px}
+  .free-bonus{display:grid; grid-template-columns:96px 1fr; gap:16px; align-items:start; background:var(--card); border:1px solid #fff; border-radius:24px; padding:16px; box-shadow:var(--sombra)}
+  .free-bonus > img{width:96px; height:auto; aspect-ratio:360/510; border-radius:8px; box-shadow:0 10px 20px -8px rgba(36,16,30,.5)}
+  .bonus-n{font-family:var(--pixel); font-size:1.02rem; letter-spacing:.16em; text-transform:uppercase; color:var(--acc-d)}
+  .free-bonus h3{font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.28rem; line-height:1.15; letter-spacing:-.01em; margin:2px 0 8px}
+  .free-bonus p{color:var(--muted); font-size:.93rem}
+  .free-bonus .includes{color:var(--acc-d); font-size:.84rem; font-weight:600; margin-top:8px}
+  .bonus-value{margin-top:10px; font-size:.84rem; letter-spacing:.08em}
+  .bonus-value s{color:var(--t2)}
+  .bonus-value strong{color:var(--acc-d); text-transform:uppercase; margin-left:6px}
+  .bonus-soma{text-align:center; color:var(--muted); margin-top:26px}
+  .bonus-soma b{color:var(--acc-d); font-size:1.12em}
+  .bonus-soma + .mid-cta{margin-top:18px}
 
   /* ===== oferta ===== */
-  .offer-card{max-width:650px; margin:46px auto 0; text-align:center}
-  .offer-card .win-body{padding:36px 34px 40px; background:var(--pale)}
-  .offer-card h3{font-family:"Playfair Display",serif; font-style:italic; font-size:2.15rem; margin:0 0 4px; color:#5b1140}
-  .offer-card ul{list-style:none; padding:0; margin:24px auto; text-align:left; max-width:440px; display:grid; gap:10px; color:#4a2438}
-  .offer-card li::before{content:"✦ "; color:#ff2e88; font-weight:700}
-  .price-old{color:#9a7a8c; font-size:1.18rem; margin:0}
-  .price-old s{text-decoration-color:#ff2e88; text-decoration-thickness:2.5px}
-  .price-big{font-family:"Playfair Display",serif; font-style:italic; font-weight:800; font-size:4.4rem; line-height:1.02; margin:0;
-    background:linear-gradient(180deg,#ffb3d1,#ff2e88 55%,#a81c60); -webkit-background-clip:text; background-clip:text; color:transparent}
-  .price-big small{font-size:1.5rem}
-  .offer-card .cta{width:100%; margin-top:22px}
-  .offer-card .micro{color:#7a4a63}
-  .guarantee{max-width:650px; margin:24px auto 0; display:flex; gap:18px; align-items:center}
-  .guarantee .seal{flex:0 0 78px; height:78px; border-radius:50%; display:grid; place-items:center; text-align:center;
-    font-weight:700; line-height:1.1; color:#fff; border:3px solid #fff;
-    background:radial-gradient(circle at 35% 30%,#e6dcff,#8a5fc0 60%,#4a2a6b); box-shadow:0 10px 24px rgba(0,0,0,.45)}
-  .guarantee p{margin:0; color:var(--muted)} .guarantee b{color:#fff}
-
-  /* ===== faq ===== */
-  .faq{max-width:800px; margin:44px auto 0; display:grid; gap:14px}
-  .faq details{background:var(--pale); color:var(--dark); border:2.5px solid var(--pink); border-radius:18px; padding:4px 22px}
-  .faq summary{cursor:pointer; font-weight:700; padding:15px 0; min-height:52px; list-style:none; color:#5b1140}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"♥"; float:right; color:#ff2e88}
-  .faq details p{color:#4a2438; margin:0 0 18px}
-
-  .final{text-align:center}
-  .final h2{max-width:840px; margin:0 auto}
-  .final p{color:var(--muted); font-size:1.12rem; max-width:640px; margin:20px auto 32px}
-  footer{padding:34px 20px 12px; text-align:center; color:var(--muted); font-size:.9rem}
-  footer .sig{margin-top:0}
-  footer .handle{display:inline-block; border:1.5px solid var(--line); border-radius:999px; padding:4px 18px; color:#fff; margin:8px 0}
-
-  /* ===== barra de tarefas XP ===== */
-  .taskbar{
-    position:fixed; left:0; right:0; bottom:0; z-index:50;
-    background:linear-gradient(180deg,#ff8fbe 0%,#e0116b 14%,#b30d57 88%,#8a0f4f 100%);
-    border-top:2px solid #ffd0e4; box-shadow:0 -8px 30px rgba(0,0,0,.5);
-    padding:9px 14px calc(9px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-  }
-  .taskbar-in{max-width:1120px; margin:0 auto; display:flex; align-items:center; gap:14px}
-  .start-btn{
-    flex:0 0 auto; font-family:"Playfair Display",serif; font-style:italic; font-weight:800; font-size:1.15rem; color:#fff;
-    background:linear-gradient(180deg,#b8f0c8,#3fae62 55%,#237a41); border:2px solid #d8ffe2; border-radius:0 16px 16px 0;
-    padding:11px 22px 11px 16px; text-shadow:0 1px 3px rgba(0,0,0,.45); box-shadow:inset 0 2px 0 rgba(255,255,255,.6);
-  }
-  .taskbar .price{line-height:1.1; color:#fff}
-  .taskbar .price s{color:#ffd0e4; font-size:.88rem}
-  .taskbar .price strong{display:block; font-size:1.4rem}
-  .taskbar .until{color:#ffe3f0; font-family:"VT323",monospace; font-size:1.02rem; line-height:1.15}
-  .taskbar .cta{flex:1; padding:13px 18px; min-height:52px; font-size:1rem; background:linear-gradient(180deg,#fff6fa,#ffd0e4); color:#a81c60; border-color:#fff; text-shadow:none}
-  .taskbar .clock{flex:0 0 auto; color:#fff; font-family:"VT323",monospace; font-size:1.15rem; background:rgba(0,0,0,.22); border-radius:6px; padding:8px 12px}
-
-  @media (max-width:860px){
-    section{padding:54px 0}
-    .hero-grid,.turn-grid{grid-template-columns:1fr; gap:34px}
-    .pain-list,.who{grid-template-columns:1fr}
-    .screen-stage{grid-template-columns:1fr; gap:34px; text-align:center}
-    .wheel-stage{grid-template-columns:1fr; text-align:center}
-    .bump{grid-template-columns:1fr; text-align:center}
-    .bump-copy{padding:24px 24px 0}
-    .bump .price{padding:0 24px 26px}
-    .free-bonus{grid-template-columns:56px 1fr; gap:16px}
-    .bonus-num{width:52px; height:52px; font-size:1.3rem}
-    .bonus-value{grid-column:2; text-align:left; display:flex; gap:12px; align-items:baseline}
-    .bonus-value strong{display:inline; font-size:1.3rem}
-    .bonus-total{flex-direction:column; text-align:center; gap:4px; border-radius:26px}
-    .compare .row{grid-template-columns:1fr 1fr}
-    .compare .what{grid-column:1 / -1; padding-bottom:2px}
-    .compare .row.head .what{display:none}
-    .compare .them,.compare .us{border-top:0; padding-top:6px}
-    .taskbar .until,.taskbar .clock{display:none}
-    .start-btn{padding:10px 16px 10px 12px; font-size:1rem}
-    .desktop-top .handle{margin-left:0}
-  }
-  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .wheel{transition:none} }
-  .wheel-box{container-type:inline-size}
-
-  /* ===== versão otimizada (celular primeiro, oferta em pilha) ===== */
-  :focus-visible{outline:3px solid #fff; outline-offset:3px; border-radius:6px}
-  .cta{-webkit-tap-highlight-color:transparent}
-  .hero figure img{height:auto}
-  /* a roda gira dentro da própria seção: os cantos dela não alargam a página no celular */
-  #roda{overflow:hidden}
-  .selos{list-style:none; display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:16px 0 0}
-  .selos li{border:1.5px solid var(--line); border-radius:999px; padding:5px 13px; font-size:.88rem; color:var(--soft); background:rgba(255,93,162,.08)}
-  .selos li::before{content:"✓ "; color:var(--pink); font-weight:700}
-  .countdown .lab{font-size:.75rem; letter-spacing:.12em}
-  .mid-cta{text-align:center; margin-top:34px}
-  .mid-cta .micro{margin-top:12px}
-
-  /* as telas do planner, em prints reais */
-  .screen-nav{display:flex; align-items:center; justify-content:center; gap:12px; margin-top:18px}
-  .screen-nav button{font:inherit; font-weight:700; font-size:.92rem; min-height:46px; padding:8px 16px; border-radius:999px; cursor:pointer;
-    background:transparent; color:var(--soft); border:1.5px solid var(--line)}
-  .screen-nav .pos{font-family:"VT323",monospace; font-size:1.15rem; color:var(--pink); min-width:3.2em; text-align:center}
-  .tabs-hint{display:none; text-align:center; color:var(--pink); font-family:"VT323",monospace; font-size:1.05rem; margin:-6px 0 0}
-  .tema-troca{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:12px; flex-wrap:wrap}
-  .tema-troca span{font-family:"VT323",monospace; font-size:1.1rem; color:var(--pink)}
-  .tema-troca button{font:inherit; font-weight:700; font-size:.88rem; min-height:44px; padding:7px 14px; border-radius:999px; cursor:pointer;
-    background:transparent; color:var(--soft); border:1.5px solid var(--line)}
-  .tema-troca button[aria-pressed="true"]{background:linear-gradient(180deg,#ff9ec6,#ff2e88); color:#fff; border-color:#ffd0e4; text-shadow:0 1px 2px rgba(0,0,0,.4)}
-  .shot-nota{text-align:center; color:var(--muted); font-size:.82rem; margin:10px 0 0}
-
-  /* 3 passos */
-  .steps{list-style:none; padding:0; margin:44px auto 0; max-width:980px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; counter-reset:passo}
-  .steps li{counter-increment:passo; background:var(--pale); color:var(--dark); border:2.5px solid var(--pink); border-radius:22px; padding:22px 22px 24px; box-shadow:0 18px 40px rgba(0,0,0,.45)}
-  .steps li::before{content:"passo_0" counter(passo); display:inline-block; font-family:"VT323",monospace; font-size:1.1rem; color:#b30d57; letter-spacing:.06em}
-  .steps h3{margin:4px 0 6px; font-size:1.18rem; color:#5b1140}
-  .steps p{margin:0; color:#4a2438}
-
-  /* pilha de valor */
-  .offer-sub{color:#7a4a63; margin:2px 0 0}
-  .stack{list-style:none; padding:0; margin:22px 0 0; text-align:left; display:grid; gap:0}
-  .offer-card ul.stack{max-width:none}
-  .offer-card ul.stack li::before{content:none}
-  .stack li{display:grid; grid-template-columns:1fr auto; gap:14px; align-items:start; padding:14px 0; border-top:1.5px dashed rgba(255,93,162,.55)}
+  .offer-card{margin-top:30px}
+  .offer-card .win-body{padding:24px 18px 26px; background:linear-gradient(180deg,#fff,#fff7fb)}
+  .offer-card h3{font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.7rem; letter-spacing:-.01em; line-height:1.1}
+  .offer-sub{color:var(--muted); margin-top:4px}
+  .stack{list-style:none; padding:0; margin:16px 0 0}
+  .stack li{display:grid; grid-template-columns:1fr auto; gap:14px; align-items:start; padding:13px 0; border-top:1px solid var(--line)}
   .stack li:first-child{border-top:0}
-  .stack b{display:block; color:#5b1140; font-size:1.04rem}
-  .stack small{display:block; color:#6a4458; font-size:.9rem; line-height:1.45; margin-top:3px}
-  .stack em{font-style:normal; font-weight:700; color:#8a0f4f; white-space:nowrap; padding-top:1px}
-  .stack-total{display:flex; justify-content:space-between; align-items:baseline; gap:14px; margin:0; padding:14px 0 0; border-top:2.5px solid #ff5da2; font-weight:700; color:#5b1140; text-align:left}
-  .stack-total s{font-size:1.25rem; color:#8a0f4f; text-decoration-color:#ff2e88; text-decoration-thickness:2.5px}
-  .offer-card .price-old{margin-top:22px}
-  .save{display:inline-block; margin:8px 0 0; background:#241423; color:#ffd0e4; border-radius:999px; padding:5px 16px; font-size:.9rem; font-weight:700}
-  .guarantee{background:rgba(201,167,235,.10); border:1.5px solid rgba(201,167,235,.45); border-radius:20px; padding:18px 20px}
-  .guarantee h3{margin:0 0 4px; font-size:1.1rem; color:#fff}
-  .bump-mini{max-width:650px; margin:18px auto 0; border:1.5px dashed var(--line); border-radius:20px; padding:16px 20px; color:var(--muted); font-size:.96rem}
-  .bump-mini b{color:#fff} .bump-mini .mais{color:var(--soft); font-weight:700; white-space:nowrap}
-  .who{margin-top:44px}
-  .faq summary{display:flex; justify-content:space-between; align-items:center; gap:14px}
-  .faq summary::after{float:none; flex:0 0 auto; transition:transform .2s}
-  .faq details[open] summary::after{transform:rotate(45deg) scale(1.15)}
-  .taskbar{transition:transform .25s ease}
-  .taskbar.oculta{transform:translateY(110%)}
-  .taskbar .cta{white-space:nowrap}
+  .stack b{display:block; font-weight:600; font-size:1rem}
+  .stack small{display:block; color:var(--muted); font-size:.87rem; line-height:1.45; margin-top:3px}
+  .stack em{font-style:normal; font-family:var(--pixel); font-size:1.05rem; letter-spacing:.08em; color:var(--muted); white-space:nowrap}
+  .stack-total{display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding-top:13px; border-top:1.5px solid var(--ink); font-weight:600}
+  .stack-total s{font-size:1.2rem; color:var(--t2); text-decoration-color:var(--acc); text-decoration-thickness:2px}
+  .price-old{color:var(--muted); font-size:.98rem; margin-top:24px}
+  .price-big{font-weight:600; font-size:4.4rem; letter-spacing:-.05em; line-height:1; margin-top:2px}
+  .price-big small{font-size:.5em; letter-spacing:-.03em}
+  .save{display:inline-block; margin-top:10px; background:var(--ink); color:#fff; border-radius:999px; padding:3px 14px; font-family:var(--pixel); font-size:1rem; letter-spacing:.12em; text-transform:uppercase}
+  .relogio-caixa{margin-top:14px; background:var(--ink); color:#fff; border-radius:14px; padding:12px 16px; font-family:var(--pixel); font-size:1.08rem; letter-spacing:.1em; text-transform:uppercase; line-height:1.25}
+  .relogio-caixa span{display:block; color:#ff9ec6}
+  .offer-card .cta{width:100%; margin-top:18px}
+  .offer-card .micro{text-align:center}
+  .guarantee{display:flex; gap:16px; align-items:flex-start; margin-top:14px; background:var(--card); border:1px solid #fff; border-radius:24px; padding:18px 20px; box-shadow:var(--sombra)}
+  .guarantee .seal{flex:0 0 58px; height:58px; border-radius:50%; display:grid; place-items:center; text-align:center; border:1.5px solid var(--acc); color:var(--acc-d); font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.7rem; line-height:1}
+  .guarantee h3{font-size:1.06rem; font-weight:600; margin-bottom:4px}
+  .guarantee p{color:var(--muted); font-size:.94rem}
+  .guarantee b{color:var(--ink)}
+  .bump-mini{margin-top:12px; border:1px dashed rgba(224,17,107,.4); border-radius:20px; padding:14px 18px; color:var(--muted); font-size:.92rem}
+  .bump-mini b{color:var(--ink)} .bump-mini .mais{color:var(--acc-d); font-weight:600; white-space:nowrap}
 
-  @media (max-width:860px){
-    body{font-size:16.5px}
-    section{padding:46px 0}
-    .desktop-top{display:none}
-    .hero{padding:26px 0 46px}
-    .hero h1{font-size:clamp(2.05rem,9.2vw,2.7rem)}
-    .hero .sub{font-size:1.04rem; margin:16px 0 22px}
-    .hero .cta{width:100%; padding-inline:14px; font-size:1.02rem}
-    .hero figure{max-width:420px; margin-inline:auto}
-    .mid-cta .cta{width:100%; padding-inline:14px}
-    .countdown{gap:8px; margin-top:22px}
-    .countdown .cell{flex:1; min-width:0}
-    h2{font-size:clamp(1.8rem,7.6vw,2.4rem)}
-    .lede{font-size:1rem}
-    .pain-list{gap:30px; margin-top:38px}
-    .pain-close{font-size:1.06rem; margin-top:32px}
-    .turn h2{text-align:center}
-    .turn .spark{text-align:center !important}
-    .tabs{flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; gap:8px; margin:26px -20px 10px; padding:4px 20px 14px;
-      scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; scrollbar-width:none}
-    .tabs::-webkit-scrollbar{display:none}
-    .tab{flex:0 0 auto; scroll-snap-align:center; white-space:nowrap}
-    .tabs-hint{display:block}
-    .screen-stage{gap:22px; margin-top:22px}
-    .screen-copy{order:-1}
-    .screen-copy h3{font-size:1.5rem}
-    .screen-copy p{font-size:1.02rem}
-    .screen-copy .pixel{display:none}
-    .flip-screen{min-height:0}
-    .keypad i:nth-child(n+4){display:none}
-    .flip-bottom{padding:12px 34px 14px; border-radius:22px 22px 34px 34px}
-    .theme-note{margin-top:26px; font-size:.95rem}
-    .steps{grid-template-columns:1fr; gap:16px; margin-top:34px}
-    .compare{margin-top:34px}
-    .compare .row > div{padding:12px 16px}
-    .wheel-stage{gap:26px; margin-top:34px}
-    .wheel-box{width:min(330px,82vw)}
-    .wheel .seg{font-size:.95rem}
-    .wheel-copy h3{font-size:1.6rem}
-    .wheel-copy .cta{width:100%}
-    .bonus-stack{margin-top:36px; gap:18px}
-    .free-bonus{padding:20px 18px}
-    .free-bonus h3{font-size:1.18rem}
-    .offer-card{margin-top:34px}
-    .offer-card .win-body{padding:26px 18px 30px}
-    .offer-card h3{font-size:1.75rem}
-    .price-big{font-size:3.9rem}
-    .offer-card .cta{padding-inline:12px}
-    .guarantee{align-items:flex-start}
-    .guarantee .seal{flex-basis:66px; height:66px; font-size:.92rem}
-    .faq{margin-top:32px; gap:12px}
-    .faq details{padding:2px 18px}
-    .final p{font-size:1.04rem}
-    .final .cta{width:100%; padding-inline:14px}
-    .taskbar{padding-inline:12px}
-    .taskbar-in{gap:10px}
-    .start-btn{display:none}
-    .taskbar .cta{font-size:.98rem; padding:12px 12px}
+  /* ===== dúvidas ===== */
+  .faq{margin-top:26px; border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:17px 0; min-height:56px; font-weight:600; font-size:1.02rem; letter-spacing:-.01em}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+"; flex:0 0 auto; font-weight:300; font-size:1.6rem; line-height:1; color:var(--acc); transition:transform .35s var(--ease)}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{color:var(--muted); padding:0 0 18px; max-width:40em}
+
+  /* ===== fecho e rodapé ===== */
+  .final{background:linear-gradient(170deg,transparent 0%,#ffe6f1 40%,#ffc2dc 100%); padding:80px 0 70px}
+  .lua{display:block; width:54px; height:54px; border-radius:50%; box-shadow:inset -15px -5px 0 0 var(--acc); transform:rotate(-18deg); margin-bottom:26px}
+  .final p{color:var(--muted); font-size:1.04rem; margin:18px 0 26px; max-width:34em}
+  footer{padding:38px 20px 16px; color:var(--muted); font-size:.86rem; max-width:1120px; margin:0 auto}
+  footer p + p{margin-top:10px}
+  footer .handle{font-family:var(--pixel); font-size:1.05rem; letter-spacing:.06em; color:var(--acc-d)}
+
+  /* ===== barra de compra que acompanha (celular) ===== */
+  .taskbar{position:fixed; z-index:55; left:10px; right:10px; bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 8px 8px 20px; border-radius:999px;
+    background:rgba(255,255,255,.8); border:1px solid #fff; box-shadow:0 14px 36px -12px rgba(138,15,79,.45);
+    -webkit-backdrop-filter:blur(16px) saturate(1.4); backdrop-filter:blur(16px) saturate(1.4);
+    transition:transform .5s var(--ease), opacity .4s}
+  .taskbar.oculta{transform:translateY(140%); opacity:0; pointer-events:none}
+  .taskbar .price{line-height:1.15; min-width:0}
+  .taskbar .price strong{font-weight:600; font-size:1.2rem; letter-spacing:-.03em}
+  .taskbar .price s{color:var(--t2); font-size:.78rem; margin-left:6px}
+  .taskbar .until{display:block; font-family:var(--pixel); font-size:.92rem; letter-spacing:.06em; text-transform:uppercase; color:var(--acc-d); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .taskbar .cta{flex:none; padding:11px 18px; min-height:46px; font-size:.92rem; white-space:nowrap}
+
+  /* ===== movimento ===== */
+  @keyframes sobe{from{opacity:0; transform:translateY(22px)}}
+  @keyframes palavra{from{opacity:0; transform:translateY(.5em) rotate(3deg)}}
+  @keyframes chega{from{opacity:0; transform:translateY(70px) rotate(4deg) scale(.94)}}
+  @keyframes acende{from{opacity:0}}
+  @keyframes deriva1{to{transform:translate(-8%,6%) scale(1.12)}}
+  @keyframes deriva2{to{transform:translate(9%,-6%) scale(1.08)}}
+  @keyframes janela{from{opacity:0; transform:translateX(-14%)}}
+  @keyframes balanca{to{transform:translateX(5%)}}
+  @keyframes corre{to{transform:translateX(-50%)}}
+  @keyframes boia{50%{transform:translateY(-7px)}}
+  @media (prefers-reduced-motion:no-preference){
+    .js .entra{animation:sobe 1s var(--ease) var(--d,0s) both}
+    .js .hero h1 .w{animation:palavra 1s var(--ease) calc(.12s + var(--i)*.06s) both}
+    .js .entra-fig{animation:chega 1.5s var(--ease) .35s both}
+    .aurora{animation:acende 1.8s ease-out both}
+    .aurora i:nth-child(1){animation:deriva1 19s ease-in-out infinite alternate}
+    .aurora i:nth-child(2){animation:deriva2 23s ease-in-out infinite alternate}
+    .aurora i:nth-child(3){animation:deriva1 27s ease-in-out -8s infinite alternate-reverse}
+    .luz{animation:janela 2.6s var(--ease) both, balanca 16s ease-in-out 2.6s infinite alternate}
+    .palco::before{animation:balanca 14s ease-in-out infinite alternate}
+    .faixa-in{animation:corre 38s linear infinite}
+    .selo,.toast{animation:boia 6s ease-in-out 1.6s infinite}
+    .selo.s2{animation-delay:3s}
+    .js [data-reveal]{opacity:0; transform:translateY(26px); transition:opacity 1s var(--ease) var(--d,0s), transform 1s var(--ease) var(--d,0s)}
+    .js [data-reveal].in{opacity:1; transform:none}
+    .troca > *{animation:sobe .6s var(--ease) both}
+    .troca > :nth-child(2){animation-delay:.07s}
+    #phone-shot.troca{animation:acende .5s ease-out both}
+    .faq details[open] p{animation:sobe .45s var(--ease) both}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .wheel{transition:none} .taskbar{transition:none} }
+
+  /* ===== telas largas ===== */
+  @media (min-width:861px){
+    body{font-size:18px; padding-bottom:0}
+    section{padding:110px 0}
+    .topo{position:sticky; top:12px}
+    .topo-nav{display:flex}
+    .topo-in{padding-left:26px}
+    .hero{padding:60px 0 80px}
+    h1{font-size:clamp(2.8rem,4.7vw,3.9rem)}
+    .hero-grid{grid-template-columns:1.05fr .95fr; grid-template-areas:"txt fig" "compra fig"; gap:30px 60px; align-items:start}
+    .hero-txt{grid-area:txt} .hero-fig{grid-area:fig; max-width:480px; align-self:center} .hero-compra{grid-area:compra; max-width:520px}
+    .selo.s1{left:-34px} .selo.s2{right:-30px}
+    .tabs{flex-wrap:wrap; overflow:visible; margin:34px 0 30px; padding:0}
+    .tabs-hint{display:none}
+    .screen-stage{grid-template-columns:1fr 440px; gap:60px; align-items:center}
+    .palco{padding:44px 30px 30px}
+    .toast{left:22px}
+    .mid-cta .cta,.wheel-copy .cta{width:auto}
+    .mid-cta .micro{text-align:left}
+    .cartoes{grid-template-columns:repeat(3,1fr); gap:18px; margin-top:44px}
+    .turn-grid{grid-template-columns:.9fr 1.1fr; gap:60px; align-items:start}
+    .compare{max-width:860px}
+    .compare .row{grid-template-columns:1fr 1fr 1fr}
+    .compare .row > div{padding:15px 22px; border-top:1px solid var(--line)}
+    .compare .row.head > div{border-top:0}
+    .compare .what{grid-column:auto; padding-bottom:15px !important}
+    .compare .row.head .what{display:block}
+    .who{grid-template-columns:1fr 1fr; max-width:860px; gap:18px; margin-top:18px}
+    .wheel-stage{grid-template-columns:auto 1fr; gap:70px; align-items:center; text-align:left; max-width:940px}
+    .wheel-box{width:400px}
+    .wheel .seg{font-size:1.08rem}
+    .bonus-stack{grid-template-columns:repeat(3,1fr); gap:18px; margin-top:44px}
+    .free-bonus{grid-template-columns:1fr; padding:22px}
+    .free-bonus > img{width:130px}
+    .bonus-soma + .mid-cta{text-align:center} .bonus-soma + .mid-cta .micro{text-align:center}
+    .oferta-grid{display:grid; grid-template-columns:1fr 560px; gap:60px; align-items:start}
+    .offer-card{margin-top:0}
+    .offer-card .win-body{padding:34px 34px 36px}
+    .faq-grid{display:grid; grid-template-columns:.8fr 1.2fr; gap:60px; align-items:start}
+    .faq{margin-top:0}
+    .final{padding:130px 0 110px}
+    .taskbar{display:none}
   }
   @media (max-width:370px){
-    .hero .cta,.final .cta,.offer-card .cta{font-size:.95rem}
-    .taskbar .cta{font-size:.9rem}
-    .wheel .seg{font-size:.86rem}
+    .cta{font-size:.95rem; padding-inline:18px}
+    .taskbar .cta{font-size:.86rem; padding-inline:14px}
+    .wheel .seg{font-size:.84rem}
+    .selo.s1{left:-4px} .selo.s2{right:-4px}
   }
-  @media (prefers-reduced-motion:reduce){ .taskbar{transition:none} }
 </style>
 <!-- Pixel da Meta (2279176922944295): conta a visita à página e o clique que leva ao pagamento -->
 <script>
@@ -469,104 +429,100 @@ fbq('track','PageView');
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2279176922944295&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
-<div class="wrap desktop-top" aria-hidden="true">
-  <span class="folder">📁 planner_2027.exe</span>
-  <span class="folder">💿 sabbaths_2027</span>
-  <span class="folder">♥ grimorio</span>
-  <span class="handle">@raquellopesdaily</span>
-</div>
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><span class="luz"></span></div>
 
-<!-- ================= HERO ================= -->
-<header class="hero">
+<div class="faixa-topo"><b>Lote de fundadoras</b><span data-relogio>até 31/12</span></div>
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="#topo"><span aria-hidden="true">☾</span>Planner Bruxa Natural</a>
+    <nav class="topo-nav" aria-label="Seções da página">
+      <a href="#telas">As telas</a><a href="#bonus">Bônus</a><a href="#oferta">Preço</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="cta pq cta-checkout" href="#oferta">Quero o meu</a>
+  </div>
+</header>
+
+<main id="conteudo">
+<!-- ================= TOPO ================= -->
+<section class="hero" id="topo">
   <div class="wrap hero-grid">
-    <div>
-      <div class="spark" aria-hidden="true">✦ ♥ ✦</div>
-      <h1>Os outros planners organizam sua agenda. Este organiza seu ano <span class="pinkword">pelos sabbaths</span>.</h1>
-      <p class="sub">O <b>Planner Bruxa Natural 2027</b> junta rotina, metas, ciclo menstrual, fases da lua, sabás e seu grimório pessoal num aplicativo que abre direto no celular — sem baixar nada, sem mensalidade.</p>
-      <a class="cta cta-checkout" href="#oferta">Quero meu Planner 2027 — R$&nbsp;47&nbsp;♥</a>
-      <ul class="selos">
+    <div class="hero-txt">
+      <p class="olho entra" style="--d:.05s">Lote de fundadoras <i>/</i> Planner 2027</p>
+      <h1><span class="w" style="--i:0">Os</span> <span class="w" style="--i:1">outros</span> <span class="w" style="--i:2">planners</span> <span class="w" style="--i:3">organizam</span> <span class="w" style="--i:4">sua</span> <span class="w" style="--i:5">agenda.</span> <span class="w" style="--i:6">Este</span> <span class="w" style="--i:7">organiza</span> <span class="w" style="--i:8">seu</span> <span class="w" style="--i:9">ano</span> <em><span class="w" style="--i:10">pelos</span> <span class="w" style="--i:11">sabbaths.</span></em></h1>
+      <p class="sub entra" style="--d:.55s">O <b>Planner Bruxa Natural 2027</b> junta rotina, metas, ciclo menstrual, fases da lua, sabás e seu grimório pessoal num aplicativo que abre direto no celular — sem baixar nada, sem mensalidade.</p>
+    </div>
+    <figure class="hero-fig entra-fig">
+      <div class="win">
+        <div class="win-bar"><span class="ico" aria-hidden="true">🌙</span><span class="title">planner_2027.jpg</span>
+          <span class="win-btns" aria-hidden="true"><i>–</i><i>▢</i><i class="x">✕</i></span></div>
+        <div class="win-body">
+          <img src="img/hero.webp" srcset="img/hero-640.webp 640w, img/hero.webp 1000w" sizes="(max-width:860px) 92vw, 480px" width="1000" height="1250" fetchpriority="high" decoding="async" alt="Monitor CRT rosa metálico mostrando uma lua rosa sobre um calendário, ao lado de um celular flip rosa com coração pixel na tela, cartas de tarô, CD holográfico, coração de cristal e ervas sobre jeans preto" />
+        </div>
+        <figcaption><span>✦ magia_de_verdade_cabe_na_vida_real.jpg</span><span>♥ 2027</span></figcaption>
+      </div>
+      <span class="selo s1" aria-hidden="true"><small>Lua &amp; Ciclo</small><b>a lua e o seu ciclo, juntos</b></span>
+      <span class="selo s2" aria-hidden="true"><small>Roda do Ano</small><b>os 8 sabás de 2027</b></span>
+    </figure>
+    <div class="hero-compra">
+      <div class="compra entra" style="--d:.75s">
+        <p class="preco-l"><s>R$ 97</s><strong>R$ 47</strong></p>
+        <p class="preco-n">uma vez só</p>
+        <p class="preco-a">Sem mensalidade. Preço do lote de fundadoras até 31/12; em 01/01 o preço sobe.</p>
+        <a class="cta cta-checkout" href="#oferta">Quero meu Planner 2027 — R$&nbsp;47&nbsp;♥</a>
+        <p class="micro">Pix ou cartão · 7 dias de garantia</p>
+        <div class="countdown" id="countdown" aria-label="Tempo restante do lote de fundadoras">
+          <span class="countdown-note">▸ lote_de_fundadoras.exe termina em</span>
+          <div class="cell"><div class="num" id="cd-d">–</div><div class="lab">dias</div></div>
+          <div class="cell"><div class="num" id="cd-h">–</div><div class="lab">horas</div></div>
+          <div class="cell"><div class="num" id="cd-m">–</div><div class="lab">min</div></div>
+          <div class="cell"><div class="num" id="cd-s">–</div><div class="lab">seg</div></div>
+        </div>
+      </div>
+      <p class="nota-bonus entra" style="--d:.9s"><b>✦ + 3 bônus grátis (R$ 73):</b> Calendário dos Sabbaths 2027, Diário da Lua: 12 Intenções e Fichas Rápidas de Cristais &amp; Elementos</p>
+      <ul class="selos entra" style="--d:1s">
         <li>Acesso imediato</li>
         <li>Pagamento único</li>
         <li>3 bônus grátis (R$ 73)</li>
         <li>7 dias de garantia</li>
       </ul>
-      <div class="countdown" id="countdown" aria-label="Tempo restante do lote de fundadoras">
-        <span class="countdown-note">▸ lote_de_fundadoras.exe — R$ 47, o preço sobe em 01/01</span>
-        <div class="cell bevel"><div class="num" id="cd-d">–</div><div class="lab">dias</div></div>
-        <div class="cell bevel"><div class="num" id="cd-h">–</div><div class="lab">horas</div></div>
-        <div class="cell bevel"><div class="num" id="cd-m">–</div><div class="lab">min</div></div>
-        <div class="cell bevel"><div class="num" id="cd-s">–</div><div class="lab">seg</div></div>
-      </div>
-    </div>
-    <figure class="win">
-      <div class="win-bar"><span class="ico">🌙</span><span class="title">planner_2027.jpg</span>
-        <span class="win-btns" aria-hidden="true"><i>–</i><i>▢</i><i class="x">✕</i></span></div>
-      <div class="win-body">
-        <img src="img/hero.webp" srcset="img/hero-640.webp 640w, img/hero.webp 1000w" sizes="(max-width:860px) 92vw, 520px" width="1000" height="1250" fetchpriority="high" decoding="async" alt="Monitor CRT rosa metálico mostrando uma lua rosa sobre um calendário, ao lado de um celular flip rosa com coração pixel na tela, cartas de tarô, CD holográfico, coração de cristal e ervas sobre jeans preto" />
-      </div>
-      <figcaption><span>✦ magia_de_verdade_cabe_na_vida_real.jpg</span><span>♥ 2027</span></figcaption>
-    </figure>
-  </div>
-</header>
-
-<!-- ================= A DOR ================= -->
-<section>
-  <div class="wrap">
-    <div class="spark" aria-hidden="true">✦ ♥ ✦</div>
-    <h2>Você já tentou se organizar do jeito <span class="pinkword">“certo”</span>. Não funcionou.</h2>
-    <p class="lede">Sabe por quê?</p>
-    <div class="pain-list">
-      <article class="pink-card"><span class="pill">erro_01 ✕</span>
-        <p>O planner comum <b>não sabe em que fase do seu ciclo você está</b> — cobra a mesma energia todo dia, como se você fosse uma máquina.</p></article>
-      <article class="pink-card"><span class="pill">erro_02 ✕</span>
-        <p>A lua nova passa, <b>o sabá chega e vai embora</b>, e você só percebe depois, no post de outra pessoa.</p></article>
-      <article class="pink-card"><span class="pill">erro_03 ✕</span>
-        <p>Suas intenções moram num caderno, as fichas de ervas em <b>prints perdidos</b>, as metas num app que você parou de abrir em fevereiro.</p></article>
-    </div>
-    <p class="pain-close">Não é falta de disciplina. É que nenhum planner foi feito pra uma mulher que vive a magia no cotidiano — trabalha, cuida da casa, da família, do conteúdo… <b>e ainda quer honrar a lua</b>.</p>
-  </div>
-</section>
-
-<!-- ================= A VIRADA ================= -->
-<section class="turn">
-  <div class="wrap turn-grid">
-    <div>
-      <div class="spark" style="text-align:left" aria-hidden="true">✦ ♥ ✦</div>
-      <h2>Magia de verdade cabe na <span class="pinkword">vida real</span>.</h2>
-    </div>
-    <div>
-      <p>Eu sou a <b>Raquel Lopes</b>, o diário de uma cyber bruxa moderna. Criei o Planner Bruxa Natural porque nenhum app servia pra mim: ou era agenda corporativa sem alma, ou era grimório bonito que não organizava minha semana.</p>
-      <p>Aqui, <b>sua rotina e sua espiritualidade finalmente moram no mesmo lugar</b> — dentro do seu celular, com a cara do seu universo.</p>
-      <p class="sig">Raquel Lopes<small>diário de uma cyber bruxa moderna · @raquellopesdaily</small></p>
     </div>
   </div>
 </section>
 
-<!-- ================= AS 7 TELAS / PRÉVIA ================= -->
+<div class="faixa" aria-hidden="true"><div class="faixa-in"><span>Hoje</span><span>Semana</span><span>Metas 2027</span><span>Conteúdo &amp; Vendas</span><span>Lua &amp; Ciclo</span><span>Roda do Ano</span><span>Grimório</span><span>Litha</span><span>Lughnasadh</span><span>Mabon</span><span>Samhain</span><span>Yule</span><span>Imbolc</span><span>Ostara</span><span>Beltane</span><span>Hoje</span><span>Semana</span><span>Metas 2027</span><span>Conteúdo &amp; Vendas</span><span>Lua &amp; Ciclo</span><span>Roda do Ano</span><span>Grimório</span><span>Litha</span><span>Lughnasadh</span><span>Mabon</span><span>Samhain</span><span>Yule</span><span>Imbolc</span><span>Ostara</span><span>Beltane</span></div></div>
+
+<!-- ================= AS TELAS ================= -->
 <section id="telas">
   <div class="wrap">
-    <div class="spark" aria-hidden="true">✦ ♥ ✦</div>
-    <h2>Sete telas, <span class="pinkword">um ano inteiro</span> no seu ritmo</h2>
-    <p class="lede">Veja antes de comprar: estes são <b style="color:#fff">prints reais do aplicativo</b>, sem montagem. As sete telas e, por dentro delas, a sua evolução em gráficos, o quadro de visão e o Ritual do Ano. Embaixo do celular você troca o tema.</p>
+    <p class="olho" data-reveal>Por dentro</p>
+    <h2 data-reveal>Sete telas, <em>um ano inteiro</em> no seu ritmo</h2>
+    <p class="lede" data-reveal>Veja antes de comprar: estes são <b>prints reais do aplicativo</b>, sem montagem. As sete telas e, por dentro delas, a sua evolução em gráficos, o quadro de visão e o Ritual do Ano. Embaixo do celular você troca o tema.</p>
 
-    <div class="tabs" role="tablist" aria-label="Telas do planner" id="tabs"></div>
+    <div class="tabs" role="tablist" aria-label="Telas do planner" id="tabs" data-reveal></div>
     <p class="tabs-hint" aria-hidden="true">◂ arraste pra ver tudo ▸</p>
 
     <div class="screen-stage">
-      <div>
+      <div class="screen-copy" id="screen-copy" data-reveal>
+        <h3 id="screen-name">🌙 Lua &amp; Ciclo</h3>
+        <p id="screen-desc"></p>
+        <p class="pixel">▸ é assim que abre no seu celular</p>
+      </div>
+      <div class="palco" data-reveal>
         <div class="flip">
           <div class="flip-top">
             <div class="flip-screen">
               <img id="phone-shot" src="img/app/rosa-lua.webp" width="640" height="1138" loading="lazy" decoding="async" alt="Print da tela Lua &amp; Ciclo do Planner Bruxa Natural, no tema rosa e preto">
             </div>
           </div>
-          <div class="flip-hinge">🦋</div>
+          <div class="flip-hinge" aria-hidden="true">🦋</div>
           <div class="flip-bottom">
             <div class="keypad" aria-hidden="true">
               <i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>*</i><i>0</i><i>#</i>
             </div>
           </div>
         </div>
+        <span class="toast" aria-hidden="true"><small>tela</small><b id="tela-toast">Lua &amp; Ciclo</b></span>
         <div class="screen-nav">
           <button type="button" id="tela-ant" aria-label="Tela anterior">◂ anterior</button>
           <span class="pos" id="tela-pos" aria-live="polite">5 / 10</span>
@@ -579,84 +535,92 @@ fbq('track','PageView');
         </div>
         <p class="shot-nota">Prints do aplicativo, no modo escuro, com dados de exemplo.</p>
       </div>
-      <div class="screen-copy">
-        <h3 id="screen-name">🌙 Lua &amp; Ciclo</h3>
-        <p id="screen-desc"></p>
-        <p class="pixel" style="color:var(--pink);font-size:1.1rem;margin-top:16px">▸ é assim que abre no seu celular</p>
-      </div>
     </div>
 
-    <p class="theme-note"><b>Você escolhe o tema:</b> rosa e preto (o que já vem ligado) ou verde natural. Troca em um toque nos Ajustes, e cada um fica claro de dia e escuro à noite, seguindo o modo do seu celular. Até o ícone do app na tela inicial sai na cor do tema escolhido. Tudo que você escreve fica salvo automaticamente no seu aparelho.</p>
+    <p class="theme-note" data-reveal><b>Você escolhe o tema:</b> rosa e preto (o que já vem ligado) ou verde natural. Troca em um toque nos Ajustes, e cada um fica claro de dia e escuro à noite, seguindo o modo do seu celular. Até o ícone do app na tela inicial sai na cor do tema escolhido. Tudo que você escreve fica salvo automaticamente no seu aparelho.</p>
 
-    <div class="mid-cta">
+    <div class="mid-cta" data-reveal>
       <a class="cta cta-checkout" href="#oferta">Quero as 7 telas — R$&nbsp;47&nbsp;♥</a>
       <p class="micro">Acesso imediato · 7 dias de garantia</p>
     </div>
   </div>
 </section>
 
-<!-- ================= COMO FUNCIONA ================= -->
-<section style="padding-top:0">
+<!-- ================= A DOR ================= -->
+<section class="sec-linha">
   <div class="wrap">
-    <div class="spark" aria-hidden="true">✦ ♥ ✦</div>
-    <h2>Do pagamento ao seu primeiro dia organizado, <span class="pinkword">3 passos</span></h2>
-    <ol class="steps">
-      <li><h3>Você garante seu acesso</h3>
-        <p>Pix ou cartão, pagamento único. O acesso chega na hora, no e-mail da compra.</p></li>
-      <li><h3>Abre no celular</h3>
-        <p>Sem baixar nada: abre no navegador e você salva na tela inicial, como um app, com ícone próprio.</p></li>
-      <li><h3>Começa pelo pequeno</h3>
-        <p>Escreve as 3 prioridades de hoje e a intenção da próxima lua. O resto do ano você monta no seu ritmo.</p></li>
-    </ol>
+    <p class="olho" data-reveal>O que não funcionou</p>
+    <h2 data-reveal>Você já tentou se organizar do jeito <em>“certo”</em>. <span class="apaga">Não funcionou.</span></h2>
+    <p class="lede" data-reveal>Sabe por quê?</p>
+    <ul class="cartoes">
+      <li class="cartao" data-reveal><span class="num">erro_01</span>
+        <p>O planner comum <b>não sabe em que fase do seu ciclo você está</b> — cobra a mesma energia todo dia, como se você fosse uma máquina.</p></li>
+      <li class="cartao" data-reveal style="--d:.08s"><span class="num">erro_02</span>
+        <p>A lua nova passa, <b>o sabá chega e vai embora</b>, e você só percebe depois, no post de outra pessoa.</p></li>
+      <li class="cartao" data-reveal style="--d:.16s"><span class="num">erro_03</span>
+        <p>Suas intenções moram num caderno, as fichas de ervas em <b>prints perdidos</b>, as metas num app que você parou de abrir em fevereiro.</p></li>
+    </ul>
+    <p class="frase" data-reveal>Não é falta de disciplina. <b>É que nenhum planner foi feito pra uma mulher que vive a magia no cotidiano</b> — trabalha, cuida da casa, da família, do conteúdo… <em>e ainda quer honrar a lua.</em></p>
+  </div>
+</section>
+
+<!-- ================= QUEM CRIOU ================= -->
+<section class="turn sec-linha">
+  <div class="wrap turn-grid">
+    <div>
+      <p class="olho" data-reveal>Quem criou</p>
+      <h2 data-reveal>Magia de verdade cabe na <em>vida real</em>.</h2>
+    </div>
+    <div data-reveal>
+      <p>Eu sou a <b>Raquel Lopes</b>, o diário de uma cyber bruxa moderna. Criei o Planner Bruxa Natural porque nenhum app servia pra mim: ou era agenda corporativa sem alma, ou era grimório bonito que não organizava minha semana.</p>
+      <p>Aqui, <b>sua rotina e sua espiritualidade finalmente moram no mesmo lugar</b> — dentro do seu celular, com a cara do seu universo.</p>
+      <p class="sig">Raquel Lopes<small>diário de uma cyber bruxa moderna · @raquellopesdaily</small></p>
+    </div>
   </div>
 </section>
 
 <!-- ================= COMPARAÇÃO ================= -->
-<section style="padding-top:0">
+<section class="sec-linha">
   <div class="wrap">
-    <div class="spark" aria-hidden="true">✦ ♥ ✦</div>
-    <h2>Planner comum × <span class="pinkword">Bruxa Natural</span></h2>
-    <div class="win compare" role="table" aria-label="Comparação entre planner comum e Planner Bruxa Natural">
-      <div class="win-bar"><span class="ico">📁</span><span class="title">comparacao.txt</span>
-        <span class="win-btns" aria-hidden="true"><i>–</i><i>▢</i><i class="x">✕</i></span></div>
-      <div class="win-body">
-        <div class="row head"><div class="what"></div><div class="them">Planner comum / app genérico</div><div class="us">Planner Bruxa Natural ♥</div></div>
-        <div class="row"><div class="what">Sua energia</div><div class="them">Cobra igual todo dia</div><div class="us">Respeita seu ciclo e a fase da lua</div></div>
-        <div class="row"><div class="what">Espiritualidade</div><div class="them">Não existe</div><div class="us">Sabás, grimório e registro das suas leituras de oráculo</div></div>
-        <div class="row"><div class="what">Metas</div><div class="them">Lista que morre em fevereiro</div><div class="us">Próximo passo pequeno + revisão de domingo</div></div>
-        <div class="row"><div class="what">Conteúdo e vendas</div><div class="them">Outro app</div><div class="us">Calendário e links de afiliada no mesmo lugar</div></div>
-        <div class="row"><div class="what">Quem criou</div><div class="them">Uma empresa de software</div><div class="us">Uma bruxa que usa todo dia</div></div>
-        <div class="row"><div class="what">Preço</div><div class="them">R$ 67 a R$ 127 nos concorrentes</div><div class="us">R$ 47, pagamento único</div></div>
-      </div>
+    <p class="olho" data-reveal>Lado a lado</p>
+    <h2 data-reveal>Planner comum × <em>Bruxa Natural</em></h2>
+    <div class="compare" role="table" aria-label="Comparação entre planner comum e Planner Bruxa Natural" data-reveal>
+      <div class="row head"><div class="what"></div><div class="them">Planner comum / app genérico</div><div class="us">Planner Bruxa Natural ♥</div></div>
+      <div class="row"><div class="what">Sua energia</div><div class="them">Cobra igual todo dia</div><div class="us">Respeita seu ciclo e a fase da lua</div></div>
+      <div class="row"><div class="what">Espiritualidade</div><div class="them">Não existe</div><div class="us">Sabás, grimório e registro das suas leituras de oráculo</div></div>
+      <div class="row"><div class="what">Metas</div><div class="them">Lista que morre em fevereiro</div><div class="us">Próximo passo pequeno + revisão de domingo</div></div>
+      <div class="row"><div class="what">Conteúdo e vendas</div><div class="them">Outro app</div><div class="us">Calendário e links de afiliada no mesmo lugar</div></div>
+      <div class="row"><div class="what">Quem criou</div><div class="them">Uma empresa de software</div><div class="us">Uma bruxa que usa todo dia</div></div>
+      <div class="row"><div class="what">Preço</div><div class="them">R$ 67 a R$ 127 nos concorrentes</div><div class="us">R$ 47, pagamento único</div></div>
     </div>
 
     <div class="who">
-      <article class="pink-card card yes"><span class="pill">É pra você se… ♥</span>
+      <article class="cartao yes" data-reveal><span class="num">É pra você se… ♥</span>
         <p>Você pratica ou quer começar a bruxaria natural sem complicação, tem muitas frentes na vida e quer uma organização que respeite seu ritmo.</p></article>
-      <article class="pink-card card no"><span class="pill">Não é pra você se… ✕</span>
+      <article class="cartao no" data-reveal style="--d:.08s"><span class="num">Não é pra você se… ✕</span>
         <p>Você procura planner corporativo sem espiritualidade, ou promessa mágica sem prática. Aqui a magia é constância: um pouquinho por dia.</p></article>
     </div>
   </div>
 </section>
 
 <!-- ================= RODA DA VIRADA ================= -->
-<section id="roda" style="padding-top:0">
+<section id="roda" class="sec-linha">
   <div class="wrap">
-    <div class="spark" aria-hidden="true">✦ ♥ ✦</div>
-    <h2>Gire a <span class="pinkword">Roda da Virada</span></h2>
-    <p class="lede">Até 31/12, quem gira a Roda do Ano descobre o desconto de fundadora do Planner Bruxa Natural 2027.</p>
+    <p class="olho" data-reveal>Só até a virada</p>
+    <h2 data-reveal>Gire a <em>Roda da Virada</em></h2>
+    <p class="lede" data-reveal>Até 31/12, quem gira a Roda do Ano descobre o desconto de fundadora do Planner Bruxa Natural 2027.</p>
     <div class="wheel-stage">
-      <div class="wheel-box">
+      <div class="wheel-box" data-reveal>
         <div class="wheel-pointer" aria-hidden="true"></div>
         <div class="wheel" id="wheel" aria-hidden="true"></div>
         <div class="wheel-hub" aria-hidden="true">♥</div>
       </div>
-      <div class="wheel-copy">
+      <div class="wheel-copy" data-reveal>
         <h3>Os 8 sabás, um desconto</h3>
         <p>Yule, Imbolc, Ostara, Beltane, Litha, Lammas, Mabon e Samhain: gire a roda e veja em qual sabá o seu 2027 começa — com o preço de fundadora garantido.</p>
         <button class="cta" type="button" id="spin-btn">Girar a Roda da Virada ✦</button>
         <div class="win wheel-result" id="wheel-result" role="status">
-          <div class="win-bar"><span class="ico">♥</span><span class="title">desconto_de_fundadora.exe</span>
+          <div class="win-bar"><span class="ico" aria-hidden="true">♥</span><span class="title">desconto_de_fundadora.exe</span>
             <span class="win-btns" aria-hidden="true"><i>–</i><i>▢</i><i class="x">✕</i></span></div>
           <div class="win-body">
             <strong id="wheel-result-title"></strong>
@@ -670,89 +634,120 @@ fbq('track','PageView');
 </section>
 
 <!-- ================= BÔNUS ================= -->
-<section id="bonus" style="padding-top:0">
+<section id="bonus" class="sec-linha">
   <div class="wrap">
-    <div class="spark" aria-hidden="true">✦ ♥ ✦</div>
-    <h2>E você ainda leva <span class="pinkword">3 bônus de presente</span></h2>
-    <p class="lede">Cada um resolve o problema que aparece logo depois que você abre o planner. Inclusos na compra, entregues junto com o seu acesso.</p>
+    <p class="olho" data-reveal>De presente</p>
+    <h2 data-reveal>E você ainda leva <em>3 bônus de presente</em></h2>
+    <p class="lede" data-reveal>Cada um resolve o problema que aparece logo depois que você abre o planner. Inclusos na compra, entregues junto com o seu acesso.</p>
 
     <div class="bonus-stack">
-      <article class="pink-card free-bonus">
-        <div class="bonus-num" aria-hidden="true">1</div>
+      <article class="free-bonus" data-reveal>
+        <img src="img/bonus-1.webp" width="360" height="510" loading="lazy" decoding="async" alt="Capa do Calendário dos Sabbaths 2027">
         <div>
+          <p class="bonus-n">Bônus 1</p>
           <h3>Calendário dos Sabbaths 2027</h3>
           <p>Pra você não perder nenhuma data: as 8 datas da roda do ano no hemisfério sul, com o tema de cada sabbath e um gesto simples pra marcar o dia — mesmo sem tempo pra um ritual completo.</p>
           <p class="includes">Litha · Lughnasadh · Mabon · Samhain · Yule · Imbolc · Ostara · Beltane</p>
+          <p class="bonus-value"><s>R$ 27</s><strong>Grátis</strong></p>
         </div>
-        <div class="bonus-value"><s>R$ 27</s><strong>Grátis</strong></div>
       </article>
 
-      <article class="pink-card free-bonus">
-        <div class="bonus-num" aria-hidden="true">2</div>
+      <article class="free-bonus" data-reveal style="--d:.08s">
+        <img src="img/bonus-2.webp" width="360" height="510" loading="lazy" decoding="async" alt="Capa do Diário da Lua: 12 Intenções">
         <div>
+          <p class="bonus-n">Bônus 2</p>
           <h3>Diário da Lua: 12 Intenções</h3>
           <p>Pra você não travar na página em branco: um roteiro guiado pra acompanhar os 12 ciclos lunares de 2027 — o que plantar na lua nova, o que floresceu e o que soltar na lua cheia.</p>
           <p class="includes">Perguntas prontas pra cada lua nova e cheia + frases pra começar a escrever</p>
+          <p class="bonus-value"><s>R$ 27</s><strong>Grátis</strong></p>
         </div>
-        <div class="bonus-value"><s>R$ 27</s><strong>Grátis</strong></div>
       </article>
 
-      <article class="pink-card free-bonus">
-        <div class="bonus-num" aria-hidden="true">3</div>
+      <article class="free-bonus" data-reveal style="--d:.16s">
+        <img src="img/bonus-3.webp" width="360" height="510" loading="lazy" decoding="async" alt="Capa das Fichas Rápidas de Cristais e Elementos">
         <div>
+          <p class="bonus-n">Bônus 3</p>
           <h3>Fichas Rápidas de Cristais &amp; Elementos</h3>
           <p>Pra você montar seu grimório sem pesquisar do zero: pra que serve cada cristal, como usar cada elemento e os cuidados que ninguém te conta.</p>
-          <p class="includes">8 cristais essenciais + Terra, Água, Fogo e Ar na prática</p>
+          <p class="includes">12 cristais + Terra, Água, Fogo e Ar na prática</p>
+          <p class="bonus-value"><s>R$ 19</s><strong>Grátis</strong></p>
         </div>
-        <div class="bonus-value"><s>R$ 19</s><strong>Grátis</strong></div>
       </article>
+    </div>
+    <p class="bonus-soma" data-reveal>Planner <s>R$ 97</s> + bônus <s>R$ 73</s> = <s>R$ 170</s>. No lote de fundadoras, tudo por <b>R$ 47</b>.</p>
+    <div class="mid-cta" data-reveal>
+      <a class="cta cta-checkout" href="#oferta">Quero o planner e os 3 bônus&nbsp;♥</a>
     </div>
   </div>
 </section>
 
 <!-- ================= OFERTA ================= -->
-<section id="oferta" style="padding-top:0">
+<section id="oferta" class="sec-linha">
+  <div class="wrap oferta-grid">
+    <div>
+      <p class="olho" data-reveal>O preço</p>
+      <h2 data-reveal>Lote de <em>fundadoras</em></h2>
+      <p class="lede" data-reveal>Planner + 3 bônus por R$ 47, pagamento único, até 31/12/2026. Em 01/01/2027 o preço sobe.</p>
+    </div>
+    <div>
+      <div class="win offer-card" data-reveal>
+        <div class="win-bar"><span class="ico" aria-hidden="true">♥</span><span class="title">oferta_fundadoras.exe</span>
+          <span class="win-btns" aria-hidden="true"><i>–</i><i>▢</i><i class="x">✕</i></span></div>
+        <div class="win-body">
+          <h3>Planner Bruxa Natural 2027</h3>
+          <p class="offer-sub">Tudo o que entra no seu acesso:</p>
+          <ul class="stack">
+            <li><span><b>Planner Bruxa Natural 2027</b><small>As 7 telas: Hoje, Semana, Metas, Conteúdo &amp; Vendas, Lua &amp; Ciclo, Roda do Ano e Grimório. Calendário lunar de 2027 e os 8 sabás com ritual simples. Gráficos de evolução (hábitos, constância e energia por fase da lua), Ritual do Ano guiado e quadro de visão. Abre no celular, tablet ou computador, com dois temas pra escolher (rosa e preto ou verde natural), claros de dia e escuros à noite, e o ícone do app na cor do tema.</small></span><em>R$ 97</em></li>
+            <li><span><b>Bônus 1 · Calendário dos Sabbaths 2027</b><small>As 8 datas no hemisfério sul, com tema e gesto simples.</small></span><em>R$ 27</em></li>
+            <li><span><b>Bônus 2 · Diário da Lua: 12 Intenções</b><small>Roteiro guiado pras 12 luas novas e cheias do ano.</small></span><em>R$ 27</em></li>
+            <li><span><b>Bônus 3 · Fichas Rápidas de Cristais &amp; Elementos</b><small>12 cristais e os 4 elementos, pra consultar em segundos.</small></span><em>R$ 19</em></li>
+          </ul>
+          <p class="stack-total"><span>Tudo isso somado</span><s>R$ 170</s></p>
+          <p class="price-old">no lote de fundadoras, até 31/12</p>
+          <p class="price-big"><small>R$</small> 47</p>
+          <p class="save">Você economiza R$ 123</p>
+          <p class="relogio-caixa" data-relogio-caixa>Lote de fundadoras<span data-relogio>até 31/12</span></p>
+          <p class="micro">Pagamento único, sem mensalidade · Menos de R$ 0,13 por dia em 2027 · Pix ou cartão</p>
+          <a class="cta cta-checkout" href="#oferta">Garantir meu acesso por R$&nbsp;47&nbsp;♥</a>
+          <p class="micro">Em 01/01/2027 o preço sobe.</p>
+        </div>
+      </div>
+      <div class="guarantee" data-reveal>
+        <div class="seal" aria-hidden="true">7</div>
+        <div>
+          <h3>Garantia da Semana de Verdade</h3>
+          <p>Use o planner na sua semana de verdade. Se em 7 dias você achar que não é pra você, pede o reembolso pela Kiwify e recebe <b>100% de volta</b> — sem perguntas, sem burocracia. O risco é meu.</p>
+        </div>
+      </div>
+      <p class="bump-mini" data-reveal><b>Opcional, no checkout:</b> Ritual da Lua Nova + 12 Fichas de Ervas da Cozinha. O ritual guiado de 15 minutos pra plantar sua primeira intenção do ano, mais as fichas das ervas que você já tem em casa (alecrim, louro, canela, camomila e mais), com uso mágico e cuidados. De <s>R$ 37</s> por <span class="mais">+ R$ 19,90</span>, pagamento único.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMO FUNCIONA ================= -->
+<section class="sec-linha">
   <div class="wrap">
-    <div class="spark" aria-hidden="true">✦ ♥ ✦</div>
-    <h2>Lote de <span class="pinkword">fundadoras</span></h2>
-    <div class="win offer-card">
-      <div class="win-bar"><span class="ico">♥</span><span class="title">oferta_fundadoras.exe</span>
-        <span class="win-btns" aria-hidden="true"><i>–</i><i>▢</i><i class="x">✕</i></span></div>
-      <div class="win-body">
-        <h3>Planner Bruxa Natural 2027</h3>
-        <p class="offer-sub">Tudo o que entra no seu acesso:</p>
-        <ul class="stack">
-          <li><span><b>Planner Bruxa Natural 2027</b><small>As 7 telas: Hoje, Semana, Metas, Conteúdo &amp; Vendas, Lua &amp; Ciclo, Roda do Ano e Grimório. Calendário lunar de 2027 e os 8 sabás com ritual simples. Gráficos de evolução (hábitos, constância e energia por fase da lua), Ritual do Ano guiado e quadro de visão. Abre no celular, tablet ou computador, com dois temas pra escolher (rosa e preto ou verde natural), claros de dia e escuros à noite, e o ícone do app na cor do tema.</small></span><em>R$ 97</em></li>
-          <li><span><b>Bônus 1 · Calendário dos Sabbaths 2027</b><small>As 8 datas no hemisfério sul, com tema e gesto simples.</small></span><em>R$ 27</em></li>
-          <li><span><b>Bônus 2 · Diário da Lua: 12 Intenções</b><small>Roteiro guiado pras 12 luas novas e cheias do ano.</small></span><em>R$ 27</em></li>
-          <li><span><b>Bônus 3 · Fichas Rápidas de Cristais &amp; Elementos</b><small>8 cristais e os 4 elementos, pra consultar em segundos.</small></span><em>R$ 19</em></li>
-        </ul>
-        <p class="stack-total"><span>Tudo isso somado</span><s>R$ 170</s></p>
-        <p class="price-old">no lote de fundadoras, até 31/12</p>
-        <p class="price-big"><small>R$</small> 47</p>
-        <p class="save">Você economiza R$ 123</p>
-        <p class="micro">Pagamento único, sem mensalidade · Menos de R$ 0,13 por dia em 2027 · Pix ou cartão</p>
-        <a class="cta cta-checkout" href="#oferta">Garantir meu acesso por R$&nbsp;47&nbsp;♥</a>
-        <p class="micro">Em 01/01/2027 o preço sobe.</p>
-      </div>
-    </div>
-    <div class="guarantee">
-      <div class="seal">7<br />dias</div>
-      <div>
-        <h3>Garantia da Semana de Verdade</h3>
-        <p>Use o planner na sua semana de verdade. Se em 7 dias você achar que não é pra você, pede o reembolso pela Kiwify e recebe <b>100% de volta</b> — sem perguntas, sem burocracia. O risco é meu.</p>
-      </div>
-    </div>
-    <p class="bump-mini"><b>Opcional, no checkout:</b> Ritual da Lua Nova + 12 Fichas de Ervas da Cozinha. O ritual guiado de 15 minutos pra plantar sua primeira intenção do ano, mais as fichas das ervas que você já tem em casa (alecrim, louro, canela, camomila e mais), com uso mágico e cuidados. De <s>R$ 37</s> por <span class="mais">+ R$ 19,90</span>, pagamento único.</p>
+    <p class="olho" data-reveal>Depois da compra</p>
+    <h2 data-reveal>Do pagamento ao seu primeiro dia organizado, <em>3 passos</em></h2>
+    <ol class="cartoes">
+      <li class="cartao" data-reveal><span class="num">passo_01</span><h3>Você garante seu acesso</h3>
+        <p>Pix ou cartão, pagamento único. O acesso chega na hora, no e-mail da compra.</p></li>
+      <li class="cartao" data-reveal style="--d:.08s"><span class="num">passo_02</span><h3>Abre no celular</h3>
+        <p>Sem baixar nada: abre no navegador e você salva na tela inicial, como um app, com ícone próprio.</p></li>
+      <li class="cartao" data-reveal style="--d:.16s"><span class="num">passo_03</span><h3>Começa pelo pequeno</h3>
+        <p>Escreve as 3 prioridades de hoje e a intenção da próxima lua. O resto do ano você monta no seu ritmo.</p></li>
+    </ol>
   </div>
 </section>
 
 <!-- ================= FAQ ================= -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="spark" aria-hidden="true">✦ ♥ ✦</div>
-    <h2>Perguntas <span class="pinkword">honestas</span>, respostas honestas</h2>
-    <div class="faq">
+<section id="duvidas" class="sec-linha">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="olho" data-reveal>Dúvidas</p>
+      <h2 data-reveal>Perguntas <em>honestas</em>, <span class="apaga">respostas honestas</span></h2>
+    </div>
+    <div class="faq" data-reveal>
       <details><summary>Já larguei todo planner em fevereiro. Por que este seria diferente?</summary><p>Porque ele pede pouco: 3 prioridades por dia, um próximo passo pequeno em cada meta e uma revisão guiada de domingo. E ele acompanha seu ciclo e a lua, em vez de cobrar a mesma energia todo dia. Não prometo que você nunca vai pular um dia. Por isso existe a garantia: teste por 7 dias com a sua semana de verdade.</p></details>
       <details><summary>É assinatura? Vou pagar todo mês?</summary><p>Não. É pagamento único de R$ 47, sem mensalidade.</p></details>
       <details><summary>Preciso baixar aplicativo?</summary><p>Não: abre no navegador e você salva na tela inicial como app, com ícone próprio.</p></details>
@@ -770,12 +765,13 @@ fbq('track','PageView');
 <!-- ================= FECHAMENTO ================= -->
 <section class="final">
   <div class="wrap">
-    <div class="spark" aria-hidden="true">✦ ♥ ✦</div>
-    <h2>2027 pode ser mais um ano de planner esquecido em março. <span class="pinkword">Ou o ano em que sua rotina, seu ciclo e sua magia finalmente andaram juntos.</span></h2>
-    <p>Planner + 3 bônus (R$ 170 somados) por R$ 47 no lote de fundadoras, até 31/12/2026. Com 7 dias de garantia: se não for pra você, o dinheiro volta.</p>
-    <a class="cta cta-checkout" href="#oferta">Quero começar meu 2027 — R$&nbsp;47&nbsp;♥</a>
+    <span class="lua" aria-hidden="true" data-reveal></span>
+    <h2 data-reveal>2027 pode ser mais um ano de planner esquecido em março. <em>Ou o ano em que sua rotina, seu ciclo e sua magia finalmente andaram juntos.</em></h2>
+    <p data-reveal>Planner + 3 bônus (R$ 170 somados) por R$ 47 no lote de fundadoras, até 31/12/2026. Com 7 dias de garantia: se não for pra você, o dinheiro volta.</p>
+    <div data-reveal><a class="cta cta-checkout" href="#oferta">Quero começar meu 2027 — R$&nbsp;47&nbsp;♥</a></div>
   </div>
 </section>
+</main>
 
 <footer>
   <p class="sig">Raquel Lopes<small>diário de uma cyber bruxa moderna · Magia de verdade cabe na vida real</small></p>
@@ -783,14 +779,9 @@ fbq('track','PageView');
   <p>Planner Bruxa Natural 2027 · Conteúdo de prática espiritual e autocuidado; não substitui orientação médica, psicológica ou financeira.</p>
 </footer>
 
-<div class="taskbar" id="taskbar">
-  <div class="taskbar-in">
-    <span class="start-btn" aria-hidden="true">✦ iniciar</span>
-    <div class="price"><s>R$ 97</s><strong>R$ 47</strong></div>
-    <span class="until">fundadoras<br />até 31/12</span>
-    <a class="cta cta-checkout" href="#oferta">Quero meu Planner 2027 ♥</a>
-    <span class="clock" id="taskbar-clock" aria-hidden="true">11:11</span>
-  </div>
+<div class="taskbar oculta" id="taskbar">
+  <div class="price"><strong>R$ 47</strong><s>R$ 97</s><span class="until" data-relogio="curto">até 31/12</span></div>
+  <a class="cta cta-checkout" href="#oferta">Quero meu Planner&nbsp;♥</a>
 </div>
 
 <script>
@@ -817,6 +808,24 @@ fbq('track','PageView');
     Array.prototype.forEach.call(document.querySelectorAll("a.cta-checkout"), function(a){ a.href = destino; });
   })();
 
+  /* o que está mais abaixo sobe e aparece quando entra na tela */
+  (function(){
+    var els = document.querySelectorAll("[data-reveal]");
+    function todos(){ Array.prototype.forEach.call(els, function(e){ e.classList.add("in"); }); }
+    if (!("IntersectionObserver" in window)) return todos();
+    try {
+      /* quem rola depressa ou pula pra uma seção não deixa nada escondido pra trás:
+         quando um bloco aparece, tudo o que vem antes dele na página aparece junto */
+      var feito = 0;
+      var io = new IntersectionObserver(function(es){
+        var ate = -1;
+        es.forEach(function(e){ if (e.isIntersecting) ate = Math.max(ate, +e.target.getAttribute("data-n")); });
+        for (; feito <= ate; feito++){ els[feito].classList.add("in"); io.unobserve(els[feito]); }
+      }, { rootMargin:"0px 0px -8% 0px", threshold:0.08 });
+      Array.prototype.forEach.call(els, function(e, n){ e.setAttribute("data-n", n); io.observe(e); });
+    } catch (e) { todos(); }
+  })();
+
   /* relógios do flip e da barra de tarefas */
   function clock(){
     var d = new Date(), h = d.getHours(), m = d.getMinutes();
@@ -832,11 +841,19 @@ fbq('track','PageView');
   var cd = document.getElementById("countdown");
   var els = { d:document.getElementById("cd-d"), h:document.getElementById("cd-h"),
               m:document.getElementById("cd-m"), s:document.getElementById("cd-s") };
+  var relogios = document.querySelectorAll("[data-relogio]");
   function pad(n){ return (n < 10 ? "0" : "") + n; }
   function tick(){
     var diff = deadline - Date.now();
-    if (diff <= 0){ if (cd) cd.style.display = "none"; return; }
+    if (diff <= 0){
+      if (cd) cd.style.display = "none";
+      Array.prototype.forEach.call(document.querySelectorAll(".faixa-topo,[data-relogio-caixa],.taskbar .until"), function(e){ e.style.display = "none"; });
+      return;
+    }
     var s = Math.floor(diff / 1000);
+    var txt = "termina em " + Math.floor(s / 86400) + "d " + pad(Math.floor(s % 86400 / 3600)) + "h " + pad(Math.floor(s % 3600 / 60)) + "m " + pad(s % 60) + "s";
+    var curto = txt.replace("termina em ", "");
+    Array.prototype.forEach.call(relogios, function(e){ e.textContent = e.getAttribute("data-relogio") === "curto" ? curto : txt; });
     els.d.textContent = Math.floor(s / 86400);
     els.h.textContent = pad(Math.floor(s % 86400 / 3600));
     els.m.textContent = pad(Math.floor(s % 3600 / 60));
@@ -874,6 +891,10 @@ fbq('track','PageView');
   var shotEl = document.getElementById("phone-shot");
   var temaEl = document.getElementById("tema-troca");
   var posEl = document.getElementById("tela-pos");
+  var toastEl = document.getElementById("tela-toast");
+  var copyEl = document.getElementById("screen-copy");
+  /* ao trocar de tela, o texto sobe de novo e o print acende */
+  function reanima(el){ if (!el) return; el.classList.remove("troca"); void el.offsetWidth; el.classList.add("troca"); }
 
   /* o flip mostra prints reais do app: um por tela, em cada um dos dois temas */
   var currentScreen = 4, temaAtual = "rosa";
@@ -890,7 +911,7 @@ fbq('track','PageView');
     if (!b || !TEMAS[b.getAttribute("data-tema")]) return;
     temaAtual = b.getAttribute("data-tema");
     Array.prototype.forEach.call(temaEl.querySelectorAll("button[data-tema]"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    mostraPrint();
+    mostraPrint(); reanima(shotEl);
   });
 
   function showScreen(i, rolar){
@@ -899,7 +920,9 @@ fbq('track','PageView');
     nameEl.textContent = sc.name;
     descEl.textContent = sc.desc;
     if (posEl) posEl.textContent = (i + 1) + " / " + screens.length;
+    if (toastEl) toastEl.textContent = sc.curto;
     mostraPrint();
+    if (rolar){ reanima(copyEl); reanima(shotEl); }
     if (rolar){ aquece(i + 1); aquece(i - 1); }
     Array.prototype.forEach.call(tabsEl.children, function(btn, j){
       btn.setAttribute("aria-selected", j === i ? "true" : "false");
@@ -907,7 +930,7 @@ fbq('track','PageView');
     /* no celular as abas ficam numa fileira que desliza: a escolhida vem pro centro (sem mexer na rolagem da página) */
     var btn = tabsEl.children[i];
     if (btn && tabsEl.scrollWidth > tabsEl.clientWidth + 4){
-      var alvo = btn.offsetLeft - tabsEl.offsetLeft - (tabsEl.clientWidth - btn.offsetWidth) / 2;
+      var alvo = btn.offsetLeft - tabsEl.offsetLeft - (tabsEl.clientWidth - btn.offsetWidth) / 2 + 20;
       if (rolar && tabsEl.scrollTo) tabsEl.scrollTo({ left: alvo, behavior: "smooth" });
       else tabsEl.scrollLeft = alvo;
     }
@@ -965,10 +988,16 @@ fbq('track','PageView');
     }, semMovimento ? 60 : 4750);
   });
 
-  /* a barra de compra sai da frente quando a oferta já está na tela */
-  var barra = document.getElementById("taskbar"), oferta = document.querySelector("#oferta .offer-card");
-  if (barra && oferta && "IntersectionObserver" in window){
-    new IntersectionObserver(function(es){ barra.classList.toggle("oculta", es[0].isIntersecting); }, { threshold: 0.25 }).observe(oferta);
+  /* a barra de compra aparece depois do primeiro botão e sai da frente quando a oferta já está na tela */
+  var barra = document.getElementById("taskbar"), oferta = document.querySelector("#oferta .offer-card"), primeiro = document.querySelector(".compra .cta");
+  if (barra){
+    if (!("IntersectionObserver" in window) || !oferta || !primeiro) barra.classList.remove("oculta");
+    else {
+      var naOferta = false, noTopo = true;
+      var acerta = function(){ barra.classList.toggle("oculta", naOferta || noTopo); };
+      new IntersectionObserver(function(es){ naOferta = es[0].isIntersecting; acerta(); }, { threshold: 0.2 }).observe(oferta);
+      new IntersectionObserver(function(es){ noTopo = es[0].isIntersecting || es[0].boundingClientRect.top > 0; acerta(); }, { threshold: 0 }).observe(primeiro);
+    }
   }
 })();
 </script>
