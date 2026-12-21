@@ -215,7 +215,7 @@ async function enviarBoasVindasCoven(c, temCadastro) {
 
 // Arquivos dentro de PLANNER_PDFS_BASE e o nome com que cada um chega no e-mail.
 const PDFS_BONUS = [
-  ['calendario-dos-sabbaths-2027.pdf', 'Calendario dos Sabbaths 2027.pdf'],
+  ['calendario-dos-sabbaths-2027.pdf', 'Calendario dos Sabas 2027.pdf'],
   ['diario-da-lua-12-intencoes-2027.pdf', 'Diario da Lua - 12 Intencoes de 2027.pdf'],
   ['fichas-de-cristais-e-elementos.pdf', 'Fichas de Cristais e Elementos.pdf']
 ];
@@ -246,10 +246,10 @@ export function emailPlanner(nome, plannerUrl, comAnexos = false) {
   const ola = primeiro ? 'Oi, ' + escHtml(primeiro) + '!' : 'Oi!';
   const u = escHtml(plannerUrl);
   const bonusHtml = comAnexos
-    ? 'Os 3 bônus vão <b>anexados neste e-mail</b>, em PDF: Calendário dos Sabbaths 2027, Diário da Lua e Fichas de Cristais &amp; Elementos. Eles também ficam na área de membros da Kiwify, que te manda o acesso em outro e-mail.'
+    ? 'Os 3 bônus vão <b>anexados neste e-mail</b>, em PDF: Calendário dos Sabás 2027, Diário da Lua e Fichas de Cristais &amp; Elementos. Eles também ficam na área de membros da Kiwify, que te manda o acesso em outro e-mail.'
     : 'Os bônus em PDF ficam na área de membros da Kiwify. O acesso a ela chega em outro e-mail, enviado pela própria Kiwify.';
   const bonusTxt = comAnexos
-    ? 'Os 3 bônus vão anexados neste e-mail, em PDF: Calendário dos Sabbaths 2027, Diário da Lua e Fichas de Cristais & Elementos. Eles também ficam na área de membros da Kiwify, que te manda o acesso em outro e-mail.'
+    ? 'Os 3 bônus vão anexados neste e-mail, em PDF: Calendário dos Sabás 2027, Diário da Lua e Fichas de Cristais & Elementos. Eles também ficam na área de membros da Kiwify, que te manda o acesso em outro e-mail.'
     : 'Os bônus em PDF ficam na área de membros da Kiwify; o acesso a ela chega em outro e-mail, enviado pela própria Kiwify.';
   const html = `<!doctype html><html lang="pt-BR"><body style="margin:0;padding:0;background:#EEF1EA;font-family:Arial,Helvetica,sans-serif;color:#1C2A21">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#EEF1EA"><tr><td align="center" style="padding:28px 16px">
