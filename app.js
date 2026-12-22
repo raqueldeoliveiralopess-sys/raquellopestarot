@@ -153,9 +153,10 @@
         <p class="vb-quote">${quote}</p>
         <div class="vb-wall ${pics.length ? '' : 'empty'}">
           ${pics.map((x) => `<button type="button" class="vb-pic" data-pic="${x.id}" aria-label="Foto do mural, toque para ampliar"><img src="${x.url}" alt=""></button>`).join('')}
-          <label class="vb-add"><input type="file" accept="image/*" multiple hidden id="vb-file">
-            <b>＋</b><span>${pics.length ? 'Adicionar fotos' : 'Toque para montar seu mural com as fotos de inspiração'}</span></label>
+          ${pics.length ? '' : '<label class="vb-add" for="vb-file"><b>＋</b><span>Toque para montar seu mural com as fotos de inspiração</span></label>'}
         </div>
+        <input type="file" accept="image/*" multiple hidden id="vb-file">
+        ${pics.length ? '<label class="vb-btn" for="vb-file">Adicionar foto</label>' : ''}
         ${pics.length ? '<p class="vb-hint">Toque em uma foto para ampliar ou remover. As fotos ficam salvas só neste aparelho.</p>' : '<p class="vb-hint">As fotos ficam salvas só neste aparelho, não vão para a internet.</p>'}
       </section>
       <button class="btn wide" type="button" data-go>${isDone(t) ? '✓ Treino de hoje feito' : `Bora treinar: ${plan.title} ›`}</button>

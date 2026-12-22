@@ -214,3 +214,8 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .vb-wall.empty { grid-template-columns: 1fr; overflow: visible; }
 .vb-wall.empty .vb-add { aspect-ratio: auto; padding: 48px 20px; font-size: 15px; border-radius: 14px; }
 .m-full { width: 100%; max-height: 72vh; object-fit: contain; background: #111; }
+
+/* Mural no estilo do planner: 2 colunas, cartões quadrados arredondados, botão rosa embaixo */
+.vb-wall { grid-template-columns: repeat(2, 1fr); gap: 10px; border-radius: 0; overflow: visible; }
+.vb-wall .vb-pic { border-radius: 18px; border: 1px solid #3a2c35; overflow: hidden; }
+.vb-btn { display: block; margin: 14px 0 6px; background: #f4b6c9; color: #2a1220; text-align: center; font-weight: 700; font-size: 17px; padding: 15px; border-radius: 16px; cursor: pointer; }
