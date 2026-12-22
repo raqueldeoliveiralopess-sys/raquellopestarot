@@ -55,7 +55,7 @@ small,.small{font-size:.86rem;color:var(--mute)}
 /* nav */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:5;
   padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
 nav.tabs button{background:none;border:0;border-radius:12px;padding:7px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:600;color:var(--mute);min-height:52px}
 nav.tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs button[aria-selected=true]{background:var(--soft);color:var(--brand)}
@@ -136,6 +136,22 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .off{position:sticky;top:0;z-index:6;background:var(--warm);color:#fff;text-align:center;font-size:.85rem;font-weight:600;padding:6px 12px}
 .off[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* aba de Natal */
+#v-natal{--nv:#1f6b3f;--nr:#b3262d;--ng:#c9962b;--brand:#1f6b3f;--brand-ink:#fff}
+@media (prefers-color-scheme: dark){#v-natal{--nv:#7fd19a;--nr:#f08a8a;--ng:#e9c46a;--brand:#7fd19a;--brand-ink:#10231a}}
+.nt-hero{text-align:center;border-radius:20px;padding:20px 16px 16px;margin:12px 0;color:#fff;
+  background:radial-gradient(2px 2px at 10% 18%,#fff 50%,#0000 51%),radial-gradient(3px 3px at 26% 62%,#fffc 50%,#0000 51%),radial-gradient(2px 2px at 44% 26%,#fff 50%,#0000 51%),radial-gradient(3px 3px at 62% 72%,#fffc 50%,#0000 51%),radial-gradient(2px 2px at 78% 20%,#fff 50%,#0000 51%),radial-gradient(3px 3px at 90% 56%,#fffc 50%,#0000 51%),linear-gradient(160deg,#9c1f27,#1c5a36)}
+.nt-hero .em{font-size:2.4rem;line-height:1}
+.nt-hero h1{color:#fff;margin:6px 0 4px}
+.nt-hero p{margin:0;opacity:.92}
+.luzes{display:flex;justify-content:space-between;margin:0 4px;border-top:2px solid var(--nv)}
+.luzes i{width:10px;height:14px;border-radius:50%/40% 40% 60% 60%;margin-top:2px;background:var(--nr);color:var(--nr);box-shadow:0 0 8px currentColor}
+.luzes i:nth-child(3n+2){background:var(--ng);color:var(--ng)}.luzes i:nth-child(3n){background:var(--nv);color:var(--nv)}
+.nt-card{border-left:5px solid var(--nr)}
+.nt-card.v{border-left-color:var(--nv)}
+#v-natal .bar i{background:linear-gradient(90deg,var(--nr),var(--ng),var(--nv))}
+.nt-fim{text-align:center;margin:18px 0 0}
+@media print{.luzes{display:none}}
 @media print{nav.tabs,.btn,.seg,.off,.dias{display:none!important} body{padding:0;background:#fff} .card{box-shadow:none;break-inside:avoid}
  body.psem section.view{display:none!important} body.psem #v-hoje{display:block!important} body.psem #v-hoje>*:not(.card:has(table)){display:none} body.psem details>*{display:block}}
 </style>
@@ -153,6 +169,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 <section class="view" id="v-compras"></section>
 <section class="view" id="v-preparo"></section>
 <section class="view" id="v-itens"></section>
+<section class="view" id="v-natal"></section>
 <section class="view" id="v-familia"></section>
 </div>
 
@@ -161,6 +178,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
   <button role="tab" data-v="compras"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>Compras</button>
   <button role="tab" data-v="preparo"><svg viewBox="0 0 24 24"><path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM2 11h20M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg>Preparo</button>
   <button role="tab" data-v="itens"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M3 8h18M8 8V5h8v3"/></svg>Itens</button>
+  <button role="tab" data-v="natal"><svg viewBox="0 0 24 24"><path d="M12 3l4 5h-2l4 5h-2.5l4 5h-15l4-5H6l4-5H8z"/><path d="M12 18v3"/></svg>Natal</button>
   <button role="tab" data-v="familia"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="10" r="2.3"/><path d="M2.5 20c.4-3.5 2.6-5.5 5.5-5.5s5.1 2 5.5 5.5M14.5 20c.2-2.3 1.3-3.7 3-3.7s2.8 1.4 3 3.7"/></svg>Família</button>
 </div></nav>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -397,11 +415,35 @@ function limpaPessoa(x,i){const n=String(x&&x.n||'').trim().slice(0,24);if(!n)re
 const codigoFam=()=>'FREEZER1:'+btoa(unescape(encodeURIComponent(JSON.stringify(FAM))));
 function lerCodigo(t){const m=String(t||'').match(/FREEZER1:([A-Za-z0-9+/=]+)/);if(!m)return null;
   try{const a=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(!Array.isArray(a))return null;const l=a.slice(0,20).map(limpaPessoa).filter(Boolean);return l.length?l:null}catch(e){return null}}
-function tudo(){vHoje();vCompras();vPreparo();vItens();vFamilia();refreshProg()}
+/* ================= NATAL ================= */
+const NATAL=[
+ ['🧀','Tábua de frios',['300 g de queijo muçarela','200 g de salame','300 g de uvas','150 g de azeitonas','2 pacotes de torradas','1 pote de patê']],
+ ['🍗','Chester assado',['1 Chester temperado de 3 a 3,5 kg','1 tablete de manteiga']],
+ ['🍚','Arroz à grega',['500 g de arroz','1 cenoura','1 lata de milho','1 lata de ervilha','1 cebola','1 cabeça de alho']],
+ ['🥓','Farofa com bacon',['500 g de farofa pronta','250 g de bacon','1 cebola']],
+ ['🥔','Maionese de batatas',['1,5 kg de batatas','2 latas de seleta de legumes','500 g de maionese','1 maço de cheiro-verde']],
+ ['🍮','Pavê de Leite Ninho',['2 caixas de leite condensado','2 caixas de creme de leite','1 litro de leite integral','1 lata de Leite Ninho de 380 g','350 g de biscoito maisena','1 caixa de amido de milho']],
+ ['🥤','Bebidas',['6 litros de refrigerante','2 litros de suco de morango com maracujá']]
+];
+function vNatal(){
+  const t=new Date(),df=Math.round((new Date(t.getFullYear(),11,25)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
+  $('#v-natal').innerHTML=`
+  <div class="nt-hero"><div class="em" aria-hidden="true">🎄</div><h1>Ceia de Natal</h1><p>${df>1?'Faltam '+df+' dias para o Natal':df===1?'O Natal é amanhã':df===0?'Feliz Natal!':'Lista especial da ceia'}</p></div>
+  <div class="luzes" aria-hidden="true">${'<i></i>'.repeat(12)}</div>
+  <div class="card"><h2>Lista de compras de Natal</h2>
+    <p class="sub">Separada da lista da semana: o botão "Nova semana" não mexe aqui.</p>
+    ${prog('x-')}
+    <div class="note">A cebola entra em duas receitas (arroz e farofa): são 2 no total.</div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="natalshare">Enviar o que falta</button><button class="btn ghost" data-reset="x-" data-msg="Desmarcar todos os itens da lista de Natal?">Desmarcar tudo</button></div>
+  </div>
+  ${NATAL.map((g,a)=>`<div class="card nt-card${a%2?' v':''}"><h3><span aria-hidden="true">${g[0]}</span> ${g[1]}</h3>${g[2].map((x,b)=>chk(`x-${a}-${b}`,x)).join('')}</div>`).join('')}
+  <p class="nt-fim" aria-hidden="true">⭐ 🎄 🎁 🔔 ❄️</p>`;
+}
+function tudo(){vHoje();vCompras();vPreparo();vItens();vNatal();vFamilia();refreshProg()}
 
 /* ================= EVENTOS ================= */
 tudo();
-const VIEWS=['hoje','compras','preparo','itens','familia'];
+const VIEWS=['hoje','compras','preparo','itens','natal','familia'];
 function go(v){document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
   window.scrollTo(0,0);try{history.replaceState(null,'','#'+v)}catch(e){}}
@@ -437,6 +479,8 @@ document.addEventListener('click',e=>{
     FAM=FAM.filter(x=>x!==m);editando=null;saveFam();tudo();toast(`${m.n} removido. Quantidades recalculadas`);return}
   if(e.target.closest('#famreset')){if(!confirm('Voltar para a família original? Idade, altura, peso e porções editados neste aparelho serão apagados.'))return;
     FAM=clone(PESSOAS);famEditada=false;editando=null;try{localStorage.removeItem(FKEY)}catch(x){}tudo();toast('Família original restaurada');return}
+  if(e.target.closest('#natalshare')){const txt='Ceia de Natal: o que falta comprar\n\n'+(NATAL.map((g,a)=>{const f=g[2].filter((x,b)=>!st[`x-${a}-${b}`]);return f.length?g[1]+'\n'+f.map(x=>'☐ '+x).join('\n'):''}).filter(Boolean).join('\n\n')||'Tudo comprado!');
+    if(navigator.share){navigator.share({text:txt}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast('Lista copiada'),()=>toast('Não consegui copiar'))}else prompt('Copie a lista:',txt);return}
   if(e.target.closest('#tela')){ligaTela(!trava);return}
   if(e.target.closest('#imprimir')){document.body.classList.add('psem');window.print();setTimeout(()=>document.body.classList.remove('psem'),500);return}
   if(e.target.closest('#famenvia')){const c=codigoFam(),txt='Família do app Freezer. No outro celular: aba Família → Receber código → colar esta mensagem.\n\n'+c;

@@ -94,7 +94,7 @@ th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}th{color:
 .vc .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;color:#fff;font-weight:600;font-size:.875rem;background:linear-gradient(transparent,rgba(30,10,18,.72))}
 .vc.tx{padding:20px 14px;font:italic 500 1.2rem/1.25 Fraunces,Georgia,serif;color:var(--ink);display:flex;align-items:center;overflow:hidden}
 .vc.vz{border:2px dashed var(--ac);background:none;display:grid;place-items:center;text-align:center;color:var(--ac-tx);font-weight:600;padding:12px;font-size:.9rem}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav button{border:0;background:none;padding:10px 2px 9px;font-size:.75rem;font-weight:600;color:var(--mut);display:grid;gap:3px;justify-items:center;min-height:58px}
 nav button[aria-current=page]{color:var(--ac-tx)}
 #toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw;text-align:center}
@@ -105,24 +105,6 @@ dialog::backdrop{background:rgba(30,10,18,.5)}
 .ag{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .ag b{font-variant-numeric:tabular-nums;color:var(--ac-tx)}
 
-/* aba de Natal */
-#v-natal{--nv:#1f6b3f;--nr:#b3262d;--ng:#c9962b;--nbg:#f3f8f2}
-@media(prefers-color-scheme:dark){#v-natal{--nv:#7fd19a;--nr:#f08a8a;--ng:#e9c46a;--nbg:#16241b}}
-.nt-hero{text-align:center;border-radius:20px;padding:20px 16px 16px;margin-bottom:12px;color:#fff;position:relative;overflow:hidden;
-  background:radial-gradient(2px 2px at 10% 18%,#fff 50%,#0000 51%),radial-gradient(3px 3px at 26% 62%,#fffc 50%,#0000 51%),radial-gradient(2px 2px at 44% 26%,#fff 50%,#0000 51%),radial-gradient(3px 3px at 62% 72%,#fffc 50%,#0000 51%),radial-gradient(2px 2px at 78% 20%,#fff 50%,#0000 51%),radial-gradient(3px 3px at 90% 56%,#fffc 50%,#0000 51%),linear-gradient(160deg,#9c1f27,#1c5a36)}
-.nt-hero .em{font-size:2.4rem;line-height:1}
-.nt-hero h1{color:#fff;font-size:1.7rem;margin:6px 0 4px}
-.nt-hero p{margin:0;opacity:.92}
-.luzes{display:flex;justify-content:space-between;margin:0 4px 12px;border-top:2px solid var(--nv);padding-top:0}
-.luzes i{width:10px;height:14px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:2px;background:var(--nr);box-shadow:0 0 8px currentColor;color:var(--nr)}
-.luzes i:nth-child(3n+2){background:var(--ng);color:var(--ng)}.luzes i:nth-child(3n){background:var(--nv);color:var(--nv)}
-.nt-card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--nr);border-radius:16px;padding:12px 16px 4px;margin:0 0 12px}
-.nt-card:nth-of-type(even){border-left-color:var(--nv)}
-.nt-card h2{margin:0 0 4px;font-size:1.15rem;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.nt-card h2 small{font:600 .8rem Figtree,sans-serif;color:var(--mut)}
-.nt-card .steps{margin:0}.nt-card .steps li:first-child label{border-top:0}
-#v-natal .steps input{accent-color:var(--nv)}
-#v-natal .bar i{background:linear-gradient(90deg,var(--nr),var(--ng),var(--nv))}
 .eq{aspect-ratio:1;width:100%;max-width:300px;margin:0 auto;border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--line);touch-action:none;cursor:grab;background:var(--soft)}
 .eq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-select:none;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -136,7 +118,6 @@ dialog::backdrop{background:rgba(30,10,18,.5)}
  <section id="v-semana"></section>
  <section id="v-ano"></section>
  <section id="v-humor"></section>
- <section id="v-natal"></section>
  <section id="v-ajustes"></section>
 </main>
 <nav aria-label="Seções">
@@ -145,7 +126,6 @@ dialog::backdrop{background:rgba(30,10,18,.5)}
  <button data-go="semana"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Semana</button>
  <button data-go="ano"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/></svg>2027</button>
  <button data-go="humor"><svg viewBox="0 0 24 24"><path d="M4 16l4-5 4 3 4-7 4 5"/><path d="M4 20h16"/></svg>Humor</button>
- <button data-go="natal"><svg viewBox="0 0 24 24"><path d="M12 3l4 5h-2l4 5h-2.5l4 5h-15l4-5H6l4-5H8z"/><path d="M12 18v3"/></svg>Natal</button>
 </nav>
 <input type="file" id="arq" accept="image/*" hidden>
 <input type="file" id="rest" accept="application/json,.json" hidden>
@@ -340,28 +320,6 @@ function vHumor(){
   $('#v-humor').innerHTML=h;
 }
 
-/* ---------- Natal ---------- */
-var NATAL=[
- ['🧀','Tábua de frios',['300 g de queijo muçarela','200 g de salame','300 g de uvas','150 g de azeitonas','2 pacotes de torradas','1 pote de patê']],
- ['🍗','Chester assado',['1 Chester temperado de 3 a 3,5 kg','1 tablete de manteiga']],
- ['🍚','Arroz à grega',['500 g de arroz','1 cenoura','1 lata de milho','1 lata de ervilha','1 cebola','1 cabeça de alho']],
- ['🥓','Farofa com bacon',['500 g de farofa pronta','250 g de bacon','1 cebola']],
- ['🥔','Maionese de batatas',['1,5 kg de batatas','2 latas de seleta de legumes','500 g de maionese','1 maço de cheiro-verde']],
- ['🍮','Pavê de Leite Ninho',['2 caixas de leite condensado','2 caixas de creme de leite','1 litro de leite integral','1 lata de Leite Ninho de 380 g','350 g de biscoito maisena','1 caixa de amido de milho']],
- ['🥤','Bebidas',['6 litros de refrigerante','2 litros de suco de morango com maracujá']]
-];
-function vNatal(){
-  S.natal=S.natal||{};var N=S.natal,tot=0,ok=0,t=hoje(),nat=new Date(t.getFullYear(),11,25),df=Math.round((new Date(nat.getFullYear(),11,25)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
-  NATAL.forEach(function(g,i){g[2].forEach(function(_,j){tot++;if(N[i+'-'+j])ok++})});
-  var h='<div class="nt-hero"><div class="em" aria-hidden="true">🎄</div><h1>Ceia de Natal</h1><p>'+(df>1?'Faltam '+df+' dias para o Natal':df===1?'O Natal é amanhã':df===0?'Feliz Natal!':'Lista da ceia')+'</p></div>';
-  h+='<div class="luzes" aria-hidden="true">'+new Array(13).join('<i></i>')+'</div>';
-  h+='<div class="card"><b>'+ok+' de '+tot+' itens no carrinho</b>'+(ok===tot?' <span aria-hidden="true">🎁</span>':'')+'<div class="bar"><i style="width:'+Math.round(ok/tot*100)+'%"></i></div><p class="sm mut" style="margin:10px 0 0">A cebola entra em duas receitas (arroz e farofa): são 2 no total.</p></div>';
-  NATAL.forEach(function(g,i){var f=g[2].filter(function(_,j){return N[i+'-'+j]}).length;
-    h+='<div class="nt-card"><h2><span><span aria-hidden="true">'+g[0]+'</span> '+g[1]+'</span><small>'+f+'/'+g[2].length+'</small></h2><ul class="steps">'+g[2].map(function(x,j){return '<li><label><input type="checkbox" data-natal="'+i+'-'+j+'"'+(N[i+'-'+j]?' checked':'')+'><span>'+esc(x)+'</span></label></li>'}).join('')+'</ul></div>'});
-  h+='<div class="row"><button class="btn" data-natal-copia>Copiar a lista</button><button class="btn gh" data-natal-limpa>Desmarcar tudo</button></div><p style="text-align:center;margin:18px 0 0" aria-hidden="true">⭐ 🎄 🎁 🔔 ❄️</p>';
-  $('#v-natal').innerHTML=h;
-}
-
 /* ---------- Ajustes ---------- */
 function vAjustes(){
   var h='<div class="top"><h1>Ajustes</h1><button class="btn gh" data-go="hoje">Voltar</button></div>';
@@ -376,7 +334,7 @@ function vAjustes(){
   $('#v-ajustes').innerHTML=h;
 }
 
-function render(){({visao:vVisao,hoje:vHoje,semana:vSemana,ano:vAno,humor:vHumor,natal:vNatal,ajustes:vAjustes})[view]()}
+function render(){({visao:vVisao,hoje:vHoje,semana:vSemana,ano:vAno,humor:vHumor,ajustes:vAjustes})[view]()}
 function go(v){view=v;document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v)});
   document.querySelectorAll('nav button').forEach(function(b){if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});render();scrollTo(0,0)}
 function digitando(){var a=document.activeElement;return a&&a.matches('input:not([type=checkbox]),textarea')}
@@ -433,8 +391,6 @@ document.addEventListener('click',function(ev){
   if(d.reg){D.reg[d.reg]=D.reg[d.reg]===+d.v?undefined:+d.v;save();return render()}
   if('copiar' in d)return copia(resumo());
   if('copiaPlano' in d)return copia(planoTxt());
-  if('natalCopia' in d)return copia('Ceia de Natal\n\n'+NATAL.map(function(g,i){return g[1]+'\n'+g[2].map(function(x,j){return ((S.natal||{})[i+'-'+j]?'☑ ':'☐ ')+x}).join('\n')}).join('\n\n'));
-  if('natalLimpa' in d){if(confirm('Desmarcar todos os itens da lista de Natal?')){S.natal={};save();render()}return}
   if('ics' in d){if(Object.keys(S.ov).length)baixa('planner.ics','text/calendar',ics({ov:S.ov}));else location.href='planner.ics';return}
   if('backup' in d)return baixa('meu-planner.json','application/json',JSON.stringify({dados:S,fotos:IMG}));
   if('resetOv' in d){S.ov={};save();toast('Horários originais de volta.');return render()}
@@ -447,7 +403,6 @@ document.addEventListener('change',function(ev){
     var bx=document.querySelectorAll('[data-st="'+d.st+'"]');
     if(bx.length&&[].every.call(bx,function(x){return x.checked})){ult={id:d.st,prev:D.ok[d.st]};D.ok[d.st]=1;if(tm&&tm.id===d.st)paraTimer();save();toast('Todos os passos feitos. Bloco concluído.');return render()}
     save();return}
-  if(d.natal){(S.natal=S.natal||{})[d.natal]=t.checked?1:0;save();var y=scrollY;render();scrollTo(0,y);return}
   if(d.ter!==undefined){S.ter.splice(+d.ter,1);save();return render()}
   if(d.chk){if(t.checked)D.ok[d.chk]=1;else delete D.ok[d.chk];save();return render()}
   if(d.regi){D.reg[d.regi]=d.regi==='s'?(parseFloat(t.value)||undefined):t.value.trim();save();return}
