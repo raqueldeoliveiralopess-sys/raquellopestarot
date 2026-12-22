@@ -219,3 +219,11 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 .vb-wall { grid-template-columns: repeat(2, 1fr); gap: 10px; border-radius: 0; overflow: visible; }
 .vb-wall .vb-pic { border-radius: 18px; border: 1px solid #3a2c35; overflow: hidden; }
 .vb-btn { display: block; margin: 14px 0 6px; background: #f4b6c9; color: #2a1220; text-align: center; font-weight: 700; font-size: 17px; padding: 15px; border-radius: 16px; cursor: pointer; }
+
+/* Editor de enquadramento */
+.crop { width: 100%; overflow: hidden; background: #111; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.crop img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.zoom { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--mute); }
+.zoom input { flex: 1; height: 44px; accent-color: var(--brand); }
+.ba figure, .evo { overflow: hidden; }
+.evo span { z-index: 1; } .ba figcaption { z-index: 1; }

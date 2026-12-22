@@ -97,8 +97,14 @@
     $('#modal').showModal();
   }
   $('#modal').addEventListener('click', (ev) => {
-    const rm = ev.target.closest('[data-rmpic]');
-    if (rm) { $('#modal').close(); return Board.del(+rm.dataset.rmpic).then(() => render(true)); }
+    if (ev.target.closest('[data-cropsave]') && crop) {
+      const c = crop, pos = { x: Math.round(c.pos.x * 10) / 10, y: Math.round(c.pos.y * 10) / 10, z: c.pos.z };
+      $('#modal').close(); return c.store.setPos(c.id, pos).then(() => render(true));
+    }
+    if (ev.target.closest('[data-croprm]') && crop) {
+      if (!confirm('Remover esta foto?')) return;
+      const c = crop; $('#modal').close(); return c.store.del(c.id).then(() => render(true));
+    }
     if (ev.target.id === 'modal' || ev.target.closest('[data-close]')) $('#modal').close();
   });
 
@@ -126,7 +132,7 @@
     return {
       get pics() { return pics; },
       async load() {
-        try { pics = (await tx('readonly', (s) => s.getAll())).map((p) => ({ id: p.id, d: p.d, url: URL.createObjectURL(p.blob) })); }
+        try { pics = (await tx('readonly', (s) => s.getAll())).map((p) => ({ id: p.id, d: p.d, pos: p.pos, url: URL.createObjectURL(p.blob) })); }
         catch (e) { pics = []; }
       },
       async add(files) {
@@ -138,7 +144,40 @@
         return fail;
       },
       async del(id) { await tx('readwrite', (s) => s.delete(id)); pics = pics.filter((p) => p.id !== id); },
+      async setPos(id, pos) {
+        await tx('readwrite', (s) => { const r = s.get(id); r.onsuccess = () => { if (r.result) { r.result.pos = pos; s.put(r.result); } }; return r; });
+        const p = pics.find((x) => x.id === id); if (p) p.pos = pos;
+      },
     };
+  }
+  // enquadramento escolhido pela usuária: posição (x, y em %) e zoom
+  const fit = (p, def) => { const { x, y, z } = p.pos || def; return `style="object-position:${x}% ${y}%;transform:scale(${z});transform-origin:${x}% ${y}%"`; };
+  const DEF = { pics: { x: 50, y: 25, z: 1 }, evo: { x: 50, y: 50, z: 1 } };
+
+  // editor: arrastar para posicionar, controle para aproximar
+  let crop = null;
+  function openCrop(store, name, id, ratio) {
+    const pic = store.pics.find((x) => x.id === id); if (!pic) return;
+    crop = { store, id, pos: { ...(pic.pos || DEF[name]) } };
+    $('#modal-body').innerHTML = `<div class="crop" style="aspect-ratio:${ratio}"><img id="crop-img" src="${pic.url}" alt="Foto para enquadrar" draggable="false" ${fit(crop, DEF[name])}></div>
+      <div class="m-body"><p class="m-hist" style="margin-bottom:8px">Arraste a foto para enquadrar e use o controle para aproximar.</p>
+        <label class="zoom">Zoom <input type="range" id="crop-z" min="1" max="3" step="0.01" value="${crop.pos.z}"></label>
+        <div class="row"><button class="btn ghost" type="button" data-croprm>Remover</button><button class="btn ghost" type="button" data-close>Cancelar</button><button class="btn" type="button" data-cropsave>Salvar</button></div></div>`;
+    const img = $('#crop-img'), box = img.parentElement, apply = () => { const { x, y, z } = crop.pos; img.style.objectPosition = `${x}% ${y}%`; img.style.transformOrigin = `${x}% ${y}%`; img.style.transform = `scale(${z})`; };
+    let last = null;
+    box.onpointerdown = (e) => { last = [e.clientX, e.clientY]; box.setPointerCapture(e.pointerId); };
+    box.onpointermove = (e) => {
+      if (!last || !img.naturalWidth) return;
+      const W = box.clientWidth, H = box.clientHeight, sc = Math.max(W / img.naturalWidth, H / img.naturalHeight), z = crop.pos.z;
+      const rx = z * (img.naturalWidth * sc - W) + (z - 1) * W, ry = z * (img.naturalHeight * sc - H) + (z - 1) * H;
+      const clamp = (v) => Math.min(100, Math.max(0, v));
+      if (rx > 1) crop.pos.x = clamp(crop.pos.x - (e.clientX - last[0]) / rx * 100);
+      if (ry > 1) crop.pos.y = clamp(crop.pos.y - (e.clientY - last[1]) / ry * 100);
+      last = [e.clientX, e.clientY]; apply();
+    };
+    box.onpointerup = box.onpointercancel = () => { last = null; };
+    $('#crop-z').oninput = (e) => { crop.pos.z = +e.target.value; apply(); };
+    $('#modal').showModal();
   }
   const Board = photoStore('pics'), Evo = photoStore('evo');
   const br = (k) => `${k.slice(8)}/${k.slice(5, 7)}/${k.slice(2, 4)}`;
@@ -152,12 +191,12 @@
         <p class="vb-kicker">Meu corpo-meta</p>
         <p class="vb-quote">${quote}</p>
         <div class="vb-wall ${pics.length ? '' : 'empty'}">
-          ${pics.map((x) => `<button type="button" class="vb-pic" data-pic="${x.id}" aria-label="Foto do mural, toque para ampliar"><img src="${x.url}" alt=""></button>`).join('')}
+          ${pics.map((x) => `<button type="button" class="vb-pic" data-pic="${x.id}" aria-label="Foto do mural, toque para enquadrar ou remover"><img src="${x.url}" alt="" ${fit(x, DEF.pics)}></button>`).join('')}
           ${pics.length ? '' : '<label class="vb-add" for="vb-file"><b>＋</b><span>Toque para montar seu mural com as fotos de inspiração</span></label>'}
         </div>
         <input type="file" accept="image/*" multiple hidden id="vb-file">
         ${pics.length ? '<label class="vb-btn" for="vb-file">Adicionar foto</label>' : ''}
-        ${pics.length ? '<p class="vb-hint">Toque em uma foto para ampliar ou remover. As fotos ficam salvas só neste aparelho.</p>' : '<p class="vb-hint">As fotos ficam salvas só neste aparelho, não vão para a internet.</p>'}
+        ${pics.length ? '<p class="vb-hint">Toque em uma foto para enquadrar ou remover. As fotos ficam salvas só neste aparelho.</p>' : '<p class="vb-hint">As fotos ficam salvas só neste aparelho, não vão para a internet.</p>'}
       </section>
       <button class="btn wide" type="button" data-go>${isDone(t) ? '✓ Treino de hoje feito' : `Bora treinar: ${plan.title} ›`}</button>
       <div class="stats">
@@ -303,8 +342,8 @@
         <p style="color:var(--mute);font-size:13px">${dia == null ? 'Registre a diástase em Medidas (autoteste no Guia) para acompanhar.' : `Sua última medida: ${dia} dedo(s). Pela medida, a fase indicada é a ${dia <= 1 ? 3 : dia <= 2 ? 2 : 1}${(dia <= 1 ? 3 : dia <= 2 ? 2 : 1) > ph ? ', desde que os exercícios da fase atual estejam sem abaulamento.' : '.'}`}</p></div>
       <div class="card"><h3>Fotos de evolução</h3>
         <p style="color:var(--mute);font-size:14px">Uma vez por mês: mesma luz, mesma roupa, frente, lado e costas. Ficam salvas só neste aparelho.${evoDue}</p>
-        ${evo.length >= 2 ? `<div class="m-imgs ba"><figure><img src="${evo[0].url}" alt="Primeira foto"><figcaption>Início · ${br(evo[0].d)}</figcaption></figure><figure><img src="${evo.at(-1).url}" alt="Foto mais recente"><figcaption>Agora · ${br(evo.at(-1).d)}</figcaption></figure></div>` : ''}
-        <div class="evo-grid">${evo.map((x) => `<button type="button" class="evo" data-evo="${x.id}" aria-label="Foto de ${br(x.d)}, toque para remover"><img src="${x.url}" alt=""><span>${br(x.d)}</span></button>`).join('')}
+        ${evo.length >= 2 ? `<div class="m-imgs ba"><figure><img src="${evo[0].url}" alt="Primeira foto" ${fit(evo[0], DEF.evo)}><figcaption>Início · ${br(evo[0].d)}</figcaption></figure><figure><img src="${evo.at(-1).url}" alt="Foto mais recente" ${fit(evo.at(-1), DEF.evo)}><figcaption>Agora · ${br(evo.at(-1).d)}</figcaption></figure></div>` : ''}
+        <div class="evo-grid">${evo.map((x) => `<button type="button" class="evo" data-evo="${x.id}" aria-label="Foto de ${br(x.d)}, toque para enquadrar ou remover"><img src="${x.url}" alt="" ${fit(x, DEF.evo)}><span>${br(x.d)}</span></button>`).join('')}
           <label class="evo add"><input type="file" accept="image/*" multiple hidden id="evo-file"><b>＋</b><span>Adicionar</span></label></div></div>
       <div class="card"><h3>Cargas atuais</h3>${
         Object.keys(S.weights).length ? `<ul>${Object.entries(S.weights).filter(([id]) => EX[id]).map(([id, w]) => { const f = (S.hist[id] || [])[0]; return `<li>${EX[id].n}: ${f && f.kg !== w ? `${f.kg} → ` : ''}<b>${w} kg</b></li>`; }).join('')}</ul>`
@@ -339,14 +378,9 @@
     const t = ev.target.closest('[data-set],[data-ex],[data-day],[data-bike],[data-finish],[data-print],[data-delm],[data-go],[data-pic],[data-up],[data-express],[data-export],[data-phase],[data-evo],[data-ics]');
     if (!t) return;
     if (t.hasAttribute('data-go')) { tab = 'hoje'; sel = today(); return render(); }
-    if (t.dataset.pic) {
-      const pic = Board.pics.find((x) => x.id === +t.dataset.pic); if (!pic) return;
-      $('#modal-body').innerHTML = `<img class="m-full" src="${pic.url}" alt="Foto do mural">
-        <div class="m-body row" style="margin:0"><button class="btn ghost" type="button" data-rmpic="${pic.id}">Remover</button><button class="btn" type="button" data-close>Fechar</button></div>`;
-      return $('#modal').showModal();
-    }
+    if (t.dataset.pic) return openCrop(Board, 'pics', +t.dataset.pic, '1');
     if (t.dataset.phase) { S.corePhase = +t.dataset.phase; save(); return render(true); }
-    if (t.dataset.evo) { if (confirm('Remover esta foto de evolução?')) Evo.del(+t.dataset.evo).then(() => render(true)); return; }
+    if (t.dataset.evo) return openCrop(Evo, 'evo', +t.dataset.evo, '3/4');
     if (t.hasAttribute('data-ics')) {
       const [h, m] = (S.rem || '07:00').split(':'), d = dkey(today()).replace(/-/g, '');
       const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Meu Treino em Casa//PT-BR', 'BEGIN:VEVENT', 'UID:treino-diario@meu-treino-em-casa',
