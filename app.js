@@ -96,7 +96,11 @@
       </div>`;
     $('#modal').showModal();
   }
-  $('#modal').addEventListener('click', (ev) => { if (ev.target.id === 'modal' || ev.target.closest('[data-close]')) $('#modal').close(); });
+  $('#modal').addEventListener('click', (ev) => {
+    const rm = ev.target.closest('[data-rmpic]');
+    if (rm) { $('#modal').close(); return Board.del(+rm.dataset.rmpic).then(() => render(true)); }
+    if (ev.target.id === 'modal' || ev.target.closest('[data-close]')) $('#modal').close();
+  });
 
   // ---------- MURAL DA META (fotos ficam só neste aparelho, em IndexedDB) ----------
   const openDB = (() => {
@@ -148,11 +152,11 @@
         <p class="vb-kicker">Meu corpo-meta</p>
         <p class="vb-quote">${quote}</p>
         <div class="vb-wall ${pics.length ? '' : 'empty'}">
-          ${pics.map((x) => `<button type="button" class="vb-pic" data-pic="${x.id}" aria-label="Foto do mural, toque para remover"><img src="${x.url}" alt=""></button>`).join('')}
+          ${pics.map((x) => `<button type="button" class="vb-pic" data-pic="${x.id}" aria-label="Foto do mural, toque para ampliar"><img src="${x.url}" alt=""></button>`).join('')}
           <label class="vb-add"><input type="file" accept="image/*" multiple hidden id="vb-file">
             <b>＋</b><span>${pics.length ? 'Adicionar fotos' : 'Toque para montar seu mural com as fotos de inspiração'}</span></label>
         </div>
-        ${pics.length ? '<p class="vb-hint">Toque em uma foto para remover. As fotos ficam salvas só neste aparelho.</p>' : '<p class="vb-hint">As fotos ficam salvas só neste aparelho, não vão para a internet.</p>'}
+        ${pics.length ? '<p class="vb-hint">Toque em uma foto para ampliar ou remover. As fotos ficam salvas só neste aparelho.</p>' : '<p class="vb-hint">As fotos ficam salvas só neste aparelho, não vão para a internet.</p>'}
       </section>
       <button class="btn wide" type="button" data-go>${isDone(t) ? '✓ Treino de hoje feito' : `Bora treinar: ${plan.title} ›`}</button>
       <div class="stats">
@@ -334,7 +338,12 @@
     const t = ev.target.closest('[data-set],[data-ex],[data-day],[data-bike],[data-finish],[data-print],[data-delm],[data-go],[data-pic],[data-up],[data-express],[data-export],[data-phase],[data-evo],[data-ics]');
     if (!t) return;
     if (t.hasAttribute('data-go')) { tab = 'hoje'; sel = today(); return render(); }
-    if (t.dataset.pic) { if (confirm('Remover esta foto do mural?')) Board.del(+t.dataset.pic).then(() => render(true)); return; }
+    if (t.dataset.pic) {
+      const pic = Board.pics.find((x) => x.id === +t.dataset.pic); if (!pic) return;
+      $('#modal-body').innerHTML = `<img class="m-full" src="${pic.url}" alt="Foto do mural">
+        <div class="m-body row" style="margin:0"><button class="btn ghost" type="button" data-rmpic="${pic.id}">Remover</button><button class="btn" type="button" data-close>Fechar</button></div>`;
+      return $('#modal').showModal();
+    }
     if (t.dataset.phase) { S.corePhase = +t.dataset.phase; save(); return render(true); }
     if (t.dataset.evo) { if (confirm('Remover esta foto de evolução?')) Evo.del(+t.dataset.evo).then(() => render(true)); return; }
     if (t.hasAttribute('data-ics')) {
