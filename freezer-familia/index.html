@@ -461,7 +461,15 @@ function go(v){document.querySelectorAll('section.view').forEach(s=>s.classList.
   window.scrollTo(0,0);try{history.replaceState(null,'','#'+v)}catch(e){}}
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(b.dataset.v==='hoje'){dia=hojeIdx();vHoje()}go(b.dataset.v)}});
 const h=location.hash.slice(1);if(VIEWS.includes(h))go(h);
+/* Atualização automática: ao voltar para o app, confere se há versão nova publicada e recarrega (uma vez por versão). */
+const BUILD='freezer-v4';
+function atualiza(){if(location.protocol!=='https:'||navigator.onLine===false)return;
+  fetch('sw.js',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/freezer-v\d+/);if(!m||m[0]===BUILD)return;
+    try{if(sessionStorage.getItem('upd')===m[0])return;sessionStorage.setItem('upd',m[0])}catch(e){return}
+    location.reload()}).catch(()=>{})}
+atualiza();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;
+  atualiza();
   if(viraSemana())tudo();
   if($('#v-hoje').classList.contains('on')){dia=hojeIdx();vHoje();refreshProg()}
   if(trava&&trava.released)ligaTela(true)});
