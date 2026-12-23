@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centelha</title>
+<meta name="claude:search" content="Centelha é um app de ritual diário de manifestação e nova identidade, em português. A pessoa faz um check-in de energia, cumpre cinco práticas do dia (centrar, decretar, visualizar, limpar crenças e soltar), monta sua nova identidade, um quadro de visão com fotos, decretos, sessões guiadas com som e desafios de sete dias. Visual noturno em índigo com uma centelha âmbar que acende conforme a prática. Também conhecido como app de lei da atração, afirmações e visualização.">
+<meta name="theme-color" content="#12102A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+/* Layout: uma coluna de celular; a centelha viva abre a tela Hoje, o resto são cartões quietos. Tema único (noite). */
+:root{
+  color-scheme:dark;
+  --night:#12102A; --dusk:#1C1940; --haze:#2C2862; --ink:#F1EDFF; --mist:#ABA4D6;
+  --ember:#FF8B4A; --glow:#FFD08A; --lilac:#C6B4FF; --on-ember:#2A1203;
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --voice:"Newsreader",Georgia,"Times New Roman",serif;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#0B0A1C;color:var(--ink);font:400 16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+img{max-width:100%;display:block}
+#app{height:100%;max-width:480px;margin:0 auto;background:var(--night);display:flex;flex-direction:column;position:relative;overflow:hidden}
+main{flex:1;overflow-y:auto;padding:20px 18px 28px;display:flex;flex-direction:column;gap:18px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:800 20px/1 var(--display);letter-spacing:-.02em}
+.brand i{color:var(--ember);font-style:normal}
+.me{width:38px;height:38px;border-radius:50%;background:var(--dusk);border:1px solid var(--haze);font:700 15px var(--display);color:var(--glow)}
+h1{font:800 34px/1.05 var(--display);letter-spacing:-.03em;text-wrap:balance}
+h2{font:700 20px/1.15 var(--display);letter-spacing:-.02em;text-wrap:balance}
+h3{font:600 15px/1.3 var(--body)}
+.eyebrow{font:600 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+p.sub,.sub{color:var(--mist);font-size:14.5px}
+.card{background:var(--dusk);border:1px solid var(--haze);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px}
+.card.plain{background:none}
+.row{display:flex;align-items:center;gap:10px}
+.row.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--ember);color:var(--on-ember);font:600 15px var(--body)}
+.btn.ghost{background:none;border:1px solid var(--haze);color:var(--ink)}
+.btn.small{min-height:38px;padding:0 14px;font-size:13.5px}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.4;cursor:default}
+.link{color:var(--lilac);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+input[type=text],textarea{width:100%;background:var(--night);border:1px solid var(--haze);border-radius:14px;padding:12px 14px;resize:vertical}
+textarea{min-height:84px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mist)}
+label.f span{color:var(--ink);font-weight:600}
+.voice{font:italic 400 21px/1.35 var(--voice)}
+/* semana */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.week div{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--mist)}
+.week b{width:34px;height:34px;border-radius:50%;border:1px solid var(--haze);display:grid;place-items:center;font:600 13px var(--body);color:var(--ink);font-variant-numeric:tabular-nums}
+.week .on b{background:var(--ember);border-color:var(--ember);color:var(--on-ember)}
+.week .now b{border-color:var(--glow)}
+/* centelha */
+.spark{display:grid;place-items:center;position:relative;margin:-6px 0 -10px}
+.spark canvas{width:230px;height:230px}
+.spark .n{position:absolute;text-align:center}
+.spark .n b{display:block;font:800 40px/1 var(--display);font-variant-numeric:tabular-nums}
+.spark .n span{font-size:12px;color:var(--mist)}
+/* energia */
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.moods button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:var(--mist)}
+.moods i{width:44px;height:44px;border-radius:50%;border:2px solid transparent;opacity:.75}
+.moods .sel{color:var(--ink);font-weight:600}
+.moods .sel i{border-color:var(--ink);opacity:1}
+/* passos */
+.steps{display:flex;flex-direction:column;gap:8px}
+.step{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border-radius:16px;background:var(--night);border:1px solid var(--haze);width:100%}
+.step .dot{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--mist);display:grid;place-items:center;font:700 13px var(--display);color:var(--mist)}
+.step.done .dot{background:var(--glow);border-color:var(--glow);color:var(--on-ember)}
+.step small{display:block;color:var(--mist);font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--haze);font-size:13.5px;color:var(--mist)}
+.chip.sel{background:var(--lilac);border-color:var(--lilac);color:#1B1440;font-weight:600}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:flex-start;gap:10px;padding:14px;border-radius:16px;background:var(--dusk);border:1px solid var(--haze)}
+.item .t{flex:1;min-width:0;text-align:left;font:italic 400 18px/1.35 var(--voice);overflow-wrap:anywhere}
+.ico{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mist)}
+.ico.sel{color:var(--ember)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+details{border-bottom:1px solid var(--haze);padding:12px 0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--ember);font:700 18px var(--display)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mist);margin-top:8px;font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.grid figure{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--night)}
+.grid img{width:100%;height:100%;object-fit:cover}
+.grid figure button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:#12102Acc;color:var(--ink);font-size:15px;line-height:1}
+.sess{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:14px;border-radius:18px;background:var(--dusk);border:1px solid var(--haze)}
+.sess .orb{flex:none;width:46px;height:46px;border-radius:50%}
+.sess small{color:var(--mist);display:block;font-size:13px}
+/* nav */
+nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--haze);background:var(--night);padding:6px 4px 8px}
+nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:10.5px;color:var(--mist);text-decoration:none;border-radius:12px}
+nav a.on{color:var(--ember);font-weight:600}
+/* folha */
+#sheet{position:absolute;inset:0;background:var(--night);display:none;flex-direction:column;z-index:5}
+#sheet.open{display:flex}
+#sheet .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+#sheet .body{flex:1;overflow-y:auto;padding:6px 18px 28px;display:flex;flex-direction:column;gap:18px}
+.center{align-items:center;text-align:center;justify-content:center}
+.breath{width:190px;height:190px;border-radius:50%;margin:10px auto;background:radial-gradient(circle at 50% 45%,var(--glow),var(--ember) 45%,#7A2E6B 80%,transparent 100%);transform:scale(.62);transition:transform 4s ease-in-out;box-shadow:0 0 70px #FF8B4A55}
+.breath.big{transform:scale(1)}
+.bar2{height:4px;border-radius:4px;background:var(--haze);overflow:hidden;width:100%}
+.bar2 i{display:block;height:100%;width:0;background:var(--ember)}
+.line{min-height:150px;display:grid;place-items:center;font:italic 400 24px/1.35 var(--voice);text-wrap:balance;transition:opacity .8s}
+.hold{position:relative;overflow:hidden;min-height:56px;border-radius:999px;border:1px solid var(--ember);width:100%;font-weight:600;touch-action:none;user-select:none;-webkit-user-select:none}
+.hold i{position:absolute;inset:0;background:var(--ember);transform:scaleX(0);transform-origin:left}
+.hold.on i{transform:scaleX(1);transition:transform 2s linear}
+.hold b{position:relative;font-weight:600}
+.count{font:800 64px/1 var(--display);font-variant-numeric:tabular-nums}
+.show{flex:1;min-height:260px;border-radius:var(--r);background:#000 center/cover no-repeat;display:flex;align-items:flex-end;padding:18px}
+.show span{font:italic 400 22px/1.3 var(--voice);text-shadow:0 2px 14px #000}
+#toast{position:absolute;left:18px;right:18px;bottom:86px;background:var(--ink);color:var(--night);padding:12px 16px;border-radius:14px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
+#toast.on{opacity:1}
+.switch{width:50px;height:30px;border-radius:999px;background:var(--haze);position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--ink);transition:left .2s}
+.switch[aria-checked=true]{background:var(--ember)}
+.switch[aria-checked=true]::after{left:23px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:var(--dusk);border:1px solid var(--haze);border-radius:16px;padding:14px 10px;text-align:center}
+.stats b{display:block;font:800 26px/1 var(--display);font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;color:var(--mist)}
+.fine{font-size:12.5px;color:var(--mist)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="view" tabindex="-1"></main>
+  <nav id="nav" aria-label="Seções"></nav>
+  <section id="sheet" role="dialog" aria-modal="true" aria-label="Prática">
+    <div class="bar"><span class="eyebrow" id="sheetTitle"></span><button class="btn ghost small" data-act="close">Fechar</button></div>
+    <div class="body" id="sheetBody"></div>
+  </section>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+'use strict';
+/* ================= CONTEÚDO ================= */
+const STEPS=[
+ {id:'centrar',t:'Centrar',d:'Um minuto de respiração para aquietar a mente.'},
+ {id:'decretar',t:'Decretar',d:'Repita o decreto do dia sentindo cada palavra.'},
+ {id:'visualizar',t:'Visualizar',d:'Viva por dentro a cena que você escolheu.'},
+ {id:'limpar',t:'Limpar',d:'Encontre a crença por trás do que pesou hoje.'},
+ {id:'soltar',t:'Soltar',d:'Agradeça, ofereça uma ajuda e entregue ao fluxo.'}
+];
+const MOODS=[
+ {id:'radiante',t:'Radiante',c:'#FFD08A'},{id:'energia',t:'Com energia',c:'#FF8B4A'},
+ {id:'bem',t:'Em paz',c:'#C6B4FF'},{id:'calma',t:'Quieta',c:'#6FB7C9'},{id:'pesada',t:'Pesada',c:'#6A5FA8'}
+];
+const MOOD_TIP={radiante:'Aproveite essa luz: decrete alto e depois ajude alguém hoje.',energia:'Energia boa para agir. Dê um passo concreto na direção da sua visão.',bem:'Paz é terreno fértil. Visualize com calma e sem pressa.',calma:'Dia de ouvir. Comece por Centrar e siga no seu ritmo.',pesada:'Tudo bem pesar. Comece por Limpar ou abra o SOS em Frequência.'};
+const DECRETOS={
+ 'Identidade':['Eu já sou a pessoa que vive a vida que escolhi.','Eu penso, sinto e ajo a partir de quem decidi ser.','O que antes era esforço hoje é o meu jeito natural.','Eu me trato como alguém que merece o melhor.','Cada repetição de hoje abre o caminho por onde eu passo amanhã.','Eu não espero mudar de vida para mudar por dentro.','Eu sou a centelha, com o mesmo poder de criar da fonte de onde vim.','Minha presença basta para que o certo me encontre.'],
+ 'Prosperidade':['Dinheiro é energia neutra, e eu dou a ele um bom destino.','É normal para mim receber bem pelo que entrego.','Eu libero as frases sobre dinheiro que não eram minhas.','Prosperar me permite ajudar mais gente.','Eu cuido do que tenho e recebo mais para cuidar.','Oportunidades me acham porque eu estou pronta para elas.','Eu escolho, hoje, a realidade em que nada me falta.','Riqueza e espiritualidade caminham juntas em mim.'],
+ 'Amor-próprio':['Eu me olho com o carinho que ofereço a quem amo.','Meu valor não depende do meu resultado de hoje.','Eu me perdoo e sigo mais leve.','Eu sou boa companhia para mim.','Meu corpo é minha casa e eu cuido bem dela.','Eu me escolho todos os dias.','Eu mereço descanso tanto quanto mereço conquista.','Eu falo comigo do jeito que quero ser tratada.'],
+ 'Relações':['Eu atraio relações em que posso ser inteira.','Eu amo sem cobrar, e isso me deixa livre.','Eu digo o que sinto com clareza e respeito.','Quem chega perto de mim sente acolhimento.','Eu solto quem precisa ir e agradeço o que ficou.','Eu recebo amor sem desconfiar dele.','Eu vejo a centelha no outro, mesmo quando discordo.','Meus limites são um gesto de amor.'],
+ 'Fluxo':['Eu faço a minha parte e solto o resultado.','Sem pressa e sem pressão, tudo chega na hora certa.','Eu sigo o fluxo em vez de remar contra ele.','O que é meu não precisa ser forçado.','Eu troco o controle pela confiança.','Eu ajo hoje e deixo o como com a vida.','A dúvida passa por mim e não fica.','Eu descanso na certeza de que já está a caminho.'],
+ 'Propósito':['Meu trabalho melhora a vida de alguém hoje.','Eu estudo, trabalho e ajudo, e isso me ilumina.','Eu uso meus dons a serviço de algo maior que eu.','Eu ofereço o meu melhor sem esperar aplauso.','Quanto mais eu sirvo, mais eu cresço.','Eu confio no caminho mesmo sem ver o mapa inteiro.','Minhas escolhas de hoje constroem a pessoa que serei.','Eu sou canal de coisas boas no mundo.']
+};
+const FUNDAMENTOS=[
+ ['Você emite antes de receber','Pensamentos, emoções e hábitos formam o seu padrão do dia a dia. Nesta prática, é esse padrão, que funciona o tempo todo, que você ajusta para combinar com a vida que quer viver.'],
+ ['A mente abre trilhas','Um pensamento repetido é como um caminho numa mata: quanto mais você passa, mais largo ele fica, até virar o trajeto automático. Trilha nova pede esforço consciente no começo. Por isso a prática é diária e curta.'],
+ ['Visão clara, repetição e emoção','A nova identidade se instala com três ingredientes: saber exatamente quem você escolhe ser, repetir todos os dias e sentir de verdade enquanto repete. Repetir sem sentir é só decorar.'],
+ ['Morar, não visitar','Sentir-se próspera por cinco minutos e voltar à queixa o resto do dia é visitar. A prática busca morar: levar o mesmo estado para a fila, o trânsito e a conversa difícil.'],
+ ['De querer para ser','Querer muito reforça a ideia de que falta. Em vez de pedir de longe, você assume o lugar de quem já vive aquilo e se comporta de acordo hoje.'],
+ ['Colapsar é escolher','Entre muitas possibilidades, a que você escolhe e sustenta vira a sua realidade. Essa é a leitura do colapso da função de onda ensinada por Hélio Couto: cada escolha consciente é um colapso.'],
+ ['Crença é mapa, não é o território','O que você pensa e sente, inclusive sem perceber, desenha a sua vida. Para mudar um resultado, investigue com sinceridade a crença que o criou, muitas vezes vinda da infância, e troque por outra.'],
+ ['Centelha e ego','Na visão de Hélio Couto, cada pessoa carrega uma centelha com a mesma essência do Todo. O ego carregado de medo e negatividade encobre essa luz. Limpar o ego deixa a centelha agir.'],
+ ['Fluxo, sem pressão','Forçar atrapalha. Como numa venda em que pressionar o cliente derruba o resultado, insistir com ansiedade trava. Você faz a sua parte e solta.'],
+ ['Amor incondicional e serviço','A luz cresce com amor sem cobrança, trabalho, estudo e ajuda ao próximo. Por isso o ritual termina com um gesto de ajuda: manifestar também é servir.']
+];
+const SESSOES=[
+ {id:'centrar',t:'Voltar ao centro',min:3,root:110,c:'#6FB7C9',d:'Respire e desacelere antes de qualquer prática.',l:['Sente-se com a coluna confortável e feche os olhos.','Solte os ombros. Solte a mandíbula.','Inspire pelo nariz, devagar, contando até quatro.','Solte o ar pela boca, mais devagar ainda.','Perceba o peso do corpo sustentado pelo chão.','Cada pensamento que chegar pode passar, como uma nuvem.','Você não precisa resolver nada agora.','Leve a atenção para o centro do peito.','Aqui dentro existe um lugar quieto que nunca se agita.','Fique nele mais algumas respirações.','Quando abrir os olhos, leve essa calma com você.']},
+ {id:'futuro',t:'Memória do futuro',min:6,root:98,c:'#FF8B4A',d:'Viva por dentro uma cena da vida escolhida, como lembrança.',l:['Feche os olhos e respire fundo três vezes.','Escolha uma cena da vida que você decidiu viver. Só uma.','Onde você está? Olhe ao redor com calma.','Que horas são? Como está a luz desse lugar?','O que você está vestindo? Sinta o tecido na pele.','Quem está com você? Ouça as vozes.','Veja tudo de dentro, pelos seus olhos, e não de fora.','Agora sinta: o que o seu peito sente por isso ser normal?','Deixe a gratidão crescer, como por algo que já aconteceu.','Diga por dentro: isso é meu. Eu vivo isso.','Guarde essa cena como uma lembrança, não como um desejo.','Respire. Solte a imagem e fique só com a sensação.','Abra os olhos e leve essa sensação para o seu dia.']},
+ {id:'colapso',t:'Colapso consciente',min:5,root:123.5,c:'#C6B4FF',d:'Escolha uma possibilidade com clareza e firme a decisão.',l:['Respire e traga a atenção para o agora.','Diante de você existem muitas possibilidades para esta área da vida.','Veja algumas delas, sem julgar nenhuma.','Agora escolha uma. Aquela que faz o seu peito se abrir.','Diga com clareza o que você escolheu, em uma frase.','Perceba se alguma dúvida aparece. Apenas note.','Pergunte: que crença está falando nessa dúvida?','Agradeça a ela e deixe que vá.','Volte à escolha e diga: está decidido.','Sinta a firmeza tranquila de quem já escolheu.','Qual é o primeiro passo concreto? Veja-se dando esse passo hoje.','Solte. A escolha está feita.']},
+ {id:'soltar',t:'Soltar e confiar',min:4,root:87.3,c:'#FFD08A',d:'Para quando a ansiedade pelo resultado apertar.',l:['Inspire fundo e, ao soltar o ar, relaxe as mãos.','Pense naquilo que você tanto quer.','Perceba onde o corpo segura essa vontade. Barriga, peito, garganta.','Respire nesse lugar.','Você já escolheu. Você já fez a sua parte de hoje.','Imagine que abre as mãos e deixa esse pedido seguir.','Como uma folha entregue à correnteza de um rio.','Você não precisa empurrar o rio.','Repita por dentro: eu faço a minha parte e solto o resto.','Sinta o alívio de não precisar controlar.','Fique nesse descanso mais um pouco.']},
+ {id:'noite',t:'Semear a noite',min:10,root:73.4,c:'#6A5FA8',d:'Para ouvir deitada, de olhos fechados, antes de dormir.',l:['Deite-se de um jeito confortável e feche os olhos.','Deixe o dia terminar. O que foi feito está feito.','Agradeça por três coisas de hoje, mesmo pequenas.','Solte os pés. Solte as pernas. Solte o quadril.','Solte a barriga, o peito, os braços e as mãos.','Solte o rosto inteiro.','A mente desacelera e fica aberta para novas ideias.','Eu sou a pessoa que escolhi ser.','É natural para mim viver bem.','Eu me sinto segura. Eu me sinto amada.','O que é meu me encontra com facilidade.','Eu acordo descansada e disposta.','Amanhã eu penso, sinto e ajo como ela.','Agora eu entrego tudo e descanso.','Durma em paz.']}
+];
+const SOS=[
+ {id:'ansiedade',t:'Ansiedade',d:'Coração acelerado, cabeça a mil.',l:['Você está aqui. Este momento é seguro.','Sinta os pés no chão.','O futuro ainda não chegou. Só existe esta respiração.','Você já fez o que cabia hoje.','Solte os ombros ao soltar o ar.','Isso passa. Sempre passou.']},
+ {id:'medo',t:'Medo',d:'Aquele aperto de que algo vai dar errado.',l:['O medo é um pensamento, e você pode olhar para ele.','Respire junto com ele, sem brigar.','Pergunte: isso está acontecendo agora?','Você já atravessou dias difíceis antes.','Ponha a mão no peito. Você está com você.','Um passo de cada vez basta.']},
+ {id:'inseguranca',t:'Insegurança',d:'A dúvida se você é capaz.',l:['A dúvida é uma trilha antiga da mente, não a verdade.','Lembre de uma coisa que você aprendeu e hoje faz bem.','Você também não sabia fazer aquilo.','Ninguém começa pronto.','Você não precisa provar nada nesta respiração.','Escolha de novo quem você decidiu ser.']},
+ {id:'desanimo',t:'Desânimo',d:'Sem energia para continuar.',l:['Tudo bem estar cansada.','Hoje não precisa ser o melhor dia.','Respire e deixe o corpo pesar.','Uma coisa pequena já conta.','Qual é o menor passo possível agora?','Você continua no caminho, mesmo parada.']},
+ {id:'impaciencia',t:'Impaciência',d:'Querendo que tudo aconteça agora.',l:['A pressa diz que falta. Respire.','Semente não brota mais rápido porque você olha.','O que você já tem hoje que um dia pediu?','Faça a parte de hoje e solte.','O tempo também trabalha a seu favor.','Sem pressão. Está a caminho.']}
+];
+const CRENCAS={
+ 'Dinheiro':['O que você ouvia sobre dinheiro quando era criança?','Como era o clima em casa quando faltava ou sobrava dinheiro?','Você aprendeu que ter dinheiro afasta do que é espiritual ou bom?','Onde você se sabota: dívidas que voltam, gastos para aliviar uma emoção?','O que você sente, de verdade, ao receber um valor alto?'],
+ 'Amor':['Como era o amor entre os adultos da sua infância?','O que você aprendeu que precisa fazer para merecer amor?','Que história se repete nas suas relações?','O que você teme que aconteça se for amada por inteiro?','O que você sente quando alguém cuida de você?'],
+ 'Corpo':['O que diziam sobre o seu corpo quando você era pequena?','Que frase você repete para si diante do espelho?','De onde veio a ideia de como um corpo deve ser?','Quando você se castiga e quando você se cuida?','O que o seu corpo faz por você todos os dias?'],
+ 'Trabalho':['O que trabalhar significava na sua casa: sofrimento, orgulho, obrigação?','Você acredita que só vale o que custa muito esforço?','O que você sente ao cobrar pelo que faz?','Onde você se esconde para não ser vista?','O que você faria se tivesse certeza de que é capaz?']
+};
+const DESAFIOS=[
+ {id:'acesa',t:'Centelha acesa',d:'Sete dias para instalar o ritual.',dias:['Faça as cinco práticas de Hoje, mesmo que rápido.','Escreva como a sua nova identidade acorda de manhã.','Repita o decreto do dia 21 vezes sentindo.','Monte um quadro de visão com pelo menos três fotos.','Faça a sessão Memória do futuro antes de dormir.','Passe o dia agindo como ela em uma situação comum.','Releia tudo que escreveu e anote o que já mudou.']},
+ {id:'dinheiro',t:'Dinheiro sem culpa',d:'Sete dias limpando crenças de escassez.',dias:['Faça a Limpeza de crenças na área Dinheiro.','Anote três frases sobre dinheiro que ouviu na infância e risque cada uma.','Olhe seu extrato com calma, sem julgamento, e agradeça cada entrada.','Escreva dez coisas que já tem hoje e um dia desejou.','Pague uma conta dizendo por dentro: obrigada por eu poder pagar.','Doe algo hoje: tempo, um valor ou um objeto.','Escreva sua nova crença sobre dinheiro e salve como decreto.']},
+ {id:'escolho',t:'Eu me escolho',d:'Sete dias de amor-próprio em ação.',dias:['Escreva uma carta de perdão para você.','Diga não a uma coisa que você faria só por culpa.','Cuide do corpo por 20 minutos do jeito que ele pedir.','Passe o dia sem se comparar. Quando notar, respire e volte.','Faça sozinha algo que você esperava companhia para fazer.','Anote cinco qualidades suas com um exemplo real de cada.','Olhe-se no espelho e leia seus Eu sou em voz alta.']},
+ {id:'fluxo',t:'Soltar o controle',d:'Sete dias de confiança e serviço.',dias:['Faça a sessão Soltar e confiar.','Escolha uma preocupação e escreva: qual é a minha parte? Faça só ela.','Passe o dia sem reclamar. Quando escapar, recomece.','Ajude alguém sem contar para ninguém.','Fique dez minutos em silêncio, sem tela.','Agradeça a uma pessoa de verdade, em palavras.','Escreva o que você soltou esta semana e como se sente.']}
+];
+const ICON={
+ hoje:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+ identidade:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+ visao:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/>',
+ decretos:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 11h7M9 15h7"/>',
+ frequencia:'<path d="M2 12h3l2-6 4 12 3-9 2 5 2-2h4"/>',
+ heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>'
+};
+const TABS=[['hoje','Hoje'],['identidade','Identidade'],['visao','Visão'],['decretos','Decretos'],['frequencia','Frequência']];
+
+/* ================= ESTADO ================= */
+const KEY='centelha.v1';
+const DEF={v:1,name:'',days:{},id:{pensa:'',sente:'',age:'',rotina:'',carta:'',euSou:[]},boards:[{id:'b1',t:'A vida que eu escolhi',imgs:[]}],saved:[],own:[],journal:[],ch:{},voice:false};
+let S=Object.assign({},DEF);
+try{const raw=JSON.parse(localStorage.getItem(KEY));if(raw&&raw.v===1)S=Object.assign({},DEF,raw,{id:Object.assign({},DEF.id,raw.id)})}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Não foi possível salvar neste aparelho. Libere espaço removendo fotos.');return false}}
+const pad=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function day(){const k=dk();if(!S.days[k])S.days[k]={mood:'',done:{},grat:['','',''],serv:''};return S.days[k]}
+const practiced=k=>S.days[k]&&Object.keys(S.days[k].done||{}).length>0;
+function streak(){let n=0;const d=new Date();if(!practiced(dk(d)))d.setDate(d.getDate()-1);while(practiced(dk(d))){n++;d.setDate(d.getDate()-1)}return n}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=(s,r=document)=>r.querySelector(s);
+const svg=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[n]+'</svg>';
+const ALL=Object.values(DECRETOS).flat();
+function decretoDoDia(){const d=new Date();const n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return ALL[(n*7)%ALL.length]}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200)}
+function markDone(id){const d=day();if(!d.done[id]){d.done[id]=1;save()}}
+
+/* ================= TELAS ================= */
+let route='hoje',tema='Identidade';
+function head(title,sub){return `<header class="top"><div class="brand">cente<i>lha</i></div><button class="me" data-act="voce" aria-label="Seu perfil e ajustes">${esc((S.name||'V').trim().charAt(0).toUpperCase()||'V')}</button></header>${title?`<div><h1>${title}</h1>${sub?`<p class="sub" style="margin-top:8px">${sub}</p>`:''}</div>`:''}`}
+
+function vHoje(){
+ const d=day(),n=STEPS.filter(s=>d.done[s.id]).length,h=new Date().getHours();
+ const hi=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+ const dec=decretoDoDia(),next=STEPS.find(s=>!d.done[s.id]);
+ let w='';for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=dk(x);w+=`<div class="${practiced(k)?'on':''} ${i===0?'now':''}"><span>${'DSTQQSS'[x.getDay()]}</span><b>${x.getDate()}</b></div>`}
+ return head()+`
+ <div><p class="eyebrow">${streak()} ${streak()===1?'dia seguido':'dias seguidos'}</p><h1 style="margin-top:8px">${hi}${S.name?', '+esc(S.name):''}.</h1></div>
+ ${S.name?'':`<label class="f card"><span>Como você quer ser chamada?</span><div class="row"><input type="text" id="nameFirst" maxlength="24" placeholder="Seu nome" autocomplete="given-name"><button class="btn small" data-act="saveName">Salvar</button></div></label>`}
+ <div class="week" aria-label="Últimos sete dias">${w}</div>
+ <div class="spark"><canvas id="spark" width="460" height="460" aria-hidden="true"></canvas><div class="n"><b>${n}/5</b><span>${n===5?'centelha acesa':'práticas de hoje'}</span></div></div>
+ <section class="card"><p class="eyebrow">Como está sua energia?</p>
+  <div class="moods">${MOODS.map(m=>`<button class="${d.mood===m.id?'sel':''}" data-act="mood" data-arg="${m.id}" aria-pressed="${d.mood===m.id}"><i style="background:${m.c}"></i>${m.t}</button>`).join('')}</div>
+  ${d.mood?`<p class="sub">${MOOD_TIP[d.mood]}</p>`:''}</section>
+ <section class="card"><p class="eyebrow">Decreto do dia</p><p class="voice">${esc(dec)}</p>
+  <div class="row"><button class="btn ghost small" data-act="fav" data-arg="${esc(dec)}">${S.saved.includes(dec)?'Salvo':'Salvar'}</button><button class="btn ghost small" data-act="repetir" data-arg="${esc(dec)}">Repetir 21 vezes</button></div></section>
+ <section class="card"><div class="row between"><p class="eyebrow">Prática de hoje</p><span class="sub">${n}/5</span></div>
+  <div class="steps">${STEPS.map((s,i)=>`<button class="step ${d.done[s.id]?'done':''}" data-act="step" data-arg="${s.id}"><span class="dot">${d.done[s.id]?'✓':i+1}</span><span class="grow"><b>${s.t}</b><small>${s.d}</small></span></button>`).join('')}</div>
+  ${next?`<button class="btn wide" data-act="step" data-arg="${next.id}">Próximo: ${next.t}</button>`:`<p class="sub">Ritual completo. Agora é viver o dia como quem já é.</p>`}</section>
+ <section class="card"><p class="eyebrow">Desafios de sete dias</p>
+  <div class="steps">${DESAFIOS.map(c=>{const k=(S.ch[c.id]||[]).filter(Boolean).length;return `<button class="step ${k===7?'done':''}" data-act="desafio" data-arg="${c.id}"><span class="dot">${k===7?'✓':k}</span><span class="grow"><b>${c.t}</b><small>${c.d}</small></span></button>`}).join('')}</div></section>`;
+}
+
+function vIdentidade(){
+ const f=(k,l,p)=>`<label class="f"><span>${l}</span><textarea id="id_${k}" data-bind="id.${k}" placeholder="${p}">${esc(S.id[k])}</textarea></label>`;
+ return head('Nova identidade','Desenhe quem você escolhe ser. Escreva no presente, como quem já vive assim.')+`
+ <section class="card">
+  ${f('pensa','Como ela pensa','Ex.: Eu penso em soluções. Eu espero o melhor.')}
+  ${f('sente','Como ela se sente','Ex.: Tranquila com dinheiro. Segura para falar.')}
+  ${f('age','Como ela age','Ex.: Acordo cedo, cobro o que vale, digo não sem culpa.')}
+  ${f('rotina','Um dia comum na vida dela','Da hora em que acorda até a hora de dormir.')}
+ </section>
+ <section class="card"><p class="eyebrow">Eu sou</p>
+  <div class="list">${S.id.euSou.map((t,i)=>`<div class="item"><span class="t">Eu sou ${esc(t)}</span><button class="ico" data-act="delEu" data-arg="${i}" aria-label="Remover">${svg('x')}</button></div>`).join('')||'<p class="sub">Acrescente de três a sete afirmações curtas. Elas aparecem na prática Decretar.</p>'}</div>
+  <div class="row"><input type="text" id="euNovo" maxlength="80" placeholder="Eu sou…" aria-label="Nova afirmação Eu sou"><button class="btn small" data-act="addEu">Adicionar</button></div></section>
+ <section class="card"><p class="eyebrow">Carta da pessoa que já chegou lá</p>
+  <label class="f"><span>Escreva para você de hoje</span><textarea id="id_carta" data-bind="id.carta" style="min-height:140px" placeholder="Querida eu de hoje, deu certo. Deixa eu te contar como é aqui…">${esc(S.id.carta)}</textarea></label></section>
+ <section class="card"><p class="eyebrow">Limpeza de crenças</p><p class="sub">Uma investigação sincera do que você aprendeu a acreditar. A crença nova vira um decreto seu.</p>
+  <button class="btn wide" data-act="crencas">Investigar uma crença</button>
+  ${S.journal.length?`<div class="list">${S.journal.slice(-5).reverse().map(j=>`<div class="item"><span class="grow"><span class="eyebrow">${esc(j.area)} · ${esc(j.d.split('-').reverse().join('/'))}</span><br><span class="t">${esc(j.nova||j.a.find(Boolean)||'')}</span></span></div>`).join('')}</div>`:''}</section>
+ <section class="card"><p class="eyebrow">Fundamentos</p>
+  <div>${FUNDAMENTOS.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div></section>`;
+}
+
+function vVisao(){
+ return head('Quadro de visão','Fotos da vida que você escolheu. Olhe para elas como lembranças.')+
+ S.boards.map((b,bi)=>`<section class="card"><div class="row between"><h2>${esc(b.t)}</h2>${S.boards.length>1?`<button class="link" data-act="delBoard" data-arg="${bi}">Excluir</button>`:''}</div>
+  ${b.imgs.length?`<div class="grid">${b.imgs.map((src,ii)=>`<figure><img src="${src}" alt="Foto ${ii+1} do quadro"><button data-act="delImg" data-arg="${bi}.${ii}" aria-label="Remover foto ${ii+1}">×</button></figure>`).join('')}</div>`:'<p class="sub">Nenhuma foto ainda. Escolha imagens que mostrem lugares, pessoas e momentos da sua visão. Elas ficam guardadas só neste aparelho.</p>'}
+  <div class="row wrap"><label class="btn ghost small" for="file${bi}">Adicionar fotos</label><input type="file" id="file${bi}" data-board="${bi}" accept="image/*" multiple hidden>
+  <button class="btn small" data-act="slides" data-arg="${bi}" ${b.imgs.length?'':'disabled'}>Visualizar meu quadro</button></div></section>`).join('')+
+ `<section class="card"><p class="eyebrow">Novo quadro</p><div class="row"><input type="text" id="boardNovo" maxlength="40" placeholder="Ex.: Minha casa, Viagens" aria-label="Nome do novo quadro"><button class="btn small" data-act="addBoard">Criar</button></div></section>`;
+}
+
+function vDecretos(){
+ const item=t=>`<div class="item"><button class="t" data-act="repetir" data-arg="${esc(t)}">${esc(t)}</button><button class="ico ${S.saved.includes(t)?'sel':''}" data-act="fav" data-arg="${esc(t)}" aria-label="${S.saved.includes(t)?'Remover dos salvos':'Salvar'}" aria-pressed="${S.saved.includes(t)}">${svg('heart')}</button></div>`;
+ const temas=Object.keys(DECRETOS).concat(['Meus','Salvos']);
+ let body;
+ if(tema==='Meus')body=`<div class="row"><input type="text" id="decNovo" maxlength="140" placeholder="Escreva no presente: Eu sou, eu tenho, eu vivo" aria-label="Novo decreto"><button class="btn small" data-act="addDec">Criar</button></div><div class="list">${S.own.map((t,i)=>`<div class="item"><button class="t" data-act="repetir" data-arg="${esc(t)}">${esc(t)}</button><button class="ico" data-act="delDec" data-arg="${i}" aria-label="Excluir">${svg('x')}</button></div>`).join('')||'<p class="sub">Seus decretos aparecem aqui. As crenças novas que você escrever na Limpeza também.</p>'}</div>`;
+ else if(tema==='Salvos')body=`<div class="list">${S.saved.map(item).join('')||'<p class="sub">Toque no coração de um decreto para guardar aqui.</p>'}</div>`;
+ else body=`<div class="list">${DECRETOS[tema].map(item).join('')}</div>`;
+ return head('Decretos','Toque em um decreto para repetir 21 vezes. Sinta cada repetição.')+`<div class="chips">${temas.map(t=>`<button class="chip ${t===tema?'sel':''}" data-act="tema" data-arg="${t}" aria-pressed="${t===tema}">${t}</button>`).join('')}</div>${body}`;
+}
+
+function vFrequencia(){
+ return head('Frequência','Sessões guiadas com som contínuo. Use fones se puder.')+`
+ <div class="list">${SESSOES.map(s=>`<button class="sess" data-act="sessao" data-arg="${s.id}"><span class="orb" style="background:radial-gradient(circle at 35% 30%,#fff8,${s.c} 55%,#12102A)"></span><span class="grow"><b>${s.t}</b><small>${s.min} min · ${s.d}</small></span></button>`).join('')}</div>
+ <section class="card"><p class="eyebrow">SOS · como você está agora?</p><p class="sub">Dois minutos de respiração guiada para voltar ao centro.</p>
+  <div class="steps">${SOS.map(s=>`<button class="step" data-act="sos" data-arg="${s.id}"><span class="grow"><b>${s.t}</b><small>${s.d}</small></span></button>`).join('')}</div>
+  <p class="fine">O Centelha não substitui ajuda profissional. Se a dor estiver grande, ligue 188 (CVV), atendimento gratuito, 24 horas.</p></section>
+ <div class="row between card"><span class="grow"><b>Ler as falas em voz alta</b><br><span class="sub">Usa a voz do próprio aparelho.</span></span><button class="switch" role="switch" aria-checked="${S.voice}" aria-label="Ler as falas em voz alta" data-act="voice"></button></div>`;
+}
+const VIEWS={hoje:vHoje,identidade:vIdentidade,visao:vVisao,decretos:vDecretos,frequencia:vFrequencia};
+function render(keepScroll){
+ const v=$('#view'),st=v.scrollTop;v.innerHTML=VIEWS[route]();v.scrollTop=keepScroll?st:0;
+ $('#nav').innerHTML=TABS.map(([id,t])=>`<a href="#${id}" class="${id===route?'on':''}" ${id===route?'aria-current="page"':''}>${svg(id)}${t}</a>`).join('');
+ if(route==='hoje')drawSpark();
+}
+function go(){const h=location.hash.slice(1);route=VIEWS[h]?h:'hoje';closeSheet(true);render()}
+addEventListener('hashchange',go);
+
+/* ================= CENTELHA (canvas) ================= */
+let raf;
+function drawSpark(){
+ cancelAnimationFrame(raf);const c=$('#spark');if(!c)return;const x=c.getContext('2d'),W=c.width,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const k=STEPS.filter(s=>day().done[s.id]).length/5;
+ const P=Array.from({length:10+Math.round(k*34)},(_,i)=>({a:Math.random()*6.28,r:60+Math.random()*150,s:(.15+Math.random()*.5)*(i%2?1:-1),z:1+Math.random()*2.4}));
+ function frame(t){
+  x.clearRect(0,0,W,W);const pulse=still?0:Math.sin(t/1400)*8,R=70+k*110+pulse;
+  const g=x.createRadialGradient(W/2,W/2,0,W/2,W/2,R+50);
+  g.addColorStop(0,`rgba(255,244,220,${.55+k*.45})`);g.addColorStop(.18,`rgba(255,208,138,${.35+k*.5})`);g.addColorStop(.5,`rgba(255,139,74,${.12+k*.4})`);g.addColorStop(.8,`rgba(198,180,255,${.05+k*.12})`);g.addColorStop(1,'rgba(18,16,42,0)');
+  x.fillStyle=g;x.beginPath();x.arc(W/2,W/2,R+50,0,6.3);x.fill();
+  x.strokeStyle='rgba(171,164,214,.22)';x.lineWidth=1.5;x.beginPath();x.arc(W/2,W/2,205,0,6.3);x.stroke();
+  x.strokeStyle='#FFD08A';x.lineWidth=5;x.lineCap='round';x.beginPath();x.arc(W/2,W/2,205,-1.5708,-1.5708+6.2832*k);if(k>0)x.stroke();
+  for(const p of P){const a=p.a+(still?0:t/1000*p.s*.4);x.fillStyle=`rgba(255,220,170,${.35+k*.5})`;x.beginPath();x.arc(W/2+Math.cos(a)*p.r,W/2+Math.sin(a)*p.r,p.z,0,6.3);x.fill()}
+  if(!still&&route==='hoje'&&!$('#sheet').classList.contains('open'))raf=requestAnimationFrame(frame);
+ }
+ frame(performance.now());
+}
+
+/* ================= SOM ================= */
+let AC,sound,oscs=[];
+function startSound(root){
+ stopSound();
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();
+  const m=AC.createGain();m.gain.value=0;m.connect(AC.destination);m.gain.linearRampToValueAtTime(.2,AC.currentTime+5);
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=850;lp.connect(m);
+  [1,1.5,2,3].forEach((mul,i)=>[-1,1].forEach(side=>{
+   const o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();
+   o.frequency.value=root*mul+side*(1.2+i*.5);g.gain.value=.15/(i+1);l.frequency.value=.04+i*.027+(side>0?.011:0);lg.gain.value=.06/(i+1);
+   l.connect(lg);lg.connect(g.gain);o.connect(g);
+   if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=side*.75;g.connect(p);p.connect(lp)}else g.connect(lp);
+   o.start();l.start();oscs.push(o,l)}));
+  sound=m;
+ }catch(e){sound=null}
+}
+function stopSound(){
+ if(!sound)return;const m=sound,n=oscs;sound=null;oscs=[];
+ try{m.gain.cancelScheduledValues(AC.currentTime);m.gain.setTargetAtTime(0,AC.currentTime,.5);setTimeout(()=>{n.forEach(o=>{try{o.stop()}catch(e){}});try{m.disconnect()}catch(e){}},2200)}catch(e){}
+}
+function say(t){if(!S.voice)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.82;u.pitch=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function hush(){try{speechSynthesis.cancel()}catch(e){}}
+
+/* ================= FOLHAS ================= */
+let timers=[],player=null,holdT;
+function openSheet(title,html){$('#sheetTitle').textContent=title;$('#sheetBody').innerHTML=html;$('#sheet').classList.add('open');$('#sheetBody').scrollTop=0;$('#sheet .bar button').focus()}
+function closeSheet(silent){
+ timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];player=null;stopSound();hush();clearTimeout(holdT);
+ const was=$('#sheet').classList.contains('open');$('#sheet').classList.remove('open');$('#sheetBody').innerHTML='';
+ if(was&&!silent)render(true);
+}
+function finish(stepId,msg){if(stepId)markDone(stepId);closeSheet();toast(msg||'Prática concluída.')}
+
+/* respiração: inspira 4, segura 2, solta 6 */
+function breathe(total,lines,onEnd){
+ const orb=$('#orb'),lab=$('#phase'),line=$('#bline');let stop=false,li=0;const t0=Date.now();
+ const cyc=()=>{if(stop)return;if((Date.now()-t0)/1000>=total){onEnd();return}
+  if(lines&&line){const t=lines[li++%lines.length];line.textContent=t;say(t)}
+  orb.style.transitionDuration='4s';orb.classList.add('big');lab.textContent='Inspire';
+  timers.push(setTimeout(()=>{lab.textContent='Segure'},4000));
+  timers.push(setTimeout(()=>{orb.style.transitionDuration='6s';orb.classList.remove('big');lab.textContent='Solte o ar'},6000));
+  timers.push(setTimeout(cyc,12000))};
+ timers.push(setTimeout(cyc,300));
+}
+const breathHTML=(extra)=>`<div class="center" style="display:flex;flex-direction:column;gap:14px;flex:1"><div class="breath" id="orb"></div><h2 id="phase" aria-live="polite">Prepare-se</h2>${extra||''}</div>`;
+
+function sCentrar(){openSheet('Centrar',breathHTML('<p class="sub">Cinco respirações. Inspire em 4, segure 2, solte em 6.</p><button class="btn ghost" data-act="done" data-arg="centrar">Já estou no centro</button>'));startSound(110);breathe(60,null,()=>finish('centrar','Você está no centro.'))}
+function sDecretar(){
+ const dec=decretoDoDia();
+ openSheet('Decretar',`<p class="sub">Leia em voz alta ou por dentro. Devagar. Sinta como se fosse a coisa mais normal do mundo.</p>
+ <div class="card"><p class="voice" style="font-size:26px">${esc(dec)}</p></div>
+ ${S.id.euSou.length?`<div class="card"><p class="eyebrow">Eu sou</p>${S.id.euSou.map(t=>`<p class="voice">Eu sou ${esc(t)}</p>`).join('')}</div>`:`<p class="sub">Dica: escreva seus Eu sou em Identidade para que apareçam aqui.</p>`}
+ <div class="center" style="display:flex;flex-direction:column;gap:10px"><p class="count" id="cnt">0</p><p class="sub">de 3 repetições sentidas</p></div>
+ <button class="btn wide" data-act="tick" data-arg="3.decretar">Repeti sentindo</button>`);
+}
+function sRepetir(t){openSheet('Repetição',`<div class="card"><p class="voice" style="font-size:26px">${esc(t)}</p></div>
+ <div class="center" style="display:flex;flex-direction:column;gap:10px;flex:1"><p class="count" id="cnt">0</p><p class="sub">de 21 repetições. A emoção importa mais que a velocidade.</p></div>
+ <button class="btn wide" data-act="tick" data-arg="21.">Repeti sentindo</button>`)}
+function sLimpar(){openSheet('Limpar',`<p class="sub">Quando algo não anda, existe uma crença segurando. Encontre a de hoje e escolha outra.</p>
+ <label class="f"><span>O que pesou ou travou hoje?</span><textarea id="l0" placeholder="Ex.: Fiquei com vergonha de dizer meu preço."></textarea></label>
+ <label class="f"><span>Que crença está por trás disso?</span><textarea id="l1" placeholder="Ex.: Quem cobra caro é interesseira."></textarea></label>
+ <label class="f"><span>Qual é a nova escolha?</span><textarea id="l2" placeholder="Ex.: Meu preço é justo e eu cobro em paz."></textarea></label>
+ <button class="btn wide" data-act="saveLimpar">Salvar e concluir</button>
+ <button class="link" data-act="done" data-arg="limpar">Hoje nada pesou</button>`)}
+function sSoltar(){const d=day();openSheet('Soltar',`<p class="sub">Você já fez a sua parte de hoje. Feche o ritual agradecendo, servindo e entregando.</p>
+ <div class="card"><p class="eyebrow">Três gratidões de hoje</p>${[0,1,2].map(i=>`<input type="text" id="g${i}" data-bind="day.grat.${i}" maxlength="120" value="${esc(d.grat[i])}" placeholder="Sou grata por…" aria-label="Gratidão ${i+1}">`).join('')}</div>
+ <label class="f card"><span>Uma ajuda que eu ofereço hoje</span><input type="text" id="serv" data-bind="day.serv" maxlength="140" value="${esc(d.serv)}" placeholder="Ex.: Ligar para minha avó. Indicar o trabalho de uma amiga."></label>
+ <p class="sub">Agora segure o botão e, enquanto ele enche, entregue o resultado. Sem pressa e sem pressão.</p>
+ <button class="hold" id="hold" data-step="soltar"><i></i><b>Segure para soltar</b></button>`)}
+function sVisualizar(){openSheet('Visualizar',`<p class="sub">Escolha como viver sua visão agora.</p>
+ <button class="sess" data-act="sessao" data-arg="futuro.visualizar"><span class="orb" style="background:radial-gradient(circle at 35% 30%,#fff8,#FF8B4A 55%,#12102A)"></span><span class="grow"><b>Memória do futuro</b><small>6 min · de olhos fechados, com som e falas guiadas</small></span></button>
+ ${S.boards.map((b,i)=>b.imgs.length?`<button class="sess" data-act="slides" data-arg="${i}.visualizar"><span class="orb" style="background:url(${b.imgs[0]}) center/cover"></span><span class="grow"><b>${esc(b.t)}</b><small>Olhar meu quadro de visão</small></span></button>`:'').join('')}
+ ${S.boards.some(b=>b.imgs.length)?'':'<p class="sub">Monte um quadro em Visão para poder visualizar com as suas fotos.</p>'}`)}
+const STEPFN={centrar:sCentrar,decretar:sDecretar,visualizar:sVisualizar,limpar:sLimpar,soltar:sSoltar};
+
+function sSessao(id,stepId){
+ const s=SESSOES.find(x=>x.id===id);
+ openSheet(s.t,`<div class="center" style="display:flex;flex-direction:column;gap:16px;flex:1">
+  <div class="breath" id="orb" style="background:radial-gradient(circle at 50% 45%,#fff,${s.c} 45%,#3B2A6B 80%,transparent 100%)"></div>
+  <p class="line" id="pline" aria-live="polite">${esc(s.d)}</p>
+  <div class="bar2"><i id="pbar"></i></div><p class="sub" id="ptime">${s.min}:00</p>
+  <div class="row"><button class="btn" data-act="play">Começar</button><button class="btn ghost" data-act="done" data-arg="${stepId||''}">Encerrar</button></div></div>`);
+ player={s,stepId,el:0,idx:-1,on:false};
+}
+function playToggle(btn){
+ const p=player;if(!p)return;
+ if(p.on){p.on=false;clearInterval(p.iv);stopSound();hush();btn.textContent='Continuar';return}
+ p.on=true;btn.textContent='Pausar';startSound(p.s.root);
+ const total=p.s.min*60,gap=total/p.s.l.length,orb=$('#orb');let last=Date.now(),big=false;
+ const tick=()=>{if(!player||!p.on)return;const now=Date.now();p.el+=(now-last)/1000;last=now;
+  const i=Math.min(p.s.l.length-1,Math.floor(p.el/gap));
+  if(i!==p.idx){p.idx=i;const ln=$('#pline');ln.style.opacity=0;setTimeout(()=>{if(player===p){ln.textContent=p.s.l[i];ln.style.opacity=1;say(p.s.l[i])}},500)}
+  if(Math.floor(p.el/6)%2===0!==big){big=!big;orb.style.transitionDuration='6s';orb.classList.toggle('big',big)}
+  const left=Math.max(0,total-p.el);$('#pbar').style.width=(p.el/total*100)+'%';$('#ptime').textContent=Math.floor(left/60)+':'+pad(Math.floor(left%60));
+  if(p.el>=total)finish(p.stepId,'Sessão concluída.')};
+ p.iv=setInterval(tick,250);timers.push(p.iv);tick();
+}
+function sSOS(id){const s=SOS.find(x=>x.id===id);openSheet('SOS · '+s.t,breathHTML('<p class="line" id="bline" style="min-height:110px"></p><button class="btn ghost" data-act="close">Já estou melhor</button>'));startSound(98);breathe(120,s.l,()=>finish(null,'Você voltou ao centro.'))}
+function sSlides(bi,stepId){
+ const b=S.boards[bi];if(!b||!b.imgs.length)return;const FR=['Isso é meu. Eu vivo isso.','É normal para mim viver assim.','Eu me lembro bem deste dia.','Obrigada por isso já ser real.','Eu sou a pessoa que vive isso.'];let i=0;
+ openSheet(b.t,`<div class="show" id="show" role="img" aria-label="Foto do quadro"><span id="cap"></span></div>
+  <div class="row between"><button class="btn ghost small" id="prev">Anterior</button><span class="sub" id="pos"></span><button class="btn ghost small" id="next">Próxima</button></div>
+  <button class="btn wide" data-act="done" data-arg="${stepId||''}">Concluir</button>`);
+ const set=n=>{i=(n+b.imgs.length)%b.imgs.length;$('#show').style.backgroundImage=`url(${b.imgs[i]})`;$('#cap').textContent=FR[i%FR.length];$('#pos').textContent=(i+1)+' de '+b.imgs.length};
+ set(0);$('#prev').onclick=()=>set(i-1);$('#next').onclick=()=>set(i+1);startSound(98);timers.push(setInterval(()=>set(i+1),7000));
+}
+function sDesafio(id){
+ const c=DESAFIOS.find(x=>x.id===id),st=S.ch[id]||(S.ch[id]=[]);
+ openSheet('Desafio',`<div><h1>${c.t}</h1><p class="sub" style="margin-top:8px">${c.d} Um passo por dia, na ordem.</p></div>
+ <div class="steps">${c.dias.map((t,i)=>`<button class="step ${st[i]?'done':''}" data-act="chk" data-arg="${id}.${i}" aria-pressed="${!!st[i]}"><span class="dot">${st[i]?'✓':i+1}</span><span class="grow"><b>Dia ${i+1}</b><small>${t}</small></span></button>`).join('')}</div>`);
+}
+let area='Dinheiro';
+function sCrencas(){
+ openSheet('Limpeza de crenças',`<p class="sub">Responda com sinceridade, sem enfeitar. Ninguém mais vai ler. O que está escondido é justamente o que aparece na vida prática.</p>
+ <div class="chips">${Object.keys(CRENCAS).map(a=>`<button class="chip ${a===area?'sel':''}" data-act="area" data-arg="${a}" aria-pressed="${a===area}">${a}</button>`).join('')}</div>
+ ${CRENCAS[area].map((q,i)=>`<label class="f"><span>${q}</span><textarea id="c${i}"></textarea></label>`).join('')}
+ <label class="f card"><span>A crença nova que eu escolho</span><textarea id="cNova" placeholder="No presente e no positivo. Ela entra em Meus decretos."></textarea></label>
+ <button class="btn wide" data-act="saveCrenca">Salvar investigação</button>`);
+}
+let resetArmed=false;
+function sVoce(){
+ const dias=Object.keys(S.days).filter(practiced).length,full=Object.values(S.days).filter(d=>STEPS.every(s=>d.done&&d.done[s.id])).length;
+ openSheet('Você',`<label class="f"><span>Seu nome</span><input type="text" id="nome" data-bind="name" maxlength="24" value="${esc(S.name)}" autocomplete="given-name"></label>
+ <div class="stats"><div><b>${streak()}</b><span>dias seguidos</span></div><div><b>${dias}</b><span>dias praticados</span></div><div><b>${full}</b><span>rituais completos</span></div></div>
+ <section class="card"><p class="eyebrow">Cópia de segurança</p><p class="sub">Tudo fica guardado só neste aparelho. Copie o texto abaixo para guardar ou levar para outro celular.</p>
+  <textarea id="bk" aria-label="Dados da cópia de segurança" placeholder="Cole aqui uma cópia para restaurar"></textarea>
+  <div class="row wrap"><button class="btn ghost small" data-act="bkCopy">Copiar meus dados</button><button class="btn ghost small" data-act="bkLoad">Restaurar do texto</button></div></section>
+ <section class="card"><p class="eyebrow">Sobre</p><p class="fine">O Centelha é uma prática de autoconhecimento e hábito. Ele não promete resultados e não substitui acompanhamento médico, psicológico ou financeiro. Os conceitos de escolha consciente, limpeza de crenças, fluxo e amor incondicional são inspirados em ensinamentos públicos do professor Hélio Couto e explicados aqui em linguagem de prática. Este app é independente, sem vínculo com o autor nem com a Ressonância Harmônica.</p></section>
+ <button class="btn ghost wide" data-act="reset">Apagar tudo e recomeçar</button>`);resetArmed=false;
+}
+
+/* ================= AÇÕES ================= */
+const val=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+const ACT={
+ close:()=>closeSheet(),
+ voce:sVoce,
+ saveName:()=>{const v=val('nameFirst');if(!v)return toast('Escreva seu nome primeiro.');S.name=v;save();render(true)},
+ mood:a=>{day().mood=a;save();render(true)},
+ fav:a=>{const i=S.saved.indexOf(a);i<0?S.saved.push(a):S.saved.splice(i,1);save();render(true)},
+ repetir:a=>sRepetir(a),
+ step:a=>STEPFN[a](),
+ done:a=>finish(a||null),
+ tick:(a,btn)=>{const [n,step]=a.split('.'),c=$('#cnt'),v=+c.textContent+1;c.textContent=v;if(v>=+n){btn.disabled=true;timers.push(setTimeout(()=>finish(step||null,'Decretado.'),700))}},
+ saveLimpar:()=>{const a=[val('l0'),val('l1'),val('l2')];if(!a.some(Boolean))return toast('Escreva pelo menos uma resposta.');S.journal.push({d:dk(),area:'Hoje',a,nova:a[2]});if(a[2]&&!S.own.includes(a[2]))S.own.push(a[2]);save();finish('limpar',a[2]?'Salvo. A nova escolha entrou em Meus decretos.':'Salvo.')},
+ sessao:a=>{const [id,step]=a.split('.');closeSheet(true);sSessao(id,step)},
+ play:(a,btn)=>playToggle(btn),
+ sos:sSOS,
+ slides:a=>{const [bi,step]=a.split('.');closeSheet(true);sSlides(+bi,step)},
+ desafio:sDesafio,
+ chk:a=>{const [id,i]=a.split('.'),st=S.ch[id]||(S.ch[id]=[]);if(!st[i]&&+i>0&&!st[i-1])return toast('Conclua o dia anterior primeiro.');st[i]=!st[i];save();const sc=$('#sheetBody').scrollTop;sDesafio(id);$('#sheetBody').scrollTop=sc},
+ crencas:sCrencas,
+ area:a=>{area=a;sCrencas()},
+ saveCrenca:()=>{const a=CRENCAS[area].map((_,i)=>val('c'+i)),nova=val('cNova');if(!a.some(Boolean)&&!nova)return toast('Responda pelo menos uma pergunta.');S.journal.push({d:dk(),area,a,nova});if(nova&&!S.own.includes(nova))S.own.push(nova);save();finish(null,nova?'Salvo. A crença nova entrou em Meus decretos.':'Investigação salva.')},
+ addEu:()=>{let v=val('euNovo').replace(/^eu sou\s*/i,'');if(!v)return toast('Complete a frase Eu sou.');S.id.euSou.push(v);save();render(true)},
+ delEu:a=>{S.id.euSou.splice(+a,1);save();render(true)},
+ tema:a=>{tema=a;render(true)},
+ addDec:()=>{const v=val('decNovo');if(!v)return toast('Escreva o decreto primeiro.');S.own.push(v);save();render(true)},
+ delDec:a=>{S.own.splice(+a,1);save();render(true)},
+ addBoard:()=>{const v=val('boardNovo');if(!v)return toast('Dê um nome ao quadro.');S.boards.push({id:'b'+Date.now(),t:v,imgs:[]});save();render(true)},
+ delBoard:(a,btn)=>{if(btn.dataset.sure){S.boards.splice(+a,1);save();render(true)}else{btn.dataset.sure=1;btn.textContent='Toque de novo para excluir'}},
+ delImg:a=>{const [b,i]=a.split('.');S.boards[b].imgs.splice(+i,1);save();render(true)},
+ voice:()=>{S.voice=!S.voice;save();if(!S.voice)hush();else if(!('speechSynthesis' in window))toast('Este aparelho não oferece leitura em voz alta.');render(true)},
+ bkCopy:async()=>{const t=JSON.stringify(S);$('#bk').value=t;try{await navigator.clipboard.writeText(t);toast('Dados copiados.')}catch(e){$('#bk').select();toast('Selecione o texto e copie.')}},
+ bkLoad:()=>{try{const o=JSON.parse(val('bk'));if(!o||o.v!==1)throw 0;S=Object.assign({},DEF,o,{id:Object.assign({},DEF.id,o.id)});if(save()){closeSheet();toast('Dados restaurados.')}}catch(e){toast('Esse texto não é uma cópia válida do Centelha.')}},
+ reset:(a,btn)=>{if(!resetArmed){resetArmed=true;btn.textContent='Toque de novo para apagar tudo';return}S=JSON.parse(JSON.stringify(DEF));save();closeSheet();toast('Tudo apagado. Bom recomeço.')}
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');
+ if(b&&!b.disabled){ACT[b.dataset.act](b.dataset.arg,b);return}
+ const h=e.target.closest('#hold');if(h&&e.detail===0)finish(h.dataset.step,'Entregue. Está a caminho.');
+});
+document.addEventListener('input',e=>{
+ const p=e.target.dataset&&e.target.dataset.bind;if(!p)return;const ks=p.split('.');
+ if(ks.length===1)S[ks[0]]=e.target.value;else{let o=ks[0]==='day'?day():S[ks[0]];for(let i=1;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=e.target.value}
+ save();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('#sheet').classList.contains('open'))closeSheet();
+ if(e.key==='Enter'&&e.target.tagName==='INPUT'){const b=e.target.parentElement.querySelector('[data-act]');if(b){e.preventDefault();b.click()}}
+});
+/* segurar para soltar */
+document.addEventListener('pointerdown',e=>{const h=e.target.closest('#hold');if(!h)return;h.classList.add('on');holdT=setTimeout(()=>finish(h.dataset.step,'Entregue. Está a caminho.'),2000)});
+['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,e=>{const h=$('#hold');if(h&&h.classList.contains('on')){clearTimeout(holdT);h.classList.remove('on')}},true));
+/* fotos do quadro */
+document.addEventListener('change',async e=>{
+ const inp=e.target;if(inp.type!=='file')return;const b=S.boards[+inp.dataset.board];let n=0;
+ for(const f of [...inp.files].slice(0,12)){
+  if(b.imgs.length>=18){toast('Cada quadro guarda até 18 fotos.');break}
+  try{const url=URL.createObjectURL(f),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});
+   const k=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+   c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);b.imgs.push(c.toDataURL('image/jpeg',.72));n++;
+   if(!save()){b.imgs.pop();n--;break}
+  }catch(err){toast('Não consegui abrir uma das imagens. Tente JPG ou PNG.')}
+ }
+ if(n)toast(n===1?'Foto adicionada.':n+' fotos adicionadas.');render(true);
+});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&self===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{});
+go();
+</script>
+</body>
+</html>
