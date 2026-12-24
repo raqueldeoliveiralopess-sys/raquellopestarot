@@ -1190,6 +1190,16 @@ async function contaAcao(a,v){
     catch(e){alert('Não consegui mudar o acesso: '+erroConta(e));}
     G.mudandoAcesso=null;render(true);return;
   }
+  if(a==='cortesia'){
+    const m=(G.membros||[]).find(x=>x.user_id===v);if(!m||!G.cortesias)return;
+    const tem=G.cortesias.has(v);
+    if(!confirm(tem?`Tirar a cortesia de ${m.nome}? O acesso volta a acompanhar a assinatura da Kiwify.`:`Marcar ${m.nome} como cortesia? O acesso fica liberado e a Kiwify não pausa mais.`))return;
+    try{const sb=await carregarSupabase();
+      if(tem){const {error}=await sb.from('cob_cortesias').delete().eq('user_id',v);if(error)throw error;G.cortesias.delete(v);}
+      else{const {error}=await sb.from('cob_cortesias').insert({user_id:v});if(error)throw error;G.cortesias.add(v);if(m.acesso===false){m.acesso=true;m.acesso_em=new Date().toISOString();}}}
+    catch(e){alert('Não consegui mudar a cortesia: '+erroConta(e));}
+    const l=$('#m-lista');if(l)l.innerHTML=listaMembros();return;
+  }
   if(a==='desde'){
     const m=(G.membros||[]).find(x=>x.user_id===v), inp=document.querySelector(`[data-desde="${CSS.escape(v)}"]`);if(!m||!inp)return;
     const d=inp.value||null;if(d&&d>new Date().toLocaleDateString('en-CA',{timeZone:TZ}))return alert('A data não pode ser no futuro.');
@@ -1419,7 +1429,8 @@ function baixarCsvLeituras(){
 async function carregarMembros(){
   try{const sb=await carregarSupabase();const {data,error}=await sb.from('cob_membros').select('*').order('criado_em',{ascending:false});if(error)throw error;G.membros=data;
     const ind=await sb.from('cob_indicacoes').select('*').order('criado_em',{ascending:false});G.indicacoes=ind.error?[]:ind.data;
-    const ka=await sb.from('coven_assinantes').select('email,status,atualizado_em');G.kiwify=ka.error?null:Object.fromEntries((ka.data||[]).map(x=>[x.email,x]));}
+    const ka=await sb.from('coven_assinantes').select('email,status,atualizado_em');G.kiwify=ka.error?null:Object.fromEntries((ka.data||[]).map(x=>[x.email,x]));
+    const co=await sb.from('cob_cortesias').select('user_id');G.cortesias=co.error?null:new Set((co.data||[]).map(x=>x.user_id));}
   catch(e){G.membros={erro:erroConta(e)};}
   if(rota()[0]==='membros')render(true);
 }
@@ -1438,8 +1449,9 @@ function indicacoesDe(uid){
 const kiwifyDe=m=>G.kiwify&&G.kiwify[String(m.email||'').toLowerCase()]||null;
 function listaMembros(){
   const l=membrosFiltrados();
-  return `<p class="econta">${l.length} de ${(G.membros||[]).length} membro(s)</p>`+l.map(m=>{const i=idadeDe(m.nascimento);return `<details class="mb"><summary><span><b>${esc(m.nome)}</b><small>${esc(m.email)} · cadastro ${dataHora(m.criado_em)}</small></span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${m.acesso===false?'<span class="tag ac-off">Pausado</span>':'<span class="tag ac-on">Liberado</span>'}${kiwifyDe(m)?'<span class="tag">Kiwify</span>':''}${i<18?'<span class="tag">16–17</span>':''}</span></summary>
+  return `<p class="econta">${l.length} de ${(G.membros||[]).length} membro(s)</p>`+l.map(m=>{const i=idadeDe(m.nascimento);return `<details class="mb"><summary><span><b>${esc(m.nome)}</b><small>${esc(m.email)} · cadastro ${dataHora(m.criado_em)}</small></span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${m.acesso===false?'<span class="tag ac-off">Pausado</span>':'<span class="tag ac-on">Liberado</span>'}${G.cortesias&&G.cortesias.has(m.user_id)?'<span class="tag">Cortesia</span>':''}${kiwifyDe(m)?'<span class="tag">Kiwify</span>':''}${i<18?'<span class="tag">16–17</span>':''}</span></summary>
     <div class="ac-linha"><span>${m.acesso===false?'Acesso pausado':'Acesso liberado'}${m.acesso_em?` desde ${dataHora(m.acesso_em)}`:''}</span><button class="btn ${m.acesso===false?'':'ghost'}" data-act="conta-acesso" data-v="${esc(m.user_id)}" ${G.mudandoAcesso===m.user_id?'disabled':''}>${G.mudandoAcesso===m.user_id?'Salvando…':m.acesso===false?'Liberar acesso':'Pausar acesso'}</button></div>
+    ${G.cortesias?`<div class="ac-linha"><span>${G.cortesias.has(m.user_id)?'<b>Cortesia:</b> acesso sempre liberado. A Kiwify não pausa.':'Sem cortesia: o acesso acompanha a assinatura.'}</span><button class="link" data-act="conta-cortesia" data-v="${esc(m.user_id)}">${G.cortesias.has(m.user_id)?'Tirar cortesia':'Marcar como cortesia'}</button></div>`:''}
     ${kiwifyDe(m)?`<div class="ac-linha"><span>Assinatura na Kiwify: <b>${esc(kiwifyDe(m).status)}</b> · atualizada em ${dataHora(kiwifyDe(m).atualizado_em)}</span></div>`:G.kiwify?`<div class="ac-linha"><span>Sem assinatura na Kiwify neste e-mail.</span></div>`:''}
     ${'assinante_desde' in m?`<div class="ac-linha"><label style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">No Coven desde <input type="date" data-desde="${esc(m.user_id)}" value="${esc(m.assinante_desde||'')}" style="min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:4px 8px;font:inherit"></label><button class="link" data-act="conta-desde" data-v="${esc(m.user_id)}">Salvar data</button></div>`:''}
     ${m.codigo_indicacao?`<div class="ac-linha"><span>Código de indicação: <b>${esc(m.codigo_indicacao)}</b>${m.indicado_por_codigo?` · entrou com o código ${esc(m.indicado_por_codigo)}`:''}</span></div>`:''}
