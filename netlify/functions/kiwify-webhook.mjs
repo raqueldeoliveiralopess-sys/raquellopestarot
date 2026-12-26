@@ -295,29 +295,30 @@ export function emailPlanner(nome, plannerUrl, comAnexos = false) {
   return { subject: 'Seu Planner Cyber Bruxa chegou', html, text };
 }
 
-export function emailBump(nome) {
+export function emailBump(nome, origem = 'planner') {
+  const grim = origem === 'grimorio';   // bônus da assinatura Grimório Arcano (não é o order bump do planner)
   const primeiro = String(nome || '').trim().split(/\s+/)[0];
   const ola = primeiro ? 'Oi, ' + escHtml(primeiro) + '!' : 'Oi!';
   const html = `<!doctype html><html lang="pt-BR"><body style="margin:0;padding:0;background:#EEF1EA;font-family:Arial,Helvetica,sans-serif;color:#1C2A21">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#EEF1EA"><tr><td align="center" style="padding:28px 16px">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background:#FFFFFF;border:1px solid #CBD5C6;border-radius:16px">
 <tr><td style="background:#16261C;border-radius:16px 16px 0 0;padding:22px 24px;text-align:center">
-<div style="font-family:Georgia,serif;font-size:13px;letter-spacing:3px;color:#C9B26B;text-transform:uppercase">Planner Cyber Bruxa</div>
+<div style="font-family:Georgia,serif;font-size:13px;letter-spacing:3px;color:#C9B26B;text-transform:uppercase">${grim ? 'Grimório Arcano · bônus' : 'Planner Cyber Bruxa'}</div>
 <div style="font-family:Georgia,serif;font-size:24px;color:#F3EFD9;margin-top:6px">Seu Ritual da Lua Nova chegou</div></td></tr>
 <tr><td style="padding:24px;font-size:15px;line-height:1.55">
 <p style="margin:0 0 14px">${ola}</p>
-<p style="margin:0 0 14px">O <b>Ritual da Lua Nova + 12 Fichas de Ervas da Cozinha</b> vai anexado neste e-mail, em PDF. Abra no celular ou imprima as páginas de registro.</p>
+<p style="margin:0 0 14px">${grim ? 'Este é um dos bônus da sua assinatura do Grimório Arcano. ' : ''}O <b>Ritual da Lua Nova + 12 Fichas de Ervas da Cozinha</b> vai anexado neste e-mail, em PDF. Abra no celular ou imprima as páginas de registro.</p>
 <p style="margin:0 0 8px"><b>Por onde começar:</b></p>
 <ol style="margin:0 0 18px;padding-left:20px">
 <li style="margin-bottom:6px">Leia "Antes de começar" e "O ritual em 15 minutos".</li>
 <li style="margin-bottom:6px">Separe uma vela pequena, papel, um copo de água e um ramo de alecrim ou uma folha de louro.</li>
-<li style="margin-bottom:6px">Veja na página "As luas novas de 2027" qual é a próxima data e marque no planner, na tela Lua &amp; Ciclo.</li></ol>
-<p style="margin:0 0 14px">O material também fica na área de membros da Kiwify, que te manda o acesso em outro e-mail.</p>
+<li style="margin-bottom:6px">${grim ? 'Veja na página "As luas novas de 2027" qual é a próxima data e marque no Planner 2027, dentro do app do Coven Physis.' : 'Veja na página "As luas novas de 2027" qual é a próxima data e marque no planner, na tela Lua &amp; Ciclo.'}</li></ol>
+<p style="margin:0 0 14px">${grim ? 'Guarde este e-mail: é por ele que o material chega. O acesso aos aplicativos vai em outro e-mail, com o assunto "Coven Physis: a sua assinatura foi confirmada".' : 'O material também fica na área de membros da Kiwify, que te manda o acesso em outro e-mail.'}</p>
 <p style="margin:0 0 14px">Este PDF é de uso pessoal. Por favor, não repasse: é assim que o meu trabalho continua de pé.</p>
 <p style="margin:0">Boa lua nova, meu anjo.<br>Raquel Lopes</p></td></tr>
 </table></td></tr></table></body></html>`;
-  const text = `${primeiro ? 'Oi, ' + primeiro + '!' : 'Oi!'}\n\nO Ritual da Lua Nova + 12 Fichas de Ervas da Cozinha vai anexado neste e-mail, em PDF.\n\nPor onde começar:\n1. Leia "Antes de começar" e "O ritual em 15 minutos".\n2. Separe uma vela pequena, papel, um copo de água e um ramo de alecrim ou uma folha de louro.\n3. Veja na página "As luas novas de 2027" qual é a próxima data e marque no planner, na tela Lua & Ciclo.\n\nO material também fica na área de membros da Kiwify, que te manda o acesso em outro e-mail.\n\nEste PDF é de uso pessoal. Por favor, não repasse.\n\nBoa lua nova, meu anjo.\nRaquel Lopes`;
-  return { subject: 'Seu Ritual da Lua Nova + 12 Fichas de Ervas chegou', html, text };
+  const text = `${primeiro ? 'Oi, ' + primeiro + '!' : 'Oi!'}\n\nO Ritual da Lua Nova + 12 Fichas de Ervas da Cozinha vai anexado neste e-mail, em PDF.\n\nPor onde começar:\n1. Leia "Antes de começar" e "O ritual em 15 minutos".\n2. Separe uma vela pequena, papel, um copo de água e um ramo de alecrim ou uma folha de louro.\n3. ${grim ? 'Veja na página "As luas novas de 2027" qual é a próxima data e marque no Planner 2027, dentro do app do Coven Physis.' : 'Veja na página "As luas novas de 2027" qual é a próxima data e marque no planner, na tela Lua & Ciclo.'}\n\n${grim ? 'Guarde este e-mail: é por ele que o material chega. O acesso aos aplicativos vai em outro e-mail, com o assunto "Coven Physis: a sua assinatura foi confirmada".' : 'O material também fica na área de membros da Kiwify, que te manda o acesso em outro e-mail.'}\n\nEste PDF é de uso pessoal. Por favor, não repasse.\n\nBoa lua nova, meu anjo.\nRaquel Lopes`;
+  return { subject: grim ? 'Seu bônus chegou: Ritual da Lua Nova + 12 Fichas de Ervas' : 'Seu Ritual da Lua Nova + 12 Fichas de Ervas chegou', html, text };
 }
 
 async function enviarBrevo(c, m, tag, anexos) {
@@ -344,6 +345,24 @@ async function jaEnviado(email, prefixo) {
     const rows = await res.json();
     return Array.isArray(rows) && rows.length > 0;
   } catch (e) { console.error('não deu para conferir o envio anterior', e.message); return false; }
+}
+
+// A assinatura "Grimório Arcano" de R$ 19,90 (checkout fRJbtVL) leva de bônus o PDF do Ritual da Lua Nova + 12 Fichas de Ervas.
+// Sai uma vez por compradora, em e-mail separado do de boas-vindas. Fora desse checkout, o PDF continua só para quem comprou o order bump.
+const CHECKOUTS_GRIMORIO_BONUS = ['frjbtvl'];
+export function ehGrimorioComBonus(c) {
+  const ck = c.checkout ? String(c.checkout).toLowerCase().replace(/[?#].*$/, '').replace(/^.*\//, '') : '';
+  return !!ck && CHECKOUTS_GRIMORIO_BONUS.includes(ck);
+}
+// Devolve null (não se aplica), 'enviado', 'já enviado', 'sem PLANNER_PDFS_BASE', 'sem BREVO_API_KEY' ou 'falhou (…)'.
+async function enviarBonusGrimorio(c, body) {
+  if (!ehGrimorioComBonus(c) || c.status !== 'ativa' || !c.email) return null;
+  if (!basePdfs()) return 'sem PLANNER_PDFS_BASE';
+  if (await jaEnviado(c.email, 'grimorio-bonus: material enviado')) return 'já enviado';
+  const anexos = await baixarPdfs(PDF_BUMP);
+  const r = anexos ? await enviarBrevo(c, emailBump(c.nome, 'grimorio'), 'grimorio-bonus', anexos) : 'falhou (não consegui baixar o PDF)';
+  if (r === 'enviado') await logEvento(c, 'grimorio-bonus: material enviado', body);
+  return r;
 }
 
 // Aviso do order bump do planner: manda o PDF do Ritual da Lua Nova para quem comprou. Só vale o aviso cujo produto É o bump,
@@ -400,8 +419,11 @@ async function tratarCoven(c, body) {
   let boasVindas = null;
   if (c.status === 'ativa' && !ATIVOS.includes(r.anterior)) boasVindas = await enviarBoasVindasCoven(c, !!r.tem_cadastro);
   const acesso = r.tem_cadastro ? (r.acesso_mudou ? (r.acesso ? 'acesso liberado' : 'acesso pausado') : 'acesso igual') : 'ainda sem cadastro';
-  await logEvento(c, 'coven: ' + c.status + ' · ' + acesso + (boasVindas ? ' · boas-vindas: ' + boasVindas : ''), body);
-  return json(200, { ok: true, produto: 'coven', status: c.status, temCadastro: !!r.tem_cadastro, acessoMudou: !!r.acesso_mudou, boasVindas });
+  const bonus = await enviarBonusGrimorio(c, body);
+  await logEvento(c, 'coven: ' + c.status + ' · ' + acesso + (boasVindas ? ' · boas-vindas: ' + boasVindas : '') + (bonus ? ' · bônus Ritual da Lua Nova: ' + bonus : ''), body);
+  // o acesso já foi gravado; se só o e-mail do bônus falhou, pede para a Kiwify repetir o aviso (as boas-vindas não saem duas vezes)
+  if (bonus && /^falhou/.test(bonus)) return json(502, { erro: 'acesso gravado, mas não consegui enviar o bônus em PDF' });
+  return json(200, { ok: true, produto: 'coven', status: c.status, temCadastro: !!r.tem_cadastro, acessoMudou: !!r.acesso_mudou, boasVindas, bonus });
 }
 
 export default async (req) => {

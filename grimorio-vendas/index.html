@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fff7fb">
 <title>Grimório Arcano — estude tarot sem decoreba</title>
-<meta name="description" content="Grimório Arcano: app de estudo de tarot divinatório, com as 78 cartas, flashcards, quiz e tiragens guiadas. De bônus, o Grimório Lenormand e o Coven Physis. R$ 19,90 por mês.">
+<meta name="description" content="Grimório Arcano: app de estudo de tarot divinatório, com as 78 cartas, flashcards, quiz e tiragens guiadas. Seis bônus inclusos: Grimório Lenormand, Coven Physis inteiro e o Ritual da Lua Nova em PDF. R$ 19,90 por mês.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Grimório Arcano — estude tarot sem decoreba">
@@ -164,6 +164,15 @@
   .mini-leque{display:flex; gap:10px; margin-top:18px}
   .mini-leque img{width:31%; max-width:150px; border-radius:10px; border:3px solid #fff; box-shadow:0 14px 22px -10px rgba(138,15,79,.5)}
 
+  /* bônus */
+  .cartao .valor{margin-top:10px; font-size:.84rem; letter-spacing:.08em}
+  .cartao .valor s{color:var(--t2)}
+  .cartao .valor b{color:var(--acc-d); text-transform:uppercase; margin-left:6px}
+  .bonus-soma{color:var(--muted); margin-top:26px; max-width:36em}
+  .bonus-soma b{color:var(--acc-d); font-size:1.12em}
+  .bonus-cta{margin-top:20px}
+  .bonus-cta .cta{width:100%}
+
   /* conteúdo */
   .trilhos{display:grid; gap:36px; margin-top:34px}
   .trilho h3{font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.5rem; letter-spacing:-.01em}
@@ -275,6 +284,7 @@
     .cartoes{grid-template-columns:repeat(3,1fr); gap:16px}
     .cartoes.c2{grid-template-columns:repeat(2,1fr); max-width:900px}
     .trilhos{grid-template-columns:repeat(3,1fr); gap:44px; align-items:start; margin-top:50px}
+    .bonus-cta .cta{width:auto}
     .oferta-grid{display:grid; grid-template-columns:1fr 540px; gap:60px; align-items:start}
     .plano{margin-top:0}
     .plano .win-body{padding:34px 34px 36px}
@@ -302,7 +312,7 @@ fbq('track','PageView');
 <header class="topo">
   <div class="topo-in">
     <a class="marca" href="#inicio"><span aria-hidden="true">✦</span>Grimório Arcano</a>
-    <nav class="topo-nav" aria-label="Seções da página"><a href="#sobre">O Grimório</a><a href="#ferramentas">Ferramentas</a><a href="#conteudo-do-app">Conteúdo</a><a href="#plano">Plano</a></nav>
+    <nav class="topo-nav" aria-label="Seções da página"><a href="#sobre">O Grimório</a><a href="#ferramentas">Ferramentas</a><a href="#conteudo-do-app">Conteúdo</a><a href="#bonus">Bônus</a><a href="#plano">Plano</a></nav>
     <a class="cta pq cta-checkout" href="#plano">Assinar</a>
   </div>
 </header>
@@ -338,7 +348,7 @@ fbq('track','PageView');
         <p class="micro">Pix ou cartão · 7 dias de garantia</p>
       </div>
       <ul class="selos entra" style="--d:.95s">
-        <li>Abre no celular</li>
+        <li>6 bônus inclusos</li>
         <li>Um login, três apps</li>
         <li>7 dias de garantia</li>
       </ul>
@@ -530,6 +540,25 @@ fbq('track','PageView');
   </div>
 </section>
 
+<!-- ================= BÔNUS ================= -->
+<section id="bonus" class="sec-linha">
+  <div class="wrap">
+    <p class="olho" data-r>Entra junto</p>
+    <h2 data-r>Seis bônus que você leva <em>sem pagar a mais.</em></h2>
+    <p class="lede" data-r>Assinando o Grimório Arcano, você entra também no Coven Physis, com tudo o que ele tem, e ainda recebe um ritual em PDF.</p>
+    <ul class="cartoes" style="margin-top:32px">
+      <li class="cartao" data-r><span class="num">Bônus 1</span><h3>Grimório Lenormand</h3><p>O app para aprender Lenormand do zero ao avançado: as 36 cartas, as combinações, o tempo nas cartas e dez tiragens.</p><p class="valor"><s>R$ 128</s><b>incluso</b></p></li>
+      <li class="cartao" data-r><span class="num">Bônus 2</span><h3>As três trilhas do Coven Physis</h3><p>Bruxaria natural (ervas, Lua, velas e Roda do Ano), pharmakeia (o ofício das ervas) e filosofia clássica e teurgia.</p><p class="valor"><s>R$ 794</s><b>incluso</b></p></li>
+      <li class="cartao" data-r><span class="num">Bônus 3</span><h3>Comunidade do Coven Physis</h3><p>Três grupos, cada um com a sua função: Sala do Coven, Covil de Estudos e Práticas de Tiragens. E o mural das alunas, dentro do app.</p><p class="valor"><s>R$ 102</s><b>incluso</b></p></li>
+      <li class="cartao" data-r><span class="num">Bônus 4</span><h3>Rituais coletivos da Roda do Ano</h3><p>O Coven reunido nos sabás, com apostila de preparo dentro do aplicativo e datas no calendário do hemisfério sul.</p><p class="valor"><s>R$ 288</s><b>incluso</b></p></li>
+      <li class="cartao" data-r><span class="num">Bônus 5</span><h3>Clube do Livro, Biblioteca, Lua e Planner 2027</h3><p>Aulas gravadas livro a livro, 134 ervas e 18 cristais para consulta, as fases exatas da Lua e o planner do ano.</p><p class="valor"><s>R$ 398</s><b>incluso</b></p></li>
+      <li class="cartao" data-r><span class="num">Bônus 6</span><h3>Ritual da Lua Nova + 12 Fichas de Ervas da Cozinha</h3><p>O ritual guiado de 15 minutos pra plantar a sua intenção, mais as fichas das ervas que você já tem em casa (alecrim, louro, canela, camomila e mais), com uso mágico e cuidados. Chega em PDF, por e-mail, depois da compra.</p><p class="valor"><s>R$ 37</s><b>incluso</b></p></li>
+    </ul>
+    <p class="bonus-soma" data-r>Vendidos separadamente, os seis bônus somam <b>R$ 1.747</b>. Na assinatura de R$ 19,90 por mês, entram junto.</p>
+    <div class="bonus-cta" data-r><a class="cta cta-checkout" href="#plano">Quero o Grimório com os bônus&nbsp;♥</a></div>
+  </div>
+</section>
+
 <!-- ================= PLANO ================= -->
 <section id="plano" class="sec-linha">
   <div class="wrap oferta-grid">
@@ -543,13 +572,15 @@ fbq('track','PageView');
         <div class="win-bar"><span aria-hidden="true">🔮</span><span class="title">assinatura_mensal.exe</span><span class="win-btns" aria-hidden="true"><i>–</i><i>▢</i><i class="x">✕</i></span></div>
         <div class="win-body">
           <h3>Grimório Arcano</h3>
-          <p class="plano-sub">Com o Lenormand e o Coven Physis de bônus.</p>
+          <p class="plano-sub">Com os seis bônus: Lenormand, Coven Physis inteiro e o Ritual da Lua Nova.</p>
           <ul class="stack">
             <li><span><b>Grimório Arcano completo</b><small>78 fichas, jornada, flashcards, quiz e tiragens guiadas</small></span><em>app</em></li>
             <li><span><b>Ofélia, a coruja</b><small>Tira dúvidas de estudo dentro do app</small></span><em>IA</em></li>
             <li><span><b>Grimório Lenormand</b><small>As 36 cartas, 10 tiragens e treino de combinações</small></span><em>bônus</em></li>
-            <li><span><b>Coven Physis</b><small>Trilhas, Clube do Livro, Biblioteca, Lua e Planner 2027</small></span><em>bônus</em></li>
-            <li><span><b>Comunidade</b><small>Mural, desafio da semana e rituais coletivos da Roda do Ano</small></span><em>bônus</em></li>
+            <li><span><b>As três trilhas do Coven Physis</b><small>Bruxaria natural, pharmakeia e filosofia clássica e teurgia</small></span><em>bônus</em></li>
+            <li><span><b>Clube do Livro, Biblioteca, Lua e Planner 2027</b><small>Tudo no app do Coven, com o mesmo login</small></span><em>bônus</em></li>
+            <li><span><b>Comunidade e rituais coletivos</b><small>Os três grupos do Coven, o mural das alunas e os sabás em grupo</small></span><em>bônus</em></li>
+            <li><span><b>Ritual da Lua Nova + 12 Fichas de Ervas</b><small>Em PDF, por e-mail, depois da compra</small></span><em>bônus</em></li>
           </ul>
           <p class="price-big">R$ 19,90<small>por mês</small></p>
           <span class="save">cancele quando quiser</span>
@@ -572,7 +603,7 @@ fbq('track','PageView');
     <h2 data-r>Como você <em>entra.</em></h2>
     <ol class="cartoes" style="margin-top:32px">
       <li class="cartao" data-r><span class="num">01</span><h3>Pagamento aprovado</h3><p>Pix ou cartão, pela Kiwify. No Pix, a confirmação sai em instantes.</p></li>
-      <li class="cartao" data-r><span class="num">02</span><h3>Chega um e-mail</h3><p>Com o assunto “Coven Physis: a sua assinatura foi confirmada” e o botão do aplicativo.</p></li>
+      <li class="cartao" data-r><span class="num">02</span><h3>Chega um e-mail</h3><p>Com o assunto “Coven Physis: a sua assinatura foi confirmada” e o botão do aplicativo. O Ritual da Lua Nova chega em outro e-mail, em PDF.</p></li>
       <li class="cartao" data-r><span class="num">03</span><h3>Crie a sua conta</h3><p>Use o mesmo e-mail da compra. A entrada é por um código no e-mail, sem senha, e vale para o Arcano, o Lenormand e o Coven.</p></li>
     </ol>
     <p class="aviso" data-r><b>Pagou e o acesso não abriu?</b> Não compre de novo: confira se o e-mail do cadastro é o mesmo da compra e chame a Raquel no @raquellopesdaily.</p>
