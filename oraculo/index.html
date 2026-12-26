@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oráculo Radiônico | Raquel Lopes</title>
+<meta name="description" content="Leitura individual com o oráculo, entregue no seu WhatsApp em fotos e áudios, em até 24 horas. R$97 à vista ou 12x de R$10,03. Com a Harmonização e o relatório em PDF, R$297 ou 12x de R$30,72.">
+<meta property="og:title" content="Oráculo Radiônico | Raquel Lopes">
+<meta property="og:description" content="Leitura individual com o oráculo no seu WhatsApp, em fotos e áudios, em até 24 horas. A partir de R$97 ou 12x de R$10,03.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#170C1A">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&family=Pixelify+Sans:wght@400;500;600&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --preto: #0a0a0a;
+    --carvao: #131313;
+    --grafite: #1c1c1c;
+    --vermelho: #c1121f;
+    --vermelho-claro: #ff4350;
+    --sangue: #1d0406;
+    --branco: #ffffff;
+    --texto: #f5f5f5;
+    --texto-suave: #bdbdbd;
+    --linha: rgba(255, 255, 255, .13);
+    --titulo: "Cormorant Garamond", "Apple Garamond", Garamond, "Times New Roman", serif;
+    --corpo: "Inter", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--corpo);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--texto);
+    background: var(--preto);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, .preco, .num, .valor strong { font-variant-numeric: lining-nums; }
+  h1, h2, h3 { font-family: var(--titulo); font-weight: 500; line-height: 1.1; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { color: inherit; }
+  ::selection { background: var(--vermelho); color: var(--branco); }
+
+  .wrap { width: min(100% - 2.75rem, 46rem); margin-inline: auto; }
+  .wrap-larga { width: min(100% - 2.75rem, 66rem); margin-inline: auto; }
+  section { padding: clamp(4rem, 10vw, 7rem) 0; position: relative; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .75rem;
+    font-size: .74rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--vermelho-claro);
+  }
+  .eyebrow::before { content: ""; width: 1.75rem; height: 1px; background: currentColor; }
+  .centro { text-align: center; }
+  .centro .eyebrow::after, .hero .eyebrow::after, .final .eyebrow::after { content: ""; width: 1.75rem; height: 1px; background: currentColor; }
+
+  h2 { font-size: clamp(2.1rem, 7.5vw, 3.4rem); margin: 1rem 0 1.5rem; }
+  h2 em, h1 em { font-style: italic; color: var(--vermelho-claro); }
+  .lead { color: var(--texto-suave); font-size: 1.125rem; }
+  .texto p { color: var(--texto-suave); }
+  .texto p + p { margin-top: 1.1rem; }
+  .texto strong { color: var(--branco); font-weight: 600; }
+
+  /* Botão */
+  .btn {
+    position: relative; overflow: hidden;
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    min-height: 3.5rem; padding: .95rem 2.1rem;
+    border-radius: 999px;
+    background: var(--vermelho); color: var(--branco);
+    font-weight: 600; font-size: 1rem; text-decoration: none; letter-spacing: .01em;
+    transition: transform .25s var(--ease), background .25s, box-shadow .35s;
+  }
+  .btn::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%);
+    transform: translateX(-120%);
+    animation: brilho 4.5s var(--ease) infinite;
+  }
+  .btn svg { flex: none; width: 1.05rem; height: 1.05rem; transition: transform .25s var(--ease); }
+  .btn:hover { background: #d81524; transform: translateY(-2px); box-shadow: 0 .9rem 2.2rem -.6rem rgba(217, 79, 164, .75); }
+  .btn:hover svg { transform: translateX(4px); }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .btn:focus-visible { outline: 3px solid var(--branco); outline-offset: 3px; }
+  @keyframes brilho { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+  .btn-nota { display: block; margin-top: 1rem; font-size: .88rem; color: var(--texto-suave); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid; align-items: center;
+    padding: 5rem 0 5.5rem;
+    text-align: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--linha);
+  }
+  .hero::before {
+    content: ""; position: absolute; left: 50%; top: -18rem;
+    width: 60rem; height: 44rem; translate: -50% 0;
+    background: radial-gradient(closest-side, rgba(217, 79, 164, .42), transparent 72%);
+    animation: chama 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes chama {
+    0%, 100% { opacity: .75; scale: 1; }
+    40% { opacity: 1; scale: 1.06; }
+    60% { opacity: .85; scale: .98; }
+  }
+  .hero .wrap { position: relative; }
+  .sigilo { width: 5.5rem; height: 5.5rem; margin: 0 auto 2rem; color: var(--vermelho-claro); }
+  .sigilo svg { width: 100%; height: 100%; display: block; }
+  .sigilo .gira { transform-origin: 50% 50%; animation: gira 60s linear infinite; }
+  .sigilo .gira-inv { transform-origin: 50% 50%; animation: gira 40s linear infinite reverse; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+
+  .hero h1 { font-size: clamp(2.7rem, 11.5vw, 5.2rem); margin: 1.25rem 0 1.5rem; letter-spacing: -.01em; }
+  .hero .lead { max-width: 36rem; margin-inline: auto; }
+  .selos {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem;
+    margin: 2.25rem 0; padding: 0; list-style: none;
+  }
+  .selos li {
+    padding: .5rem 1rem; border: 1px solid var(--linha); border-radius: 999px;
+    font-size: .86rem; color: var(--texto); background: rgba(255, 255, 255, .03);
+  }
+  .rolar {
+    position: absolute; left: 50%; bottom: 1.25rem;
+    width: 1px; height: 2.5rem; background: linear-gradient(var(--vermelho-claro), transparent);
+    animation: rolar 2.4s var(--ease) infinite; transform-origin: top;
+  }
+  @keyframes rolar { 0% { transform: scaleY(0); opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+  /* Entrada do hero */
+  .js .hero .entra { opacity: 0; transform: translateY(1.25rem); animation: entra .9s var(--ease) forwards; }
+  .js .hero .entra:nth-child(2) { animation-delay: .12s; }
+  .js .hero .entra:nth-child(3) { animation-delay: .24s; }
+  .js .hero .entra:nth-child(4) { animation-delay: .36s; }
+  .js .hero .entra:nth-child(5) { animation-delay: .48s; }
+  .js .hero .entra:nth-child(6) { animation-delay: .6s; }
+  @keyframes entra { to { opacity: 1; transform: none; } }
+
+  /* Revelar ao rolar */
+  .js .revela { opacity: 0; transform: translateY(1.75rem); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+  .js .revela.visivel { opacity: 1; transform: none; }
+
+  /* Faixas */
+  .faixa { background: var(--carvao); border-block: 1px solid var(--linha); }
+  .faixa-sangue { background: linear-gradient(180deg, var(--sangue), var(--preto)); border-top: 1px solid var(--linha); }
+
+  /* Dor */
+  .dores { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: .75rem; }
+  .dores li {
+    display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start;
+    padding: 1.1rem 1.25rem; border: 1px solid var(--linha); border-radius: .9rem;
+    background: rgba(255, 255, 255, .025); color: var(--texto);
+  }
+  .dores li::before { content: ""; width: .5rem; height: .5rem; margin-top: .6rem; border-radius: 50%; background: var(--vermelho-claro); box-shadow: 0 0 .9rem var(--vermelho); }
+  .fecho { font-family: var(--titulo); font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.25; color: var(--branco); font-style: italic; }
+
+  /* Entrega */
+  .entrega { display: grid; gap: 1.25rem; margin-top: 2.75rem; }
+  @media (min-width: 56rem) { .entrega { grid-template-columns: repeat(3, 1fr); } }
+  .item {
+    padding: 2rem 1.6rem 1.8rem;
+    border: 1px solid var(--linha); border-radius: 1.1rem;
+    background: linear-gradient(180deg, var(--grafite), var(--carvao));
+  }
+  .js .item.revela { transition: opacity .9s var(--ease), transform .5s var(--ease), border-color .4s; }
+  .item:hover { border-color: rgba(255, 138, 203, .55); }
+  .js .item.revela.visivel:hover { transform: translateY(-4px); }
+  .item .num { font-family: var(--titulo); font-size: 3rem; line-height: 1; color: var(--vermelho-claro); font-style: italic; }
+  .item h3 { font-size: 1.7rem; margin: .9rem 0 .7rem; }
+  .item p { color: var(--texto-suave); font-size: .98rem; }
+  .item dl { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--linha); font-size: .92rem; }
+  .item dt { color: var(--vermelho-claro); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; }
+  .item dd { margin: .15rem 0 .8rem; color: var(--texto); }
+  .item dd:last-child { margin-bottom: 0; }
+
+  /* Formatos */
+  .formatos { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+  @media (min-width: 44rem) { .formatos { grid-template-columns: 1fr 1fr; } }
+  .formato { padding: 1.9rem 1.6rem; border: 1px solid var(--linha); border-radius: 1.1rem; background: rgba(0, 0, 0, .45); }
+  .formato svg { width: 2rem; height: 2rem; color: var(--vermelho-claro); }
+  .formato h3 { font-size: 1.65rem; margin: .9rem 0 .5rem; }
+  .formato p { color: var(--texto-suave); font-size: .98rem; }
+
+  /* Passos */
+  .passos { list-style: none; padding: 0; margin-top: 3.5rem; counter-reset: passo; position: relative; }
+  .passos::before { content: ""; position: absolute; left: 1.35rem; top: 1rem; bottom: 1rem; width: 1px; background: linear-gradient(var(--vermelho), transparent); }
+  .passos li { counter-increment: passo; position: relative; padding: 0 0 2.25rem 4.25rem; }
+  .passos li:last-child { padding-bottom: 0; }
+  .passos li::before {
+    content: counter(passo);
+    position: absolute; left: 0; top: -.15rem;
+    width: 2.75rem; height: 2.75rem; display: grid; place-items: center;
+    border: 1px solid var(--vermelho); border-radius: 50%;
+    background: var(--carvao); color: var(--branco);
+    font-family: var(--titulo); font-size: 1.35rem;
+  }
+  .passos h3 { font-size: 1.6rem; margin-bottom: .35rem; }
+  .passos p { color: var(--texto-suave); font-size: 1rem; }
+
+  /* Compromisso */
+  .compromisso { display: grid; gap: 1rem; margin-top: 2.5rem; }
+  @media (min-width: 44rem) { .compromisso { grid-template-columns: 1fr 1fr; } }
+  .compromisso div { padding: 1.5rem; border-left: 2px solid var(--vermelho); background: rgba(255, 255, 255, .03); border-radius: 0 .8rem .8rem 0; }
+  .compromisso h3 { font-size: 1.4rem; margin-bottom: .35rem; }
+  .compromisso p { color: var(--texto-suave); font-size: .96rem; }
+
+  /* Oferta */
+  .oferta-box {
+    margin: 2.5rem auto 0; max-width: 34rem; padding: 2.75rem 1.6rem 2.5rem;
+    border-radius: 1.4rem; background: var(--carvao); text-align: center;
+    border: 1px solid rgba(255, 138, 203, .45);
+    box-shadow: 0 0 6rem -2rem rgba(217, 79, 164, .7);
+  }
+  .oferta-box h3 { font-size: 1.9rem; }
+  .pilha { list-style: none; padding: 0; margin: 1.75rem 0; text-align: left; }
+  .pilha li { display: grid; grid-template-columns: auto 1fr; gap: .85rem; padding: .8rem 0; border-bottom: 1px solid var(--linha); color: var(--texto); font-size: .98rem; }
+  .pilha li:first-child { border-top: 1px solid var(--linha); }
+  .pilha svg { width: 1.15rem; height: 1.15rem; margin-top: .3rem; color: var(--vermelho-claro); }
+  .preco { font-family: var(--titulo); font-size: clamp(3.6rem, 17vw, 5rem); line-height: 1; color: var(--branco); margin: .5rem 0 .6rem; }
+  .preco .x { font-size: .4em; font-style: italic; color: var(--vermelho-claro); margin-right: .2em; }
+  .preco small { font-size: .38em; vertical-align: .95em; margin-right: .12em; }
+  .avista { color: var(--texto-suave); margin-bottom: 1.75rem; }
+  .avista strong { color: var(--branco); }
+  .oferta-box .btn { width: 100%; }
+
+  /* FAQ */
+  .faq { margin-top: 2rem; border-top: 1px solid var(--linha); }
+  .faq details { border-bottom: 1px solid var(--linha); }
+  .faq summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 1.25rem;
+    padding: 1.35rem 0; cursor: pointer; list-style: none;
+    font-family: var(--titulo); font-size: 1.4rem; line-height: 1.25; color: var(--branco);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: ""; flex: none; width: .7rem; height: .7rem; margin-right: .3rem;
+    border-right: 1.5px solid var(--vermelho-claro); border-bottom: 1.5px solid var(--vermelho-claro);
+    transform: rotate(45deg); transition: transform .35s var(--ease);
+  }
+  .faq details[open] summary::after { transform: rotate(-135deg); }
+  .faq summary:focus-visible { outline: 2px solid var(--branco); outline-offset: 4px; }
+  .faq details p { padding: 0 0 1.5rem; color: var(--texto-suave); animation: abre .45s var(--ease); }
+  @keyframes abre { from { opacity: 0; transform: translateY(-.4rem); } }
+
+  /* Final */
+  .final { text-align: center; overflow: hidden; }
+  .final h2 { font-size: clamp(2.3rem, 9vw, 4rem); }
+  .final .lead { max-width: 32rem; margin: 0 auto 2.25rem; }
+
+  footer { padding: 2.5rem 0 3rem; text-align: center; font-size: .86rem; color: var(--texto-suave); }
+  footer .nome { font-family: var(--titulo); font-size: 1.6rem; color: var(--branco); display: block; margin-bottom: .25rem; }
+  footer a { color: var(--vermelho-claro); }
+  footer p { margin-top: 1rem; max-width: 34rem; margin-inline: auto; }
+
+  /* Barra fixa (celular) */
+  .barra {
+    position: fixed; inset: auto 0 0 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: .7rem 1.1rem calc(.7rem + env(safe-area-inset-bottom));
+    background: rgba(23, 12, 26, .88);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--linha);
+    transform: translateY(110%); transition: transform .45s var(--ease);
+  }
+  .barra.ativa { transform: none; }
+  .barra .valor { font-size: .8rem; line-height: 1.3; color: var(--texto-suave); }
+  .barra .valor strong { display: block; font-family: var(--titulo); font-size: 1.35rem; font-weight: 500; color: var(--branco); }
+  .barra .btn { min-height: 3rem; padding: .7rem 1.5rem; font-size: .95rem; }
+  .barra .btn::after { animation: none; }
+  @media (max-width: 30rem) {
+    .hero { padding: 2.5rem 0 4.5rem; }
+    .sigilo { width: 4rem; height: 4rem; margin-bottom: 1.25rem; }
+    .hero h1 { margin: .9rem 0 1rem; }
+    .hero .lead { font-size: 1rem; line-height: 1.6; }
+    .selos { margin: 1.4rem 0; gap: .45rem; }
+    .selos li { padding: .35rem .8rem; font-size: .8rem; }
+    .hero .btn { width: 100%; }
+  }
+  @media (min-width: 56rem) { .barra { display: none; } }
+  @media (max-width: 55.99rem) { footer { padding-bottom: 7rem; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .revela, .js .hero .entra { opacity: 1; transform: none; }
+  }
+  /* ============================================================================================================
+     TEMA Y2K (12/2026, pedido da Raquel): a mesma estética das outras páginas de vendas, "dark feminine cyber witch".
+     Fundo escuro de ameixa, janelas rosa com barra de título, botões em relevo e títulos cromados, sem estrelas no
+     fundo. Desenho próprio: sem logotipo, papel de parede ou ícones de nenhum sistema.
+     Fora das janelas a escrita é clara (variáveis de :root); dentro delas é escura (lista de janelas abaixo).
+     ============================================================================================================ */
+  :root{--preto:#170C1A;--carvao:#241029;--grafite:#2B1135;--vermelho:#D94FA4;--vermelho-claro:#FF8ACB;--sangue:#3B1543;--branco:#FFFFFF;--texto:#FFEAF6;--texto-suave:#F3CFE5;--linha:rgba(255,184,226,.24);
+    --titulo:"Playfair Display",Georgia,"Times New Roman",serif;--corpo:"Jost",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--px:"Pixelify Sans","Jost",system-ui,sans-serif;
+    --jan-borda:#9C3F97;--barra:linear-gradient(180deg,#FFA6DA 0%,#F06AB4 12%,#D94FA4 46%,#A848B4 82%,#8A4BC4 100%);--botao:linear-gradient(180deg,#F58CC6 0%,#D74FA2 45%,#BD3A90 55%,#A52E82 100%);--claro:linear-gradient(180deg,#FFFFFF 0%,#FBE3F0 55%,#F3CFE5 100%);
+    --ctl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='62' height='18'%3E%3Cg stroke='%23fff' stroke-opacity='.85'%3E%3Crect x='.5' y='.5' width='17' height='17' rx='3' fill='%23B45CC8'/%3E%3Crect x='22.5' y='.5' width='17' height='17' rx='3' fill='%23B45CC8'/%3E%3Crect x='44.5' y='.5' width='17' height='17' rx='3' fill='%23E8457F'/%3E%3C/g%3E%3Cg stroke='%23fff' stroke-width='2' fill='none'%3E%3Cpath d='M5 13h8'/%3E%3Crect x='27' y='5' width='8' height='8'/%3E%3Cpath d='M49.5 5.5l7 7M56.5 5.5l-7 7'/%3E%3C/g%3E%3C/svg%3E");
+    --estrela:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath fill='%23fff' d='M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z'/%3E%3C/svg%3E")}
+  html{background:#170C1A}
+  body{background:radial-gradient(90% 30% at 100% 38%,rgba(52,21,94,.55) 0%,rgba(52,21,94,0) 70%),radial-gradient(80% 26% at 0% 70%,rgba(74,23,64,.6) 0%,rgba(74,23,64,0) 70%),#170C1A}
+  ::selection{background:#D94FA4;color:#fff}
+
+  /* títulos cromados e rótulos em pixel */
+  h1,h2,h3{font-style:italic;font-weight:500}
+  h1,h2{background:linear-gradient(180deg,#FFFFFF 0%,#F8ECF6 30%,#D9C4E4 50%,#FFFFFF 58%,#F0DAEC 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#F6E6F3;padding:.04em .08em .14em;filter:drop-shadow(0 1px 0 rgba(20,5,25,.9)) drop-shadow(0 0 14px rgba(255,120,200,.35))}
+  h1 em,h2 em{-webkit-text-fill-color:#FF8ACB;color:#FF8ACB}
+  .eyebrow{font-family:var(--px);font-size:.82rem;letter-spacing:.14em}
+  .fecho{color:#FFC2E4}
+
+  /* botões em relevo */
+  .btn{border-radius:10px;background:var(--botao);color:#fff;border:1px solid #7E1F6A;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(110,15,95,.35),0 4px 0 #3C0F3D,0 14px 28px rgba(0,0,0,.4);text-shadow:0 1px 0 rgba(95,15,85,.9)}
+  .btn:hover{background:var(--botao);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(110,15,95,.35),0 5px 0 #3C0F3D,0 0 22px rgba(255,120,200,.5);filter:brightness(1.06)}
+  .btn:active{transform:translateY(3px);box-shadow:inset 0 2px 4px rgba(80,10,70,.5),0 1px 0 #3C0F3D}
+  .selos li{border:1px solid #A14A94;border-radius:7px;background:var(--claro);color:#4A1247;box-shadow:inset 0 1px 0 #fff,0 2px 0 rgba(0,0,0,.28);font-weight:500}
+
+  /* ---------- janelas rosa: escrita escura ---------- */
+  .item,.formato,.dores li,.compromisso div{--texto:#1E0F21;--texto-suave:#3F2545;--branco:#1E0F21;--vermelho-claro:#B5338A;--vermelho:#B5338A;--linha:#D9A4C6;color:#1E0F21}
+  .item,.formato{position:relative;border:2px solid var(--jan-borda);border-radius:10px 10px 6px 6px;background:#FDE7F2;padding-top:3.6rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 0 0 1px #2B0F33,0 12px 30px rgba(0,0,0,.5)}
+  .item:hover{border-color:#B5338A}
+  .item::before,.formato::before,.oferta-box::before{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:30px;border-radius:9px 9px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(60,10,70,.45);background:var(--ctl) right 7px center/62px 18px no-repeat,var(--estrela) 10px center/12px 12px no-repeat,var(--barra)}
+  .item::after,.formato::after,.oferta-box::after{position:absolute;top:-2px;left:30px;right:78px;height:30px;line-height:30px;color:#fff;text-shadow:0 1px 0 rgba(90,15,95,.85);font-family:var(--corpo);font-style:normal;font-size:.82rem;font-weight:600;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;pointer-events:none}
+  .entrega .item:nth-child(1)::after{content:"atendimento.exe"}.entrega .item:nth-child(2)::after{content:"formato.exe"}.entrega .item:nth-child(3)::after{content:"entrega.exe"}
+  .formatos .formato:nth-child(1)::after{content:"whatsapp.exe"}.formatos .formato:nth-child(2)::after{content:"videochamada.exe"}
+  .oferta-box::after{content:"investimento.exe"}
+  .item h3,.formato h3,.compromisso h3{color:#1E0F21}
+  .item dt{font-family:var(--px);letter-spacing:.12em;font-size:.78rem}
+  .dores li{border:1px solid #C77DB6;border-radius:8px;background:var(--claro);box-shadow:inset 0 1px 0 #fff,0 3px 0 rgba(0,0,0,.3)}
+  .dores li::before{background:#D94FA4;box-shadow:none}
+  .compromisso div{border:1px solid #C77DB6;border-left:4px solid #D94FA4;border-radius:8px;background:var(--claro);box-shadow:inset 0 1px 0 #fff,0 3px 0 rgba(0,0,0,.3)}
+
+  /* janela escura do investimento */
+  .oferta-box{position:relative;border:2px solid #C453A8;border-radius:10px 10px 6px 6px;background:linear-gradient(165deg,#4C1B57 0%,#2B1135 58%,#1D0B25 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 0 0 1px #2B0F33,0 0 34px rgba(232,90,180,.3),0 16px 40px rgba(0,0,0,.55);padding-top:4.2rem}
+  .oferta-box h3{color:#fff}
+  .preco{font-style:italic;background:linear-gradient(180deg,#FFFFFF 0%,#FFD0EA 55%,#F06AB4 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.08em}
+  .preco .x,.preco small{-webkit-text-fill-color:#FF9FD3}
+  .passos li::before{border:2px solid #D94FA4;background:#2B1135;font-style:italic}
+  .faq summary{font-style:italic}
+  footer .nome{font-style:italic}
+
+  /* barra fixa do celular, como barra de tarefas */
+  .barra{background:linear-gradient(180deg,#EC74BE 0%,#C24BA6 7%,#9A3FA8 52%,#6A2C94 100%);border-top:1px solid #FFB8E2;box-shadow:0 -6px 18px rgba(0,0,0,.55);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .barra .valor{color:#FFDDF0}.barra .valor strong{color:#fff;font-style:italic}
+  .barra .btn{background:var(--claro);color:#4A1247;border-color:#A14A94;text-shadow:none;box-shadow:inset 0 1px 0 #fff,0 3px 0 #3C0F3D}
+
+
+/* duas opções de investimento: a leitura e a leitura com a Harmonização */
+.opcoes{display:grid;gap:2.4rem;margin-top:2.5rem}
+.opcoes .oferta-box{margin:0 auto;width:100%}
+@media (min-width:900px){.opcoes{grid-template-columns:1fr 1fr;align-items:start;gap:1.8rem}}
+.oferta-box.simples::after{content:"oraculo.exe"}
+.oferta-box.dest::after{content:"oraculo-e-harmonizacao.exe"}
+.oferta-box .sub{margin:.6rem 0 0;font-size:1rem;color:var(--texto-suave)}
+.oferta-box.dest{border-color:#FF9FD3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 0 1px #2B0F33,0 0 44px rgba(255,138,203,.45),0 16px 40px rgba(0,0,0,.55)}
+.fita{display:inline-block;margin-bottom:1rem;padding:.4em 1em;border-radius:5px;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4A1247;background:linear-gradient(180deg,#FFFFFF 0%,#FFD9EE 55%,#F7B4DA 100%);border:1px solid #A14A94;box-shadow:0 2px 0 #3C0F3D}
+.soma{list-style:none;padding:0;margin:0 0 1.6rem;text-align:left;font-size:.95rem;color:var(--texto-suave)}
+.soma li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5rem 0;border-bottom:1px dashed var(--linha)}
+.soma s{color:#E9B8D6;white-space:nowrap}
+.soma .tot{border-bottom:0;color:#fff;font-weight:600}
+.soma .tot span:last-child{white-space:nowrap}
+</style>
+<!-- Pixel da Meta (2279176922944295): conta a visita à página e o clique que leva ao pagamento -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2279176922944295');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2279176922944295&ev=PageView&noscript=1"></noscript>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="sigilo entra" aria-hidden="true">
+      <svg viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1">
+        <g class="gira">
+          <circle cx="44" cy="44" r="42"/>
+          <path d="M44 2v10M44 76v10M2 44h10M76 44h10M14.3 14.3l7 7M66.7 66.7l7 7M73.7 14.3l-7 7M21.3 66.7l-7 7"/>
+        </g>
+        <g class="gira-inv">
+          <circle cx="44" cy="44" r="28"/>
+          <path d="M44 16 68.2 58H19.8Z"/>
+          <path d="M44 72 19.8 30h48.4Z"/>
+        </g>
+        <circle cx="44" cy="44" r="5" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <p class="eyebrow entra">Oráculo Radiônico</p>
+    <h1 class="entra">Clareza para o que está <em>pesando em você</em></h1>
+    <p class="lead entra">Uma leitura individual com o oráculo, feita só para o que você trouxer, sem julgamentos. Você recebe tudo no seu WhatsApp, em fotos e áudios, em até 24 horas.</p>
+    <ul class="selos entra">
+      <li>Leitura individual</li>
+      <li>Fotos e áudios no WhatsApp</li>
+      <li>Entrega em até 24 horas</li>
+    </ul>
+    <div class="entra">
+      <a class="btn" href="#agendar">Quero a minha leitura
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </a>
+      <span class="btn-nota">A partir de 12x de R$10,03 ou R$97 à vista</span>
+    </div>
+  </div>
+  <span class="rolar" aria-hidden="true"></span>
+</header>
+
+<main>
+
+  <!-- Problema -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow revela">Talvez você se reconheça</p>
+      <h2 class="revela">Há coisas difíceis de <em>enxergar por conta própria</em></h2>
+      <ul class="dores">
+        <li class="revela">Uma situação que se repete, e você ainda não entendeu por quê.</li>
+        <li class="revela" style="--d:.08s">Uma decisão importante que você vem adiando há tempo demais.</li>
+        <li class="revela" style="--d:.16s">A cabeça cheia, e ninguém com quem falar sem medo de julgamento.</li>
+        <li class="revela" style="--d:.24s">A sensação de que é hora de parar e se escutar com mais cuidado.</li>
+      </ul>
+      <p class="fecho revela">Você não precisa atravessar isso sem companhia.</p>
+    </div>
+  </section>
+
+  <!-- Solução -->
+  <section class="faixa">
+    <div class="wrap texto">
+      <p class="eyebrow revela">A leitura</p>
+      <h2 class="revela">Uma leitura só sua, <em>do começo ao fim</em></h2>
+      <p class="revela">No Oráculo Radiônico, você me conta o tema ou a área da vida que quer olhar, e eu abro o oráculo para você. <strong>A leitura é feita só para a sua pergunta</strong>, com calma e sem respostas prontas.</p>
+      <p class="revela">Você recebe tudo pelo WhatsApp: as fotos das cartas e os áudios com a minha leitura, <strong>em até 24 horas</strong>. Dá para ouvir no seu tempo e voltar a eles quando quiser.</p>
+      <p class="revela">E, se você quiser ir além da leitura, existe a opção com a <strong>Harmonização</strong>: um tratamento radiônico com velas para a área que você escolher, preparado por mim a partir do que o oráculo mostrou. Nela você pode trocar os áudios por <strong>1 hora de atendimento preferencial</strong>, pelo WhatsApp ou pelo Google Meet, e recebe o relatório da consulta e da Harmonização em PDF.</p>
+    </div>
+  </section>
+
+  <!-- Pilha de valor -->
+  <section>
+    <div class="wrap-larga">
+      <div class="centro">
+        <p class="eyebrow revela">O que você recebe</p>
+        <h2 class="revela">O que está <em>na leitura</em></h2>
+      </div>
+      <div class="entrega">
+        <article class="item revela">
+          <span class="num">01</span>
+          <h3>Leitura individual com o oráculo</h3>
+          <p>Feita para o tema ou a área da vida que você escolher.</p>
+          <dl>
+            <dt>Por que importa</dt>
+            <dd>Dá nome ao que está pesando e mostra por onde olhar.</dd>
+            <dt>O que você leva</dt>
+            <dd>A leitura do oráculo sobre o seu momento e a sua pergunta.</dd>
+          </dl>
+        </article>
+        <article class="item revela" style="--d:.1s">
+          <span class="num">02</span>
+          <h3>Fotos e áudios no seu WhatsApp</h3>
+          <p>As fotos das cartas e a minha leitura em áudio, direto na nossa conversa.</p>
+          <dl>
+            <dt>Por que importa</dt>
+            <dd>Você ouve no seu tempo, onde estiver, sem precisar marcar horário.</dd>
+            <dt>O que você leva</dt>
+            <dd>Um registro que fica com você para rever quando quiser.</dd>
+          </dl>
+        </article>
+        <article class="item revela" style="--d:.2s">
+          <span class="num">03</span>
+          <h3>Entrega em até 24 horas</h3>
+          <p>Depois que você me envia o tema, a leitura chega em até 24 horas.</p>
+          <dl>
+            <dt>Por que importa</dt>
+            <dd>Você não fica dias esperando por uma resposta.</dd>
+            <dt>O que você leva</dt>
+            <dd>Clareza ainda com o assunto fresco.</dd>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Passos -->
+  <section class="faixa">
+    <div class="wrap">
+      <p class="eyebrow revela">Como acontece</p>
+      <h2 class="revela">Simples, <em>do pagamento à entrega</em></h2>
+      <ol class="passos">
+        <li class="revela"><h3>Você escolhe a sua opção</h3><p>Só a leitura, ou a leitura com a Harmonização. O pagamento é pela Kiwify, em até 12x ou à vista.</p></li>
+        <li class="revela"><h3>Você me conta o tema pelo WhatsApp</h3><p>Depois do pagamento, o contato é pelo WhatsApp: você me diz a área ou a pergunta que quer olhar. Na opção com a Harmonização, também escolhe entre receber em fotos e áudios ou ter 1 hora de atendimento preferencial.</p></li>
+        <li class="revela"><h3>Eu abro o oráculo para você</h3><p>Faço a leitura com atenção inteira ao que você trouxe.</p></li>
+        <li class="revela"><h3>Você recebe em até 24 horas</h3><p>As fotos das cartas e os áudios chegam no seu WhatsApp. Na opção com a Harmonização, eu preparo as velas em seguida e envio o relatório em PDF.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Compromisso -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow revela">Meu compromisso com você</p>
+      <h2 class="revela">Um espaço <em>seguro e honesto</em></h2>
+      <p class="lead revela">Quero que você chegue sabendo exatamente o que vai encontrar.</p>
+      <div class="compromisso">
+        <div class="revela"><h3>Acolhimento</h3><p>Você encontra respeito, escuta e nenhum julgamento, no seu tempo.</p></div>
+        <div class="revela" style="--d:.08s"><h3>Sinceridade com cuidado</h3><p>Eu digo o que a leitura mostra, sempre com delicadeza.</p></div>
+        <div class="revela" style="--d:.16s"><h3>As decisões são suas</h3><p>A leitura traz clareza. O que fazer com ela, quem escolhe é você.</p></div>
+        <div class="revela" style="--d:.24s"><h3>Sem promessas vazias</h3><p>Não garanto resultados nem digo quando as coisas vão acontecer. A leitura é centrada em você e no seu momento.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oferta: duas opções -->
+  <section class="faixa-sangue" id="agendar">
+    <div class="wrap-larga centro">
+      <p class="eyebrow revela">Investimento</p>
+      <h2 class="revela">Escolha <em>a sua opção</em></h2>
+      <div class="opcoes">
+        <div class="oferta-box simples revela">
+          <h3>Oráculo Radiônico</h3>
+          <p class="sub">A leitura, no seu WhatsApp.</p>
+          <ul class="pilha">
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Leitura individual com o oráculo</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Fotos das cartas e áudios no WhatsApp</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Entrega em até 24 horas</li>
+          </ul>
+          <p class="preco"><span class="x">12x</span><small>R$</small>10,03</p>
+          <p class="avista">ou <strong>R$97 à vista</strong></p>
+          <a class="btn" href="https://pay.kiwify.com.br/BcDE2F0">Quero a minha leitura
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <span class="btn-nota">Pagamento seguro pela Kiwify. Depois do pagamento, o contato é pelo WhatsApp.</span>
+        </div>
+        <div class="oferta-box dest revela" style="--d:.1s">
+          <span class="fita">Melhor custo-benefício</span>
+          <h3>Oráculo Radiônico + Harmonização</h3>
+          <p class="sub">Não é só uma consulta: é um tratamento para a área que você escolher.</p>
+          <ul class="pilha">
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Tudo o que está na leitura: fotos e áudios no WhatsApp, em até 24 horas</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Se preferir, 1 hora de atendimento preferencial, pelo WhatsApp ou pelo Google Meet</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Harmonização radiônica com velas, personalizada para a área escolhida e preparada por mim a partir do que o oráculo mostrou</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Relatório da consulta e da Harmonização em PDF</li>
+          </ul>
+          <ul class="soma">
+            <li><span>Leitura do oráculo</span><s>R$97</s></li>
+            <li><span>Harmonização individual, quando feita à parte</span><s>R$477</s></li>
+            <li class="tot"><span>As duas juntas</span><span>R$297</span></li>
+          </ul>
+          <p class="preco"><span class="x">12x</span><small>R$</small>30,72</p>
+          <p class="avista">ou <strong>R$297 à vista</strong></p>
+          <a class="btn" href="https://pay.kiwify.com.br/DUXlsMq">Quero a leitura com a Harmonização
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <span class="btn-nota">Pagamento seguro pela Kiwify. Depois do pagamento, o contato é pelo WhatsApp.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dúvidas -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow revela">Dúvidas frequentes</p>
+      <h2 class="revela">Antes de <em>escolher</em></h2>
+      <div class="faq revela">
+        <details>
+          <summary>Como funciona depois do pagamento?</summary>
+          <p>Você faz o pagamento pela Kiwify e, em seguida, o contato acontece pelo WhatsApp. Por lá você me conta o tema ou a área que quer olhar.</p>
+        </details>
+        <details>
+          <summary>Em quanto tempo recebo a leitura?</summary>
+          <p>Em até 24 horas depois de me enviar o tema. Você recebe as fotos das cartas e os áudios com a leitura, direto no WhatsApp.</p>
+        </details>
+        <details>
+          <summary>Qual é a diferença entre as duas opções?</summary>
+          <p>Na primeira, você recebe a leitura do oráculo. Na segunda, além da leitura, eu faço a Harmonização da área que você escolheu, você pode ter 1 hora de atendimento preferencial e recebe o relatório em PDF. Ela vale o investimento porque não é só uma consulta: é um tratamento para essa área.</p>
+        </details>
+        <details>
+          <summary>Posso ter um atendimento com horário marcado?</summary>
+          <p>Sim, na opção com a Harmonização. Em vez de receber a leitura em fotos e áudios, você pode escolher 1 hora de atendimento preferencial, pelo WhatsApp ou pelo Google Meet. Combinamos o dia e o horário pelo WhatsApp, depois do pagamento.</p>
+        </details>
+        <details>
+          <summary>O que vem no relatório em PDF?</summary>
+          <p>O registro da sua consulta e da Harmonização feita para você, para guardar e reler quando quiser. Ele faz parte da opção com a Harmonização.</p>
+        </details>
+        <details>
+          <summary>O que é a Harmonização?</summary>
+          <p>É um tratamento radiônico com velas que eu preparo depois da leitura, personalizado para a área que você escolheu e para o que o oráculo mostrou. Feita à parte, uma Harmonização individual custa R$477. Junto com a leitura, as duas saem por R$297.</p>
+        </details>
+        <details>
+          <summary>Quais são as formas de pagamento?</summary>
+          <p>A leitura custa R$97 à vista ou 12x de R$10,03. A leitura com a Harmonização custa R$297 à vista ou 12x de R$30,72. O pagamento é feito pela Kiwify.</p>
+        </details>
+        <details>
+          <summary>A leitura ou a Harmonização garantem algum resultado?</summary>
+          <p>Não. São práticas de autoconhecimento e de cuidado espiritual: oferecem clareza e acolhimento, mas não prometem resultados nem dizem quando algo vai acontecer, e não substituem acompanhamento médico, psicológico, jurídico ou financeiro.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="faixa final">
+    <div class="wrap">
+      <p class="eyebrow revela">Quando você sentir que é a hora</p>
+      <h2 class="revela">Estou aqui para <em>te receber</em></h2>
+      <p class="lead revela">A leitura do oráculo no seu WhatsApp, em até 24 horas. E, se você quiser ir além, a Harmonização da área que escolher.</p>
+      <div class="revela">
+        <a class="btn" href="#agendar">Ver as duas opções
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </a>
+        <span class="btn-nota">Leitura: 12x de R$10,03 ou R$97 à vista · Com a Harmonização: 12x de R$30,72 ou R$297 à vista</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="nome">Raquel Lopes</span>
+    Oraculista · <a href="https://instagram.com/raquellopesdaily">@raquellopesdaily</a>
+    <p>A leitura e a Harmonização são práticas de autoconhecimento e de cuidado espiritual. Não prometem resultado e não substituem acompanhamento médico, psicológico, jurídico ou financeiro.</p>
+  </div>
+</footer>
+
+<div class="barra" id="barra">
+  <span class="valor"><strong>12x R$10,03</strong>ou R$97 à vista</span>
+  <a class="btn" href="#agendar">Ver opções</a>
+</div>
+
+<script>
+  (function () {
+    var itens = document.querySelectorAll(".revela");
+    var barra = document.getElementById("barra");
+    if (!("IntersectionObserver" in window)) {
+      itens.forEach(function (el) { el.classList.add("visivel"); });
+      barra.classList.add("ativa");
+      return;
+    }
+    var revelar = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("visivel"); revelar.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    itens.forEach(function (el) { revelar.observe(el); });
+
+    // Barra fixa: aparece depois do topo e some quando a oferta ou o CTA final estão na tela
+    var visiveis = new Set();
+    var alvos = [document.querySelector(".hero"), document.getElementById("agendar"), document.querySelector(".final")];
+    var fixa = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target); });
+      barra.classList.toggle("ativa", visiveis.size === 0);
+    }, { threshold: 0.15 });
+    alvos.forEach(function (el) { fixa.observe(el); });
+  })();
+</script>
+<script>
+// Pixel da Meta: avisa quando alguém clica para pagar, dizendo qual das duas opções.
+(function(){try{
+  document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(function(a){
+    a.addEventListener('click',function(){try{
+      var comTrabalho=a.href.indexOf('DUXlsMq')>-1;
+      if(window.fbq)fbq('track','InitiateCheckout',{content_name:comTrabalho?'Oráculo Radiônico + Harmonização':'Oráculo Radiônico (leitura)',currency:'BRL',value:comTrabalho?297:97});
+    }catch(e){}});
+  });
+}catch(e){}})();
+</script>
+</body>
+</html>

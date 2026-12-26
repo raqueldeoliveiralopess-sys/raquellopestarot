@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#fff7fb" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Provador" />
+<title>Provador · closet cápsula</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@1,500;1,600&family=VT323&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fff7fb; --ink:#24101e; --muted:#6d5463; --t2:#a8899b; --acc:#e0116b; --acc-d:#b30d57; --soft:#ffd0e4; --pale:#fff0f6;
+    --line:rgba(36,16,30,.12); --card:#fff;
+    --serif:"Playfair Display",Georgia,serif; --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --pixel:"VT323","Courier New",monospace;
+    --ease:cubic-bezier(.2,.7,.2,1); --sombra:0 14px 34px -18px rgba(179,13,87,.3), 0 1px 4px rgba(36,16,30,.05);
+    --baixo:max(env(safe-area-inset-bottom,0px),0px);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 var(--sans); -webkit-font-smoothing:antialiased; padding-bottom:calc(86px + var(--baixo)); overflow-x:hidden}
+  h1,h2,h3,p{margin:0}
+  img{max-width:100%; display:block}
+  button,input,select,textarea{font:inherit; color:inherit}
+  button{cursor:pointer; -webkit-tap-highlight-color:transparent}
+  :focus-visible{outline:2px solid var(--ink); outline-offset:2px; border-radius:6px}
+  [hidden]{display:none !important}
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px}
+
+  header.topo{position:sticky; top:0; z-index:20; background:rgba(255,247,251,.86); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top,0px)}
+  .topo-in{display:flex; align-items:center; gap:10px; min-height:56px}
+  .marca{font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.25rem; margin-right:auto}
+  .marca span{color:var(--acc); font-style:normal; margin-right:4px}
+  .ic-btn{width:44px; height:44px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--line); background:#fff; font-size:1.05rem}
+
+  .tela{display:none; padding:18px 0 10px}
+  .tela.ativa{display:block; animation:sobe .45s var(--ease) both}
+  @keyframes sobe{from{opacity:0; transform:translateY(12px)}}
+  @keyframes acende{from{opacity:0}}
+  @media (prefers-reduced-motion:reduce){ .tela.ativa,.folha,.troca{animation:none !important} }
+  .olho{font-family:var(--pixel); font-size:1.05rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+  .olho::before{content:"♥ "; color:var(--acc); font-size:.8em}
+  h1{font-weight:600; letter-spacing:-.035em; line-height:1.04; font-size:clamp(1.9rem,8vw,2.6rem); margin-top:6px}
+  h1 em,h2 em{font-family:var(--serif); font-style:italic; font-weight:500; color:var(--acc); letter-spacing:-.01em}
+  h2{font-weight:600; letter-spacing:-.02em; font-size:1.2rem; line-height:1.2}
+  .sub{color:var(--muted); margin-top:8px; font-size:.96rem}
+  .card{background:var(--card); border:1px solid #fff; border-radius:24px; box-shadow:var(--sombra); padding:16px}
+  .pilha{display:grid; gap:14px; margin-top:16px}
+  .linha{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .cresce{flex:1; min-width:0}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:10px 18px; border-radius:999px; border:1px solid var(--line); background:#fff; font-weight:600; font-size:.94rem; text-decoration:none; color:var(--ink); transition:transform .2s var(--ease)}
+  .btn:active{transform:scale(.97)}
+  .btn.p{border:0; color:#fff; background:linear-gradient(180deg,#ff6aab,var(--acc) 62%,#c70d5e); box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5), 0 10px 22px -10px rgba(224,17,107,.6)}
+  .btn.esc{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .btn.pq{min-height:38px; padding:6px 14px; font-size:.86rem; font-weight:500}
+  .btn.perigo{color:#a5122f; border-color:rgba(165,18,47,.3)}
+  .btn[disabled]{opacity:.45}
+  .chips{display:flex; gap:8px; overflow-x:auto; padding:2px 16px 6px; margin:0 -16px; scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto; min-height:40px; padding:7px 15px; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:.9rem; font-weight:500; white-space:nowrap}
+  .chip[aria-pressed="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .chips.quebra{flex-wrap:wrap; overflow:visible; padding:0; margin:0}
+  .cores{display:flex; gap:9px; flex-wrap:wrap}
+  .cor{width:34px; height:34px; border-radius:50%; border:1px solid rgba(36,16,30,.18); padding:0; position:relative}
+  .cor[aria-pressed="true"]{box-shadow:0 0 0 2.5px #fff, 0 0 0 5px var(--ink)}
+  .cor.estampa{background:repeating-linear-gradient(45deg,#e0116b 0 5px,#24101e 5px 10px,#ffd0e4 10px 15px)}
+  .tag{display:inline-block; font-family:var(--pixel); font-size:.95rem; letter-spacing:.08em; text-transform:uppercase; color:var(--acc-d); background:var(--pale); border-radius:7px; padding:0 8px}
+
+  /* tempo e look do dia */
+  .tempo{display:flex; align-items:center; gap:14px}
+  .tempo .grau{font-weight:600; font-size:2.6rem; letter-spacing:-.05em; line-height:1}
+  .tempo .det{color:var(--muted); font-size:.9rem; line-height:1.35}
+  .tempo .det b{color:var(--ink); font-weight:600}
+  .lookdia{padding:0; overflow:hidden}
+  .lookdia .fig{position:relative; background:linear-gradient(160deg,#ffe0ee,#ffc2dc 45%,#e6d4ff); aspect-ratio:4/5}
+  .lookdia .fig > img{width:100%; height:100%; object-fit:cover; object-position:top center}
+  .lookdia .selo{position:absolute; left:12px; top:12px; background:rgba(255,255,255,.82); border:1px solid #fff; border-radius:14px; padding:7px 12px; line-height:1.15; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:var(--sombra)}
+  .selo small{display:block; font-family:var(--pixel); font-size:.86rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .selo b{font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.05rem}
+  .lookdia .txt{padding:14px 16px 16px}
+  .semana{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px}
+  .semana button{border:1px solid var(--line); background:#fff; border-radius:14px; padding:6px 2px 4px; text-align:center; min-height:86px; display:flex; flex-direction:column; align-items:center; gap:3px}
+  .semana .d{font-family:var(--pixel); font-size:.86rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); line-height:1}
+  .semana .n{font-weight:600; font-size:.95rem; line-height:1}
+  .semana .hoje{border-color:var(--acc); box-shadow:0 0 0 1.5px var(--acc)}
+  .semana .mini{width:100%; flex:1; border-radius:8px; overflow:hidden; background:var(--pale)}
+  .numeros{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; text-align:center}
+  .numeros b{display:block; font-weight:600; font-size:1.7rem; letter-spacing:-.04em; line-height:1.1}
+  .numeros span{font-family:var(--pixel); font-size:.92rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+
+  /* prancha: as peças do look lado a lado */
+  .prancha{display:grid; gap:4px; width:100%; height:100%; background:var(--pale); padding:4px}
+  .prancha.n1{grid-template-columns:1fr} .prancha.n2{grid-template-columns:1fr 1fr} .prancha.n3,.prancha.n4{grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr}
+  .prancha.n5,.prancha.n6,.prancha.n7{grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:1fr 1fr}
+  .prancha.n3 > :first-child{grid-row:span 2}
+  .prancha img,.prancha i{width:100%; height:100%; object-fit:cover; border-radius:6px; min-height:0; background:#fff}
+  .vazio{display:grid; place-items:center; text-align:center; color:var(--muted); padding:26px 18px; border:1.5px dashed rgba(224,17,107,.35); border-radius:22px; background:rgba(255,255,255,.5)}
+  .vazio b{display:block; color:var(--ink); font-size:1.05rem; margin-bottom:4px}
+
+  /* guarda-roupa */
+  .grade{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px}
+  .peca{border:0; padding:0; background:none; text-align:left; min-width:0}
+  .peca .f{aspect-ratio:3/4; border-radius:16px; overflow:hidden; background:#fff; box-shadow:var(--sombra); position:relative}
+  .peca .f img{width:100%; height:100%; object-fit:cover}
+  .peca .f i{position:absolute; left:7px; bottom:7px; width:14px; height:14px; border-radius:50%; border:1.5px solid #fff; box-shadow:0 0 0 1px rgba(36,16,30,.2)}
+  .peca span{display:block; font-size:.8rem; font-weight:500; line-height:1.25; margin-top:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .fab{position:fixed; right:16px; bottom:calc(92px + var(--baixo)); z-index:25}
+
+  /* espelho */
+  .palco{position:relative; border-radius:28px; overflow:hidden; background:linear-gradient(160deg,#ffe0ee,#ffc2dc 45%,#e6d4ff); padding:14px}
+  .espelho{position:relative; margin:0 auto; width:min(100%,360px); aspect-ratio:499/797; border-radius:140px 140px 18px 18px; overflow:hidden; border:5px solid #fff; box-shadow:0 22px 40px -18px rgba(138,15,79,.55); background:#eee}
+  .espelho > img{width:100%; height:100%; object-fit:cover; object-position:top center}
+  .espelho .aviso{position:absolute; left:10px; right:10px; bottom:10px; background:rgba(255,255,255,.86); border-radius:14px; padding:8px 12px; font-size:.8rem; line-height:1.3; color:var(--muted); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px)}
+  .vestindo{position:absolute; right:8px; top:17%; width:31%; display:grid; gap:6px; z-index:2}
+  .vestindo button{border:2px solid #fff; padding:0; border-radius:12px; overflow:hidden; aspect-ratio:3/4; background:#fff; box-shadow:var(--sombra); position:relative}
+  .vestindo img{width:100%; height:100%; object-fit:cover}
+  .vestindo button::after{content:"✕"; position:absolute; right:3px; top:3px; width:18px; height:18px; border-radius:50%; background:rgba(36,16,30,.7); color:#fff; font-size:.6rem; display:grid; place-items:center}
+  .gira{display:flex; align-items:center; justify-content:center; gap:14px; padding-top:12px}
+  .gira span{min-width:132px; text-align:center; line-height:1.15}
+  .gira small{display:block; font-family:var(--pixel); font-size:.9rem; letter-spacing:.14em; text-transform:uppercase; color:#7a4a63}
+  .gira b{font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.1rem}
+  .gaveta{margin-top:16px}
+  .gaveta h3{font-family:var(--pixel); font-weight:400; font-size:1.05rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:6px}
+  .trilho{display:flex; gap:8px; overflow-x:auto; padding:2px 16px 8px; margin:0 -16px; scrollbar-width:none}
+  .trilho::-webkit-scrollbar{display:none}
+  .trilho button{flex:0 0 78px; border:2px solid transparent; padding:0; border-radius:14px; overflow:hidden; aspect-ratio:3/4; background:#fff; box-shadow:var(--sombra)}
+  .trilho button[aria-pressed="true"]{border-color:var(--acc); box-shadow:0 0 0 2px var(--acc)}
+  .trilho img{width:100%; height:100%; object-fit:cover}
+
+  /* looks */
+  .looks{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px}
+  .look{border:0; padding:0; background:none; text-align:left}
+  .look .f{aspect-ratio:4/5; border-radius:20px; overflow:hidden; box-shadow:var(--sombra); background:var(--pale); position:relative}
+  .look .f > img{width:100%; height:100%; object-fit:cover; object-position:top center}
+  .look .f .tag{position:absolute; left:8px; top:8px; background:rgba(255,255,255,.88)}
+  .look b{display:block; font-weight:600; font-size:.94rem; margin-top:7px; line-height:1.25}
+  .look small{color:var(--muted); font-size:.8rem}
+
+  /* calendário */
+  .mes-nav{display:flex; align-items:center; justify-content:space-between; margin-top:14px}
+  .mes-nav b{font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.3rem}
+  .mes-nav b::first-letter{text-transform:uppercase}
+  .cal{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; margin-top:10px}
+  .cal .cab{font-family:var(--pixel); font-size:.9rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); text-align:center}
+  .cal button{aspect-ratio:3/4; border:1px solid var(--line); background:#fff; border-radius:12px; padding:3px; display:flex; flex-direction:column; gap:2px; align-items:stretch; overflow:hidden; min-width:0}
+  .cal button .n{font-size:.78rem; font-weight:600; line-height:1.1; text-align:left; padding-left:2px}
+  .cal button .mini{flex:1; border-radius:7px; overflow:hidden; background:var(--pale); min-height:0}
+  .cal button.hoje{border-color:var(--acc); box-shadow:0 0 0 1.5px var(--acc)}
+  .cal button.fora{visibility:hidden}
+  .cal button .pt{width:6px; height:6px; border-radius:50%; background:var(--acc); margin:auto}
+  .mini img{width:100%; height:100%; object-fit:cover; object-position:top center}
+  .fila{display:grid; gap:8px; margin-top:10px}
+  .fila button{display:grid; grid-template-columns:54px 1fr; gap:12px; align-items:center; text-align:left; border:1px solid var(--line); background:#fff; border-radius:16px; padding:8px}
+  .fila .mini{width:54px; height:68px; border-radius:10px; overflow:hidden; background:var(--pale)}
+  .fila small{display:block; font-family:var(--pixel); font-size:.95rem; letter-spacing:.08em; text-transform:uppercase; color:var(--acc-d)}
+
+  /* folha de baixo (formulários) */
+  .fundo{position:fixed; inset:0; z-index:60; background:rgba(36,16,30,.45); display:flex; align-items:flex-end; justify-content:center}
+  .folha{width:min(100%,720px); max-height:92dvh; overflow:auto; background:var(--bg); border-radius:26px 26px 0 0; padding:10px 18px calc(20px + var(--baixo)); animation:sobe .35s var(--ease) both}
+  .folha .alca{width:44px; height:5px; border-radius:9px; background:var(--line); margin:0 auto 12px}
+  .folha h2{font-size:1.35rem; margin-bottom:4px}
+  .campo{display:grid; gap:6px; margin-top:14px}
+  .campo > label,.campo > .rot{font-family:var(--pixel); font-size:1rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .campo input[type=text],.campo input[type=date],.campo input[type=search],.campo textarea{width:100%; min-height:48px; border:1px solid var(--line); border-radius:14px; padding:10px 14px; background:#fff; font-size:16px}
+  .foto-pre{width:132px; aspect-ratio:3/4; border-radius:16px; overflow:hidden; background:#fff; box-shadow:var(--sombra)}
+  .foto-pre img{width:100%; height:100%; object-fit:cover}
+  .acoes{display:flex; gap:10px; flex-wrap:wrap; margin-top:20px}
+  .acoes .btn.p{flex:1}
+  .nota{color:var(--muted); font-size:.86rem; margin-top:10px}
+  .lista-looks{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:6px}
+  .lista-looks button{border:2px solid transparent; padding:0; background:none; border-radius:14px; overflow:hidden; aspect-ratio:4/5; position:relative}
+  .lista-looks button[aria-pressed="true"]{border-color:var(--acc)}
+
+  /* barra de baixo */
+  nav.barra{position:fixed; z-index:40; left:10px; right:10px; bottom:calc(10px + var(--baixo)); display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px; padding:6px; border-radius:999px;
+    background:rgba(255,255,255,.86); border:1px solid #fff; box-shadow:0 14px 36px -12px rgba(138,15,79,.45); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); max-width:700px; margin:0 auto}
+  nav.barra button{border:0; background:none; border-radius:999px; min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; font-size:.7rem; font-weight:500; color:var(--muted)}
+  nav.barra button b{font-size:1.15rem; font-weight:400; line-height:1}
+  nav.barra button[aria-current="page"]{background:var(--ink); color:#fff}
+  .aviso-topo{position:fixed; z-index:80; left:50%; top:calc(14px + env(safe-area-inset-top,0px)); transform:translateX(-50%); background:var(--ink); color:#fff; border-radius:999px; padding:10px 18px; font-size:.9rem; box-shadow:var(--sombra); max-width:90vw; text-align:center; animation:sobe .3s var(--ease) both}
+  @media (min-width:700px){ .grade{grid-template-columns:repeat(5,minmax(0,1fr))} .looks{grid-template-columns:repeat(3,minmax(0,1fr))} .lookdia{display:grid; grid-template-columns:300px 1fr} .lookdia .fig{aspect-ratio:auto; min-height:380px} }
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap topo-in">
+  <div class="marca"><span aria-hidden="true">☾</span>Provador</div>
+  <button class="ic-btn" data-a="ajustes" aria-label="Ajustes">⚙</button>
+</div></header>
+
+<main class="wrap">
+  <section class="tela ativa" id="t-hoje" aria-label="Hoje"></section>
+  <section class="tela" id="t-closet" aria-label="Guarda-roupa"></section>
+  <section class="tela" id="t-espelho" aria-label="Espelho"></section>
+  <section class="tela" id="t-looks" aria-label="Looks"></section>
+  <section class="tela" id="t-cal" aria-label="Calendário"></section>
+</main>
+
+<nav class="barra" aria-label="Telas">
+  <button data-a="ir" data-t="hoje" aria-current="page"><b aria-hidden="true">☀</b>Hoje</button>
+  <button data-a="ir" data-t="closet"><b aria-hidden="true">♡</b>Closet</button>
+  <button data-a="ir" data-t="espelho"><b aria-hidden="true">✦</b>Espelho</button>
+  <button data-a="ir" data-t="looks"><b aria-hidden="true">❏</b>Looks</button>
+  <button data-a="ir" data-t="cal"><b aria-hidden="true">▦</b>Agenda</button>
+</nav>
+<div id="folhas"></div>
+<input type="file" id="arq-foto" accept="image/*" hidden />
+<input type="file" id="arq-json" accept="application/json,.json" hidden />
+<script src="app.js"></script>
+</body>
+</html>

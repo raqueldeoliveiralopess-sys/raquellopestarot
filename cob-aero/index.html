@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>COB</title>
+</head>
+<body>
+<p>Abrindo o COB…</p>
+<script>
+// Este endereço era a versão de teste do tema Frutiger Aero. O tema agora é uma opção dentro do próprio COB:
+// quem chega por aqui passa a usar o Aero neste aparelho e vai para o app de verdade.
+(function(){
+  try{localStorage.setItem('tema-app','aero');}catch(e){}
+  function ir(){location.replace('../cob/'+location.hash);}
+  try{
+    var p=[];
+    if('serviceWorker' in navigator)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){return /\/cob-aero\/$/.test(r.scope);}).map(function(r){return r.unregister();}));}));
+    if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('aero-cob-')===0;}).map(function(k){return caches.delete(k);}));}));
+    Promise.all(p).then(ir,ir);setTimeout(ir,2500);
+  }catch(e){ir();}
+})();
+</script>
+<noscript><a href="../cob/">Abrir o COB</a></noscript>
+</body>
+</html>
