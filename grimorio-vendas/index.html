@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fff7fb">
+<title>Grimório Arcano — estude tarot sem decoreba</title>
+<meta name="description" content="Grimório Arcano: app de estudo de tarot arquetípico, com as 78 cartas, flashcards, quiz e tiragens guiadas. De bônus, o Grimório Lenormand e o Coven Physis. R$ 19,90 por mês.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Grimório Arcano — estude tarot sem decoreba">
+<meta property="og:description" content="App de estudo de tarot arquetípico, com Lenormand e Coven Physis de bônus. R$ 19,90 por mês.">
+<meta property="og:url" content="https://meugrimorioarcano.netlify.app/">
+<meta property="og:image" content="https://meugrimorioarcano.netlify.app/img/og-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://meugrimorioarcano.netlify.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@1,500;1,600&family=VT323&display=swap" rel="stylesheet">
+<script>document.documentElement.className+=" js";</script>
+<style>
+  /* Página de vendas do Grimório Arcano, no mesmo estilo da página do Planner Cyber Bruxa:
+     clara e arejada, com manchas de cor no fundo, título que entra palavra por palavra, texto que sobe ao aparecer
+     e uma faixa que corre. O Y2K fica em poucos lugares: as janelinhas, a fonte pixel nas etiquetas e os botões de gel. */
+  :root{
+    color-scheme:light;
+    --bg:#fff7fb; --ink:#24101e; --muted:#6d5463; --t2:#a8899b;
+    --acc:#e0116b; --acc-d:#b30d57; --pink:#ff5da2; --soft:#ffd0e4; --pale:#fff0f6; --lilac:#d9c2ff;
+    --line:rgba(36,16,30,.12); --card:rgba(255,255,255,.78);
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --pixel:"VT323","Courier New",monospace;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --sombra:0 18px 44px -18px rgba(179,13,87,.28), 0 2px 6px rgba(36,16,30,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  body{margin:0; color:var(--ink); background:var(--bg); overflow-x:hidden; font-family:var(--sans); font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  img{max-width:100%; height:auto; display:block}
+  a{color:var(--acc-d)}
+  h1,h2,h3,p{margin:0}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  :focus-visible{outline:2px solid var(--ink); outline-offset:3px; border-radius:6px}
+  .pula{position:absolute; left:-999px; top:0; background:var(--ink); color:#fff; padding:10px 16px; z-index:99; border-radius:0 0 10px 0}
+  .pula:focus{left:0}
+
+  /* fundo: manchas de cor que derivam */
+  .aurora{position:absolute; inset:0 0 auto 0; height:1500px; overflow:hidden; pointer-events:none; z-index:-1;
+    -webkit-mask-image:linear-gradient(#000 60%,transparent); mask-image:linear-gradient(#000 60%,transparent)}
+  .aurora i{position:absolute; border-radius:50%; filter:blur(70px); opacity:.6; will-change:transform}
+  .aurora i:nth-child(1){width:520px; height:520px; left:-160px; top:-120px; background:#ffc2dc}
+  .aurora i:nth-child(2){width:460px; height:460px; right:-150px; top:200px; background:var(--lilac)}
+  .aurora i:nth-child(3){width:520px; height:520px; left:10%; top:760px; background:#ffd9c7; opacity:.5}
+  .luz{position:absolute; top:-6%; left:-30%; width:160%; height:900px; pointer-events:none; opacity:.55;
+    background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.85) 46%,transparent 54%,transparent 60%,rgba(255,255,255,.5) 64%,transparent 70%)}
+
+  /* cabeçalho */
+  .topo{padding:12px 12px 0; position:relative; z-index:40}
+  .topo-in{max-width:1120px; margin:0 auto; display:flex; align-items:center; gap:14px; padding:8px 8px 8px 20px;
+    background:var(--card); border:1px solid rgba(255,255,255,.9); border-radius:999px; box-shadow:var(--sombra);
+    -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3)}
+  .marca{font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.12rem; color:var(--ink); text-decoration:none; white-space:nowrap; margin-right:auto}
+  .marca span{color:var(--acc); font-style:normal; margin-right:5px}
+  .topo-nav{display:none; gap:26px}
+  .topo-nav a{color:var(--muted); text-decoration:none; font-size:.94rem; font-weight:500; transition:color .2s}
+  .topo-nav a:hover{color:var(--ink)}
+
+  /* botões de gel */
+  .cta{display:inline-flex; align-items:center; justify-content:center; gap:8px; text-align:center; cursor:pointer;
+    font:600 1.02rem/1.25 var(--sans); color:#fff; text-decoration:none; border:0; border-radius:999px; padding:16px 28px; min-height:56px; -webkit-tap-highlight-color:transparent;
+    background:linear-gradient(180deg,#ff6aab,var(--acc) 62%,#c70d5e);
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.12), 0 12px 26px -10px rgba(224,17,107,.6);
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), filter .25s}
+  .cta:hover{transform:translateY(-2px); filter:brightness(1.05); box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.12), 0 18px 30px -12px rgba(224,17,107,.7)}
+  .cta:active{transform:translateY(1px) scale(.985)}
+  .cta.pq{padding:10px 18px; min-height:44px; font-size:.9rem; white-space:nowrap}
+  .micro{color:var(--muted); font-size:.86rem; margin-top:12px}
+
+  /* etiqueta e títulos */
+  .olho{display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-family:var(--pixel); font-size:1.12rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:16px}
+  .olho::before{content:"♥"; color:var(--acc); font-size:.8em; letter-spacing:0}
+  .olho i{font-style:normal; color:var(--t2)}
+  h1,h2{font-family:var(--sans); font-weight:600; letter-spacing:-.035em; line-height:1.04; color:var(--ink); text-wrap:balance}
+  h1{font-size:clamp(2.6rem,11.6vw,4.5rem)}
+  h2{font-size:clamp(2.05rem,8.6vw,3.3rem)}
+  h1 em,h2 em{font-family:var(--serif); font-style:italic; font-weight:500; letter-spacing:-.02em; color:var(--acc)}
+  .lede{color:var(--muted); font-size:1.04rem; margin-top:16px; max-width:36em}
+  .lede b{color:var(--ink); font-weight:600}
+  section{padding:74px 0; position:relative}
+  .sec-linha{border-top:1px solid var(--line)}
+
+  /* janelinha */
+  .win{background:#fff; color:var(--ink); border:1.5px solid #8a0f4f; border-radius:12px 12px 10px 10px; overflow:hidden; box-shadow:0 26px 50px -22px rgba(138,15,79,.5)}
+  .win-bar{display:flex; align-items:center; gap:8px; padding:7px 10px; color:#fff; font-weight:600; font-size:.86rem; letter-spacing:.01em; background:linear-gradient(180deg,#ff8fbe,var(--acc))}
+  .win-bar .title{flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .win-btns{display:flex; gap:5px}
+  .win-btns i{width:22px; height:20px; display:grid; place-items:center; font-style:normal; font-size:.7rem; line-height:1; color:#fff; background:rgba(255,255,255,.26); border:1px solid rgba(255,255,255,.75); border-radius:4px}
+  .win-btns i.x{background:#f0627a}
+
+  /* topo */
+  .hero{padding:34px 0 46px}
+  .hero-grid{display:grid; gap:28px}
+  .antes{font-family:var(--serif); font-style:italic; font-weight:500; font-size:1.14rem; color:var(--muted); margin-bottom:10px}
+  .hero .sub{color:var(--muted); font-size:1.06rem; margin-top:20px; max-width:34em}
+  .hero .sub b{color:var(--ink); font-weight:600}
+  .w{display:inline-block}
+  .hero-fig{margin:0 auto; max-width:440px; width:100%; position:relative}
+  .leque-fundo{position:relative; overflow:hidden; padding:34px 14px 26px; background:linear-gradient(160deg,#ffe0ee,#ffc2dc 45%,#e6d4ff)}
+  .leque-fundo::before{content:""; position:absolute; inset:-20% -40%; pointer-events:none; background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 48%,transparent 56%)}
+  .leque{position:relative; display:flex; justify-content:center; align-items:flex-end}
+  .leque img{width:40%; max-width:180px; border:4px solid #fff; border-radius:10px; background:#fff; box-shadow:0 18px 28px -10px rgba(138,15,79,.55)}
+  .leque img:nth-child(1){transform:rotate(-10deg) translate(20%,8px)}
+  .leque img:nth-child(2){position:relative; z-index:2; transform:translateY(-12px)}
+  .leque img:nth-child(3){transform:rotate(10deg) translate(-20%,8px)}
+  .hero-fig figcaption{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:8px 14px; font-family:var(--pixel); font-size:1rem; color:#8a0f4f; background:var(--pale)}
+  .selo{position:absolute; z-index:2; background:var(--card); border:1px solid #fff; border-radius:16px; padding:9px 14px; box-shadow:var(--sombra);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); line-height:1.15; white-space:nowrap}
+  .selo small{display:block; font-family:var(--pixel); font-size:.88rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .selo b{font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.08rem; color:var(--ink)}
+  .selo.s1{left:-8px; bottom:9%}
+  .selo.s2{right:-8px; top:7%}
+  .compra{background:var(--card); border:1px solid #fff; border-radius:26px; padding:20px 20px 18px; box-shadow:var(--sombra)}
+  .preco-l strong{font-size:2.6rem; font-weight:600; letter-spacing:-.04em; line-height:1}
+  .preco-l small{font-size:1rem; color:var(--muted); font-weight:500; margin-left:6px}
+  .preco-a{color:var(--acc-d); font-weight:600; font-size:.92rem; margin:8px 0 16px}
+  .compra .cta{width:100%; padding-inline:14px}
+  .compra .micro{text-align:center}
+  .selos{list-style:none; display:flex; flex-wrap:wrap; gap:6px 18px; padding:0; margin:18px 0 0; font-family:var(--pixel); font-size:1.02rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .selos li::before{content:"♥ "; color:var(--acc); font-size:.75em}
+
+  /* faixa que corre */
+  .faixa{background:var(--acc); color:#fff; overflow:hidden; white-space:nowrap; padding:11px 0; font-family:var(--pixel); font-size:1.15rem; letter-spacing:.2em; text-transform:uppercase; border-block:1px solid #ff8fbe}
+  .faixa-in{display:inline-flex; width:max-content; will-change:transform}
+  .faixa-in span{padding:0 18px}
+  .faixa-in span::after{content:"✦"; margin-left:36px; opacity:.75; letter-spacing:0}
+
+  /* por dentro: prints do app */
+  .duas{display:grid; gap:34px}
+  .palco{position:relative; overflow:hidden; border-radius:30px; padding:26px 16px 18px; background:linear-gradient(160deg,#ffe0ee,#ffc2dc 45%,#e6d4ff)}
+  .palco::before{content:""; position:absolute; inset:-20% -40%; pointer-events:none; background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 48%,transparent 56%)}
+  .prints{position:relative; display:flex; gap:14px; justify-content:center; align-items:flex-start}
+  .prints figure{margin:0; flex:1; max-width:230px}
+  .prints img{width:100%; border-radius:18px; border:3px solid #fff; box-shadow:0 22px 30px -14px rgba(138,15,79,.55)}
+  .prints figcaption{font-family:var(--pixel); font-size:1rem; letter-spacing:.04em; color:#8a0f4f; margin-top:10px; text-align:center; line-height:1.15}
+  .prints figure:nth-child(2){margin-top:24px}
+  .nota{position:relative; text-align:center; color:#7a4a63; font-size:.8rem; margin-top:12px}
+
+  /* cartões */
+  .grupo{margin-top:44px}
+  .grupo-t{display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.7rem; letter-spacing:-.01em; line-height:1.1}
+  .grupo > p{color:var(--muted); margin-top:6px; max-width:36em}
+  .chip{display:inline-block; font-family:var(--pixel); font-style:normal; font-weight:400; font-size:1rem; letter-spacing:.12em; text-transform:uppercase; color:#fff; background:var(--ink); border-radius:999px; padding:1px 12px}
+  .cartoes{list-style:none; padding:0; margin:20px 0 0; display:grid; gap:12px}
+  .cartao{background:var(--card); border:1px solid #fff; border-radius:24px; padding:18px 20px 20px; box-shadow:var(--sombra)}
+  .cartao .num{display:inline-block; font-family:var(--pixel); font-size:1rem; letter-spacing:.08em; color:var(--acc-d); border:1px solid rgba(224,17,107,.35); border-radius:7px; padding:0 8px; margin-bottom:10px; background:#fff}
+  .cartao h3{font-size:1.12rem; font-weight:600; letter-spacing:-.02em; line-height:1.2; margin-bottom:4px}
+  .cartao p{color:var(--muted); font-size:.95rem}
+  .cartoes.mini .cartao{padding:14px 18px 16px; border-radius:20px}
+  .mini-leque{display:flex; gap:10px; margin-top:18px}
+  .mini-leque img{width:31%; max-width:150px; border-radius:10px; border:3px solid #fff; box-shadow:0 14px 22px -10px rgba(138,15,79,.5)}
+
+  /* conteúdo */
+  .trilhos{display:grid; gap:36px; margin-top:34px}
+  .trilho h3{font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.5rem; letter-spacing:-.01em}
+  .trilho .sub{font-family:var(--pixel); font-size:1.02rem; letter-spacing:.1em; text-transform:uppercase; color:var(--acc-d); margin:2px 0 10px}
+  .aulas{list-style:none; padding:0; margin:0; border-top:1px solid var(--line)}
+  .aulas li{display:grid; grid-template-columns:34px 1fr; gap:10px; padding:12px 0; border-bottom:1px solid var(--line)}
+  .aulas .n{font-family:var(--pixel); font-size:1.15rem; color:var(--acc); line-height:1.3}
+  .aulas b{display:block; font-weight:600; font-size:1rem; letter-spacing:-.01em}
+  .aulas small{display:block; color:var(--muted); font-size:.88rem; line-height:1.4; margin-top:1px}
+
+  /* frase e quem ensina */
+  .frase{font-size:clamp(1.4rem,5.8vw,2rem); font-weight:600; letter-spacing:-.03em; line-height:1.16; color:var(--t2); margin-top:38px; max-width:22em; text-wrap:balance}
+  .frase b{color:var(--ink); font-weight:600}
+  .frase em{font-family:var(--serif); font-style:italic; font-weight:500; color:var(--acc); letter-spacing:-.01em}
+  .quem{margin-top:34px; display:grid; grid-template-columns:104px 1fr; gap:16px; align-items:center; background:var(--card); border:1px solid #fff; border-radius:24px; padding:14px 18px 14px 14px; box-shadow:var(--sombra); max-width:560px}
+  .quem img{width:104px; height:128px; object-fit:cover; border-radius:14px}
+  .quem b{display:block; font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.3rem}
+  .quem span{color:var(--muted); font-size:.92rem; display:block; line-height:1.45}
+  .quem small{display:block; font-family:var(--pixel); font-size:1rem; letter-spacing:.04em; color:var(--acc-d); margin-top:2px}
+
+  /* plano */
+  .plano{margin-top:30px}
+  .plano .win-body{padding:24px 18px 26px; background:linear-gradient(180deg,#fff,#fff7fb)}
+  .plano h3{font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.7rem; letter-spacing:-.01em; line-height:1.1}
+  .plano-sub{color:var(--muted); margin-top:4px}
+  .stack{list-style:none; padding:0; margin:16px 0 0}
+  .stack li{display:grid; grid-template-columns:1fr auto; gap:14px; align-items:start; padding:13px 0; border-top:1px solid var(--line)}
+  .stack li:first-child{border-top:0}
+  .stack b{display:block; font-weight:600; font-size:1rem}
+  .stack small{display:block; color:var(--muted); font-size:.87rem; line-height:1.45; margin-top:3px}
+  .stack em{font-style:normal; font-family:var(--pixel); font-size:1.05rem; letter-spacing:.08em; color:var(--acc-d); white-space:nowrap}
+  .price-big{font-weight:600; font-size:4rem; letter-spacing:-.05em; line-height:1; margin-top:22px; padding-top:20px; border-top:1.5px solid var(--ink)}
+  .price-big small{font-size:.3em; letter-spacing:-.01em; color:var(--muted); font-weight:500; margin-left:6px}
+  .save{display:inline-block; margin-top:10px; background:var(--ink); color:#fff; border-radius:999px; padding:3px 14px; font-family:var(--pixel); font-size:1rem; letter-spacing:.12em; text-transform:uppercase}
+  .plano .cta{width:100%; margin-top:18px}
+  .plano .micro{text-align:center}
+  .guarantee{display:flex; gap:16px; align-items:flex-start; margin-top:14px; background:var(--card); border:1px solid #fff; border-radius:24px; padding:18px 20px; box-shadow:var(--sombra)}
+  .guarantee .seal{flex:0 0 58px; height:58px; border-radius:50%; display:grid; place-items:center; border:1.5px solid var(--acc); color:var(--acc-d); font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.7rem; line-height:1}
+  .guarantee h3{font-size:1.06rem; font-weight:600; margin-bottom:4px}
+  .guarantee p{color:var(--muted); font-size:.94rem}
+  .aviso{color:var(--muted); font-size:.94rem; margin-top:26px; padding-top:20px; border-top:1px solid var(--line); max-width:44em}
+  .aviso b{color:var(--ink); font-weight:600}
+
+  /* fecho e rodapé */
+  .final{background:linear-gradient(170deg,transparent 0%,#ffe6f1 40%,#ffc2dc 100%); padding:80px 0 70px}
+  .lua{display:block; width:54px; height:54px; border-radius:50%; box-shadow:inset -15px -5px 0 0 var(--acc); transform:rotate(-18deg); margin-bottom:26px}
+  .final p{color:var(--muted); font-size:1.04rem; margin:18px 0 26px; max-width:34em}
+  .final .micro{margin:12px 0 0; font-size:.86rem}
+  footer{padding:38px 20px 16px; color:var(--muted); font-size:.86rem; max-width:1120px; margin:0 auto}
+  footer p + p{margin-top:10px}
+  footer .handle{font-family:var(--pixel); font-size:1.05rem; letter-spacing:.06em; color:var(--acc-d)}
+
+  /* barra de compra que acompanha (celular) */
+  .taskbar{position:fixed; z-index:55; left:10px; right:10px; bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 8px 8px 20px; border-radius:999px;
+    background:rgba(255,255,255,.8); border:1px solid #fff; box-shadow:0 14px 36px -12px rgba(138,15,79,.45);
+    -webkit-backdrop-filter:blur(16px) saturate(1.4); backdrop-filter:blur(16px) saturate(1.4); transition:transform .5s var(--ease), opacity .4s}
+  .taskbar.oculta{transform:translateY(140%); opacity:0; pointer-events:none}
+  .taskbar .price{line-height:1.15; min-width:0}
+  .taskbar .price strong{font-weight:600; font-size:1.08rem; letter-spacing:-.03em; white-space:nowrap}
+  .taskbar .price .av{color:var(--muted); font-size:.78rem; margin-left:4px; white-space:nowrap}
+  .taskbar .until{display:block; font-family:var(--pixel); font-size:.92rem; letter-spacing:.06em; text-transform:uppercase; color:var(--acc-d); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .taskbar .cta{flex:none; padding:11px 18px; min-height:46px; font-size:.92rem; white-space:nowrap}
+
+  /* movimento */
+  @keyframes sobe{from{opacity:0; transform:translateY(22px)}}
+  @keyframes palavra{from{opacity:0; transform:translateY(.5em) rotate(3deg)}}
+  @keyframes chega{from{opacity:0; transform:translateY(70px) rotate(4deg) scale(.94)}}
+  @keyframes acende{from{opacity:0}}
+  @keyframes deriva1{to{transform:translate(-8%,6%) scale(1.12)}}
+  @keyframes deriva2{to{transform:translate(9%,-6%) scale(1.08)}}
+  @keyframes janela{from{opacity:0; transform:translateX(-14%)}}
+  @keyframes balanca{to{transform:translateX(5%)}}
+  @keyframes corre{to{transform:translateX(-50%)}}
+  @keyframes boia{50%{transform:translateY(-7px)}}
+  @media (prefers-reduced-motion:no-preference){
+    .js .entra{animation:sobe 1s var(--ease) var(--d,0s) both}
+    .js .hero h1 .w{animation:palavra 1s var(--ease) calc(.12s + var(--i)*.07s) both}
+    .js .entra-fig{animation:chega 1.5s var(--ease) .35s both}
+    .aurora{animation:acende 1.8s ease-out both}
+    .aurora i:nth-child(1){animation:deriva1 19s ease-in-out infinite alternate}
+    .aurora i:nth-child(2){animation:deriva2 23s ease-in-out infinite alternate}
+    .aurora i:nth-child(3){animation:deriva1 27s ease-in-out -8s infinite alternate-reverse}
+    .luz{animation:janela 2.6s var(--ease) both, balanca 16s ease-in-out 2.6s infinite alternate}
+    .palco::before,.leque-fundo::before{animation:balanca 14s ease-in-out infinite alternate}
+    .faixa-in{animation:corre 34s linear infinite}
+    .selo{animation:boia 6s ease-in-out 1.6s infinite}
+    .selo.s2{animation-delay:3s}
+    .js [data-r]{opacity:0; transform:translateY(26px); transition:opacity 1s var(--ease) var(--d,0s), transform 1s var(--ease) var(--d,0s)}
+    .js [data-r].in{opacity:1; transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .taskbar{transition:none} }
+
+  /* telas largas */
+  @media (min-width:861px){
+    body{font-size:18px; padding-bottom:0}
+    section{padding:110px 0}
+    .topo{position:sticky; top:12px}
+    .topo-nav{display:flex}
+    .topo-in{padding-left:26px}
+    .hero{padding:60px 0 80px}
+    h1{font-size:clamp(2.8rem,4.9vw,4.1rem)}
+    .hero-grid{grid-template-columns:1.05fr .95fr; grid-template-areas:"txt fig" "compra fig"; gap:30px 60px; align-items:start}
+    .hero-txt{grid-area:txt} .hero-fig{grid-area:fig; max-width:480px; align-self:center} .hero-compra{grid-area:compra; max-width:520px}
+    .leque-fundo{padding:48px 20px 36px}
+    .selo.s1{left:-34px} .selo.s2{right:-30px}
+    .duas{grid-template-columns:1fr 460px; gap:60px; align-items:center}
+    .palco{padding:40px 30px 26px}
+    .cartoes{grid-template-columns:repeat(3,1fr); gap:16px}
+    .cartoes.c2{grid-template-columns:repeat(2,1fr); max-width:900px}
+    .trilhos{grid-template-columns:repeat(3,1fr); gap:44px; align-items:start; margin-top:50px}
+    .oferta-grid{display:grid; grid-template-columns:1fr 540px; gap:60px; align-items:start}
+    .plano{margin-top:0}
+    .plano .win-body{padding:34px 34px 36px}
+    .final{padding:130px 0 110px}
+    .taskbar{display:none}
+  }
+  @media (max-width:370px){
+    .cta{font-size:.95rem; padding-inline:18px}
+    .taskbar .cta{font-size:.86rem; padding-inline:14px}
+    .selo.s1{left:-4px} .selo.s2{right:-4px}
+  }
+</style>
+<!-- Pixel da Meta (2279176922944295): conta a visita à página e o clique que leva ao pagamento -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2279176922944295');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2279176922944295&ev=PageView&noscript=1"></noscript>
+</head>
+<body>
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><span class="luz"></span></div>
+
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="#inicio"><span aria-hidden="true">✦</span>Grimório Arcano</a>
+    <nav class="topo-nav" aria-label="Seções da página"><a href="#sobre">O Grimório</a><a href="#ferramentas">Ferramentas</a><a href="#conteudo-do-app">Conteúdo</a><a href="#plano">Plano</a></nav>
+    <a class="cta pq cta-checkout" href="#plano">Assinar</a>
+  </div>
+</header>
+
+<main id="conteudo">
+<!-- ================= TOPO ================= -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <p class="olho entra" style="--d:.05s">Tarot arquetípico <i>/</i> não divinatório</p>
+      <p class="antes entra" style="--d:.1s">Você não precisa decorar 78 significados.</p>
+      <h1><span class="w" style="--i:0">O</span> <span class="w" style="--i:1">tarot</span> <span class="w" style="--i:2">não</span> <span class="w" style="--i:3">se</span> <span class="w" style="--i:4">decora.</span> <em><span class="w" style="--i:5">Ele</span> <span class="w" style="--i:6">se</span> <span class="w" style="--i:7">compreende.</span></em></h1>
+      <p class="sub entra" style="--d:.6s">O <b>Grimório Arcano</b> é um app de estudo: você aprende a linguagem simbólica das 78 cartas e passa a ler o padrão que está na sua frente, em vez de repetir palavra-chave. De bônus, o <b>Grimório Lenormand</b> e o <b>Coven Physis</b> inteiro.</p>
+    </div>
+    <figure class="hero-fig entra-fig">
+      <div class="win">
+        <div class="win-bar"><span aria-hidden="true">🔮</span><span class="title">grimorio_arcano.exe</span><span class="win-btns" aria-hidden="true"><i>–</i><i>▢</i><i class="x">✕</i></span></div>
+        <div class="leque-fundo"><div class="leque">
+          <img src="img/carta-sacerdotisa.webp" width="300" height="493" alt="">
+          <img src="img/carta-estrela.webp" width="300" height="493" fetchpriority="high" alt="Três cartas de tarot em leque: A Sacerdotisa, A Estrela e A Lua">
+          <img src="img/carta-lua.webp" width="300" height="493" alt="">
+        </div></div>
+        <figcaption><span>✦ linguagem_simbolica.jpg</span><span>♥ 78 cartas</span></figcaption>
+      </div>
+      <span class="selo s1" aria-hidden="true"><small>Bônus</small><b>Grimório Lenormand</b></span>
+      <span class="selo s2" aria-hidden="true"><small>Bônus</small><b>Coven Physis</b></span>
+    </figure>
+    <div class="hero-compra">
+      <div class="compra entra" style="--d:.8s">
+        <p class="preco-l"><strong>R$ 19,90</strong><small>por mês</small></p>
+        <p class="preco-a">Assinatura mensal. Cancele quando quiser.</p>
+        <a class="cta cta-checkout" href="#plano">Quero começar agora&nbsp;♥</a>
+        <p class="micro">Pix ou cartão · 7 dias de garantia</p>
+      </div>
+      <ul class="selos entra" style="--d:.95s">
+        <li>Abre no celular</li>
+        <li>Um login, três apps</li>
+        <li>7 dias de garantia</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="faixa" aria-hidden="true"><div class="faixa-in"><span>Grimório Arcano</span><span>Tarot</span><span>78 cartas</span><span>Flashcards</span><span>Quiz</span><span>Tiragens</span><span>Lenormand</span><span>Coven Physis</span><span>Grimório Arcano</span><span>Tarot</span><span>78 cartas</span><span>Flashcards</span><span>Quiz</span><span>Tiragens</span><span>Lenormand</span><span>Coven Physis</span></div></div>
+
+<!-- ================= O QUE É ================= -->
+<section id="sobre">
+  <div class="wrap duas">
+    <div>
+      <p class="olho" data-r>O que é o Grimório Arcano</p>
+      <h2 data-r>O lugar onde você para de decorar <em>e começa a ler.</em></h2>
+      <p class="lede" data-r>O Grimório não é um dicionário de significados. É um app de estudo feito por uma taróloga arquetípica, pra quem quer entender <b>por que</b> cada carta diz o que diz. Aqui o tarot é linguagem simbólica: mostra o padrão, amplia a escolha e devolve a pergunta pra você.</p>
+      <p class="lede" data-r>Pra bruxa, terapeuta holística e curiosa que quer estudar a sério, no próprio ritmo, pelo celular.</p>
+    </div>
+    <div class="palco" data-r>
+      <div class="prints">
+        <figure><img src="img/app-tarot.webp" width="780" height="1520" loading="lazy" decoding="async" alt="Tela inicial do Grimório Arcano: a trilha de estudo e a carta do dia"><figcaption>início: trilha e carta do dia</figcaption></figure>
+        <figure><img src="img/app-tarot-cartas.webp" width="780" height="1520" loading="lazy" decoding="async" alt="Tela Cartas do Grimório Arcano, com as fichas do baralho"><figcaption>cartas: as 78 fichas</figcaption></figure>
+      </div>
+      <p class="nota">Prints do aplicativo, com dados de exemplo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FERRAMENTAS ================= -->
+<section id="ferramentas" class="sec-linha">
+  <div class="wrap">
+    <p class="olho" data-r>Sua jornada no Grimório</p>
+    <h2 data-r>Ferramentas pra você estudar <em>de verdade.</em></h2>
+    <p class="lede" data-r>Do primeiro arcano à sua primeira tiragem sozinha: tudo num lugar só.</p>
+
+    <div class="grupo">
+      <h3 class="grupo-t" data-r>Grimório Arcano</h3>
+      <p data-r>O app de tarot. É por ele que você começa.</p>
+      <ul class="cartoes mini">
+        <li class="cartao" data-r><h3>Fichas das 78 cartas</h3><p>Simbolismo, luz, sombra e invertida de cada uma.</p></li>
+        <li class="cartao" data-r><h3>Leitura por área</h3><p>Amor, dinheiro e espiritualidade em cada carta.</p></li>
+        <li class="cartao" data-r><h3>Jornada em 7 capítulos</h3><p>Dos Arcanos Maiores às quatro casas de naipe.</p></li>
+        <li class="cartao" data-r><h3>Flashcards</h3><p>Repetição espaçada: o app traz de volta o que você esqueceu.</p></li>
+        <li class="cartao" data-r><h3>Quiz em 4 modos</h3><p>Clássico, relâmpago, só as que errei e luz ou sombra.</p></li>
+        <li class="cartao" data-r><h3>6 tiragens guiadas</h3><p>Das três cartas à Cruz Celta, com passo a passo.</p></li>
+        <li class="cartao" data-r><h3>Diário de tiragens</h3><p>Sua pergunta, suas cartas e sua interpretação guardadas.</p></li>
+        <li class="cartao" data-r><h3>Cartas irmãs</h3><p>Duas cartas lado a lado, pra ver o que muda de uma pra outra.</p></li>
+        <li class="cartao" data-r><h3>Carta do dia</h3><p>Uma carta e uma pergunta de reflexão por dia.</p></li>
+        <li class="cartao" data-r><span class="num">IA</span><h3>Ofélia, a coruja</h3><p>Tira suas dúvidas de estudo dentro da carta e da tiragem.</p></li>
+        <li class="cartao" data-r><h3>Conquistas e sequência</h3><p>Seus marcos e seus dias seguidos de estudo.</p></li>
+        <li class="cartao" data-r><h3>Lembrete diário</h3><p>A carta do dia no seu e-mail, se você quiser.</p></li>
+      </ul>
+    </div>
+
+    <div class="grupo">
+      <h3 class="grupo-t" data-r><span class="chip">Bônus</span>Grimório Lenormand</h3>
+      <p data-r>O baralho cigano, estudado do mesmo jeito. No baralho Destiny.exe, com arte da Raquel.</p>
+      <div class="mini-leque" data-r aria-hidden="true">
+        <img src="img/lenormand-coracao.webp" width="300" height="500" loading="lazy" decoding="async" alt="">
+        <img src="img/lenormand-estrelas.webp" width="300" height="500" loading="lazy" decoding="async" alt="">
+        <img src="img/lenormand-lua.webp" width="300" height="500" loading="lazy" decoding="async" alt="">
+      </div>
+      <ul class="cartoes mini">
+        <li class="cartao" data-r><h3>As 36 cartas</h3><p>Fichas completas: amor, trabalho, dinheiro, pessoa, tempo e conselho.</p></li>
+        <li class="cartao" data-r><h3>10 tiragens</h3><p>Da carta do dia à Mesa Real de 36.</p></li>
+        <li class="cartao" data-r><h3>Treino de combinações</h3><p>A primeira carta dá o assunto, a segunda diz como ele vem.</p></li>
+        <li class="cartao" data-r><h3>Flashcards e quiz</h3><p>O mesmo método de estudo do Arcano.</p></li>
+        <li class="cartao" data-r><h3>Jornada em 6 capítulos</h3><p>As 36 cartas agrupadas por assunto.</p></li>
+      </ul>
+    </div>
+
+    <div class="grupo">
+      <h3 class="grupo-t" data-r><span class="chip">Bônus</span>Coven Physis</h3>
+      <p data-r>A comunidade e o curso de bruxaria natural. Tudo o que está no app do Coven entra na sua assinatura.</p>
+      <ul class="cartoes mini">
+        <li class="cartao" data-r><h3>7 trilhas de leitura</h3><p>Bruxaria natural, pharmakeia, filosofia clássica e mais.</p></li>
+        <li class="cartao" data-r><h3>Clube do Livro</h3><p>Aulas em vídeo, livro a livro, com dúvidas respondidas.</p></li>
+        <li class="cartao" data-r><h3>Biblioteca</h3><p>134 ervas, 18 cristais, cores, elementos e glossário.</p></li>
+        <li class="cartao" data-r><h3>Estante</h3><p>As leituras das trilhas e do Clube, dentro do app.</p></li>
+        <li class="cartao" data-r><h3>Lua e Roda do Ano</h3><p>As fases exatas da Lua e os 8 sabás no hemisfério sul.</p></li>
+        <li class="cartao" data-r><h3>Planner 2027</h3><p>O ano com as luas, os sabás e as suas intenções.</p></li>
+        <li class="cartao" data-r><h3>Rituais coletivos</h3><p>Os rituais da Roda do Ano, feitos em grupo.</p></li>
+        <li class="cartao" data-r><h3>Comunidade</h3><p>O mural das alunas: estudo de carta, tiragem, dúvida e reflexão.</p></li>
+        <li class="cartao" data-r><h3>Desafio da semana</h3><p>Uma proposta de estudo nova, respondida em roda.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTEÚDO ================= -->
+<section id="conteudo-do-app" class="sec-linha">
+  <div class="wrap">
+    <p class="olho" data-r>Conteúdo do app</p>
+    <h2 data-r>Tudo que você vai <em>aprender.</em></h2>
+    <p class="lede" data-r>Do zero ao aprofundamento, em três frentes. Nada trava: você estuda na ordem que quiser.</p>
+    <div class="trilhos">
+      <div class="trilho" data-r>
+        <h3>Jornada do tarot</h3>
+        <p class="sub">7 capítulos · 78 cartas</p>
+        <ol class="aulas">
+          <li><span class="n">01</span><span><b>Formar o eu</b><small>Arcanos 0 a 7: impulso, vontade, mãe, pai, regra, escolha, direção.</small></span></li>
+          <li><span class="n">02</span><span><b>Encontrar a sombra</b><small>Arcanos 8 a 14: paciência, recuo, virada, perda, medida.</small></span></li>
+          <li><span class="n">03</span><span><b>Individuação</b><small>Arcanos 15 a 21: apego, ruptura, esperança, ilusão, clareza, chamado, inteireza.</small></span></li>
+          <li><span class="n">04</span><span><b>Casa de Paus</b><small>Fogo: desejo, iniciativa e o que você faz com a própria energia.</small></span></li>
+          <li><span class="n">05</span><span><b>Casa de Copas</b><small>Água: vínculo, sentimento, imaginação e o que você deixa entrar.</small></span></li>
+          <li><span class="n">06</span><span><b>Casa de Espadas</b><small>Ar: pensamento, conflito, verdade e as histórias que você conta a si.</small></span></li>
+          <li><span class="n">07</span><span><b>Casa de Ouros</b><small>Terra: corpo, dinheiro, trabalho e o valor que você se dá.</small></span></li>
+        </ol>
+      </div>
+      <div class="trilho" data-r>
+        <h3>Jornada Lenormand</h3>
+        <p class="sub">6 capítulos · 36 cartas</p>
+        <ol class="aulas">
+          <li><span class="n">01</span><span><b>Chegadas e movimento</b><small>As cartas que trazem notícia, mudança e caminho.</small></span></li>
+          <li><span class="n">02</span><span><b>Casa e raízes</b><small>O que é firme, o que dura e os lugares a que pertencemos.</small></span></li>
+          <li><span class="n">03</span><span><b>Afetos e vínculos</b><small>O coração, os laços, as amizades e o que alegra.</small></span></li>
+          <li><span class="n">04</span><span><b>Trabalho e recursos</b><small>O que se ganha, o que se sabe e como se resolve a vida prática.</small></span></li>
+          <li><span class="n">05</span><span><b>Provas e cortes</b><small>As cartas difíceis, que ensinam a ler com honestidade.</small></span></li>
+          <li><span class="n">06</span><span><b>O céu e as pessoas</b><small>As grandes luzes do baralho e quem importa na pergunta.</small></span></li>
+        </ol>
+      </div>
+      <div class="trilho" data-r>
+        <h3>Trilhas do Coven</h3>
+        <p class="sub">7 trilhas de leitura</p>
+        <ol class="aulas">
+          <li><span class="n">01</span><span><b>Bruxaria natural</b><small>Com ervas, Lua e velas.</small></span></li>
+          <li><span class="n">02</span><span><b>Pharmakeia</b><small>A erva entre o remédio, o veneno e o encanto.</small></span></li>
+          <li><span class="n">03</span><span><b>Filosofia clássica e teurgia</b><small>A natureza pensada.</small></span></li>
+          <li><span class="n">04</span><span><b>Deuses gregos</b><small>Do mito à devoção.</small></span></li>
+          <li><span class="n">05</span><span><b>Hekate</b><small>A tocha, a chave e a encruzilhada.</small></span></li>
+          <li><span class="n">06</span><span><b>Wicca</b><small>Do zero ao primeiro ritual.</small></span></li>
+          <li><span class="n">07</span><span><b>Umbanda e Candomblé</b><small>Conhecer antes de visitar.</small></span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMUNIDADE ================= -->
+<section class="sec-linha">
+  <div class="wrap">
+    <p class="olho" data-r>Comunidade Coven Physis</p>
+    <h2 data-r>Você não estuda <em>sozinha.</em></h2>
+    <p class="lede" data-r>No Coven, o estudo acontece em roda. Você posta a sua tiragem, lê a das outras, responde o desafio da semana e tira dúvida nas aulas do Clube do Livro.</p>
+    <ul class="cartoes c2" style="margin-top:32px">
+      <li class="cartao" data-r><h3>Mural das alunas</h3><p>Estudo de carta, tiragem, dúvida e reflexão, com comentários e fotos.</p></li>
+      <li class="cartao" data-r><h3>Desafio da semana</h3><p>Uma proposta nova pra praticar junto, fixada no início do app.</p></li>
+      <li class="cartao" data-r><h3>Dúvidas respondidas</h3><p>Embaixo de cada aula do Clube do Livro, você pergunta e a Raquel responde.</p></li>
+      <li class="cartao" data-r><h3>Rituais da Roda do Ano</h3><p>Os oito sabás celebrados em grupo, com o material dentro do app.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= BENEFÍCIOS ================= -->
+<section class="sec-linha">
+  <div class="wrap">
+    <p class="olho" data-r>O que você encontra aqui</p>
+    <h2 data-r>O que muda no seu <em>estudo.</em></h2>
+    <ul class="cartoes" style="margin-top:32px">
+      <li class="cartao" data-r><span class="num">01</span><h3>Você entende, não decora</h3><p>Cada ficha explica o símbolo da carta. Quando você entende a imagem, a palavra-chave vem sozinha.</p></li>
+      <li class="cartao" data-r><span class="num">02</span><h3>Você não esquece o que estudou</h3><p>Os flashcards voltam na hora certa, e o quiz mostra onde você ainda tropeça.</p></li>
+      <li class="cartao" data-r><span class="num">03</span><h3>Você pratica com método</h3><p>Seis tiragens com passo a passo: a pergunta antes de sortear e a síntese em uma frase depois.</p></li>
+      <li class="cartao" data-r><span class="num">04</span><h3>Você vê a sua evolução</h3><p>Suas práticas ficam guardadas, com a pergunta, as cartas e o que você interpretou.</p></li>
+      <li class="cartao" data-r><span class="num">05</span><h3>Você tem a quem perguntar</h3><p>A Ofélia tira dúvida de estudo na hora, e a comunidade lê junto com você.</p></li>
+      <li class="cartao" data-r><span class="num">06</span><h3>Você leva dois baralhos</h3><p>O Lenormand vem de bônus, com o mesmo jeito de estudar.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= A ABORDAGEM ================= -->
+<section class="sec-linha">
+  <div class="wrap">
+    <p class="olho" data-r>O tarot além da adivinhação</p>
+    <h2 data-r>O tarot como <em>linguagem simbólica.</em></h2>
+    <p class="lede" data-r>Existe um jeito de usar o tarot que não depende de adivinhar nada. É o que se estuda aqui.</p>
+    <ul class="cartoes" style="margin-top:32px">
+      <li class="cartao" data-r><h3>Espelho, não previsão</h3><p>Em vez de “o que vai acontecer?”, a pergunta é “o que esta carta mostra do momento que eu estou vivendo?”.</p></li>
+      <li class="cartao" data-r><h3>Padrão, não sentença</h3><p>A carta aponta o padrão que se repete. O que fazer com ele continua sendo escolha sua.</p></li>
+      <li class="cartao" data-r><h3>A pergunta volta pra você</h3><p>Aqui ninguém aprende a ler o outro. Pergunta sobre ele vira pergunta sobre o que você faz com isso.</p></li>
+      <li class="cartao" data-r><h3>Símbolo na vida real</h3><p>Símbolo só vale se couber numa cena do seu dia. Cada carta pousa numa situação concreta.</p></li>
+      <li class="cartao" data-r><h3>Interpretar não é prometer</h3><p>Nada de volta de ex com prazo nem de dinheiro certo. As fichas interpretam; a decisão é sua.</p></li>
+      <li class="cartao" data-r><h3>Bruxa e estudiosa</h3><p>Estudo junguiano dentro do mundo da bruxa, sem tirar o tarot da espiritualidade.</p></li>
+    </ul>
+    <p class="frase" data-r>A carta não decide por você. <b>Ela mostra o que você já estava vendo</b> <em>e não queria olhar.</em></p>
+    <div class="quem" data-r>
+      <img src="img/raquel.webp" width="750" height="1005" loading="lazy" decoding="async" alt="Raquel Lopes">
+      <div><b>Raquel Lopes</b><span>Taróloga arquetípica há 8 anos. Criou o Grimório Arcano pra ensinar tarot como linguagem, e conduz o Coven Physis.</span><small>@raquellopesdaily</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLANO ================= -->
+<section id="plano" class="sec-linha">
+  <div class="wrap oferta-grid">
+    <div>
+      <p class="olho" data-r>Assinatura mensal</p>
+      <h2 data-r>O Grimório está aberto. <em>É só entrar.</em></h2>
+      <p class="lede" data-r>Assinatura mensal de R$ 19,90. Use no pagamento o mesmo e-mail que você vai usar no app.</p>
+    </div>
+    <div>
+      <div class="win plano" data-r>
+        <div class="win-bar"><span aria-hidden="true">🔮</span><span class="title">assinatura_mensal.exe</span><span class="win-btns" aria-hidden="true"><i>–</i><i>▢</i><i class="x">✕</i></span></div>
+        <div class="win-body">
+          <h3>Grimório Arcano</h3>
+          <p class="plano-sub">Com o Lenormand e o Coven Physis de bônus.</p>
+          <ul class="stack">
+            <li><span><b>Grimório Arcano completo</b><small>78 fichas, jornada, flashcards, quiz e tiragens guiadas</small></span><em>app</em></li>
+            <li><span><b>Ofélia, a coruja</b><small>Tira dúvidas de estudo dentro do app</small></span><em>IA</em></li>
+            <li><span><b>Grimório Lenormand</b><small>As 36 cartas, 10 tiragens e treino de combinações</small></span><em>bônus</em></li>
+            <li><span><b>Coven Physis</b><small>Trilhas, Clube do Livro, Biblioteca, Lua e Planner 2027</small></span><em>bônus</em></li>
+            <li><span><b>Comunidade</b><small>Mural, desafio da semana e rituais coletivos da Roda do Ano</small></span><em>bônus</em></li>
+          </ul>
+          <p class="price-big">R$ 19,90<small>por mês</small></p>
+          <span class="save">cancele quando quiser</span>
+          <a class="cta cta-checkout" href="#plano">Assinar o Grimório Arcano&nbsp;♥</a>
+          <p class="micro">Pagamento pela Kiwify, no Pix ou no cartão. Abre no celular, sem baixar nada, com um login só para os três apps. O acesso vale enquanto a assinatura estiver ativa. Para maiores de 18 anos.</p>
+        </div>
+      </div>
+      <div class="guarantee" data-r>
+        <span class="seal" aria-hidden="true">7</span>
+        <div><h3>Você tem 7 dias pra explorar, sem risco</h3><p>Entre, estude, olhe tudo. Se não for pra você, peça o reembolso pela Kiwify em até 7 dias e receba 100% de volta, sem perguntas.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEPOIS DA COMPRA ================= -->
+<section id="acesso" class="sec-linha">
+  <div class="wrap">
+    <p class="olho" data-r>Depois da compra</p>
+    <h2 data-r>Como você <em>entra.</em></h2>
+    <ol class="cartoes" style="margin-top:32px">
+      <li class="cartao" data-r><span class="num">01</span><h3>Pagamento aprovado</h3><p>Pix ou cartão, pela Kiwify. No Pix, a confirmação sai em instantes.</p></li>
+      <li class="cartao" data-r><span class="num">02</span><h3>Chega um e-mail</h3><p>Com o assunto “Coven Physis: a sua assinatura foi confirmada” e o botão do aplicativo.</p></li>
+      <li class="cartao" data-r><span class="num">03</span><h3>Crie a sua conta</h3><p>Use o mesmo e-mail da compra. A entrada é por um código no e-mail, sem senha, e vale para o Arcano, o Lenormand e o Coven.</p></li>
+    </ol>
+    <p class="aviso" data-r><b>Pagou e o acesso não abriu?</b> Não compre de novo: confira se o e-mail do cadastro é o mesmo da compra e chame a Raquel no @raquellopesdaily.</p>
+  </div>
+</section>
+
+<!-- ================= FECHO ================= -->
+<section class="final">
+  <div class="wrap">
+    <span class="lua" aria-hidden="true" data-r></span>
+    <h2 data-r>Entre no Grimório e mude a sua relação com as cartas, <em>e com o jeito de estudar.</em></h2>
+    <p data-r>Estudo profundo sem ser acadêmico. Bruxa sem deixar de ser séria. Feito por quem lê padrão, não futuro.</p>
+    <div data-r><a class="cta cta-checkout" href="#plano">Quero fazer parte&nbsp;♥</a></div>
+    <p class="micro" data-r>R$ 19,90 por mês · 7 dias de garantia</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="handle">✦ Grimório Arcano · @raquellopesdaily</p>
+  <p>Um app de estudo de tarot arquetípico, com o Grimório Lenormand e o Coven Physis na mesma assinatura. Pagamento processado com segurança pela Kiwify. O acesso é vinculado ao e-mail usado na compra.</p>
+  <p>Conteúdo de estudo, autoconhecimento e prática espiritual. Não substitui orientação médica, psicológica, jurídica ou financeira, e não promete resultado.</p>
+  <p>© 2026 Raquel Lopes</p>
+</footer>
+
+<div class="taskbar oculta" id="barra">
+  <div class="price"><strong>R$ 19,90</strong><span class="av">por mês</span><span class="until">7 dias de garantia</span></div>
+  <a class="cta cta-checkout" href="#plano">Assinar</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* ===== LINK DO CHECKOUT =====
+     Assinatura mensal na Kiwify. É o mesmo produto do Coven: a compra libera os três apps.
+     Para trocar de link, mude só esta linha. */
+  var CHECKOUT = "https://pay.kiwify.com.br/gBIjxOd";
+
+  /* os botões de compra recebem o link e levam junto a origem da visita (utm_*) */
+  (function(){
+    if (!/^https:\/\/pay\.kiwify\.com\.br\//.test(CHECKOUT)) return;
+    var destino = CHECKOUT;
+    try {
+      var daqui = new URLSearchParams(location.search), u = new URL(CHECKOUT);
+      ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){
+        var v = daqui.get(k);
+        if (v && !u.searchParams.has(k)) u.searchParams.set(k, v.slice(0, 120));
+      });
+      destino = u.toString();
+    } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("a.cta-checkout"), function(a){ a.href = destino; });
+  })();
+
+  /* o que está mais abaixo sobe e aparece quando entra na tela; quem pula pra uma seção não deixa nada escondido pra trás */
+  (function(){
+    var els = document.querySelectorAll("[data-r]");
+    function todos(){ Array.prototype.forEach.call(els, function(e){ e.classList.add("in"); }); }
+    if (!("IntersectionObserver" in window)) return todos();
+    try {
+      var feito = 0;
+      var io = new IntersectionObserver(function(es){
+        var ate = -1;
+        es.forEach(function(e){ if (e.isIntersecting) ate = Math.max(ate, +e.target.getAttribute("data-n")); });
+        for (; feito <= ate; feito++){ els[feito].classList.add("in"); io.unobserve(els[feito]); }
+      }, { rootMargin:"0px 0px -6% 0px", threshold:0.06 });
+      Array.prototype.forEach.call(els, function(e, n){ e.setAttribute("data-n", n); io.observe(e); });
+    } catch (e) { todos(); }
+  })();
+
+  /* a barra de compra aparece depois do primeiro botão e sai da frente quando o plano já está na tela */
+  var barra = document.getElementById("barra"), plano = document.querySelector(".plano"), primeiro = document.querySelector(".hero .cta");
+  if (barra){
+    if (!("IntersectionObserver" in window) || !plano || !primeiro) barra.classList.remove("oculta");
+    else {
+      var noPlano = false, noTopo = true;
+      var acerta = function(){ barra.classList.toggle("oculta", noPlano || noTopo); };
+      new IntersectionObserver(function(es){ noPlano = es[0].isIntersecting; acerta(); }, { threshold: 0.15 }).observe(plano);
+      /* o primeiro botão pode começar abaixo da dobra: por isso a posição dele é medida na rolagem */
+      var medindo = false;
+      var mede = function(){ medindo = false; noTopo = primeiro.getBoundingClientRect().bottom > 0; acerta(); };
+      window.addEventListener("scroll", function(){ if (!medindo){ medindo = true; requestAnimationFrame(mede); } }, { passive:true });
+      mede();
+    }
+  }
+})();
+</script>
+<script>
+// Pixel da Meta: avisa quando alguém clica para pagar. Só vale quando o botão já leva ao checkout da Kiwify.
+(function(){try{
+  document.addEventListener('click',function(ev){try{
+    var a=ev.target&&ev.target.closest&&ev.target.closest('a.cta-checkout');
+    if(!a||a.href.indexOf('https://pay.kiwify.com.br/')!==0)return;
+    if(window.fbq)fbq('track','InitiateCheckout',{content_name:'Grimório Arcano',currency:'BRL',value:19.9});
+  }catch(e){}});
+}catch(e){}})();
+</script>
+</body>
+</html>

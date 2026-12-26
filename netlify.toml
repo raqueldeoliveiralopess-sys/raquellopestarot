@@ -85,6 +85,20 @@
   status = 302
   force = true
 
+# A página de vendas do Grimório Arcano mora em um site próprio (meugrimorioarcano.netlify.app).
+# O código-fonte fica guardado em grimorio-vendas/, mas este site não o serve.
+[[redirects]]
+  from = "/grimorio-vendas"
+  to = "https://meugrimorioarcano.netlify.app/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/grimorio-vendas/*"
+  to = "https://meugrimorioarcano.netlify.app/"
+  status = 302
+  force = true
+
 # O código do aplicativo Planner Cyber Bruxa fica guardado em planner-app/, mas este site NÃO o serve:
 # o planner mora em um site próprio, de endereço reservado (não escreva o endereço aqui). Quem tentar abrir a pasta
 # por este site volta para o início.

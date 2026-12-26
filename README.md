@@ -324,6 +324,17 @@ A foto no canto superior de cada tela abre o próprio perfil, no estilo Instagra
 
 Arquivos: `comunidade.js` (leitura e escrita), telas em `index.html`, banco em `supabase/comunidade.sql` (tabelas `posts`, `comentarios`, `curtidas`, `admins`, `bloqueadas`, bucket `comunidade`).
 
+## Página de vendas do Grimório Arcano (`grimorio-vendas/`)
+
+Publicada em um site próprio da Netlify: **https://meugrimorioarcano.netlify.app** (o nome `grimorioarcano` já estava em uso por outra pessoa). A publicação é manual: a pasta `grimorio-vendas/` mais um `_headers` que guarda `/img/*` por 7 dias. O site da plataforma não serve esta pasta (`/grimorio-vendas` redireciona para o endereço acima).
+
+- **O que vende:** a assinatura mensal de R$ 19,90, apresentada como Grimório Arcano, com o Grimório Lenormand e o Coven Physis de bônus. É o mesmo produto mensal do Coven na Kiwify (`var CHECKOUT`, uma linha no fim da página): a compra libera os três apps. O preço na Kiwify precisa estar em R$ 19,90 para bater com a página.
+- **Estrutura:** topo, faixa, o que é, ferramentas (Arcano, Lenormand, Coven), conteúdo (as duas jornadas e as sete trilhas), comunidade, o que muda no estudo, a abordagem não divinatória, plano com garantia de 7 dias, como entrar em 3 passos e fecho.
+- **Visual:** o mesmo da página do Planner Cyber Bruxa (fundo claro, DM Sans com Playfair itálico e VT323, janelinhas, botões de gel, título palavra por palavra, barra de compra no celular).
+- **Regras:** nada de depoimento inventado, nada de promessa de resultado, nenhum link para o aplicativo. Os números (78 cartas, 6 tiragens, 36 cartas, 10 tiragens, 7 trilhas, 134 ervas, 18 cristais) vêm dos apps; se mudarem lá, mudam aqui.
+- **Pixel da Meta:** `PageView` e `InitiateCheckout` (R$ 19,90) no clique de compra. Os botões levam os `utm_*` da visita para o checkout.
+- A página antiga do Grimório continua em `vendas/`.
+
 ## Página de vendas do Planner Cyber Bruxa (`planner-vendas/`)
 
 - **Nome (desde 21/12/2026):** o produto se chamava "Planner Bruxa Natural 2027" e passou a se chamar **Planner Cyber Bruxa** (sem o ano no nome), a pedido da Raquel. O nome novo está na página de vendas, no app, nos quatro PDFs e nos e-mails de entrega; a função de entrega reconhece os dois nomes. "Bruxaria natural", quando aparece, é a prática, não o nome do produto. O endereço também mudou: o site antigo `plannerbruxanatural2027` (hoje um site à parte, id `34c9e1cd-1d16-452a-a501-363fabd3ec36`) só encaminha tudo, com os `utm_*`, para o endereço novo, para os anúncios e links antigos não quebrarem. Na Kiwify, o nome do produto é a Raquel quem troca.
