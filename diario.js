@@ -1,22 +1,22 @@
-// Grimório Arcano — carta do dia e pergunta de reflexão.
+// Grimório Arcano — carta do dia e pergunta do dia (leitura divinatória: o que a carta avisa e aconselha).
 // Compartilhado entre o app (index.html) e a função de lembrete por e-mail (netlify/functions/lembrete-diario.mjs),
 // para os dois sortearem sempre a mesma carta e a mesma pergunta no mesmo dia.
 (function(root){
   const PERGUNTAS_DIA=[
-    'Em que cena da sua semana esta carta já aconteceu de verdade?',
-    'Que parte sua esta carta descreve e você não gosta de admitir?',
-    'Que força sua esta carta nomeia?',
-    'Se você levasse esta carta a sério por um dia, o que faria diferente hoje?',
-    'Qual é a esperança desta carta? E qual é o medo? São a mesma cena?',
-    'Em que cena antiga você reconhece esta carta?',
-    'O que esta carta pede que você olhe de frente, sem precisar resolver?',
-    'Onde o lado de sombra desta carta aparece disfarçado de virtude na sua vida?',
-    'Que pessoa da sua história encarna esta carta? O que isso diz de você, não dela?',
-    'Se esta carta fosse uma frase que você repete para si, qual seria?',
-    'O que você faria hoje se acreditasse no lado de luz desta carta?',
-    'Em que momento do dia esta carta aparece sem você perceber?',
-    'Esta carta é você dentro do tema ou é o tema em si?',
-    'Que hábito seu esta carta explica melhor do que você mesma explicaria?'
+    'O que esta carta avisa sobre o seu dia? Anote agora e confira à noite.',
+    'Que acontecimento do dia esta carta pode estar anunciando?',
+    'Se esta carta fosse a resposta para a sua pergunta de hoje, qual seria a resposta?',
+    'Que pessoa do seu dia esta carta descreve?',
+    'Que conselho esta carta dá para hoje?',
+    'Em que área esta carta fala mais alto hoje: amor, dinheiro ou espiritualidade?',
+    'O que esta carta pede que você evite hoje?',
+    'O que esta carta favorece hoje?',
+    'Direita ou invertida: qual dos dois sentidos combina mais com o seu momento?',
+    'Que notícia ou encontro esta carta pode trazer?',
+    'Esta carta fala de algo que chega, de algo que fica ou de algo que vai embora?',
+    'Qual palavra-chave desta carta você quer conferir no fim do dia?',
+    'Se uma consulente tirasse esta carta hoje, o que você diria a ela?',
+    'O que esta carta mostra sobre a semana que vem pela frente?'
   ];
   // FNV-1a de 32 bits: estável em qualquer máquina
   function hashDia(str){ let h=2166136261; for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h; }

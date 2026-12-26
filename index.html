@@ -775,8 +775,8 @@ nav button.on{color:#ECE9E4;background:#2A2826}
 <body>
 <div id="topbar" aria-hidden="true"></div><div id="app"><main id="main"></main><nav id="nav"></nav></div>
 <script src="cards.js?v=33"></script>
-<script src="tiragens.js?v=34"></script>
-<script src="diario.js?v=33"></script>
+<script src="tiragens.js?v=35"></script>
+<script src="diario.js?v=34"></script>
 <script src="config.js"></script>
 <script src="auth.js?v=38"></script>
 <script src="comunidade.js?v=33"></script>
@@ -903,7 +903,7 @@ function metasHoje(){
   const flashHoje=S.flashHistory.some(x=>diaDe(x.at)===h), quizHoje=S.quizHistory.some(x=>diaDe(x.at)===h&&x.scope!=='dia');
   const cartas=S.cartasDia.d===h?S.cartasDia.n:0, cdd=S.cdd.d===h&&S.cdd.ok;
   return [
-    {id:'cdd',label:'Carta do dia',det:cdd?'feita':'responda uma pergunta ou escreva uma reflexão',ok:cdd,screen:'home'},
+    {id:'cdd',label:'Carta do dia',det:cdd?'feita':'responda uma pergunta ou anote a sua leitura',ok:cdd,screen:'home'},
     {id:'flash',label:'Flashcards',det:flashHoje?'sessão feita':r.due?r.due+' para revisar':r.novasSessao?r.novasSessao+' novas disponíveis':'em dia',ok:flashHoje||(r.due===0&&r.novasSessao===0),screen:'flash'},
     {id:'carta',label:'Uma carta nova',det:cartas?cartas+' estudada'+(cartas===1?'':'s')+' hoje':studiedCount()>=78?'baralho completo':'abra uma ficha e marque como estudada',ok:cartas>0||studiedCount()>=78,screen:'library'},
     {id:'quiz',label:'Um quiz',det:quizHoje?'feito':'10 perguntas',ok:quizHoje,screen:'quiz'}
@@ -937,15 +937,15 @@ function cartaDoDiaHtml(){
   const c=cartaDoDia(), q=perguntaDoDia(), feita=S.cdd.d===hojeStr()&&S.cdd.ok;
   return `<div class="dark stack" style="gap:12px"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="eyebrow" style="color:var(--pink)">Carta do dia</div><div style="font-size:12px;opacity:.8">${esc(new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'short'}))}</div></div>
   <div style="display:flex;gap:14px;align-items:center"><button class="avbtn" data-act="card" data-id="${c.id}" aria-label="Abrir a ficha de ${esc(c.name)}"><img src="${c.img}" alt="" style="width:84px;height:138px;object-fit:cover;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.35);background:var(--sand)"></button><div class="stack" style="gap:6px;min-width:0"><div class="serif" style="font-size:26px;line-height:1.05">${esc(c.name)}</div><div style="font-size:13px;opacity:.85">${esc(c.palavras)}</div><p style="font-size:14px;line-height:1.45"><b style="color:var(--butter)">Para refletir.</b> ${esc(q)}</p></div></div>
-  <div class="grid2"><button class="btn ghost" data-act="cddquiz" style="background:transparent;color:#E0DDE3;border-color:rgba(237,237,237,.4)">${feita?'Mais uma pergunta':'Responder 1 pergunta'}</button><button class="btn" data-act="cddref" style="background:var(--butter);color:#0B0B0B">Escrever reflexão</button></div>
+  <div class="grid2"><button class="btn ghost" data-act="cddquiz" style="background:transparent;color:#E0DDE3;border-color:rgba(237,237,237,.4)">${feita?'Mais uma pergunta':'Responder 1 pergunta'}</button><button class="btn" data-act="cddref" style="background:var(--butter);color:#0B0B0B">Anotar minha leitura</button></div>
   <div style="font-size:12px;opacity:.8">${feita?'Carta do dia feita. ':''}A carta é a mesma para todas as alunas hoje: vale conversar sobre ela na Comunidade.</div></div>`;
 }
 const naipeCompleto = id => cardsOf(id).every(c=>S.studied[c.id]);
 // ---------- jornada: capítulos da trilha ----------
 const CAPITULOS=[
-  {id:'m1',nome:'Formar o eu',tema:'O ego se monta: impulso, vontade, mãe, pai, regra, escolha, direção.',suit:'maiores',de:0,ate:7},
-  {id:'m2',nome:'Encontrar a sombra',tema:'O que foi deixado de fora cobra passagem: paciência, recuo, virada, perda, medida.',suit:'maiores',de:8,ate:14},
-  {id:'m3',nome:'Individuação',tema:'Apego, ruptura, esperança, ilusão, clareza, chamado, inteireza.',suit:'maiores',de:15,ate:21},
+  {id:'m1',nome:'O começo do caminho',tema:'Arcanos 0 a 7: impulso, vontade, intuição, fartura, autoridade, tradição, escolha e avanço.',suit:'maiores',de:0,ate:7},
+  {id:'m2',nome:'As provas do meio',tema:'Arcanos 8 a 14: força, recolhimento, virada do destino, justiça, espera, fim de ciclo e equilíbrio.',suit:'maiores',de:8,ate:14},
+  {id:'m3',nome:'O desfecho',tema:'Arcanos 15 a 21: apego, ruptura, esperança, ilusão, clareza, chamado e realização.',suit:'maiores',de:15,ate:21},
   {id:'paus',nome:'Casa de Paus',tema:'Fogo: desejo, iniciativa e o que você faz com a própria energia.',suit:'paus'},
   {id:'ouros',nome:'Casa de Ouros',tema:'Terra: corpo, dinheiro, trabalho e o valor que você se dá.',suit:'ouros'},
   {id:'espadas',nome:'Casa de Espadas',tema:'Ar: pensamento, conflito, verdade e as histórias que você conta a si.',suit:'espadas'},
@@ -986,7 +986,7 @@ const CONQUISTAS=[
   {id:'ls10',ic:'☯',nome:'Luz e sombra',texto:'Um quiz Luz ou sombra sem nenhum erro.',teste:()=>S.quizHistory.some(h=>h.modo==='luzsombra'&&h.total>=10&&h.score===h.total)},
   {id:'cap_m1',ic:'🌅',nome:'Formar o eu',texto:'Capítulo 1 da Jornada concluído: cartas estudadas e quiz com 70%.',teste:()=>capConcluido(capPorId('m1'))},
   {id:'cap_m2',ic:'🌒',nome:'Encontrar a sombra',texto:'Capítulo 2 da Jornada concluído.',teste:()=>capConcluido(capPorId('m2'))},
-  {id:'cap_m3',ic:'🌕',nome:'Individuação',texto:'Capítulo 3 da Jornada concluído.',teste:()=>capConcluido(capPorId('m3'))},
+  {id:'cap_m3',ic:'🌕',nome:'O desfecho',texto:'Capítulo 3 da Jornada concluído.',teste:()=>capConcluido(capPorId('m3'))},
   {id:'jornada',ic:'🗺️',nome:'Jornada completa',texto:'Os sete capítulos concluídos.',teste:()=>CAPITULOS.every(capConcluido)},
   {id:'dom10',ic:'🧠',nome:'Dez na memória',texto:'Dez cartas dominadas nos flashcards.',teste:()=>resumoSrs('all').dominadas>=10},
   {id:'dom78',ic:'💎',nome:'Baralho na memória',texto:'As 78 cartas dominadas nos flashcards.',teste:()=>resumoSrs('all').dominadas>=78},
@@ -1107,7 +1107,7 @@ function home(){
   const n=studiedCount();
   const hint = n===0?'Comece pelos Arcanos Maiores: 22 cartas, a base de tudo.':n<22?'Faltam '+(22-n)+' para fechar os Arcanos Maiores.':n<78?'Faltam '+(78-n)+' cartas para completar o baralho.':'Baralho completo. Agora é treinar com quiz e flashcards.';
   const A=window.GA_AUTH, logged=A&&A.enabled&&A.estado==='ok';
-  return `<div class="stack" style="gap:4px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div class="eyebrow">Grimório Arcano</div>${logged?`<button data-act="verperfil" data-id="${A.uid()}" aria-label="Meu perfil" style="border:none;background:transparent;padding:0;display:flex;align-items:center;gap:8px;color:var(--wood);font-size:13px;font-weight:500">${avatarHtml('sm')}</button>`:''}</div><h1 style="font-size:40px;line-height:1.05">Sua trilha de estudo</h1><p style="color:var(--ink2);margin-top:6px">78 cartas, uma por vez. Estude a ficha, treine com flashcards, confirme no quiz e leia padrões nas tiragens.</p></div>
+  return `<div class="stack" style="gap:4px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div class="eyebrow">Grimório Arcano</div>${logged?`<button data-act="verperfil" data-id="${A.uid()}" aria-label="Meu perfil" style="border:none;background:transparent;padding:0;display:flex;align-items:center;gap:8px;color:var(--wood);font-size:13px;font-weight:500">${avatarHtml('sm')}</button>`:''}</div><h1 style="font-size:40px;line-height:1.05">Sua trilha de estudo</h1><p style="color:var(--ink2);margin-top:6px">78 cartas, uma por vez. Estude a ficha, treine com flashcards, confirme no quiz e pratique as previsões nas tiragens.</p></div>
   <div class="hgrid"><div class="hcol">${cartaDoDiaHtml()}${destaqueHtml()}${hojeHtml()}
   <div class="dark stack" style="gap:10px"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="eyebrow" style="color:var(--pink)">Progresso geral</div><div class="serif" style="font-size:26px;color:var(--butter)">${n}<span style="font-size:16px;color:var(--paper);opacity:.8"> / 78</span></div></div><div class="bar" style="height:8px"><i style="width:${Math.round(100*n/78)}%"></i></div><div style="font-size:13px;opacity:.85">${hint}</div></div>
   <div class="grid3"><button class="tile" data-act="go" data-screen="flash">${ICONS.flash}<div><b>Flashcards</b><br><small>${(()=>{const r=resumoSrs('all');return r.due?r.due+' para hoje':r.novasSessao?r.novasSessao+' novas hoje':'Em dia';})()}</small></div></button><button class="tile" data-act="go" data-screen="quiz">${ICONS.quiz}<div><b>Quiz</b><br><small>${QMODOS.length} modos</small></div></button><button class="tile" data-act="go" data-screen="spreads">${ICONS.spreads}<div><b>Tiragens</b><br><small>${SPREADS.length} métodos</small></div></button></div>
@@ -1393,7 +1393,7 @@ function peladanSum(sp,pr){
 }
 function spreads(){
   const rows=SPREADS.map(sp=>`<button class="mod" data-act="spread" data-id="${sp.id}"><div class="g serif" style="font-size:22px;color:var(--wood)">${sp.cards}</div><div class="t"><b style="font-size:16px">${esc(sp.name)}</b><div style="font-size:12px;color:var(--muted);line-height:1.35">${esc(sp.tagline)}</div></div><span style="color:var(--caramel)">${ICONS.right}</span></button>`).join('');
-  return `<div class="stack" style="gap:4px">${tituloComAvatar('Tiragens')}<p style="color:var(--ink2)">Aqui a tiragem não prevê o futuro. Ela dispõe um padrão seu em posições, para você enxergar de onde ele vem, como aparece e o que pede. A pergunta é sempre de quem está na mesa: você, no estudo, ou a consulente, no atendimento. Quem não está presente fica fora da leitura.</p></div><div class="stack libgrid">${rows}</div>${historicoPraticas()}`;
+  return `<div class="stack" style="gap:4px">${tituloComAvatar('Tiragens')}<p style="color:var(--ink2)">Aqui você pratica a leitura divinatória: cada posição responde um pedaço da pergunta, do passado ao desfecho. O futuro que a carta mostra é tendência, não sentença. Registre as suas tiragens e volte depois para conferir o que se confirmou.</p></div><div class="stack libgrid">${rows}</div>${historicoPraticas()}`;
 }
 function historicoPraticas(){
   const R=S.readings; if(!R.length) return '';
@@ -1417,7 +1417,7 @@ function varPills(sp){
   return `<div class="stack" style="gap:8px"><div class="eyebrow">Horizonte</div><div class="pills">${sp.variantes.map(v=>`<button class="pill${cur.id===v.id?' on':''}" data-act="svar" data-id="${v.id}">${v.label}</button>`).join('')}</div><p style="font-size:14px">${esc(cur.texto)}</p></div>`;
 }
 function learnView(sp){
-  const pos=sp.positions.slice().sort((a,b)=>a.n-b.n).map(p=>`<div class="box" style="gap:6px"><div style="display:flex;gap:10px;align-items:baseline"><b class="serif" style="font-size:24px;color:var(--caramel);line-height:1">${p.n}</b><b style="font-size:15px">${esc(p.label)}</b></div><p style="font-size:14px">${esc(p.sentido)}</p><span class="chip" style="align-self:flex-start;white-space:normal;line-height:1.3">${esc(p.jung)}</span>${p.perguntas.map(q=>`<div class="li">${esc(q)}</div>`).join('')}</div>`).join('');
+  const pos=sp.positions.slice().sort((a,b)=>a.n-b.n).map(p=>`<div class="box" style="gap:6px"><div style="display:flex;gap:10px;align-items:baseline"><b class="serif" style="font-size:24px;color:var(--caramel);line-height:1">${p.n}</b><b style="font-size:15px">${esc(p.label)}</b></div><p style="font-size:14px">${esc(p.sentido)}</p><span class="chip" style="align-self:flex-start;white-space:normal;line-height:1.3">${esc(p.dica)}</span>${p.perguntas.map(q=>`<div class="li">${esc(q)}</div>`).join('')}</div>`).join('');
   return `<p>${esc(sp.intro)}</p><div class="box" style="background:var(--sand);border:none;gap:6px"><div class="h" style="color:var(--wood)">Quando usar</div><p style="font-size:14px">${esc(sp.quando)}</p></div>${varPills(sp)}
   <div class="stack" style="gap:8px"><h2 style="font-size:22px">O desenho</h2>${renderLayout(sp,null,null)}<div style="font-size:12px;color:var(--muted);text-align:center">Em Praticar, o app sorteia cartas nessas posições.</div></div>
   <div class="stack" style="gap:8px"><h2 style="font-size:22px">As posições</h2>${pos}</div>
@@ -1429,14 +1429,14 @@ function learnView(sp){
 function textoPratica(sp,pr){
   const v=pr.var&&sp.variantes?(sp.variantes.find(x=>x.id===pr.var)||{}).label:'';
   const linhas=sp.positions.slice().sort((a,b)=>a.n-b.n).map(x=>{const d=pr.draw[x.n-1],c=CARDS[d.cardId];return x.n+' · '+x.label+': '+c.name+(d.rev?' (invertida)':'');});
-  return 'Pratiquei a tiragem '+sp.name+(v?' · '+v:'')+'.\nPergunta: '+((pr.pergunta||'').trim()||'(sem pergunta registrada)')+'\n'+linhas.join('\n')+'\nO padrão em uma frase: '+((pr.sintese||'').trim()||'(ainda sem síntese)')+((pr.interpretacao||'').trim()?'\n\nMinha interpretação:\n'+pr.interpretacao.trim():'')+'\n\n';
+  return 'Pratiquei a tiragem '+sp.name+(v?' · '+v:'')+'.\nPergunta: '+((pr.pergunta||'').trim()||'(sem pergunta registrada)')+'\n'+linhas.join('\n')+'\nA resposta em uma frase: '+((pr.sintese||'').trim()||'(ainda sem síntese)')+((pr.interpretacao||'').trim()?'\n\nMinha interpretação:\n'+pr.interpretacao.trim():'')+'\n\n';
 }
 function practiceView(sp){
   const pr=S.practice&&S.practice.spreadId===sp.id?S.practice:null;
   const mine=S.readings.filter(r=>r.spreadId===sp.id);
   const list=mine.length?`<div class="stack" style="gap:8px"><h2 style="font-size:22px">Minhas práticas</h2>${mine.map(r=>{const frase=(r.pergunta||'').trim()||(r.sintese||'').trim();return `<div class="row" style="min-height:56px;gap:6px"><div class="t"><div class="n" style="font-size:14px">${fmtDate(r.at)}${r.var&&sp.variantes?` · ${esc((sp.variantes.find(v=>v.id===r.var)||{}).label||'')}`:''}</div>${frase?`<div style="font-size:13px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(frase)}</div>`:''}<div class="s">${r.draw.map(d=>CARDS[d.cardId].name+(d.rev?' (inv.)':'')).join(' · ')}</div></div><button class="link" data-act="pload" data-id="${r.id}">Abrir</button><button class="link" data-act="pdel" data-id="${r.id}" style="color:var(--red)">Apagar</button></div>`;}).join('')}</div>`:'';
-  const pergunta=`<div class="field"><label for="pq">Minha pergunta</label><input id="pq" data-pq maxlength="140" value="${esc((pr?pr.pergunta:S.practicePergunta)||'')}" placeholder="De quem está na mesa. Ex.: por que eu adio toda conversa difícil?"></div>`;
-  if(!pr) return `<p style="color:var(--ink2)">Pense numa pergunta de quem está na mesa, respire, e sorteie. Depois toque em cada posição para ler a carta no lugar dela.</p>${varPills(sp)}${pergunta}
+  const pergunta=`<div class="field"><label for="pq">Minha pergunta</label><input id="pq" data-pq maxlength="140" value="${esc((pr?pr.pergunta:S.practicePergunta)||'')}" placeholder="Com assunto e prazo. Ex.: como fica meu trabalho nos próximos três meses?"></div>`;
+  if(!pr) return `<p style="color:var(--ink2)">Pense numa pergunta clara, com assunto e prazo, respire, e sorteie. Depois toque em cada posição para ler a carta no lugar dela.</p>${varPills(sp)}${pergunta}
     <button class="mode${S.practiceRev?' on':''}" data-act="prevt"><b>${S.practiceRev?'Com cartas invertidas':'Sem cartas invertidas'}</b><small>Toque para alternar. Cerca de uma em quatro sai invertida.</small></button>
     <button class="btn" data-act="pdraw">Sortear ${sp.cards} cartas</button>${list}`;
   const open=S.practiceOpen, p=sp.positions.find(x=>x.n===open);
@@ -1447,13 +1447,13 @@ function practiceView(sp){
     panel=`<div class="box" style="gap:10px;border-color:var(--caramel)"><div style="display:flex;gap:14px"><img src="${c.img}" alt="" class="${d.rev?'rev':''}" style="width:84px;height:138px;object-fit:cover;border-radius:8px;flex-shrink:0;box-shadow:0 6px 16px rgba(43,43,43,.18);background:var(--sand)"><div class="stack" style="gap:4px;min-width:0"><div class="eyebrow">${p.n} · ${esc(p.label)}</div><div class="serif" style="font-size:24px;line-height:1.05">${esc(c.name)}${d.rev?' <span style="font-size:14px;color:var(--red);font-family:Jost,sans-serif">invertida</span>':''}</div><div style="font-size:13px;color:var(--ink2)">${esc(c.palavras)}</div></div></div>
     <div style="font-size:13px;line-height:1.45;color:var(--ink2)"><b style="color:var(--wood)">A posição.</b> ${esc(p.sentido)}</div>
     <div style="font-size:14px;line-height:1.5"><b style="color:var(--wood)">${d.rev?'A carta invertida.':'A carta aqui.'}</b> ${esc(d.rev?c.invertido:area)}</div>
-    <span class="chip" style="align-self:flex-start;white-space:normal;line-height:1.3">${esc(p.jung)}</span>
+    <span class="chip" style="align-self:flex-start;white-space:normal;line-height:1.3">${esc(p.dica)}</span>
     ${p.perguntas.map(q=>`<div class="li">${esc(q)}</div>`).join('')}
     <button class="btn ghost" data-act="card" data-id="${c.id}">Abrir a ficha de ${esc(c.name)}</button></div>`;
   }
   const legend=sp.positions.slice().sort((a,b)=>a.n-b.n).map(x=>{const d=pr.draw[x.n-1],c=CARDS[d.cardId];return `<button class="row${open===x.n?' on':''}" style="min-height:48px;padding:6px 10px;${open===x.n?'border-color:var(--caramel)':''}" data-act="popen" data-id="${x.n}"><b class="serif" style="font-size:20px;color:var(--caramel);width:26px;text-align:center">${x.n}</b><div class="t"><div class="n" style="font-size:14px">${esc(c.name)}${d.rev?' <span style="font-size:11px;color:var(--red);font-weight:500">inv.</span>':''}</div><div class="s">${esc(x.label)}</div></div></button>`;}).join('');
-  const sintese=`<div class="notes" style="gap:6px"><label for="ps" style="font-size:13px;font-weight:600;color:var(--wood)">O padrão em uma frase</label><textarea id="ps" data-ps maxlength="200" style="min-height:80px" placeholder="Porque (1), hoje eu (2), e isso aponta para (3)…">${esc(pr.sintese||'')}</textarea><div class="st"><span>Tente dizer em uma frase. Se ainda não couber, dê mais tempo à leitura.</span><span id="ps-status">${pr.saved&&(pr.sintese||'').trim()?salvoOnde():''}</span></div>
-  <label for="pi" style="font-size:13px;font-weight:600;color:var(--wood);margin-top:6px">Minha interpretação</label><textarea id="pi" data-pi maxlength="3000" style="min-height:140px" placeholder="Leia posição por posição, depois a tiragem inteira como uma frase. O que cada carta faz no lugar dela? Que padrão aparece? O que ele pede?">${esc(pr.interpretacao||'')}</textarea><div class="st"><span>${(pr.interpretacao||'').length?(pr.interpretacao||'').length+' caracteres':''}</span><span id="pi-status">${pr.saved&&(pr.interpretacao||'').trim()?salvoOnde():''}</span></div></div>`;
+  const sintese=`<div class="notes" style="gap:6px"><label for="ps" style="font-size:13px;font-weight:600;color:var(--wood)">A resposta em uma frase</label><textarea id="ps" data-ps maxlength="200" style="min-height:80px" placeholder="Sim, desde que… / Agora não, porque… / A tendência é…">${esc(pr.sintese||'')}</textarea><div class="st"><span>Tente dizer em uma frase. Se ainda não couber, dê mais tempo à leitura.</span><span id="ps-status">${pr.saved&&(pr.sintese||'').trim()?salvoOnde():''}</span></div>
+  <label for="pi" style="font-size:13px;font-weight:600;color:var(--wood);margin-top:6px">Minha interpretação</label><textarea id="pi" data-pi maxlength="3000" style="min-height:140px" placeholder="Leia posição por posição, depois a tiragem inteira como uma frase. O que cada carta diz no lugar dela? Qual é a resposta? O que as cartas aconselham?">${esc(pr.interpretacao||'')}</textarea><div class="st"><span>${(pr.interpretacao||'').length?(pr.interpretacao||'').length+' caracteres':''}</span><span id="pi-status">${pr.saved&&(pr.interpretacao||'').trim()?salvoOnde():''}</span></div></div>`;
   return `${pergunta}<div class="prgrid"><div class="pr-a">${renderLayout(sp,pr.draw,open)}<div style="font-size:12px;color:var(--muted);text-align:center">Toque numa posição para ler a carta nela.</div>${peladanSum(sp,pr)}${panel}</div><div class="pr-b"><div class="stack" style="gap:6px">${legend}</div>${sintese}${mentoraHtml()}
   <div class="grid2"><button class="btn ghost" data-act="pdraw">Sortear de novo</button><button class="btn" data-act="psave" ${pr.saved?'disabled style="opacity:.6"':''}>${pr.saved?'Prática salva':'Salvar prática'}</button></div>${logada()&&COM?`<button class="btn ghost" data-act="pshare">Compartilhar na roda</button>`:''}</div></div>${list}`;
 }
@@ -1464,8 +1464,8 @@ const CORUJA='<svg viewBox="0 0 32 32" fill="none" stroke="var(--wood)" stroke-w
 function mentoraCtx(){
   if(S.screen==='spread'&&S.spreadTab==='praticar'&&S.practice&&S.practice.spreadId===S.spreadId){
     const pr=S.practice; if(!Array.isArray(pr.chat)) pr.chat=[];
-    return {chave:'p'+pr.at,chat:pr.chat,titulo:'Perguntar à Ofélia',intro:'Ofélia é a coruja do Grimório. Ela conhece esta tiragem e as fichas do app, não prevê nada e não lê quem não está na mesa: ajuda você a enxergar o padrão no escuro.',
-      sugestoes:['Por que essa carta caiu nessa posição?','Minha pergunta está bem formulada?','Como ler a carta invertida aqui?','Que padrão aparece entre as posições?'],
+    return {chave:'p'+pr.at,chat:pr.chat,titulo:'Perguntar à Ofélia',intro:'Ofélia é a coruja do Grimório. Ela conhece esta tiragem e as fichas do app e ajuda você a ler o que as cartas indicam, posição por posição. Ela ensina a prever; não garante resultado.',
+      sugestoes:['Por que essa carta caiu nessa posição?','Minha pergunta está bem formulada?','Como ler a carta invertida aqui?','Qual é a resposta desta tiragem?'],
       placeholder:'Ex.: a carta não combina com a minha pergunta. O que ela mostra aqui?',
       corpo:{spreadId:pr.spreadId,draw:pr.draw.map(d=>({cardId:d.cardId,rev:!!d.rev})),var:pr.var||null,pergunta_pratica:(pr.pergunta||'').trim(),sintese:(pr.sintese||'').trim(),interpretacao:(pr.interpretacao||'').trim()},
       sync(){ pr.chat.splice(0,Math.max(0,pr.chat.length-20)); if(pr.saved){ const r=S.readings.find(x=>x.at===pr.at&&x.spreadId===pr.spreadId); if(r) r.chat=pr.chat.slice(); } }};
@@ -1473,8 +1473,8 @@ function mentoraCtx(){
   if(S.screen==='card'){
     const c=CARDS[S.cardId]||CARDS[0]; if(!Array.isArray(S.chatCarta[c.id])) S.chatCarta[c.id]=[];
     const chat=S.chatCarta[c.id];
-    return {chave:'c'+c.id,chat,titulo:'Perguntar à Ofélia',intro:'Ofélia, a coruja do Grimório, responde com a ficha de '+c.name+' e a perspectiva junguiana do app. Não prevê nada.',
-      sugestoes:['Qual a diferença entre a luz e a sombra aqui?','Como esta carta aparece numa cena do dia a dia?','O que muda quando ela vem invertida?'],
+    return {chave:'c'+c.id,chat,titulo:'Perguntar à Ofélia',intro:'Ofélia, a coruja do Grimório, responde com a ficha de '+c.name+' e ensina como ela se lê numa previsão.',
+      sugestoes:['Qual a diferença entre a luz e a sombra aqui?','O que esta carta anuncia numa tiragem?','O que muda quando ela vem invertida?'],
       placeholder:'Ex.: como diferenciar '+c.name+' de uma carta parecida?',corpo:{cardId:c.id},sync(){ chat.splice(0,Math.max(0,chat.length-20)); }};
   }
   return null;
@@ -1607,7 +1607,7 @@ function postHtml(p){
 function comunidadeView(){
   if(!logada()) return home();
   const c=S.com, pills=[{id:'todos',label:'Todos'}].concat(COM.TEMAS).map(t=>`<button class="pill${c.tema===t.id?' on':''}" data-act="ctema" data-id="${t.id}">${t.label}</button>`).join('');
-  const comb=`<div class="box" style="gap:8px;background:var(--sand);border:none"><button data-act="ccomb" style="display:flex;justify-content:space-between;align-items:center;border:none;background:transparent;padding:0;min-height:32px;color:var(--wood);font-weight:600;font-size:14px"><span>Combinados da roda</span><span>${c.combinados?'−':'+'}</span></button>${c.combinados?`<div class="li">Este é um espaço de estudo. Traga a sua experiência com as cartas, as suas tiragens e as suas dúvidas.</div><div class="li">A leitura é sempre de quem está na mesa. Quando a pergunta é sobre outra pessoa, a gente a traz de volta para você.</div><div class="li">Aqui ninguém promete resultado: o tarot mostra padrões, não garante desfechos.</div><div class="li">Acolha quem está começando. Todo mundo já esteve nesse lugar.</div><div class="li">O que fugir desses combinados pode ser retirado pela Raquel, para cuidar do espaço de todo mundo.</div>`:''}</div>`;
+  const comb=`<div class="box" style="gap:8px;background:var(--sand);border:none"><button data-act="ccomb" style="display:flex;justify-content:space-between;align-items:center;border:none;background:transparent;padding:0;min-height:32px;color:var(--wood);font-weight:600;font-size:14px"><span>Combinados da roda</span><span>${c.combinados?'−':'+'}</span></button>${c.combinados?`<div class="li">Este é um espaço de estudo. Traga a sua experiência com as cartas, as suas tiragens e as suas dúvidas.</div><div class="li">Previsão é tendência, não sentença. Aqui ninguém promete resultado nem garante desfecho.</div><div class="li">Tarot não dá diagnóstico de saúde nem decide questão de justiça ou de dinheiro no lugar de um profissional.</div><div class="li">Acolha quem está começando. Todo mundo já esteve nesse lugar.</div><div class="li">O que fugir desses combinados pode ser retirado pela Raquel, para cuidar do espaço de todo mundo.</div>`:''}</div>`;
   let lista='';
   if(c.erro&&!c.posts.length) lista=`<div class="${c.preparando?'box':'err'}" style="${c.preparando?'text-align:center':''}">${esc(c.erro)}</div>${c.preparando?'':'<button class="btn ghost" data-act="catual">Tentar de novo</button>'}`;
   else if(!c.posts.length&&c.carregando) lista='<p style="text-align:center;color:var(--muted)">Carregando a roda…</p>';

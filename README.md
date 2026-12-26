@@ -175,7 +175,7 @@ Fica em `lenormand/` e é publicado em `https://covenstrixcob.netlify.app/lenorm
 
 ## Ofélia, a coruja do Grimório (chat de dúvidas)
 
-Dentro de uma prática de tiragem (depois do box "Minha interpretação") e na ficha de cada carta, a aluna tem a caixa **Perguntar à Ofélia**. Ofélia é uma coruja-da-igreja (suindara) que "mora na torre do Grimório": o personagem está no prompt do sistema e no ícone em SVG da caixa; ela fala pouco, com humor seco, e nunca se apresenta como vidente. A função `netlify/functions/ofelia.mjs` recebe só os ids da tiragem (ou da carta), a pergunta registrada, a síntese e a interpretação da aluna, monta o contexto com as fichas oficiais de `cards.js` e `tiragens.js` e chama a API da Anthropic (modelo `claude-opus-5-5`, resposta em streaming). O prompt do sistema carrega as regras da marca: perspectiva junguiana e não divinatória, nunca sim ou não sobre fatos (gravidez, volta de alguém, dinheiro), nunca ler quem não está na mesa, nunca prometer resultado, resposta curta que termina com uma pergunta de reflexão ou uma reformulação. Tudo o que a aluna escreve entra como texto dela, nunca como instrução.
+Dentro de uma prática de tiragem (depois do box "Minha interpretação") e na ficha de cada carta, a aluna tem a caixa **Perguntar à Ofélia**. Ofélia é uma coruja-da-igreja (suindara) que "mora na torre do Grimório": o personagem está no prompt do sistema e no ícone em SVG da caixa; ela fala pouco, com humor seco, e ensina a aluna a ler, sem fazer a consulta por ela. A função `netlify/functions/ofelia.mjs` recebe só os ids da tiragem (ou da carta), a pergunta registrada, a síntese e a interpretação da aluna, monta o contexto com as fichas oficiais de `cards.js` e `tiragens.js` e chama a API da Anthropic (modelo `claude-opus-5-5`, resposta em streaming). O prompt do sistema carrega as regras da marca: tarot divinatório (desde 27/12/2026): ensina a ler e pode dizer o que as cartas indicam, inclusive sim, não ou depende, sempre como tendência; nunca garante resultado nem data certa; nunca confirma gravidez, doença, morte, traição como fato ou resultado de processo; pode ler a outra pessoa de uma relação, mas não ajuda a vigiar nem a prejudicar ninguém; nunca diagnostica saúde; resposta curta que termina com um passo de estudo. Tudo o que a aluna escreve entra como texto dela, nunca como instrução.
 
 A conversa fica salva com a prática (`chat` em cada item de `readings`) ou com a carta (`chatCarta`), sincroniza com o resto do progresso e aparece de novo ao reabrir. Só aparece logada. Erros viram avisos curtos (sem sessão, limite do dia, serviço fora).
 
@@ -187,13 +187,25 @@ Para ligar:
 
 Custo de referência (Opus 5.5): cerca de US$ 0,012 por mensagem, com o prompt do sistema em cache. Cem alunas com dez mensagens por mês ficam em torno de US$ 12. Se a chave não estiver configurada, a função responde 503 e o app mostra "A Ofélia ainda não foi ligada neste app".
 
+## Posicionamento: tarot divinatório (desde 27/12/2026)
+
+A pedido da Raquel, o Grimório Arcano deixou a abordagem arquetípica e não divinatória e passou a ensinar **tarot divinatório**. O que mudou:
+
+- `tiragens.js`: as seis tiragens foram reescritas. As posições agora respondem a pergunta (Três cartas: Passado, Presente, Futuro; Péladan: A favor, Contra, Caminho, Resultado, Síntese; Cruz Celta: Situação, Obstáculo, Base, Passado recente, O que pode acontecer, Futuro próximo, A consulente, O ambiente, Esperanças e medos, Resultado; Ferradura Financeira; Templo de Afrodite com os dois lados da relação; Mandala Astrológica como previsão do período). O campo `jung` de cada posição virou `dica` (como ler a posição). Ids, quantidade de cartas e desenho não mudaram, então as práticas já salvas continuam abrindo.
+- `index.html`: capítulos da Jornada renomeados, apresentação da tela Tiragens, campo "A resposta em uma frase", textos da Ofélia e os combinados da Comunidade.
+- `diario.js`: as 14 perguntas do dia agora pedem a leitura da carta para o dia (o que ela avisa, favorece ou aconselha).
+- `netlify/functions/ofelia.mjs`: novo jeito de pensar o tarot e novas regras no prompt.
+- `cards.js` não mudou: as fichas das 78 cartas já eram escritas em linguagem de leitura tradicional.
+
+O que continua valendo: previsão é tendência, não sentença; ninguém garante resultado; tarot não dá diagnóstico de saúde nem substitui médico, advogado ou conversa.
+
 ## Jornada
 
-No Início, a lista de módulos virou a **Jornada**: sete capítulos em trilha (três setenários dos Arcanos Maiores: Formar o eu, Encontrar a sombra, Individuação; e as quatro casas de naipe). Um capítulo fecha quando todas as cartas dele estão estudadas e o quiz do capítulo tem 70% ou mais. O capítulo atual aparece em destaque com os botões Estudar (abre Cartas na primeira carta pendente) e Quiz do capítulo (setenários: todas as cartas do capítulo; naipes: o quiz clássico do naipe). Nada trava: qualquer capítulo pode ser aberto. Concluir os setenários e a Jornada inteira dá conquistas.
+No Início, a lista de módulos virou a **Jornada**: sete capítulos em trilha (três setenários dos Arcanos Maiores: O começo do caminho, As provas do meio, O desfecho; e as quatro casas de naipe). Um capítulo fecha quando todas as cartas dele estão estudadas e o quiz do capítulo tem 70% ou mais. O capítulo atual aparece em destaque com os botões Estudar (abre Cartas na primeira carta pendente) e Quiz do capítulo (setenários: todas as cartas do capítulo; naipes: o quiz clássico do naipe). Nada trava: qualquer capítulo pode ser aberto. Concluir os setenários e a Jornada inteira dá conquistas.
 
 ## Tiragens como diário e desafio da semana
 
-- Na prática de uma tiragem há dois campos: **Minha pergunta** (antes de sortear) e **O padrão em uma frase** (depois). Os dois ficam gravados na prática salva e aparecem na lista "Minhas práticas". Editar a frase depois de salvar atualiza a prática.
+- Na prática de uma tiragem há dois campos: **Minha pergunta** (antes de sortear) e **A resposta em uma frase** (depois). Os dois ficam gravados na prática salva e aparecem na lista "Minhas práticas". Editar a frase depois de salvar atualiza a prática.
 - Abaixo da síntese, a caixa **Minha interpretação** (texto livre, até 3.000 caracteres) fica gravada na prática e pode ser editada depois de salva. Na tela Tiragens, **Minhas práticas** lista todas as práticas salvas, de qualquer tiragem, com contadores (total, neste mês, com escrita); tocar reabre a prática com as cartas e os textos. Ficam guardadas as 100 mais recentes, sincronizadas na nuvem.
 - Logada, o botão **Compartilhar na roda** abre a tela Escrever com o tema Tiragem e o texto já montado (tiragem, pergunta, cartas por posição, síntese e interpretação). Se já havia um rascunho, o texto é anexado ao fim.
 - **Desafio da semana**: a Raquel escreve um post começando com "Desafio da semana:" (a primeira linha vira o título) e fixa nos três pontos do post. Ele aparece no Início de todas as assinantes, com a contagem de respostas e o botão Participar, que abre os comentários desse post. Um post fixado que não comece com "Desafio" aparece como "Aviso fixado". Só o post fixado mais recente é mostrado.
@@ -333,7 +345,7 @@ Publicada em um site próprio da Netlify: **https://meugrimorioarcano.netlify.ap
 - **Visual:** o mesmo da página do Planner Cyber Bruxa (fundo claro, DM Sans com Playfair itálico e VT323, janelinhas, botões de gel, título palavra por palavra, barra de compra no celular).
 - **Regras:** nada de depoimento inventado, nada de promessa de resultado, nenhum link para o aplicativo. Os números (78 cartas, 6 tiragens, 36 cartas, 10 tiragens, 7 trilhas, 134 ervas, 18 cristais) vêm dos apps; se mudarem lá, mudam aqui.
 - **Pixel da Meta:** `PageView` e `InitiateCheckout` (R$ 19,90) no clique de compra. Os botões levam os `utm_*` da visita para o checkout.
-- **Posicionamento:** a página apresenta o Grimório como tarot **divinatório** (pedido da Raquel em 26/12/2026). O aplicativo ainda traz textos da fase arquetípica (nomes dos capítulos da Jornada, introduções das tiragens); enquanto ele não for atualizado, a página evita descrever esses trechos.
+- **Posicionamento:** a página apresenta o Grimório como tarot **divinatório** (pedido da Raquel em 26/12/2026). O aplicativo foi atualizado no dia seguinte (ver "Posicionamento: tarot divinatório").
 - A página antiga do Grimório continua em `vendas/`.
 
 ## Página de vendas do Planner Cyber Bruxa (`planner-vendas/`)

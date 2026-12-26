@@ -1,177 +1,178 @@
-// Grimório Arcano — Tiragens para leitura de padrão (psicologia analítica)
-// Nenhuma posição diz "o que vai acontecer". Cada posição mostra um pedaço do padrão que já está em curso e o que ele pede.
+// Grimório Arcano — Tiragens de tarot divinatório
+// Cada posição responde um pedaço da pergunta: o que já aconteceu, como está, o que ajuda, o que atrapalha e para onde vai.
+// O futuro que a carta mostra é a tendência do momento da leitura: se a atitude muda, o rumo muda. Nenhuma tiragem garante resultado.
 window.TAROT_SPREADS=[
 {
   id:'tres', name:'Três cartas', short:'3 cartas', cards:3, area:'geral',
-  tagline:'A menor unidade de padrão: de onde venho, onde estou, para onde isso aponta.',
-  quando:'Quando a pergunta é simples e você quer enxergar o movimento de um padrão sem abrir uma tiragem grande. Serve para o estudo diário e para destravar quando a cabeça está confusa.',
-  intro:'Três cartas não preveem nada. Elas colocam um padrão em linha do tempo: a raiz que ele tem na sua história, a cena em que ele aparece hoje e a direção que ele toma se você continuar respondendo do mesmo jeito. Na psicologia analítica, isso é olhar um complexo em movimento: onde ele foi formado, como ele se manifesta e o que ele está pedindo para ser integrado.',
+  tagline:'A tiragem mais usada do tarot: passado, presente e futuro de uma pergunta.',
+  quando:'Quando a pergunta é direta e você quer uma resposta rápida: como isso começou, como está e para onde vai. Serve para o estudo diário, para as perguntas do dia a dia e para abrir uma consulta.',
+  intro:'Três cartas em linha contam uma história com começo, meio e fim. A primeira mostra o que já aconteceu e ainda pesa na situação, a segunda mostra como as coisas estão agora e a terceira mostra o desfecho mais provável se nada mudar no caminho. É a base da leitura divinatória: quem lê bem três cartas lê qualquer tiragem maior.',
   grid:{cols:3,rows:1},
   positions:[
-    {n:1,label:'Raiz',col:1,row:1,sentido:'De onde esse padrão vem. A experiência, a crença ou a ferida que ensinou você a reagir desse jeito.',jung:'Complexo: núcleo emocional formado na história pessoal',perguntas:['Em que cena antiga eu reconheço essa carta?','O que eu aprendi ali que ainda uso hoje sem perceber?']},
-    {n:2,label:'Cena atual',col:2,row:1,sentido:'Como o padrão aparece agora. Não é a situação em si: é o jeito como você está dentro dela.',jung:'Atitude consciente: como o ego está lidando com o conflito',perguntas:['Onde, nesta semana, essa carta aconteceu de verdade?','Estou vendo a situação ou a minha reação a ela?']},
-    {n:3,label:'Direção',col:3,row:1,sentido:'Para onde o padrão aponta se nada mudar, e o que ele pede para ser integrado. Tendência, não sentença.',jung:'Função transcendente: o terceiro caminho que nasce quando o conflito é sustentado',perguntas:['Se eu não fizer nada diferente, que cena se repete?','O que esta carta pede que eu olhe de frente, e não que eu resolva?']}
+    {n:1,label:'Passado',col:1,row:1,sentido:'O que já aconteceu e trouxe a situação até aqui. A causa, a origem ou o fato que ainda influencia a pergunta.',dica:'Carta de origem: explica por que a situação está assim',perguntas:['Que fato do passado esta carta descreve?','Isso já terminou ou ainda influencia a situação?']},
+    {n:2,label:'Presente',col:2,row:1,sentido:'Como a situação está agora: as forças em jogo, o clima e o que a consulente tem nas mãos neste momento.',dica:'Carta do momento: mostra o que está em jogo hoje',perguntas:['O que está acontecendo agora, segundo esta carta?','Ela confirma o que foi contado ou mostra outra coisa?']},
+    {n:3,label:'Futuro',col:3,row:1,sentido:'O desfecho mais provável se as coisas seguirem como estão. Tendência, não sentença: mudou a atitude, muda o rumo.',dica:'Carta de desfecho: é a que responde a pergunta',perguntas:['Qual é a resposta desta carta para a pergunta?','O que dá para fazer para confirmar ou mudar esse rumo?']}
   ],
   metodo:[
-    'Formule a pergunta de quem está na mesa, nunca sobre quem não está. "Por que eu travo quando preciso falar" funciona; "o que ele sente por mim" não.',
-    'Embaralhe pensando na cena concreta. Padrão só vale se couber numa cena da vida real.',
-    'Vire as três e leia primeiro a imagem: o que os personagens estão fazendo, para onde olham, o que está no chão.',
-    'Leia cada posição com luz e sombra. A mesma carta na Raiz pode ser um recurso ou uma ferida.',
-    'Leia a linha inteira como uma frase: "Porque (1), hoje eu (2), e isso aponta para (3)".',
-    'Nomeie o padrão em uma frase sua. Tente dizer em uma frase. Se ainda não couber, dê mais tempo à leitura.',
-    'Registre nas anotações da carta que mais mexeu com você.'
+    'Formule uma pergunta clara, com assunto e prazo: "como fica meu trabalho nos próximos três meses?" rende mais do que "e o trabalho?".',
+    'Embaralhe pensando na pergunta e tire três cartas, da esquerda para a direita.',
+    'Leia primeiro a imagem: o que os personagens estão fazendo, para onde olham, o que está no chão. Para onde a figura do meio olha, a história pende.',
+    'Leia cada carta no lugar dela, direita ou invertida, usando a ficha: o sentido geral e a área da pergunta (amor, dinheiro ou espiritualidade).',
+    'Junte as três numa frase só: "Veio de (1), está em (2) e caminha para (3)".',
+    'Dê a resposta em uma frase. Se ainda não couber, dê mais tempo à leitura.',
+    'Registre a tiragem e volte depois para conferir o que se confirmou. É assim que se ganha segurança para prever.'
   ],
-  relacoes:['Posições 1 e 3: se forem muito parecidas, o padrão está em repetição e a cena atual (2) é só mais uma rodada.','Posições 1 e 2: cartas de naipes opostos (Paus e Copas, Ouros e Espadas) costumam mostrar um conflito entre o que foi aprendido e o que se vive agora.','Arcano Maior na posição 3: o padrão pede uma mudança de atitude, não uma mudança de cenário.'],
-  exemplo:'Pergunta: "por que eu adio toda conversa difícil?". Raiz: Cinco de Espadas (aprendi que discutir é perder). Cena atual: Dois de Espadas (fico em cima do muro para não escolher). Direção: A Justiça (o padrão pede responsabilidade pela própria posição, não uma vitória). O padrão em uma frase: "eu confundo conflito com guerra e me calo para não perder".'
+  relacoes:['Posições 1 e 3: cartas muito parecidas indicam situação que se repete. O futuro tende a reprisar o passado.','Posições 2 e 3: quando o naipe muda (de Copas para Espadas, de Ouros para Paus), o assunto muda de terreno no caminho: o que era sentimento vira conversa difícil, o que era dinheiro vira ação.','Arcano Maior na posição 3: desfecho forte, que não depende só da vontade de quem perguntou. Arcano Menor: desfecho do dia a dia, mais fácil de ajustar.'],
+  exemplo:'Pergunta: "como fica a conversa que preciso ter com a minha sócia?". Passado: Cinco de Espadas (uma briga antiga que deixou mágoa). Presente: Dois de Espadas (as duas evitando o assunto, decisão travada). Futuro: A Justiça (a conversa acontece e termina em acordo justo, com tudo às claras). A resposta em uma frase: "a conversa sai e termina em acordo, desde que seja objetiva".'
 },
 {
   id:'peladan', name:'Tiragem de Péladan', short:'Péladan', cards:5, area:'geral',
-  tagline:'Cinco cartas em cruz: o que ajuda, o que resiste, o conselho, a tendência e a síntese.',
-  quando:'Quando existe uma decisão ou um conflito claro e você quer ver as forças que puxam para cada lado. É a tiragem clássica para estudar um dilema sem reduzir a sim ou não.',
-  intro:'A tiragem de Péladan (ou tiragem em cruz) organiza um conflito em quatro forças e uma síntese. Para a leitura de padrão, a carta "a favor" mostra os recursos conscientes, a "contra" mostra o que resiste a partir da sombra, o "conselho" é a função transcendente, aquele terceiro caminho que só aparece quando você sustenta os dois lados, e o "resultado" é tendência, nunca sentença. A síntese no centro é o Self dizendo qual é a questão de verdade por trás da pergunta.',
+  tagline:'Cinco cartas em cruz: o que ajuda, o que atrapalha, o caminho, o resultado e a síntese.',
+  quando:'Quando existe uma pergunta objetiva ou uma decisão a tomar e você quer a resposta com os prós e os contras. É a tiragem clássica para perguntas do tipo "vai dar certo?".',
+  intro:'A tiragem de Péladan (ou tiragem em cruz) é uma das mais tradicionais do tarot francês. Ela responde a uma pergunta mostrando o que joga a favor, o que joga contra, o caminho que a situação toma e o resultado. A quinta carta, no centro, é a síntese: resume a resposta e mostra o que está de fato em jogo. O resultado é a tendência do momento da leitura, e o caminho mostra o que ainda dá para ajustar.',
   grid:{cols:3,rows:3},
   positions:[
-    {n:1,label:'A favor',col:1,row:2,sentido:'O que já trabalha a seu favor: recursos, atitudes e forças conscientes disponíveis agora.',jung:'Recursos do ego e função psicológica dominante',perguntas:['Que força minha esta carta nomeia?','Estou usando esse recurso ou só sei que ele existe?']},
-    {n:2,label:'Contra',col:3,row:2,sentido:'O que resiste. Quase sempre não é o mundo: é um pedaço seu que não quer mudar porque ganha algo com a situação.',jung:'Sombra: o que foi deixado de fora da identidade consciente',perguntas:['O que eu ganho mantendo as coisas como estão?','Que parte minha esta carta descreve e eu não gosto de admitir?']},
-    {n:3,label:'Conselho',col:2,row:1,sentido:'A atitude que o padrão pede. Não é ordem, é direção: o que precisa ser olhado, sustentado ou largado.',jung:'Função transcendente: o símbolo que une os opostos',perguntas:['Se eu levasse esta carta a sério por uma semana, o que faria diferente?','Ela pede ação, espera ou escuta?']},
-    {n:4,label:'Tendência',col:2,row:3,sentido:'Para onde o padrão inclina com a atitude de hoje. Serve para você escolher se quer confirmar ou mudar o rumo.',jung:'Teleologia da psique: o sentido para onde o processo aponta',perguntas:['Essa tendência me serve ou só me é familiar?','O que da posição 3 muda essa inclinação?']},
-    {n:5,label:'Síntese',col:2,row:2,sentido:'A questão real por trás da pergunta. Pode ser sorteada ou calculada: some os números das quatro cartas (se forem Arcanos Maiores) e reduza até 22 ou menos; 22 é O Louco.',jung:'Self: o centro que organiza o conflito inteiro',perguntas:['Qual era a pergunta de verdade?','O que essa carta tem a ver com as outras quatro juntas?']}
+    {n:1,label:'A favor',col:1,row:2,sentido:'O que ajuda: pessoas, circunstâncias e forças que empurram a situação para dar certo.',dica:'Afirmação: o lado do sim',perguntas:['O que ou quem esta carta mostra ajudando?','Essa ajuda já está em uso ou ainda precisa ser acionada?']},
+    {n:2,label:'Contra',col:3,row:2,sentido:'O que atrapalha: obstáculos, atrasos, pessoas ou atitudes que jogam contra o que foi perguntado.',dica:'Negação: o lado do não',perguntas:['Qual é o obstáculo que esta carta mostra?','Ele vem de fora ou de quem perguntou?']},
+    {n:3,label:'Caminho',col:2,row:1,sentido:'Como a situação se desenrola e o que fazer. É o conselho das cartas para chegar ao melhor resultado.',dica:'Discussão: o desenrolar e o conselho',perguntas:['Que atitude esta carta aconselha?','Ela pede ação, espera ou cautela?']},
+    {n:4,label:'Resultado',col:2,row:3,sentido:'A resposta: para onde a situação caminha se o conselho for seguido e nada de novo entrar na história.',dica:'Sentença: a resposta da pergunta',perguntas:['A carta responde sim, não ou depende?','O que da posição 3 muda esse resultado?']},
+    {n:5,label:'Síntese',col:2,row:2,sentido:'O resumo da leitura e o que está de fato em jogo. Pode ser sorteada ou calculada: some os números das quatro cartas (se forem Arcanos Maiores) e reduza até 22 ou menos; 22 é O Louco.',dica:'Síntese: o tom geral da resposta',perguntas:['Esta carta confirma o resultado ou pede cautela?','O que ela acrescenta que as outras quatro não disseram?']}
   ],
   metodo:[
-    'Escreva a pergunta como dilema seu: "aceito a proposta ou fico onde estou", nunca "vão me escolher?".',
+    'Escreva uma pergunta objetiva, com assunto e prazo: "a proposta de emprego dá certo até o meio do ano?".',
     'Tire as cartas 1 a 4 em cruz: esquerda, direita, cima, baixo.',
     'A síntese (5) pode ser a quinta carta sorteada ou a soma das quatro, quando forem Arcanos Maiores. Some os números, reduza até chegar a 22 ou menos (22 vale O Louco). No app, ao praticar, a quinta é sorteada e a soma aparece como curiosidade.',
-    'Leia o eixo horizontal (1 e 2) como a briga interna: o que ajuda contra o que resiste.',
-    'Leia o eixo vertical (3 e 4) como o caminho: o conselho e a inclinação.',
-    'Só então leia a síntese e pergunte: essa carta explica por que eu fiz a pergunta?',
-    'Feche com uma frase: "a questão não é X, é Y".'
+    'Leia o eixo horizontal (1 e 2) como a balança: o que pesa a favor contra o que pesa contra.',
+    'Leia o eixo vertical (3 e 4) como o caminho e a chegada: o conselho e o resultado.',
+    'Só então leia a síntese e confira: ela reforça o resultado ou pede cautela?',
+    'Feche com a resposta em uma frase: "sim, desde que…", "agora não, porque…", "depende de…".'
   ],
-  relacoes:['Posições 1 e 2: cartas da mesma família (dois Paus, duas cortesãs) indicam que o recurso e a resistência vêm da mesma função, e o conflito é de dosagem.','Posições 3 e 4: se o conselho é ativo (Cavaleiros, Paus, Mago) e a tendência é passiva (Quatros, Enforcado, Lua), o padrão pede movimento que você está evitando.','Síntese repetindo o naipe dominante: a pergunta é mesmo sobre aquela área; síntese de naipe ausente: você perguntou sobre uma coisa e a questão é outra.'],
-  exemplo:'Pergunta: "saio da clínica onde atendo ou abro meu espaço?". A favor: Rainha de Paus (autonomia já madura). Contra: Nove de Espadas (medo noturno de não dar conta). Conselho: A Temperança (transição em doses, não em salto). Tendência: Oito de Paus (movimento rápido quando começar). Síntese: O Eremita (a questão real é fazer o próprio caminho, não o lugar). Padrão: "eu já sou autônoma, só ainda não me autorizei".'
+  relacoes:['Posições 1 e 2: quando a carta a favor é mais forte (um Arcano Maior contra um Menor), a balança pende para o sim. O inverso pende para o não.','Posições 3 e 4: caminho ativo (Cavaleiros, Paus, Mago) com resultado parado (Quatros, Enforcado, Lua) indica demora, mesmo com esforço.','Síntese do mesmo naipe das outras: a resposta é mesmo sobre aquela área. Síntese de naipe ausente: existe outro assunto por trás da pergunta.'],
+  exemplo:'Pergunta: "abrir o meu próprio espaço de atendimento dá certo este ano?". A favor: Rainha de Paus (experiência e clientela que já confia). Contra: Nove de Espadas (medo e noites mal dormidas, mais do que obstáculo real). Caminho: A Temperança (transição aos poucos, sem largar tudo de uma vez). Resultado: Oito de Paus (movimento rápido assim que começar). Síntese: O Eremita (um caminho próprio, trilhado com calma). A resposta em uma frase: "sim, dá certo, se a mudança for gradual".'
 },
 {
   id:'celta', name:'Cruz Celta', short:'Cruz Celta', cards:10, area:'geral',
-  tagline:'Dez posições para mapear um padrão inteiro: consciente, inconsciente, passado, ambiente e direção.',
-  quando:'Quando o tema é grande, repetitivo e você quer o mapa completo: como se vê, como o ambiente devolve, o que vem do inconsciente, o que você espera e teme. Não é tiragem de rotina: é tiragem de estudo profundo.',
-  intro:'A Cruz Celta é a tiragem mais conhecida do Ocidente e, lida pela psicologia analítica, vira um mapa do aparelho psíquico diante de um tema. A cruz da esquerda mostra a dinâmica interna: o ego no centro, o complexo que o atravessa, a raiz inconsciente, o passado recente, a atitude consciente e a próxima cena. O bastão da direita mostra a relação com o mundo: como você se vê, como o ambiente devolve suas projeções, o par esperança e medo, e a direção do processo.',
+  tagline:'Dez posições para ler uma situação inteira: presente, obstáculo, passado, futuro, ambiente e resultado.',
+  quando:'Quando o assunto é grande e você quer a leitura completa: o que está acontecendo, o que trava, de onde vem, para onde vai, quem influencia e como termina. Não é tiragem de rotina: é tiragem de consulta.',
+  intro:'A Cruz Celta é a tiragem mais conhecida do Ocidente. A cruz da esquerda mostra a situação: o presente no centro, o obstáculo que o atravessa, a base, o passado recente, o que pode acontecer e o futuro próximo. O bastão da direita mostra quem pergunta e o que está em volta: a atitude da consulente, o ambiente, as esperanças e os medos e, no topo, o resultado. Lida na ordem, ela conta a história inteira de uma pergunta.',
   grid:{cols:4,rows:4},
   positions:[
-    {n:1,label:'Situação',col:2,row:2,sentido:'Onde você está dentro do tema. O ego no centro da cena.',jung:'Ego: o centro da consciência',perguntas:['Esta carta sou eu dentro do tema ou é o tema em si?']},
-    {n:2,label:'O que atravessa',col:2,row:2,cross:true,sentido:'O que corta a situação: o conflito, o complexo ativado, o que você sente como obstáculo. Lida sempre na posição normal.',jung:'Complexo ativado: a carga emocional que toma o ego',perguntas:['Isso atravessa a situação ou atravessa a mim?','O que acontece com meu corpo quando esse tema aparece?']},
-    {n:3,label:'Raiz',col:2,row:3,sentido:'O fundamento inconsciente. O que sustenta o padrão sem que você veja.',jung:'Inconsciente pessoal: o material reprimido ou esquecido',perguntas:['O que eu não quero saber sobre a origem disso?']},
-    {n:4,label:'Passado recente',col:1,row:2,sentido:'O que acabou de acontecer e ainda pesa. A cena anterior a esta.',jung:'Causalidade: o que condiciona o momento',perguntas:['O que eu ainda estou carregando daquela cena?']},
-    {n:5,label:'Consciente',col:2,row:1,sentido:'O que você pensa sobre o tema, o que diria em voz alta, a versão oficial.',jung:'Persona: a face que a consciência apresenta',perguntas:['Essa versão é inteira ou é a que eu conto?']},
-    {n:6,label:'Próxima cena',col:3,row:2,sentido:'A cena que vem a seguir se a atitude continuar. Curto prazo, tendência.',jung:'Finalidade: para onde o processo se move',perguntas:['Eu reconheço essa próxima cena? Ela já aconteceu antes?']},
-    {n:7,label:'Como me vejo',col:4,row:4,sentido:'A imagem que você faz de si no tema. Compare com a posição 1.',jung:'Autoimagem do ego e inflação ou deflação',perguntas:['Essa imagem me engrandece, me diminui ou me descreve?']},
-    {n:8,label:'O que o ambiente devolve',col:4,row:3,sentido:'Como as pessoas e o contexto respondem a você. Não é o que eles pensam: é o que você projeta e recebe de volta.',jung:'Projeção: o que vejo fora porque não vejo dentro',perguntas:['O que eu digo que os outros fazem comigo e que eu também faço?']},
-    {n:9,label:'Esperança e medo',col:4,row:2,sentido:'O que você mais deseja e mais teme, que no fundo é a mesma coisa vista de dois lados.',jung:'Par de opostos: enantiodromia, tudo vira seu contrário',perguntas:['Qual é a esperança desta carta? E qual é o medo? São a mesma cena?']},
-    {n:10,label:'Direção',col:4,row:1,sentido:'Síntese do mapa. Para onde o processo inteiro aponta e o que ele pede de integração.',jung:'Individuação: o movimento de tornar-se inteira',perguntas:['O que o mapa inteiro pede que eu integre, e não que eu conserte?']}
+    {n:1,label:'Situação',col:2,row:2,sentido:'O presente. Como a questão está neste momento e o que está no centro dela.',dica:'Carta central: o assunto da leitura',perguntas:['O que esta carta mostra sobre o momento atual?']},
+    {n:2,label:'Obstáculo',col:2,row:2,cross:true,sentido:'O que cruza o caminho: o desafio, o atraso ou a força contrária. Lida sempre na posição normal.',dica:'Carta cruzada: o que precisa ser vencido',perguntas:['Qual é o obstáculo imediato?','Ele vem de uma pessoa, de uma circunstância ou de quem perguntou?']},
+    {n:3,label:'Base',col:2,row:3,sentido:'O fundamento da situação. A causa mais antiga, o que sustenta tudo por baixo e nem sempre é dito.',dica:'Raiz da questão: a causa',perguntas:['O que está na origem dessa história?']},
+    {n:4,label:'Passado recente',col:1,row:2,sentido:'O que acabou de acontecer e ainda pesa. O fato anterior a esta leitura, que já está indo embora.',dica:'O que está saindo de cena',perguntas:['Que acontecimento recente esta carta descreve?']},
+    {n:5,label:'O que pode acontecer',col:2,row:1,sentido:'O melhor que a situação pode alcançar: a possibilidade aberta, o objetivo, o que está ao alcance sem estar garantido.',dica:'Coroa: o possível',perguntas:['O que esta carta mostra como possibilidade?','O que falta para ela se realizar?']},
+    {n:6,label:'Futuro próximo',col:3,row:2,sentido:'O que vem a seguir, nas próximas semanas. A próxima etapa da história, não o fim dela.',dica:'O que está entrando em cena',perguntas:['Que acontecimento esta carta anuncia para breve?']},
+    {n:7,label:'A consulente',col:4,row:4,sentido:'Como quem pergunta está dentro da situação: a atitude, a postura e o que ela mesma traz para a história.',dica:'A atitude de quem pergunta',perguntas:['Essa postura ajuda ou atrapalha o resultado?']},
+    {n:8,label:'O ambiente',col:4,row:3,sentido:'As pessoas e as circunstâncias em volta: família, trabalho, a outra parte. Como o entorno influencia a questão.',dica:'As influências de fora',perguntas:['Quem ou o que em volta pesa nessa história?','Essa influência é a favor ou contra?']},
+    {n:9,label:'Esperanças e medos',col:4,row:2,sentido:'O que a consulente mais deseja e mais teme no assunto. Muitas vezes é a mesma coisa vista de dois lados.',dica:'O que ela espera e teme',perguntas:['Qual é a esperança desta carta? E qual é o medo?']},
+    {n:10,label:'Resultado',col:4,row:1,sentido:'O desfecho. Para onde a situação inteira caminha se tudo seguir como as outras nove cartas mostram.',dica:'A resposta final da leitura',perguntas:['Qual é a resposta da tiragem?','Que carta do mapa pode mudar esse desfecho?']}
   ],
   metodo:[
-    'Formule um tema seu, amplo, que se repete: "minha relação com trabalho", "meu jeito de amar".',
+    'Formule um assunto amplo e um prazo: "minha vida profissional nos próximos seis meses", "o rumo desse relacionamento".',
     'Tire as cartas 1 a 6 em cruz: centro, a que atravessa (deitada sobre a primeira), base, esquerda, topo, direita.',
     'Tire as cartas 7 a 10 em coluna à direita, de baixo para cima.',
-    'Leia o centro primeiro (1 e 2): quem sou eu aqui e o que me atravessa.',
-    'Leia o eixo vertical da cruz (3 e 5): o que está embaixo e o que está em cima, inconsciente e consciente. A distância entre eles é a medida da sua cegueira no tema.',
-    'Leia o eixo horizontal (4 e 6): de onde venho e para onde a cena anda.',
-    'Leia o bastão (7 a 10) como relação com o mundo: autoimagem, projeção, opostos, direção.',
-    'Compare 1 com 7 e 5 com 8. Ali está o padrão.',
-    'Escreva em uma frase e registre.'
+    'Leia o centro primeiro (1 e 2): o que está acontecendo e o que trava.',
+    'Leia o eixo vertical da cruz (3 e 5): a causa embaixo e a possibilidade em cima. É o tamanho do caminho a percorrer.',
+    'Leia o eixo horizontal (4 e 6) como a linha do tempo: o que sai de cena e o que entra.',
+    'Leia o bastão (7 a 10) de baixo para cima: quem pergunta, quem está em volta, o que se espera e como termina.',
+    'Compare 5 com 10 e 6 com 10. Ali está a resposta.',
+    'Dê a resposta em uma frase e registre.'
   ],
-  relacoes:['Posições 1 e 7: se forem opostas, você se vê diferente do que está vivendo. Esse é o primeiro trabalho.','Posições 3 e 5: Arcano Maior na raiz e carta de corte no consciente indicam um padrão antigo que a versão oficial não dá conta de explicar.','Posições 5 e 8: o que você pensa e o que o ambiente devolve. Quando combinam, o padrão está sendo confirmado por fora; quando chocam, há projeção forte.','Posições 6 e 10: próxima cena e direção. Se divergem, o curto prazo é só mais uma rodada do padrão antes de virar.'],
-  exemplo:'Tema: "meu jeito de amar". Centro: Rainha de Copas atravessada por Oito de Espadas (eu cuido, mas me sinto presa). Raiz: Cinco de Copas (luto antigo). Consciente: Dez de Copas (a versão oficial é família feliz). Como me vejo: Força. Ambiente devolve: Sete de Espadas (eu digo que me enganam; eu também me escondo). Esperança e medo: Os Enamorados. Direção: A Estrela. Padrão: "eu cuido para não precisar; o mapa pede que eu peça".'
+  relacoes:['Posições 5 e 10: quando o possível e o resultado combinam, o melhor cenário se realiza. Quando chocam, a possibilidade existe, mas o rumo atual não leva até ela.','Posições 6 e 10: futuro próximo e resultado. Se divergem, o que vem agora é só uma etapa, e a história ainda vira.','Posições 7 e 8: a consulente e o ambiente. Cartas em conflito mostram alguém remando contra o entorno; cartas em acordo mostram apoio.','Posições 2 e 9: quando o obstáculo e o medo se parecem, o que trava a situação é o próprio receio.','Muitos Arcanos Maiores na tiragem: fase importante, com acontecimentos que não dependem só de quem pergunta.'],
+  exemplo:'Assunto: "o rumo do meu relacionamento neste ano". Situação: Rainha de Copas atravessada por Oito de Espadas (muito afeto, mas uma das partes se sente presa). Base: Cinco de Copas (uma perda antiga que nunca foi conversada). Passado recente: Quatro de Copas (fase de desânimo). O que pode acontecer: Dez de Copas (vida em família, se houver acordo). Futuro próximo: Cavaleiro de Copas (um gesto de aproximação). A consulente: Força. O ambiente: Sete de Espadas (alguém em volta fala demais). Esperanças e medos: Os Enamorados. Resultado: A Estrela. A resposta em uma frase: "a relação se renova, depois de uma conversa que vem sendo adiada".'
 },
 {
   id:'ferradura', name:'Ferradura Financeira', short:'Ferradura', cards:7, area:'financeiro',
-  tagline:'Sete cartas em arco para ler o padrão de relação com dinheiro, trabalho e recursos.',
-  quando:'Quando o tema é dinheiro, trabalho ou recurso e você quer entender o padrão, não adivinhar o saldo. Tarot não prevê dinheiro certo, cara. Ele mostra como você se relaciona com o que tem, com o que falta e com o que faz para dar conta.',
-  intro:'A ferradura é um arco de sete cartas que vai da história à tendência. Adaptada à psicologia analítica, ela lê o complexo financeiro: o que você aprendeu em casa sobre falta e abundância, o que não vê sobre o próprio comportamento com recursos, o obstáculo concreto e a atitude que o padrão pede. A sétima carta é tendência do padrão, não promessa de resultado. Nenhuma carta aqui garante entrada de dinheiro, e quem promete isso não está lendo tarot.',
+  tagline:'Sete cartas em arco para ler dinheiro, trabalho e negócios: de onde vem, o que trava e como termina.',
+  quando:'Quando a pergunta é sobre dinheiro, emprego, negócio, compra ou dívida e você quer ver o caminho inteiro. O resultado é tendência, não extrato bancário: nenhuma carta garante dinheiro na conta, cara.',
+  intro:'A ferradura é um arco de sete cartas que vai do passado ao resultado. Lida para a vida financeira, ela mostra como a situação chegou até aqui, como está, o que corre por baixo sem ninguém ver, o que trava, quem influencia, o que as cartas aconselham e para onde o dinheiro caminha. A sexta carta é a mais importante depois do resultado: é ela que diz o que fazer para o desfecho ser o melhor possível.',
   grid:{cols:5,rows:3},
   positions:[
-    {n:1,label:'Minha história com dinheiro',col:1,row:1,sentido:'O que você aprendeu sobre recurso, falta e merecimento. A cena de origem do padrão financeiro.',jung:'Complexo familiar: a herança psíquica sobre o material',perguntas:['Que frase sobre dinheiro eu ouvi em casa e repito até hoje?','Esta carta é a frase ou é a reação a ela?']},
-    {n:2,label:'Como estou hoje',col:1,row:2,sentido:'Sua atitude atual diante do material: como ganha, gasta, guarda, pede, cobra.',jung:'Atitude consciente diante da função sensação (o concreto)',perguntas:['Esta carta descreve minha conta ou meu comportamento com ela?']},
-    {n:3,label:'O que não vejo',col:2,row:3,sentido:'A sombra financeira. O comportamento que você não enxerga: sabotagem, culpa, grandiosidade, medo de cobrar, gasto para compensar.',jung:'Sombra: o que você faz com dinheiro e não admite',perguntas:['Em que momento do mês esta carta aparece sem eu perceber?','O que eu compro, dou ou evito para não sentir?']},
-    {n:4,label:'Obstáculo concreto',col:3,row:3,sentido:'O que de fato trava hoje: uma dívida, uma habilidade que falta, um preço que você não sustenta, uma conversa não feita.',jung:'Realidade externa: o teste de realidade do ego',perguntas:['Esse obstáculo é do mundo ou é a minha sombra agindo no mundo?']},
-    {n:5,label:'Como me posiciono diante dos outros',col:4,row:3,sentido:'Como você se coloca em sócio, cliente, família e chefia quando o assunto é dinheiro. Não é o que eles fazem: é o que você faz na frente deles.',jung:'Persona financeira e projeção nas relações de troca',perguntas:['Eu cobro o que vale ou cobro o que não incomoda?','O que eu digo que os outros fazem com meu dinheiro e também faço?']},
-    {n:6,label:'Atitude que o padrão pede',col:5,row:2,sentido:'O conselho. A mudança de atitude, não de sorte: organizar, cobrar, parar, pedir ajuda, aprender.',jung:'Função transcendente aplicada ao concreto',perguntas:['Qual é a ação mais chata e mais real que esta carta pede?']},
-    {n:7,label:'Tendência do padrão',col:5,row:1,sentido:'Para onde a relação com o recurso inclina se a atitude continuar. Tendência, não extrato bancário.',jung:'Finalidade do processo: o que o padrão quer ensinar',perguntas:['Essa tendência me serve? O que da posição 6 muda esse rumo?']}
+    {n:1,label:'Passado financeiro',col:1,row:1,sentido:'Como a situação chegou até aqui: decisões, ganhos, perdas e hábitos que explicam o momento atual.',dica:'A origem da situação',perguntas:['Que fato ou decisão do passado esta carta descreve?','Isso ainda pesa no bolso de hoje?']},
+    {n:2,label:'Situação atual',col:1,row:2,sentido:'Como o dinheiro e o trabalho estão agora: entradas, saídas, estabilidade ou aperto.',dica:'O retrato de hoje',perguntas:['O que esta carta mostra sobre o momento financeiro?']},
+    {n:3,label:'O que está oculto',col:2,row:3,sentido:'O que corre por baixo e ainda não apareceu: uma oportunidade que não foi vista, um gasto escondido, uma informação que falta.',dica:'O que ainda não foi visto',perguntas:['O que esta carta revela que não estava na conta?','É oportunidade ou é risco?']},
+    {n:4,label:'Obstáculo',col:3,row:3,sentido:'O que trava: uma dívida, um atraso, uma concorrência, uma habilidade que falta, uma conversa não feita.',dica:'O que trava o dinheiro',perguntas:['Qual é o obstáculo concreto?','Ele se resolve com ação, com tempo ou com ajuda?']},
+    {n:5,label:'Pessoas e ambiente',col:4,row:3,sentido:'Quem influencia a situação: sócio, cliente, chefe, família, mercado. Mostra se o entorno ajuda ou atrapalha.',dica:'Quem pesa na história',perguntas:['Que pessoa ou circunstância esta carta descreve?','Dá para contar com ela?']},
+    {n:6,label:'Conselho',col:5,row:2,sentido:'O que fazer. A atitude que as cartas indicam para o melhor resultado: organizar, cobrar, esperar, investir, cortar, pedir ajuda.',dica:'O que as cartas aconselham',perguntas:['Qual é a ação mais concreta que esta carta pede?']},
+    {n:7,label:'Resultado',col:5,row:1,sentido:'Para onde a situação financeira caminha se o conselho for seguido. Tendência, não extrato bancário.',dica:'A resposta da pergunta',perguntas:['A carta mostra ganho, perda, demora ou estabilidade?','O que da posição 6 confirma ou muda esse rumo?']}
   ],
   metodo:[
-    'Pergunte sobre o seu padrão, não sobre o resultado: "como eu me relaciono com cobrar", nunca "vou ganhar mais este mês?".',
+    'Faça uma pergunta com assunto e prazo: "como ficam as minhas finanças até o fim do ano?", "esse negócio vale a pena?".',
     'Disponha as sete cartas em U: duas descendo à esquerda (1 e 2), três na base (3, 4 e 5), duas subindo à direita (6 e 7).',
     'Leia a descida (1 e 2) como a história: de onde vem e como está.',
-    'Leia a base (3, 4 e 5) como o fundo do poço: o que não vê, o obstáculo concreto e como se posiciona diante dos outros. Confira se o obstáculo existe de verdade ou se é a sombra disfarçada.',
-    'Leia a subida (6 e 7) como a saída: o que o padrão pede e para onde inclina.',
-    'Compare 1 com 7: se a tendência repete a história, o padrão ainda não foi tocado.',
-    'Escreva uma ação concreta a partir da posição 6 e registre.'
+    'Leia a base (3, 4 e 5) como o que precisa ser enfrentado: o que está oculto, o obstáculo e as pessoas envolvidas.',
+    'Leia a subida (6 e 7) como a saída: o conselho e o resultado.',
+    'Compare 1 com 7: se o resultado repete o passado, a situação ainda não mudou de rumo.',
+    'Feche com a resposta em uma frase e uma ação concreta tirada da posição 6.'
   ],
-  relacoes:['Posições 1 e 3: a herança e a sombra. Quase sempre a sombra é a frase da infância virada ao contrário (quem ouviu "dinheiro não dá em árvore" pode gastar por rebeldia).','Posições 3 e 5: o que não vejo e como me posiciono. É aqui que aparece o preço baixo, o calote aceito, o favor que não devia ser de graça.','Posições 4 e 6: obstáculo e atitude. Se a atitude pedida não encosta no obstáculo, releia o obstáculo: ele pode ser desculpa.','Ouros ausentes numa tiragem financeira: o tema não é dinheiro, é valor próprio.'],
-  exemplo:'Pergunta: "por que eu não consigo cobrar o que vale meu atendimento?". História: Seis de Ouros (aprendi que receber é dever favor). Hoje: Valete de Ouros (ainda estudando, nunca pronta). Não vejo: Rainha de Copas invertida (dou para ser amada). Obstáculo: Quatro de Ouros (medo de perder quem já paga pouco). Diante dos outros: Oito de Espadas. Atitude: O Imperador (tabela, contrato, limite). Tendência: Dez de Paus se nada mudar. Padrão: "eu troco preço por afeto".'
+  relacoes:['Posições 3 e 4: o oculto e o obstáculo. Quando combinam, o que trava ainda nem foi percebido.','Posições 4 e 6: obstáculo e conselho. Se o conselho não encosta no obstáculo, releia: o problema pode ser outro.','Posições 5 e 7: quando as pessoas em volta e o resultado são do mesmo naipe, o desfecho depende de alguém.','Muitos Ouros: o assunto é mesmo dinheiro e trabalho. Ouros ausentes numa tiragem financeira: a questão por trás é outra (Copas, afeto; Espadas, conflito; Paus, vontade).'],
+  exemplo:'Pergunta: "consigo aumentar o preço do meu atendimento sem perder clientes?". Passado: Seis de Ouros (sempre deu desconto e fez favor). Atual: Valete de Ouros (ainda cobrando como iniciante). Oculto: Rainha de Copas invertida (medo de desagradar pesa mais que a conta). Obstáculo: Quatro de Ouros (receio de perder quem já paga pouco). Pessoas: Oito de Espadas (clientes acostumados ao preço antigo). Conselho: O Imperador (tabela, contrato e limite). Resultado: Nove de Ouros (renda mais estável). A resposta em uma frase: "sim, com tabela clara; alguns clientes saem e os que ficam sustentam o novo preço".'
 },
 {
   id:'afrodite', name:'Templo de Afrodite', short:'Afrodite', cards:7, area:'amor',
-  tagline:'Sete posições em forma de templo para ler o seu padrão amoroso, sem ler o outro.',
-  quando:'Quando o tema é vínculo afetivo e você quer entender o seu padrão, não o que o outro sente. Serve para relação atual, término recente ou aquele jeito de amar que se repete com pessoas diferentes.',
-  intro:'Afrodite não é a deusa de um namorado específico: é o arquétipo do desejo, da atração e do vínculo. Este templo tem sete posições e todas apontam para você. Mesmo quando a pergunta nasce sobre a outra pessoa, a carta responde sobre a sua parte: o que você projeta, o que busca completar, o que evita em si e o que esse vínculo repete. Na psicologia analítica, amor é o lugar onde anima e animus são projetados com mais força, e por isso é onde dá para ver o padrão com mais clareza. Pergunta sobre o outro volta pra quem perguntou.',
+  tagline:'Sete cartas em forma de templo para ler uma relação: o que cada um pensa, sente e quer, e para onde ela vai.',
+  quando:'Quando a pergunta é sobre amor: uma relação em andamento, um começo, um afastamento ou uma volta. É a tiragem clássica para ver os dois lados da história.',
+  intro:'O Templo de Afrodite coloca os dois lados de uma relação frente a frente. A coluna da esquerda é de quem pergunta e a da direita é da outra pessoa. Cada linha lê um plano: o pensamento, o sentimento e o desejo. No topo, a sétima carta mostra para onde a relação caminha. A leitura mostra como cada um está na relação hoje. Ela orienta, mas não substitui a conversa entre os dois.',
   grid:{cols:3,rows:4},
   positions:[
-    {n:7,label:'Síntese: o que esse amor ensina',col:2,row:1,sentido:'O frontão do templo. O que esse vínculo (ou essa repetição) está ensinando sobre o seu padrão de amar.',jung:'Self: o sentido do encontro para a individuação',perguntas:['Se esse amor fosse uma aula, qual seria o tema?']},
-    {n:1,label:'Eu no vínculo',col:1,row:2,sentido:'Como você se apresenta quando ama: a face que mostra, o papel que assume.',jung:'Persona afetiva',perguntas:['Que personagem eu viro quando gosto de alguém?','Essa face é inteira ou é a que dá menos medo?']},
-    {n:2,label:'O que projeto no outro',col:3,row:2,sentido:'O que você enxerga na pessoa que, na verdade, é um pedaço seu ainda não vivido. Fascínio e irritação são as duas faces da mesma projeção.',jung:'Anima/animus: a imagem interna do outro projetada',perguntas:['O que mais me encanta nessa pessoa? E o que mais me irrita? Onde isso existe em mim?']},
-    {n:3,label:'O que me atrai',col:1,row:3,sentido:'O que você busca completar através do vínculo: a qualidade que sente que falta e vai buscar fora.',jung:'Compensação: a psique busca fora o que não desenvolveu dentro',perguntas:['O que eu quero que essa pessoa seja por mim?']},
-    {n:4,label:'O que me afasta',col:3,row:3,sentido:'O que você evita, recusa ou sabota no vínculo. Costuma ser a parte sua que você não quer encontrar no espelho.',jung:'Sombra pessoal no vínculo',perguntas:['Do que eu fujo quando a relação aprofunda?','Que defeito do outro eu reconheço em mim e nego?']},
-    {n:5,label:'A sombra do vínculo',col:1,row:4,sentido:'O que a dupla repete junto: a dança que os dois conhecem, a briga que volta, o silêncio combinado.',jung:'Padrão relacional: o complexo compartilhado',perguntas:['Qual é a cena que já aconteceu três vezes?','Qual é o meu passo nessa dança?']},
-    {n:6,label:'O que o vínculo pede de mim',col:3,row:4,sentido:'A atitude que o padrão pede. Nunca é "mudar o outro": é o que você precisa integrar, dizer, sustentar ou largar.',jung:'Função transcendente: integrar a projeção',perguntas:['O que eu posso retirar de projeção e assumir como meu?']}
+    {n:7,label:'Futuro: para onde a relação vai',col:2,row:1,sentido:'O frontão do templo. O rumo da relação se os dois seguirem como as seis cartas mostram.',dica:'A resposta da leitura',perguntas:['A carta mostra união, afastamento, espera ou recomeço?','Que carta de baixo explica esse rumo?']},
+    {n:1,label:'O que você pensa',col:1,row:2,sentido:'O plano mental de quem pergunta: o que ela acha da relação, o que planeja e o que diz para si mesma.',dica:'Você, no plano da razão',perguntas:['O que esta carta mostra sobre as suas ideias a respeito da relação?']},
+    {n:2,label:'O que a pessoa pensa',col:3,row:2,sentido:'O plano mental da outra pessoa: como ela vê a relação, o que planeja e o que a preocupa.',dica:'A outra pessoa, no plano da razão',perguntas:['Como a outra pessoa está pensando nessa relação?','Combina com o que ela diz?']},
+    {n:3,label:'O que você sente',col:1,row:3,sentido:'O plano do coração de quem pergunta: o sentimento verdadeiro, mesmo quando é diferente do que ela pensa.',dica:'Você, no plano do sentimento',perguntas:['O que você sente de fato, segundo esta carta?']},
+    {n:4,label:'O que a pessoa sente',col:3,row:3,sentido:'O plano do coração da outra pessoa: o sentimento que ela tem hoje, declarado ou não.',dica:'A outra pessoa, no plano do sentimento',perguntas:['Que sentimento esta carta mostra?','Ele está sendo demonstrado ou guardado?']},
+    {n:5,label:'O que você quer',col:1,row:4,sentido:'O plano do desejo de quem pergunta: a atração, o que ela busca na prática e o que está disposta a fazer.',dica:'Você, no plano do desejo e da ação',perguntas:['O que você quer dessa relação, de verdade?']},
+    {n:6,label:'O que a pessoa quer',col:3,row:4,sentido:'O plano do desejo da outra pessoa: a atração e o que ela pretende fazer com a relação.',dica:'A outra pessoa, no plano do desejo e da ação',perguntas:['O que a outra pessoa quer e está disposta a fazer?']}
   ],
   metodo:[
-    'Formule a pergunta sobre o seu padrão: "o que eu repito nas minhas relações", "o que eu estou projetando nele". Se a pergunta começar com "ele" ou "ela", reescreva até começar com "eu".',
-    'Monte o templo: a síntese (7) no topo, depois duas colunas de cima para baixo: 1 e 2, 3 e 4, 5 e 6.',
-    'Leia a coluna da esquerda (1, 3, 5) como o seu lado consciente do vínculo: como me apresento, o que busco, o que repito.',
-    'Leia a coluna da direita (2, 4, 6) como o lado inconsciente: o que projeto, o que evito, o que preciso integrar.',
-    'Leia cada linha como um par: 1 e 2 (eu e minha projeção), 3 e 4 (atração e recusa), 5 e 6 (repetição e saída).',
-    'Só no fim leia o frontão (7): o que esse amor ensina.',
-    'Escreva uma frase que comece com "eu" e registre. Nada de "ele precisa".'
+    'Faça a pergunta pensando na relação e na pessoa: "como está a minha relação com ele?", "essa história tem futuro?".',
+    'Monte o templo: o futuro (7) no topo, depois duas colunas de cima para baixo: 1 e 2, 3 e 4, 5 e 6.',
+    'Leia a coluna da esquerda (1, 3, 5): o que você pensa, sente e quer.',
+    'Leia a coluna da direita (2, 4, 6): o que a outra pessoa pensa, sente e quer.',
+    'Leia cada linha como um par: 1 e 2 (as ideias), 3 e 4 (os sentimentos), 5 e 6 (os desejos). Onde as cartas combinam, há sintonia; onde chocam, está o nó da relação.',
+    'Só no fim leia o frontão (7): para onde a relação vai.',
+    'Dê a resposta em uma frase e registre para conferir depois.'
   ],
-  relacoes:['Posições 2 e 3: o que projeto e o que me atrai costumam ser a mesma qualidade, vista como dele e como falta minha.','Posições 2 e 4: fascínio e recusa na mesma carta ou na mesma família indicam projeção intensa: o que encanta e o que afasta são a mesma coisa.','Posições 1 e 5: se a persona afetiva e a sombra do vínculo combinam, é o personagem que você faz que mantém a dança.','Cortesãs em 2: a projeção tem rosto de pessoa concreta (pai, mãe, ex). Vale perguntar de quem é esse rosto.'],
-  exemplo:'Pergunta: "o que eu repito com homens indisponíveis?". Eu no vínculo: A Imperatriz (nutro). Projeto: Cavaleiro de Paus (vejo neles a liberdade que não me dou). Atrai: O Louco. Afasta: Quatro de Copas (recuso o que está disponível). Sombra do vínculo: Sete de Copas (a dupla vive de promessa). Pede: A Imperatriz invertida, lida como "nutrir a mim". Síntese: A Estrela. Padrão: "eu escolho quem foge para não ter que ficar".'
+  relacoes:['Posições 3 e 4: os sentimentos. Cartas de Copas dos dois lados indicam afeto correspondido; Copas de um lado e Espadas do outro indicam um que sente e outro que se defende.','Posições 2 e 4: quando o que a pessoa pensa e o que ela sente são opostos, ela mesma está dividida, e a resposta demora.','Posições 5 e 6: desejos parecidos sustentam a relação mesmo com ideias diferentes; desejos opostos pesam mais que o sentimento.','Cartas da corte na coluna da direita: descrevem o jeito da pessoa ou apontam uma terceira pessoa na história. Confira com as cartas vizinhas.','Arcano Maior no frontão (7): rumo forte, que marca a vida dos dois. Arcano Menor: fase da relação, que ainda pode mudar.'],
+  exemplo:'Pergunta: "ele e eu temos futuro depois desse afastamento?". Você pensa: A Imperatriz (quer construir e cuidar). Ele pensa: Cavaleiro de Paus (cabeça em viagem, trabalho e liberdade). Você sente: Dois de Copas (afeto verdadeiro). Ele sente: Quatro de Copas (carinho, mas desanimado e fechado). Você quer: Dez de Copas (vida a dois). Ele quer: O Louco (leveza, sem plano fechado). Futuro: A Estrela. A resposta em uma frase: "há sentimento dos dois lados e a relação pode se renovar, mas no ritmo dele, sem cobrança de plano agora".'
 },
 {
   id:'mandala', name:'Mandala Astrológica', short:'Mandala', cards:13, area:'geral', layout:'wheel',
-  tagline:'Doze casas em círculo e o Self no centro: um retrato do padrão em cada área da vida num período.',
-  quando:'Em virada de ano, de semestre ou de mês, quando você quer um retrato de todas as áreas de uma vez e escolher onde o padrão pede trabalho. Não é previsão de doze meses: é mapa de atenção.',
-  intro:'A mandala usa as doze casas da astrologia como doze áreas da vida e coloca uma décima terceira carta no centro. Para Jung, a mandala é a imagem do Self, o centro que organiza a totalidade da psique, e desenhá-la é um ato de ordenação interna. Aqui você não lê "o que vai acontecer em cada mês": lê que padrão está ativo em cada área no período escolhido e qual delas pede trabalho. O centro responde o que organiza tudo isso.',
+  tagline:'Doze casas em círculo e uma carta no centro: a previsão de cada área da vida num período.',
+  quando:'Em virada de ano, de semestre ou de mês, ou no aniversário, quando você quer a previsão de todas as áreas de uma vez: amor, dinheiro, trabalho, família, saúde do dia a dia e espiritualidade.',
+  intro:'A mandala usa as doze casas da astrologia como doze áreas da vida e coloca uma décima terceira carta no centro. Cada casa mostra o que o período escolhido traz para aquela área, e o centro dá o tom do período inteiro. É a tiragem tradicional de previsão para o ano, o semestre ou o mês. Leia como tendência: a carta mostra o clima de cada área, e você escolhe onde agir.',
   grid:{cols:5,rows:5},
   variantes:[
-    {id:'anual',label:'Anual',texto:'Horizonte de um ciclo inteiro. Cada casa mostra o padrão de fundo daquela área ao longo do ano: o tema que vai aparecer de formas diferentes, em cenas diferentes. Leia o centro como o eixo do ano. Boa para fazer na virada do ano ou no aniversário, e voltar a cada três meses para conferir onde o padrão apareceu.'},
-    {id:'semestral',label:'Semestral',texto:'Horizonte de seis meses. O foco deixa de ser o tema de fundo e passa a ser o movimento: em que áreas o padrão está mudando de fase e em quais está parado. Compare com a mandala anual, se tiver: a casa que mudou de naipe é onde o processo andou.'},
-    {id:'mensal',label:'Mensal',texto:'Horizonte curto. As doze casas viram áreas de atenção do mês, não acontecimentos. Escolha as duas ou três casas com Arcanos Maiores ou cartas de corte e trabalhe só nelas: um mês não dá conta de doze frentes. O centro é a atitude do mês.'}
+    {id:'anual',label:'Anual',texto:'Previsão de um ciclo inteiro. Cada casa mostra o tema que acompanha aquela área ao longo do ano. Leia o centro como a carta do ano. Boa para fazer na virada do ano ou no aniversário, e para voltar a cada três meses e conferir o que se confirmou.'},
+    {id:'semestral',label:'Semestral',texto:'Previsão de seis meses. O foco passa a ser o movimento: em que áreas as coisas andam e em quais ficam paradas. Compare com a mandala anual, se tiver: a casa que mudou de naipe é onde a situação andou.'},
+    {id:'mensal',label:'Mensal',texto:'Previsão curta. As doze casas mostram o clima do mês em cada área. Dê atenção às duas ou três casas com Arcanos Maiores ou cartas da corte: é ali que o mês se decide. O centro é o conselho do mês.'}
   ],
   positions:[
-    {n:1,label:'Casa 1 · Identidade',sentido:'Como você se apresenta e se afirma no período. A persona em uso.',jung:'Persona e ego',perguntas:['Que face eu estou usando para entrar neste período?']},
-    {n:2,label:'Casa 2 · Valores e recursos',sentido:'Sua relação com o que tem: dinheiro, talentos, autoestima material.',jung:'Valor próprio e função sensação',perguntas:['O que eu considero meu e cuido como tal?']},
-    {n:3,label:'Casa 3 · Mente e comunicação',sentido:'Como você pensa, fala, aprende e troca no cotidiano.',jung:'Função pensamento e trocas próximas',perguntas:['Qual é o padrão da minha conversa interna agora?']},
-    {n:4,label:'Casa 4 · Raiz e casa interna',sentido:'Família, origem, o lar de dentro. O que sustenta ou pesa por baixo.',jung:'Complexo materno/paterno e inconsciente pessoal',perguntas:['O que da minha origem está ativo neste período?']},
-    {n:5,label:'Casa 5 · Criação e prazer',sentido:'O que você cria, como brinca, como ama de forma leve, o que te dá alegria.',jung:'Criança interior e expressão criativa',perguntas:['Onde eu me permito criar sem ter que render?']},
-    {n:6,label:'Casa 6 · Rotina e corpo',sentido:'Hábitos, saúde, trabalho de todo dia, o que você sustenta na repetição.',jung:'Ego no concreto: disciplina e cuidado',perguntas:['Que hábito deste período me descreve melhor que qualquer discurso?']},
-    {n:7,label:'Casa 7 · Vínculos',sentido:'Parcerias, relações próximas e o que você projeta nelas.',jung:'Anima/animus e projeção',perguntas:['O que eu estou vendo no outro que é meu?']},
-    {n:8,label:'Casa 8 · Crises e transformação',sentido:'O que morre e renasce, o que é partilhado, o que exige profundidade.',jung:'Sombra e processo de morte e renascimento',perguntas:['O que precisa terminar para o período fazer sentido?']},
-    {n:9,label:'Casa 9 · Sentido e busca',sentido:'Estudo, filosofia de vida, espiritualidade, o que dá direção.',jung:'Função intuição e busca de sentido',perguntas:['Em que eu acredito neste período, de fato, pelo que faço?']},
-    {n:10,label:'Casa 10 · Vocação e imagem pública',sentido:'Carreira, reconhecimento, o lugar que você ocupa no mundo.',jung:'Persona social e vocação',perguntas:['O que eu quero que vejam em mim? E o que mostro de verdade?']},
-    {n:11,label:'Casa 11 · Pertencimento',sentido:'Amizades, grupos, comunidade, projetos coletivos.',jung:'Relação com o coletivo e com o futuro',perguntas:['Onde eu pertenço e onde só frequento?']},
-    {n:12,label:'Casa 12 · Inconsciente',sentido:'O que está escondido, o que você não controla, o retiro, a sombra coletiva.',jung:'Inconsciente profundo e dissolução do ego',perguntas:['O que eu não quero olhar neste período? É isso que vai aparecer.']},
-    {n:13,label:'Centro · Self',center:true,sentido:'O que organiza o período inteiro. A atitude de fundo que dá sentido às doze áreas.',jung:'Self: o centro ordenador da totalidade',perguntas:['Se o período inteiro tivesse um só tema, qual seria?']}
+    {n:1,label:'Casa 1 · Você',sentido:'Como você entra no período: disposição, aparência, o jeito de se colocar no mundo.',dica:'A sua energia no período',perguntas:['Com que disposição você atravessa esse período?']},
+    {n:2,label:'Casa 2 · Dinheiro',sentido:'Ganhos, gastos e bens. Como o dinheiro se comporta no período.',dica:'O que entra e o que sai',perguntas:['A carta mostra ganho, aperto ou estabilidade?']},
+    {n:3,label:'Casa 3 · Comunicação',sentido:'Conversas, estudos, notícias, irmãos, vizinhos e pequenas viagens.',dica:'Notícias, contatos e estudos',perguntas:['Que notícia ou conversa esta carta anuncia?']},
+    {n:4,label:'Casa 4 · Lar e família',sentido:'A casa, a família, as raízes e as questões de moradia.',dica:'A vida em casa',perguntas:['O que muda ou pede cuidado dentro de casa?']},
+    {n:5,label:'Casa 5 · Romance e prazer',sentido:'Namoro, paixão, filhos, criatividade, diversão e tudo o que dá alegria.',dica:'Amor leve e alegria',perguntas:['O que esta carta traz para o coração e para o lazer?']},
+    {n:6,label:'Casa 6 · Rotina e trabalho diário',sentido:'O dia a dia, as tarefas, o emprego, os hábitos e os cuidados com o corpo. Tarot não dá diagnóstico: questão de saúde é com profissional de saúde.',dica:'O ritmo do dia a dia',perguntas:['Como fica a rotina de trabalho e de cuidados no período?']},
+    {n:7,label:'Casa 7 · Relacionamentos',sentido:'Casamento, namoro firme, sociedades e contratos. A outra parte nas suas relações.',dica:'Parcerias e compromissos',perguntas:['O que o período traz para as suas parcerias?']},
+    {n:8,label:'Casa 8 · Crises e transformação',sentido:'O que termina e recomeça, heranças, dinheiro partilhado, intimidade e mudanças profundas.',dica:'O que acaba para algo começar',perguntas:['O que precisa terminar nesse período?']},
+    {n:9,label:'Casa 9 · Viagens e fé',sentido:'Viagens longas, estudos superiores, espiritualidade, justiça e novos horizontes.',dica:'Expansão e espiritualidade',perguntas:['Que horizonte esta carta abre?']},
+    {n:10,label:'Casa 10 · Carreira',sentido:'Profissão, reconhecimento, reputação e o lugar que você ocupa no mundo.',dica:'O rumo da vida profissional',perguntas:['A carta mostra avanço, mudança ou espera na carreira?']},
+    {n:11,label:'Casa 11 · Amizades e projetos',sentido:'Amigos, grupos, apoios e os planos para o futuro.',dica:'Apoios e planos',perguntas:['Com quem você pode contar no período?']},
+    {n:12,label:'Casa 12 · O que está oculto',sentido:'O que corre nos bastidores: segredos, provas, cansaço, inimigos discretos e o que pede recolhimento.',dica:'Bastidores e provas',perguntas:['O que esta carta avisa que está escondido?']},
+    {n:13,label:'Centro · Síntese',center:true,sentido:'A carta do período. O tom geral e o conselho que vale para as doze áreas.',dica:'A carta do período',perguntas:['Se o período inteiro tivesse um só tema, qual seria?']}
   ],
   metodo:[
-    'Escolha o horizonte: anual, semestral ou mensal. O desenho é o mesmo, muda o que você espera de cada casa.',
+    'Escolha o período: anual, semestral ou mensal. O desenho é o mesmo, muda o prazo da previsão.',
     'Disponha as doze cartas em círculo, em sentido anti-horário a partir da esquerda (casa 1 às nove horas do relógio), como no mapa astral.',
     'Coloque a décima terceira no centro.',
-    'Leia primeiro o centro: ele é o tema. Todas as casas são variações dele.',
-    'Depois leia os eixos: 1 e 7 (eu e o outro), 4 e 10 (raiz e vocação), 2 e 8 (o que é meu e o que é partilhado), 3 e 9 (mente próxima e sentido), 5 e 11 (criação e coletivo), 6 e 12 (rotina e inconsciente).',
-    'Marque as casas com Arcanos Maiores ou cartas de corte: são as áreas onde o padrão pede trabalho no período.',
-    'Não tente dar conta das doze. Escolha de duas a três e registre.',
-    'Volte à mandala no meio do período e anote onde cada carta apareceu em cena real.'
+    'Leia primeiro o centro: ele dá o tom do período.',
+    'Depois leia casa por casa, usando a área certa da ficha: amor nas casas 5 e 7, dinheiro nas casas 2, 6 e 10, espiritualidade nas casas 9 e 12.',
+    'Leia os eixos: 1 e 7 (você e o outro), 4 e 10 (casa e carreira), 2 e 8 (o seu dinheiro e o dinheiro partilhado), 3 e 9 (o perto e o longe), 5 e 11 (romance e amizades), 6 e 12 (rotina e bastidores).',
+    'Marque as casas com Arcanos Maiores ou cartas da corte: são as áreas com os acontecimentos mais fortes do período.',
+    'Registre e volte à mandala no meio do período para conferir o que se confirmou.'
   ],
-  relacoes:['Eixo 1 e 7: identidade e vínculo. Cartas opostas indicam que você se apresenta de um jeito e se relaciona de outro.','Eixo 4 e 10: raiz e vocação. O que você faz no mundo repete ou compensa a casa de origem.','Eixo 6 e 12: rotina e inconsciente. A rotina costuma ser o lugar onde o que está escondido aparece em sintoma.','Centro repetindo o naipe de uma casa: aquela área é o eixo do período.','Maiores concentrados num eixo: o padrão do período inteiro mora ali.'],
-  exemplo:'Mandala mensal com centro em A Lua: o mês pede escuta do que não está claro. Casa 6 com Nove de Espadas e casa 12 com Oito de Copas marcam o eixo: a rotina está adoecendo por algo que você já sabe que precisa deixar. As outras dez casas viram pano de fundo. Trabalho do mês: uma frase, um limite, uma despedida.'
+  relacoes:['Eixo 1 e 7: você e as parcerias. Cartas opostas indicam um período de ajuste entre o que você quer e o que a relação pede.','Eixo 4 e 10: casa e carreira. Carta forte numa e fraca na outra mostra para que lado o período puxa.','Eixo 2 e 8: quando as duas casas trazem Ouros, o assunto do período é dinheiro.','Centro repetindo o naipe de uma casa: aquela área é o eixo do período.','Arcanos Maiores concentrados numa região da roda: é ali que estão os acontecimentos mais importantes.'],
+  exemplo:'Mandala mensal com centro em A Lua: mês de coisas pouco claras, que pede cautela com promessas. Casa 2 com Seis de Ouros (entra uma ajuda ou um pagamento atrasado). Casa 7 com Dois de Copas (aproximação na vida a dois). Casa 10 com Oito de Paus (notícia rápida no trabalho). Casa 12 com Sete de Espadas (alguém não está dizendo tudo). A resposta em uma frase: "mês bom para o amor e para o bolso, com atenção a conversa atravessada no trabalho".'
 }
 ];

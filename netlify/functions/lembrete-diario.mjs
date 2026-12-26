@@ -1,6 +1,6 @@
 // Grimório Arcano — lembrete diário por e-mail (função agendada da Netlify)
 // Roda todo dia às 11:00 UTC (8h em Brasília). Para cada assinante com o lembrete ligado no perfil,
-// envia pela Brevo um e-mail curto com a carta do dia, a pergunta de reflexão e quantas cartas esperam revisão.
+// envia pela Brevo um e-mail curto com a carta do dia, a pergunta do dia e quantas cartas esperam revisão.
 //
 // Variáveis de ambiente (Site configuration > Environment variables):
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, BREVO_API_KEY   obrigatórias (as mesmas do webhook da Kiwify)
