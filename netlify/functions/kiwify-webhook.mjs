@@ -14,7 +14,8 @@
 //   KIWIFY_PRODUCT_ID          (opcional) id do produto Grimório; avisos de outros produtos são ignorados
 //   KIWIFY_TOKEN_COVEN         (opcional) token do webhook do Coven, se ele for um webhook separado na Kiwify
 //   KIWIFY_COVEN_PRODUCT_ID    (opcional) id do produto do Coven (Coven Physis, antes Coven Strix). Sem ele, o aviso é reconhecido pelo checkout ou pelo nome do produto
-//   KIWIFY_COVEN_CHECKOUT      (opcional) códigos dos checkouts do Coven, separados por vírgula; padrão gBIjxOd (mensal) e hGoGdyA (anual)
+//   KIWIFY_COVEN_CHECKOUT      (opcional) outros códigos de checkout do Coven, separados por vírgula. Já valem sem configurar: gBIjxOd (mensal),
+//                              hGoGdyA (anual) e fRJbtVL (assinatura "Grimório Arcano" de R$ 19,90, que libera os três apps)
 //   COB_URL                    (opcional) endereço do app do COB; padrão APP_URL + /cob/
 //   PLANNER_URL                endereço reservado do Planner Cyber Bruxa. Fica só aqui, nas variáveis da Netlify: nunca no repositório,
 //                              na página de vendas, em anúncio ou na bio. Sem ele, a compra do planner é registrada e nenhum e-mail sai
@@ -69,15 +70,30 @@ export function classify(body) {
     produtoNome: produtoNome ? String(produtoNome) : null, checkout: checkout ? String(checkout) : null };
 }
 
-// O aviso é do produto do Coven (Coven Physis, antes Coven Strix)? Vale o id do produto quando ele está configurado e veio no aviso;
-// senão, o código do checkout ou o nome do produto.
+// O aviso é de uma assinatura do Coven (Coven Physis, antes Coven Strix)? Vale primeiro o código do checkout; depois o id do
+// produto, quando está configurado e veio no aviso; por fim, o nome do produto.
+// Checkouts do Coven: gBIjxOd (mensal), hGoGdyA (anual) e fRJbtVL (assinatura "Grimório Arcano" de R$ 19,90, vendida desde
+// 27/12/2026 com o Lenormand e o Coven Physis de bônus: libera os três apps, igual à mensalidade do Coven).
+const CHECKOUTS_COVEN = ['gbijxod', 'hgogdya', 'frjbtvl'];
+const lista = v => String(v || '').split(',').map(x => x.trim()).filter(Boolean);
 export function ehCoven(c, env = process.env) {
-  const id = env.KIWIFY_COVEN_PRODUCT_ID;
-  if (id && c.produto) return c.produto === id;
-  // dois checkouts do mesmo produto: gBIjxOd (mensal) e hGoGdyA (anual); a variável aceita uma lista separada por vírgula
-  const cks = String(env.KIWIFY_COVEN_CHECKOUT || 'gBIjxOd,hGoGdyA').toLowerCase().split(',').map(x => x.trim()).filter(Boolean);
-  if (c.checkout && cks.includes(String(c.checkout).toLowerCase().replace(/^.*\//, ''))) return true;
+  const cks = CHECKOUTS_COVEN.concat(lista(env.KIWIFY_COVEN_CHECKOUT).map(x => x.toLowerCase()));
+  const ck = c.checkout ? String(c.checkout).toLowerCase().replace(/[?#].*$/, '').replace(/^.*\//, '') : '';
+  if (ck && cks.includes(ck)) return true;
+  const ids = lista(env.KIWIFY_COVEN_PRODUCT_ID);   // aceita mais de um id, separados por vírgula
+  if (ids.length && c.produto) return ids.includes(c.produto);
   return /coven\s*(strix|physis)/i.test(c.produtoNome || '');   // o produto pode estar na Kiwify com o nome antigo ou com o novo
+}
+
+// Renovação ou cancelamento que chegou sem o código do checkout: se este e-mail já tem assinatura do Coven gravada com este mesmo
+// produto, o aviso é dela. Serve para a assinatura "Grimório Arcano" de R$ 19,90, que divide o produto com o Grimório antigo.
+async function assinaturaCovenDoProduto(c) {
+  if (!c.email || !c.produto) return false;
+  try {
+    const res = await sb('/rest/v1/coven_assinantes?select=email&email=eq.' + encodeURIComponent(c.email) + '&produto=eq.' + encodeURIComponent(c.produto) + '&limit=1', { method: 'GET' });
+    const d = await res.json();
+    return Array.isArray(d) && d.length > 0;
+  } catch { return false; }
 }
 
 // O aviso é do Planner Cyber Bruxa ('planner'), do order bump dele ('bump') ou de outro produto (null)?
@@ -402,6 +418,7 @@ export default async (req) => {
   if (ehCoven(c)) return tratarCoven(c, body);
   const planner = ehPlanner(c);
   if (planner) return tratarPlanner(c, body, planner);
+  if (await assinaturaCovenDoProduto(c)) return tratarCoven(c, body);
   const prod = process.env.KIWIFY_PRODUCT_ID;
   if (prod && c.produto && c.produto !== prod) { await logEvento(c, 'ignorado: outro produto', body); return json(200, { ok: true, ignorado: 'outro produto' }); }
   if (!c.email || !c.status) { await logEvento(c, 'ignorado: sem e-mail ou evento sem efeito', body); return json(200, { ok: true, ignorado: true }); }
